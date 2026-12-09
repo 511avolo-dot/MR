@@ -3378,7 +3378,7 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
     <form id="login-form" class="login-form" autocomplete="off">
       <label class="login-field">
         <span class="login-label">اسم المستخدم</span>
-        <input type="text" id="login-username" autocomplete="username" required>
+        <input type="text" id="login-username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" dir="ltr" required>
       </label>
       <label class="login-field">
         <span class="login-label">كلمة المرور</span>
@@ -6297,7 +6297,37 @@ const AUTH_EMAIL_MAP = {
 };
 function usernameToEmail(u){
   const k = String(u || '').trim().toLowerCase();
+  // ⚠️ من يكتب بريده كاملاً في خانة «اسم المستخدم» (وهو أمرٌ طبيعيّ) كان يُرسَل
+  // للمصادقة «x@aldeyabi.com@aldeyabi.com» فيُرفَض كأنّ كلمة المرور خاطئة.
+  if(k.includes('@')) return k;
   return AUTH_EMAIL_MAP[k] || (k + '@' + AUTH_EMAIL_DOMAIN);
+}
+// ما يكتبه المستخدم في خانة الدخول → اسم مستخدم: يقبل الاسم أو البريد، ويُسقِط
+// المسافات (لوحات الجوال تُلحِق مسافة بعد الإكمال التلقائيّ). مرآة `emailToUsername`
+// في functions/api/admin-users.js. الحالة لا تُطوى هنا — الأسماء القديمة تحمل
+// حروفاً كبيرة (Abdullah · Mostafa) ويحلّها `resolveLoginProfile`.
+function loginIdToUsername(raw){
+  const s = String(raw || '').replace(/\s+/g, '');
+  if(!s.includes('@')) return s;
+  const e = s.toLowerCase();
+  for(const [u, m] of Object.entries(AUTH_EMAIL_MAP)){ if(m.toLowerCase() === e) return u; }
+  return e.endsWith('@' + AUTH_EMAIL_DOMAIN) ? e.slice(0, -(AUTH_EMAIL_DOMAIN.length + 1)) : e;
+}
+// ملفّ proc_users لمن صادقه Supabase. كان البحث `all[username]` حرفيّاً، فمن
+// كتب «M.elsobky» (الآيفون يكبّر الحرف الأول) يُصادَق بنجاح ثمّ لا يُوجد ملفّه
+// فيدخل بلا وظيفة ولا قطاع ولا صلاحيات. الترتيب يطابق `proc_me()` في القاعدة:
+// بريد الدخول أوّلاً، ثمّ الاسم بلا حساسية حالة — والنشط يسبق الموقوف (الإنتاج
+// يحمل `Abdullah` نشطاً و`abdullah` موقوفاً لحساب دخول واحد).
+function resolveLoginProfile(all, typed, authEmail){
+  if(!all) return null;
+  const rows = Object.values(all).filter(Boolean);
+  const em = String(authEmail || '').toLowerCase();
+  const t = String(typed || '').toLowerCase();
+  const byEmail = em ? rows.filter(r => String(r.email || '').toLowerCase() === em) : [];
+  const byName = rows.filter(r => String(r.username || '').toLowerCase() === t);
+  const pick = list => list.find(r => r.active !== false) || null;
+  return pick(byEmail) || (all[typed] && all[typed].active !== false ? all[typed] : null)
+      || pick(byName) || all[typed] || byEmail[0] || byName[0] || null;
 }
 
 // ── إدارة المستخدمين عبر الخادم (service_role) ──
@@ -6551,14 +6581,15 @@ async function attemptLogin(username, password){
       let profile = null;
       try{
         const all = await fetchCloudUsers(true);
-        profile = all && all[username] ? all[username] : null;
+        profile = resolveLoginProfile(all, username, authData.user.email);
       }catch(e){ /* ignore — fall back to defaults */ }
 
       if(profile && profile.active === false){
         try{ await CLOUD.client.auth.signOut(); }catch(e){}
         return { ok:false, error: 'هذا الحساب معطّل. اتصل بالمسؤول لتفعيله.', lockedOut: false };
       }
-      validUser = username;
+      // الاسم القانونيّ من الملفّ لا كما كُتب — تُبنى عليه الجلسة وآخر دخول والتدقيق.
+      validUser = (profile && profile.username) ? profile.username : username;
       validRole = profile ? profile.role : 'user';
       validDisplayName = (profile && profile.displayName) ? profile.displayName : username;
       validPermissions = (profile && profile.permissions) ? profile.permissions
@@ -6873,7 +6904,7 @@ function setupLoginForm(){
   form.addEventListener('submit', async e=>{
     e.preventDefault();
     clearLoginError();
-    const username = document.getElementById('login-username').value.trim();
+    const username = loginIdToUsername(document.getElementById('login-username').value);
     const password = document.getElementById('login-password').value;
     if(!username || !password){
       showLoginError('الرجاء إدخال اسم المستخدم وكلمة المرور.');
