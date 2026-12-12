@@ -2268,7 +2268,8 @@ input[type="date"]:focus::-webkit-calendar-picker-indicator { opacity: 0.8; }
   position: relative; width: 100%; max-width: 520px;
   background: var(--surface); border: 1px solid var(--border);
   border-radius: 18px; box-shadow: 0 30px 80px rgba(6,15,35,0.4);
-  padding: 30px 28px; max-height: 90vh; overflow-y: auto;
+  padding: 30px 28px; max-height: 90vh; max-height: calc(100dvh - 40px); overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .tracker-close {
   position: absolute; top: 14px; inset-inline-end: 14px; width: 34px; height: 34px;
@@ -3045,10 +3046,10 @@ html[lang="en"] .doc-card.optional-badge::after { content: 'Optional'; }
         <summary>لم يصلكم البريد، أو تغيّر بريدكم المسجّل؟</summary>
         <ul>
           <li>انتظروا بضع دقائق وتحقّقوا من مجلّد البريد غير المرغوب (Spam).</li>
-          <li>يذهب الرابط فقط إلى البريد المسجّل في طلب تسجيلكم — لحماية بياناتكم البنكية لا نرسله لعنوان آخر.</li>
-          <li>إن تغيّر ذلك البريد أو لم يعد يعمل، اطلبوا المساعدة وسيتواصل معكم فريق المشتريات للتحقّق ثمّ تحديثه.</li>
+          <li>يذهب الرابط فقط إلى البريد المسجّل في طلب تسجيلكم — لحماية بياناتكم لا نرسله لعنوان آخر.</li>
+          <li>إن تغيّر ذلك البريد أو لم يعد يعمل: اكتبوا رقم السجل التجاري في الخانة أعلاه، ثمّ اضغطوا الزرّ أدناه. يصل طلبكم إلى فريق المشتريات فيتواصل معكم بالهاتف للتحقّق ثمّ يحدّث بريدكم.</li>
         </ul>
-        <button type="button" class="btn btn-ghost" id="su-help-btn" onclick="selfUpdateHelp()">اطلبوا المساعدة من المشتريات</button>
+        <button type="button" class="btn btn-ghost" id="su-help-btn" style="width:100%;justify-content:center" onclick="selfUpdateHelp()">اطلبوا المساعدة من المشتريات</button>
         <div class="su-out" id="su-help-out" role="status" aria-live="polite"></div>
       </details>
       <p class="su-new">منشأتكم غير مسجّلة بعد؟ <button type="button" class="su-link" onclick="closeSelfUpdate()">سجّلوا من النموذج</button></p>
@@ -4686,12 +4687,22 @@ function openSelfUpdate(notice) {
   setTimeout(() => cr && cr.focus(), 50);
 }
 function closeSelfUpdate() { document.getElementById('selfupd-overlay')?.classList.add('hidden'); }
-function selfUpdateCr() {
+function selfUpdateCr(forHelp) {
   const cr = String((document.getElementById('su-cr') || {}).value || '').replace(/\D/g, '');
   if (cr.length >= 7 && cr.length <= 15) return cr;
+  const msg = LANG === 'en' ? 'Enter your Commercial Registration number (digits only).' : 'اكتبوا رقم السجل التجاري (أرقام فقط).';
   const out = document.getElementById('su-out');
-  if (out) { out.className = 'su-out'; out.textContent = LANG === 'en' ? 'Enter your Commercial Registration number (digits only).' : 'اكتبوا رقم السجل التجاري (أرقام فقط).'; }
-  document.getElementById('su-cr')?.focus();
+  if (out) { out.className = 'su-out'; out.textContent = msg; }
+  // طلب المساعدة: الرسالة بجوار الزرّ الذي ضُغط — وإلّا بدا الضغط بلا أثر
+  const help = forHelp && document.getElementById('su-help-out');
+  if (help) {
+    help.className = 'su-out';
+    help.textContent = LANG === 'en'
+      ? 'Enter your Commercial Registration number in the box above first, then press «Ask Procurement for help» again.'
+      : 'اكتبوا رقم السجل التجاري في الخانة أعلاه أولاً، ثمّ اضغطوا «اطلبوا المساعدة» مرّة أخرى.';
+  }
+  const f = document.getElementById('su-cr');
+  if (f) { f.focus({ preventScroll: !!forHelp }); if (forHelp) f.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
   return '';
 }
 async function selfUpdateSend() {
@@ -4703,13 +4714,17 @@ async function selfUpdateSend() {
   if (b && !ok) b.disabled = false;
 }
 async function selfUpdateHelp() {
-  const cr = selfUpdateCr(); if (!cr) return;
+  const cr = selfUpdateCr(true); if (!cr) return;
   const b = document.getElementById('su-help-btn'), out = document.getElementById('su-help-out');
   if (b) b.disabled = true;
   const ok = await regRecoverPost('update', cr);
   if (out) { out.className = ok ? 'su-out ok' : 'su-out'; out.textContent = regRecoverMsg('update', ok); }
   if (b && !ok) b.disabled = false;
 }
+document.getElementById('su-help')?.addEventListener('toggle', e => {
+  if (!e.target.open) return;
+  setTimeout(() => document.getElementById('su-help-btn')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 30);
+});
 document.getElementById('su-cr')?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); selfUpdateSend(); } });
 async function step2Next() {
   const st = await crDupCheck();
@@ -5166,8 +5181,9 @@ const DICT = {
   'أرسل رابط التحديث إلى بريدنا المسجّل':'Send the update link to our registered email',
   'لم يصلكم البريد، أو تغيّر بريدكم المسجّل؟':'No email arrived, or your registered email changed?',
   'انتظروا بضع دقائق وتحقّقوا من مجلّد البريد غير المرغوب (Spam).':'Wait a few minutes and check your Spam folder.',
-  'يذهب الرابط فقط إلى البريد المسجّل في طلب تسجيلكم — لحماية بياناتكم البنكية لا نرسله لعنوان آخر.':'The link only goes to the email on your registration — to protect your bank details we never send it anywhere else.',
-  'إن تغيّر ذلك البريد أو لم يعد يعمل، اطلبوا المساعدة وسيتواصل معكم فريق المشتريات للتحقّق ثمّ تحديثه.':'If that email changed or no longer works, ask for help and Procurement will contact you to verify and update it.',
+  'يذهب الرابط فقط إلى البريد المسجّل في طلب تسجيلكم — لحماية بياناتكم لا نرسله لعنوان آخر.':'The link only goes to the email on your registration — to protect your data we never send it anywhere else.',
+  'إن تغيّر ذلك البريد أو لم يعد يعمل: اكتبوا رقم السجل التجاري في الخانة أعلاه، ثمّ اضغطوا الزرّ أدناه. يصل طلبكم إلى فريق المشتريات فيتواصل معكم بالهاتف للتحقّق ثمّ يحدّث بريدكم.':'If that email changed or no longer works: enter your Commercial Registration number in the box above, then press the button below. Procurement will call you to verify and then update your email.',
+  'اكتبوا رقم السجل التجاري في الخانة أعلاه أولاً، ثمّ اضغطوا «اطلبوا المساعدة» مرّة أخرى.':'Enter your Commercial Registration number in the box above first, then press «Ask Procurement for help» again.',
   'اطلبوا المساعدة من المشتريات':'Ask Procurement for help',
   'منشأتكم غير مسجّلة بعد؟':'Not registered yet?',
   'سجّلوا من النموذج':'Register using the form',

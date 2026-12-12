@@ -326,6 +326,34 @@ T('الإنجليزية: النافذة والزرّ مترجمان', /Update a 
 await sp.evaluate(() => { toggleLang(); closeSelfUpdate(); });
 await sctx.close();
 
+/* ═══ «اطلبوا المساعدة» على شاشة قصيرة (آيفون مع شريط سفاري) — بلاغ المالك: الزرّ لا يُرى ═══ */
+const hctx = await browser.newContext({ viewport: { width: 393, height: 660 }, hasTouch: true, isMobile: true });
+const hp = await hctx.newPage();
+hp.on('pageerror', e => pageErrors.push(String(e)));
+hp.on('console', m => { if (/Content Security Policy/i.test(m.text())) csp.push(m.text()); });
+await hctx.route(/supabase\.co|cdn\.jsdelivr\.net|unpkg\.com/, r2 => r2.abort());
+await hctx.route('**/lib/supabase.min.js', r2 => r2.fulfill({ status: 200, contentType: 'application/javascript', body: FAKE_SB }));
+const hPosts = [];
+await hctx.route('**/api/reg-recover', r2 => { hPosts.push(r2.request().postDataJSON()); return r2.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }); });
+await hp.goto(`${BASE}/register.html`, { waitUntil: 'load' });
+await hp.waitForFunction(() => !document.getElementById('main-form').classList.contains('hidden'), null, { timeout: 15000 });
+await hp.tap('#upd-open'); await hp.waitForTimeout(200);
+await hp.tap('#su-help summary'); await hp.waitForTimeout(900);
+const hv = await hp.evaluate(() => { const c = document.querySelector('#selfupd-overlay .tracker-card').getBoundingClientRect();
+  const b = document.getElementById('su-help-btn').getBoundingClientRect();
+  return { btnTop: Math.round(b.top), btnBottom: Math.round(b.bottom), cardTop: Math.round(c.top), cardBottom: Math.round(c.bottom), vh: innerHeight }; });
+T('فتح «لم يصلكم البريد؟» يُظهر زرّ المساعدة داخل النافذة بلا تمرير يدويّ', hv.btnTop >= hv.cardTop && hv.btnBottom <= hv.cardBottom && hv.cardBottom <= hv.vh, JSON.stringify(hv));
+T('الخطوة الثالثة تقول أين يُكتب السجل وأين يُضغط', /في الخانة أعلاه/.test(await hp.textContent('#su-help ul')) && /الزرّ أدناه/.test(await hp.textContent('#su-help ul')));
+await hp.tap('#su-help-btn'); await hp.waitForTimeout(700);
+const hv2 = await hp.evaluate(() => { const c = document.querySelector('#selfupd-overlay .tracker-card').getBoundingClientRect();
+  const f = document.getElementById('su-cr').getBoundingClientRect();
+  return { help: document.getElementById('su-help-out').textContent, crVisible: f.top >= c.top && f.bottom <= c.bottom }; });
+T('المساعدة بلا سجلّ: لا إرسال، وشرح بجوار الزرّ، وتُعاد الخانة إلى النظر', hPosts.length === 0 && /في الخانة أعلاه أولاً/.test(hv2.help) && hv2.crVisible, JSON.stringify(hv2));
+await hp.fill('#su-cr', '1010555001'); await hp.tap('#su-help-btn'); await hp.waitForTimeout(300);
+T('ثمّ بالسجل: يصل طلب المساعدة (update)', hPosts.length === 1 && hPosts[0].action === 'update' && hPosts[0].cr === '1010555001', JSON.stringify(hPosts));
+await hp.screenshot({ path: path.join(SHOTS, '8-self-update-help-short.png') });
+await hctx.close();
+
 /* ═══ رابط تحديث منتهٍ / صالح ═══ */
 const xctx = await browser.newContext({ viewport: { width: 393, height: 852 } });
 const xp = await xctx.newPage();
