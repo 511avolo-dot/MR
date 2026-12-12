@@ -2166,6 +2166,21 @@ input[type="date"]:focus::-webkit-calendar-picker-indicator { opacity: 0.8; }
   #toast { right: var(--sp-4); left: var(--sp-4); max-width: none; }
   .tweaks-panel { width: calc(100vw - var(--sp-8)); inset-inline-start: var(--sp-4); }
 }
+.doc-cam, .up-touch { display: none; }
+@media (max-width: 640px) and (pointer: coarse) {
+  .up-desk { display: none; }
+  .up-touch { display: inline; }
+  .doc-card { padding-inline-end: 92px; }
+  .doc-cam {
+    display: inline-flex; align-items: center; gap: 6px;
+    position: absolute; top: 50%; transform: translateY(-50%); inset-inline-end: 12px; z-index: 2;
+    min-height: 44px; padding: 0 12px; border-radius: var(--r-full);
+    border: 1px solid var(--line-gold); background: var(--surface); color: var(--accent-deep);
+    font: inherit; font-size: var(--text-xs); font-weight: 600; cursor: pointer;
+  }
+  .doc-card.uploaded .doc-cam, .doc-card[data-locked] .doc-cam { display: none; }
+  .doc-card.uploaded { padding-inline-end: 48px; }
+}
 .step-now { display: none; }
 @media (max-width: 640px) {
   /* اسم الخطوة الحالية (الأسماء تحت الدوائر مخفيّة على الجوال) */
@@ -3833,12 +3848,15 @@ function docCard(d, required) {
       <div class="doc-card-icon">${d.icon}</div>
       <div class="doc-card-name">${d.name}</div>
       <div class="doc-card-hint">${d.hint}</div>
-      <div class="doc-card-status" id="dcs-${d.id}">
-        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:middle;margin-inline-end:4px"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-        اسحب أو انقر للرفع
-      </div>
+      <div class="doc-card-status" id="dcs-${d.id}">${docIdleStatusHtml()}</div>
+      <button type="button" class="doc-cam" onclick="event.stopPropagation();triggerCamera('${d.id}')" aria-label="تصوير الوثيقة بالكاميرا">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        <span>صوِّر</span>
+      </button>
       <input type="file" id="fi-${d.id}" style="display:none" accept=".pdf,.jpg,.jpeg,.png"
              onchange="handleDocFile(event,'${d.id}')">
+      <input type="file" id="fic-${d.id}" style="display:none" accept="image/*" capture="environment"
+             onclick="event.stopPropagation()" onchange="handleDocFile(event,'${d.id}')">
     </div>`;
 }
 
@@ -3900,6 +3918,22 @@ function _setDocFile(docId, file) {
   aiExtractStart(docId);   // القراءة تبدأ الآن في الخلفية — لا تنتظر «التالي»
 }
 
+/* حالة «لم يُرفع بعد». على الجوال لا سحب ولا إفلات، فالعبارة «انقر للرفع» (يختار CSS أيّهما
+   يظهر بنوع المؤشّر). مصدرٌ واحد للبطاقة الجديدة ولإعادتها بعد حذف الملف. */
+function docIdleStatusHtml() {
+  return '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:middle;margin-inline-end:4px"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>'
+    + '<span class="up-desk">اسحب أو انقر للرفع</span><span class="up-touch">انقر للرفع أو صوِّر الوثيقة</span>';
+}
+/* تصوير مباشر بالكاميرا الخلفية — كثير من الموردين يصوّرون السجلّ بالجوال. مُدخَل مستقلّ
+   بـcapture، فالمنتقي الأصليّ يبقى كما هو (PDF أو صورة من المعرض).
+   ⚠️ المُدخَل داخل البطاقة: نقرة el.click() عليه تصعد للبطاقة فتفتح المنتقي العامّ بدل
+   الكاميرا — لذلك يوقف المُدخَل صعود نقرته (onclick=stopPropagation). */
+function triggerCamera(docId) {
+  const card = document.getElementById('dc-' + docId);
+  if (card?.getAttribute('data-locked')) return;
+  const el = document.getElementById('fic-' + docId);
+  if (el) el.click();
+}
 function triggerUpload(docId) {
   const card = document.getElementById('dc-' + docId);
   if (card?.getAttribute('data-locked')) return; // وثيقة سابقة غير مطلوب تعديلها — لا استبدال عرضي
@@ -3926,7 +3960,7 @@ function removeDoc(docId) {
     card.classList.add('already-uploaded');
     statusEl.innerHTML = `<span>✓ مرفوع مسبقاً — انقر للاستبدال</span>`;
   } else {
-    statusEl.innerHTML = `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:middle;margin-inline-end:4px"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> اسحب أو انقر للرفع`;
+    statusEl.innerHTML = docIdleStatusHtml();
   }
 }
 
@@ -4887,7 +4921,7 @@ const DICT = {
   'رفع الوثائق النظامية':'Upload Official Documents',
   'يرجى رفع الوثائق الرسمية المطلوبة — الوثائق الإلزامية ضرورية لإكمال الطلب وستتم مراجعتها من قِبل الفريق المختص':'Please upload the required official documents — mandatory documents are needed to complete the application and will be reviewed by the dedicated team.',
   'الوثائق الإلزامية':'Mandatory Documents','وثائق إضافية':'Additional Documents','(اختيارية — تُقوّي طلبك)':'(optional — strengthen your application)',
-  'اسحب أو انقر للرفع':'Drag or click to upload',
+  'اسحب أو انقر للرفع':'Drag or click to upload','انقر للرفع أو صوِّر الوثيقة':'Tap to upload or take a photo','صوِّر':'Photo','تصوير الوثيقة بالكاميرا':'Photograph the document',
   'الوثائق المطلوب إعادة رفعها:':'Documents to re-upload:','الأقسام التي تحتاج مراجعة:':'Sections to review:','رقم الطلب المحفوظ:':'Saved application no.:',
   'تم إرجاع طلبك للمراجعة':'Your application was returned for revision',
   // أمثلة الحقول (placeholders) + تسميات

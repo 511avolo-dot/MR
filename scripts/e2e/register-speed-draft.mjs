@@ -215,6 +215,37 @@ const dk = await mp.evaluate(() => ({ now: getComputedStyle(document.getElementB
 T('سطح المكتب بلا تغيير (البلاطات كما هي والسطر مخفيّ)', dk.now === 'none' && dk.card >= 200, JSON.stringify(dk));
 await mp.setViewportSize({ width: 393, height: 852 });
 
+/* ═══ جوال باللمس: تصوير الوثيقة بالكاميرا ═══ */
+const touch = await browser.newContext({ viewport: { width: 393, height: 852 }, hasTouch: true, isMobile: true });
+const tp = await touch.newPage();
+tp.on('pageerror', e => pageErrors.push(String(e)));
+await touch.route(/supabase\.co|cdn\.jsdelivr\.net|unpkg\.com/, r2 => r2.abort());
+await touch.route('**/lib/supabase.min.js', r2 => r2.fulfill({ status: 200, contentType: 'application/javascript', body: FAKE_SB }));
+await touch.route('**/api/ai', r2 => r2.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"x"}' }));
+await tp.goto(`${BASE}/register.html`, { waitUntil: 'load' });
+await tp.waitForFunction(() => !document.getElementById('main-form').classList.contains('hidden'), null, { timeout: 15000 });
+const tc = await tp.evaluate(() => { const b = document.querySelector('#dc-cr .doc-cam'); const r = b.getBoundingClientRect();
+  return { shown: getComputedStyle(b).display !== 'none', h: Math.round(r.height),
+    hint: document.querySelector('#dcs-cr .up-touch').getBoundingClientRect().width > 0 && getComputedStyle(document.querySelector('#dcs-cr .up-desk')).display === 'none',
+    cap: document.getElementById('fic-cr').getAttribute('capture'), acc: document.getElementById('fi-cr').getAttribute('accept') }; });
+T('اللمس: زرّ «صوِّر» ظاهر وهدف لمس ≥44px', tc.shown && tc.h >= 44, JSON.stringify(tc));
+T('اللمس: العبارة «انقر للرفع» لا «اسحب»', tc.hint, JSON.stringify(tc));
+T('الكاميرا مُدخَل مستقلّ (capture) والمنتقي الأصليّ يقبل PDF كما كان', tc.cap === 'environment' && /\.pdf/.test(tc.acc), JSON.stringify(tc));
+const [chooser] = await Promise.all([tp.waitForEvent('filechooser'), tp.tap('#dc-cr .doc-cam')]);
+const chId = await chooser.element().getAttribute('id');
+T('«صوِّر» يفتح مُدخَل الكاميرا لا المنتقي العامّ', chId === 'fic-cr', String(chId));
+await chooser.setFiles({ name: 'camera.jpg', mimeType: 'image/png', buffer: PNG });
+await tp.waitForTimeout(300);
+const after = await tp.evaluate(() => ({ up: document.getElementById('dc-cr').classList.contains('uploaded'),
+  cam: getComputedStyle(document.querySelector('#dc-cr .doc-cam')).display, st: document.getElementById('dcs-cr').textContent }));
+T('الصورة الملتقطة تُرفَق بالوثيقة ويُخفى الزرّ بعدها', after.up && after.cam === 'none' && /camera\.jpg/.test(after.st), JSON.stringify(after));
+await tp.evaluate(() => removeDoc('cr'));
+T('حذف الملف يعيد عبارة اللمس نفسها', await tp.evaluate(() => !!document.querySelector('#dcs-cr .up-touch')));
+await tp.screenshot({ path: path.join(SHOTS, '4-touch-camera.png') });
+await touch.close();
+const deskCam = await page.evaluate(() => getComputedStyle(document.querySelector('#dc-cr .doc-cam')).display);
+T('سطح المكتب: لا زرّ كاميرا', deskCam === 'none', deskCam);
+
 T('صفر خطأ صفحة', pageErrors.length === 0, pageErrors.join(' | ').slice(0, 300));
 T('صفر انتهاك CSP', csp.length === 0, csp.join(' | ').slice(0, 300));
 
