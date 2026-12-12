@@ -27,7 +27,8 @@ VALUES ('DG-CR1', 'معتمدة', '1010 555 001', 'approved', '{}'),
        ('DG-CR3', 'بانتظار تعديل', '1010555003', 'needs_revision', '{}'),
        ('DG-CR4', 'مرفوضة', '1010555004', 'rejected', '{}'),
        ('DG-CR5', 'مرفوضة ثمّ معتمدة', '1010555005', 'rejected', '{}'),
-       ('DG-CR6', 'مرفوضة ثمّ معتمدة', '1010555005', 'approved', '{}');
+       ('DG-CR6', 'مرفوضة ثمّ معتمدة', '1010555005', 'approved', '{}'),
+       ('DG-CR7', 'سجلّ قصير مخزَّن', '12345', 'approved', '{}');   -- يجعل CR6 غير فراغيّ: القصير موجود فعلاً
 
 DO $cr$
 DECLARE r text; t text;
@@ -40,7 +41,7 @@ BEGIN
   IF reg_cr_status('1010555004') <> 'none' THEN RAISE EXCEPTION 'CR3: الرفض لا يُكشَف — يُعاد none'; END IF;
   IF reg_cr_status('1010555005') <> 'registered' THEN RAISE EXCEPTION 'CR4: المعتمد يغلب الرفض السابق'; END IF;
   IF reg_cr_status(' 1010-555-001 ') <> 'registered' THEN RAISE EXCEPTION 'CR5: التطبيع (مسافات/شرطات على الجانبين)'; END IF;
-  IF reg_cr_status('1010') <> 'none' OR reg_cr_status('') <> 'none' OR reg_cr_status(NULL) <> 'none' THEN
+  IF reg_cr_status('12345') <> 'none' OR reg_cr_status('1010') <> 'none' OR reg_cr_status('') <> 'none' OR reg_cr_status(NULL) <> 'none' THEN
     RAISE EXCEPTION 'CR6: أقلّ من 7 أرقام ⇒ لا بحث'; END IF;
   -- CR7 أضيق إفصاح: القيمة واحدةٌ من ثلاث، لا معرّف ولا اسم
   FOREACH t IN ARRAY ARRAY['1010555001','1010555002','1010555004','9999999999'] LOOP

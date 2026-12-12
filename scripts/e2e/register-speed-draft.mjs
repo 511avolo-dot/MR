@@ -21,6 +21,16 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8812';
 const SHOTS = process.env.REG_SHOTS || path.join(os.tmpdir(), 'aldeyabi-register-speed');
 fs.mkdirSync(SHOTS, { recursive: true });
 const results = []; const T = (n, ok, d) => { results.push([n, !!ok, d || '']); };
+/* انهيارٌ لاحق لا يُخفي التأكيد الذي سبقه وفشل: النتائج تُطبع عند الخروج أيّاً كان سببه. */
+let printed = false;
+function report(){
+  if (printed) return 0; printed = true;
+  let fail = 0;
+  for (const [n, ok, d] of results) { console.log(`${ok ? '✓' : '✗'} ${n}${ok ? '' : '  — ' + d}`); if (!ok) fail++; }
+  console.log(`\n${results.length - fail}/${results.length} — لقطات: ${SHOTS}`);
+  return fail;
+}
+process.on('exit', () => { report(); });
 
 // PNG صالح بأصغر حجم (التوقيع السحريّ يُفحَص قبل الرفع)
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
@@ -251,13 +261,13 @@ await dp.evaluate(() => { document.getElementById('f-legal-ar').value = 'شرك�
   document.querySelector('input[name=entity]').checked = true; });
 let dlg = 0;
 dp.once('dialog', d => { dlg++; d.dismiss(); });
-await dp.click('#step-2 .step-nav .btn-primary'); await dp.waitForTimeout(400);
+await dp.click('#step-2 .step-nav .btn-primary', { timeout: 3000 }); await dp.waitForTimeout(400);
 T('«التالي» مع سجلّ معتمد يسأل، والرفض يُبقي في الخطوة', dlg === 1 && await dp.evaluate(() => currentStep === 2));
 dp.once('dialog', d => { dlg++; d.accept(); });
-await dp.click('#step-2 .step-nav .btn-primary'); await dp.waitForTimeout(400);
+await dp.click('#step-2 .step-nav .btn-primary', { timeout: 3000 }); await dp.waitForTimeout(400);
 T('والموافقة تمضي — إرشادٌ لا منع', dlg === 2 && await dp.evaluate(() => currentStep === 3));
 await dp.evaluate(() => goStep(2)); dp.once('dialog', d => { dlg++; d.accept(); });
-await dp.click('#step-2 .step-nav .btn-primary'); await dp.waitForTimeout(400);
+await dp.click('#step-2 .step-nav .btn-primary', { timeout: 3000 }); await dp.waitForTimeout(400);
 T('لا يُسأل مرّتين عن السجلّ نفسه', dlg === 2 && await dp.evaluate(() => currentStep === 3));
 await dctx.close();
 
@@ -296,7 +306,4 @@ T('صفر خطأ صفحة', pageErrors.length === 0, pageErrors.join(' | ').slic
 T('صفر انتهاك CSP', csp.length === 0, csp.join(' | ').slice(0, 300));
 
 await browser.close();
-let fail = 0;
-for (const [n, ok, d] of results) { console.log(`${ok ? '✓' : '✗'} ${n}${ok ? '' : '  — ' + d}`); if (!ok) fail++; }
-console.log(`\n${results.length - fail}/${results.length} — لقطات: ${SHOTS}`);
-process.exit(fail ? 1 : 0);
+process.exit(report() ? 1 : 0);
