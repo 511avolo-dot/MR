@@ -6909,6 +6909,9 @@ G('٦٣ — زمن تسجيل الموردين: الوسيط وزمن العمل
   const REG = fs.readFileSync(path.join(ROOT, 'register.html'), 'utf8');
   T('صفحة التسجيل: الوقت لا يُحتسب والصفحة مخفيّة أو بعد دقيقتين بلا تفاعل', /if \(document\.visibilityState !== 'visible'\) return;/.test(REG) && /now - _regLastInteract > REG_IDLE_CAP_MS\) return;/.test(REG) && /REG_IDLE_CAP_MS = 120000/.test(REG));
   T('صفحة التسجيل: الانتقال بين الخطوات ينسب الوقت للخطوة المغادَرة', /function goStep\(n\) \{\n  regTimeTick\(\);/.test(REG));
+  T('السجل المسجّل مسبقاً: الاستئناف والتحديث مستثنيان (الطلب طلبه)', /async function crDupCheck\(\) \{\n  if \(_resumeId\) return 'none';/.test(REG));
+  T('السجل المسجّل مسبقاً: يُفحَص بعد قراءة الوثيقة بالذكاء لا بالكتابة وحدها', /crDupSchedule\(\);[^\n]*\n  return filled;/.test(REG));
+  T('السجل المسجّل مسبقاً: الصفحة لا تقبل من الدالّة إلا القيمتين', /data === 'in_review' \|\| data === 'registered'\) st = data;/.test(REG));
   T('صفحة التسجيل: الطلب يحمل زمن كل خطوة ووسم المسودّة المستعادة', /step_min: Object\.fromEntries/.test(REG) && /draft_restored: REG_DRAFT_RESTORED/.test(REG) && /REG_DRAFT_RESTORED = true;/.test(REG));
 })();
 

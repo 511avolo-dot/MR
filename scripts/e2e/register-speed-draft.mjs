@@ -217,6 +217,50 @@ const dk = await mp.evaluate(() => ({ now: getComputedStyle(document.getElementB
 T('سطح المكتب بلا تغيير (البلاطات كما هي والسطر مخفيّ)', dk.now === 'none' && dk.card >= 200, JSON.stringify(dk));
 await mp.setViewportSize({ width: 393, height: 852 });
 
+/* ═══ «منشأتكم مسجّلة مسبقاً» — السجل التجاري ═══ */
+const dctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+const dp = await dctx.newPage();
+dp.on('pageerror', e => pageErrors.push(String(e)));
+await dctx.route(/supabase\.co|cdn\.jsdelivr\.net|unpkg\.com/, r2 => r2.abort());
+await dctx.route('**/lib/supabase.min.js', r2 => r2.fulfill({ status: 200, contentType: 'application/javascript', body: FAKE_SB }));
+await dctx.route('**/api/ai', r2 => r2.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"x"}' }));
+await dp.goto(`${BASE}/register.html`, { waitUntil: 'load' });
+await dp.waitForFunction(() => !document.getElementById('main-form').classList.contains('hidden'), null, { timeout: 15000 });
+await dp.evaluate(() => {
+  window.__crCalls = [];
+  SB.rpc = async (fn, args) => { if (fn !== 'reg_cr_status') return { error: null };
+    window.__crCalls.push(args.p_cr);
+    return { data: args.p_cr === '1010555001' ? 'registered' : args.p_cr === '1010555002' ? 'in_review' : 'none', error: null }; };
+  goStep(2);
+});
+const crState = async () => dp.evaluate(() => { const b = document.getElementById('cr-dup-note');
+  return { shown: !b.hidden && b.getBoundingClientRect().height > 0, cls: b.className, txt: b.textContent.replace(/\s+/g, ' ').trim() }; });
+await dp.fill('#f-cr', '1010-555-002'); await dp.waitForTimeout(800);
+let cs = await crState();
+T('سجلّ بطلب قيد المراجعة ⇒ تنبيه يوجّه لـ«تتبّع طلبي»', cs.shown && /قيد المراجعة/.test(cs.txt) && /تتبّع طلبي/.test(cs.txt), JSON.stringify(cs));
+T('السجل يُطبَّع أرقاماً قبل السؤال', await dp.evaluate(() => window.__crCalls.includes('1010555002')));
+await dp.fill('#f-cr', '1010555001'); await dp.waitForTimeout(800);
+cs = await crState();
+T('سجلّ معتمد ⇒ تنبيه «مسجّلة ومعتمدة» ورابط مراسلة المشتريات', cs.shown && /مسجّلة ومعتمدة/.test(cs.txt)
+  && await dp.evaluate(() => /^mailto:supply@aldeyabi\.com/.test(document.querySelector('#cr-dup-note a').getAttribute('href'))), JSON.stringify(cs));
+await dp.fill('#f-cr', '1010'); await dp.waitForTimeout(800);
+T('أقلّ من 7 أرقام ⇒ لا سؤال ولا تنبيه', !(await crState()).shown && await dp.evaluate(() => !window.__crCalls.includes('1010')));
+await dp.fill('#f-cr', '1010555001'); await dp.waitForTimeout(800);
+await dp.evaluate(() => { document.getElementById('f-legal-ar').value = 'شركة'; document.getElementById('f-city').value = 'الرياض';
+  document.getElementById('f-phone').value = '0110000000'; document.getElementById('f-email').value = 'a@b.sa';
+  document.querySelector('input[name=entity]').checked = true; });
+let dlg = 0;
+dp.once('dialog', d => { dlg++; d.dismiss(); });
+await dp.click('#step-2 .step-nav .btn-primary'); await dp.waitForTimeout(400);
+T('«التالي» مع سجلّ معتمد يسأل، والرفض يُبقي في الخطوة', dlg === 1 && await dp.evaluate(() => currentStep === 2));
+dp.once('dialog', d => { dlg++; d.accept(); });
+await dp.click('#step-2 .step-nav .btn-primary'); await dp.waitForTimeout(400);
+T('والموافقة تمضي — إرشادٌ لا منع', dlg === 2 && await dp.evaluate(() => currentStep === 3));
+await dp.evaluate(() => goStep(2)); dp.once('dialog', d => { dlg++; d.accept(); });
+await dp.click('#step-2 .step-nav .btn-primary'); await dp.waitForTimeout(400);
+T('لا يُسأل مرّتين عن السجلّ نفسه', dlg === 2 && await dp.evaluate(() => currentStep === 3));
+await dctx.close();
+
 /* ═══ جوال باللمس: تصوير الوثيقة بالكاميرا ═══ */
 const touch = await browser.newContext({ viewport: { width: 393, height: 852 }, hasTouch: true, isMobile: true });
 const tp = await touch.newPage();

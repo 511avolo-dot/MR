@@ -2166,6 +2166,12 @@ input[type="date"]:focus::-webkit-calendar-picker-indicator { opacity: 0.8; }
   #toast { right: var(--sp-4); left: var(--sp-4); max-width: none; }
   .tweaks-panel { width: calc(100vw - var(--sp-8)); inset-inline-start: var(--sp-4); }
 }
+.cr-dup-note { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 4px 0 16px; padding: 12px 14px; border-radius: var(--r-md); border: 1px solid var(--line-gold); background: var(--accent-wash); font-size: var(--text-sm); color: var(--ink); }
+.cr-dup-note[hidden] { display: none; }
+.cr-dup-note b { flex-basis: 100%; }
+.cr-dup-note span { flex: 1 1 260px; color: var(--ink-2, var(--ink)); }
+.cr-dup-note .btn { min-height: 40px; }
+.cr-dup-note.done { border-color: var(--success, #16a34a); }
 .doc-cam, .up-touch { display: none; }
 @media (max-width: 640px) and (pointer: coarse) {
   .up-desk { display: none; }
@@ -2489,6 +2495,7 @@ html[lang="en"] .doc-card.optional-badge::after { content: 'Optional'; }
           <input type="date" id="f-cr-expiry" dir="ltr" lang="en-GB">
         </div>
       </div>
+      <div class="cr-dup-note" id="cr-dup-note" role="status" aria-live="polite" hidden></div>
       <div class="form-row">
         <div class="field">
           <label>تاريخ التأسيس (ميلادي)</label>
@@ -4390,6 +4397,7 @@ function fillFromAI(data) {
       if (r.value === data.entity_type) { r.checked = true; filled++; }
     });
   }
+  crDupSchedule();   // السجلّ قد يأتي من قراءة الوثيقة لا من الكتابة
   return filled;
 }
 // عند تعديل المستخدم لأي حقل ملأه الذكاء: أزل سمة ai-filled كي «يملكه» المستخدم
@@ -4489,7 +4497,55 @@ async function _step1NextImpl() {
   goStep(2);
 }
 
-function step2Next() {
+/* ── «منشأتكم مسجّلة مسبقاً» — قبل أن يملأ المورّد النموذج كلّه من جديد ──
+   reg_cr_status تُعيد حالةً من ثلاث (none · in_review · registered) ولا شيء غيرها:
+   لا رقم طلب ولا اسم. إرشادٌ لا منع: من يقدّم رغم ذلك يُسأل مرّة ثمّ يمضي.
+   تعذّر الاستعلام = 'none' (الإرشاد لا يُعطّل التسجيل). وضع الاستئناف/التحديث مستثنى: الطلب طلبه. */
+let _crDupState = 'none', _crDupFor = null, _crDupTimer = null, _crDupAckFor = null;
+function crDupSchedule() { clearTimeout(_crDupTimer); _crDupTimer = setTimeout(() => { crDupCheck(); }, 450); }
+async function crDupCheck() {
+  if (_resumeId) return 'none';
+  const cr = String((document.getElementById('f-cr') || {}).value || '').replace(/\D/g, '');
+  if (cr === _crDupFor) return _crDupState;
+  let st = 'none';
+  if (cr.length >= 7 && SB) {
+    try { const { data, error } = await SB.rpc('reg_cr_status', { p_cr: cr }); if (!error && (data === 'in_review' || data === 'registered')) st = data; } catch (_) {}
+  }
+  _crDupFor = cr; _crDupState = st;
+  renderCrDup();
+  return st;
+}
+function renderCrDup() {
+  const box = document.getElementById('cr-dup-note');
+  if (!box) return;
+  const en = LANG === 'en';
+  if (_crDupState === 'in_review') {
+    box.className = 'cr-dup-note review';
+    box.innerHTML = `<b>${en ? 'An application with this CR is already under review.' : 'يوجد طلب تسجيل قيد المراجعة بهذا السجل التجاري.'}</b>
+      <span>${en ? 'No need to apply again — track it with the application number sent in the “Received” email.' : 'لا حاجة لطلب جديد — تابع طلبك برقم الطلب المرسَل في بريد «تم الاستلام».'}</span>
+      <button type="button" class="btn btn-ghost" onclick="openTracker()">${en ? 'Track my application' : 'تتبّع طلبي'}</button>`;
+    box.hidden = false;
+  } else if (_crDupState === 'registered') {
+    box.className = 'cr-dup-note done';
+    box.innerHTML = `<b>${en ? 'Your company is already registered and approved with us.' : 'منشأتكم مسجّلة ومعتمدة لدينا بهذا السجل التجاري.'}</b>
+      <span>${en ? 'To update your details, email Procurement and we will send you a private update link — no need to fill the form again.' : 'لتحديث بياناتكم راسلوا إدارة المشتريات وسنرسل لكم رابط تحديث خاصّاً — دون تعبئة الطلب من جديد.'}</span>
+      <a class="btn btn-ghost" href="mailto:supply@aldeyabi.com?subject=${encodeURIComponent('طلب تحديث بيانات مورد — سجل تجاري ' + (_crDupFor || ''))}">${en ? 'Email Procurement' : 'راسِل المشتريات'}</a>`;
+    box.hidden = false;
+  } else {
+    box.hidden = true; box.innerHTML = '';
+  }
+}
+document.getElementById('f-cr')?.addEventListener('input', crDupSchedule);
+async function step2Next() {
+  const st = await crDupCheck();
+  if (st !== 'none' && _crDupAckFor !== _crDupFor) {
+    const msg = st === 'registered'
+      ? (LANG === 'en' ? 'This company is already registered and approved. Submit a new application anyway?' : 'منشأتكم مسجّلة ومعتمدة لدينا. هل تريد تقديم طلب جديد رغم ذلك؟')
+      : (LANG === 'en' ? 'An application with this CR is already under review. Submit a new one anyway?' : 'يوجد طلب قيد المراجعة بهذا السجل. هل تريد تقديم طلب جديد رغم ذلك؟');
+    document.getElementById('cr-dup-note')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    if (!confirm(msg)) return;
+    _crDupAckFor = _crDupFor;
+  }
   const legalAr = document.getElementById('f-legal-ar').value.trim();
   const city    = document.getElementById('f-city').value.trim();
   const phone   = document.getElementById('f-phone').value.trim();
@@ -5068,6 +5124,7 @@ function applyLang(lang){
   });
   const lb=document.getElementById('lang-toggle'); if(lb) lb.textContent = toEN ? 'العربية' : 'English';
   try{ updateStepNow(); }catch(e){}
+  try{ renderCrDup(); }catch(e){}
 }
 function toggleLang(){ applyLang(LANG==='en' ? 'ar' : 'en'); }
 // Auto-translate dynamically inserted content while in English mode
