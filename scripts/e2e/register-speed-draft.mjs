@@ -234,6 +234,8 @@ dp.on('pageerror', e => pageErrors.push(String(e)));
 await dctx.route(/supabase\.co|cdn\.jsdelivr\.net|unpkg\.com/, r2 => r2.abort());
 await dctx.route('**/lib/supabase.min.js', r2 => r2.fulfill({ status: 200, contentType: 'application/javascript', body: FAKE_SB }));
 await dctx.route('**/api/ai', r2 => r2.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"x"}' }));
+const recoverPosts = [];
+await dctx.route('**/api/reg-recover', r2 => { recoverPosts.push(r2.request().postDataJSON()); return r2.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }); });
 await dp.goto(`${BASE}/register.html`, { waitUntil: 'load' });
 await dp.waitForFunction(() => !document.getElementById('main-form').classList.contains('hidden'), null, { timeout: 15000 });
 await dp.evaluate(() => {
@@ -248,11 +250,16 @@ const crState = async () => dp.evaluate(() => { const b = document.getElementByI
 await dp.fill('#f-cr', '1010-555-002'); await dp.waitForTimeout(800);
 let cs = await crState();
 T('سجلّ بطلب قيد المراجعة ⇒ تنبيه يوجّه لـ«تتبّع طلبي»', cs.shown && /قيد المراجعة/.test(cs.txt) && /تتبّع طلبي/.test(cs.txt), JSON.stringify(cs));
+await dp.click('#cr-dup-note button:has-text("أرسل رقم الطلب إلى بريدي")'); await dp.waitForTimeout(300);
+T('«أرسل رقم الطلب»: السجل والإجراء فقط إلى النقطة، ورسالة شرطيّة', recoverPosts.length === 1 && recoverPosts[0].action === 'resend' && recoverPosts[0].cr === '1010555002'
+  && Object.keys(recoverPosts[0]).length === 2 && /إن وُجد طلب/.test(await dp.textContent('#cr-dup-note .cr-dup-out')), JSON.stringify(recoverPosts));
 T('السجل يُطبَّع أرقاماً قبل السؤال', await dp.evaluate(() => window.__crCalls.includes('1010555002')));
 await dp.fill('#f-cr', '1010555001'); await dp.waitForTimeout(800);
 cs = await crState();
-T('سجلّ معتمد ⇒ تنبيه «مسجّلة ومعتمدة» ورابط مراسلة المشتريات', cs.shown && /مسجّلة ومعتمدة/.test(cs.txt)
-  && await dp.evaluate(() => /^mailto:supply@aldeyabi\.com/.test(document.querySelector('#cr-dup-note a').getAttribute('href'))), JSON.stringify(cs));
+T('سجلّ معتمد ⇒ تنبيه «مسجّلة ومعتمدة» وزرّ «اطلب رابط تحديث»', cs.shown && /مسجّلة ومعتمدة/.test(cs.txt) && /اطلب رابط تحديث/.test(cs.txt), JSON.stringify(cs));
+await dp.click('#cr-dup-note button:has-text("اطلب رابط تحديث")'); await dp.waitForTimeout(300);
+T('«اطلب رابط تحديث» يرسل إجراء update للسجل', recoverPosts.length === 2 && recoverPosts[1].action === 'update' && recoverPosts[1].cr === '1010555001'
+  && /إن كانت المنشأة مسجّلة/.test(await dp.textContent('#cr-dup-note .cr-dup-out')), JSON.stringify(recoverPosts));
 await dp.fill('#f-cr', '1010'); await dp.waitForTimeout(800);
 T('أقلّ من 7 أرقام ⇒ لا سؤال ولا تنبيه', !(await crState()).shown && await dp.evaluate(() => !window.__crCalls.includes('1010')));
 await dp.fill('#f-cr', '1010555001'); await dp.waitForTimeout(800);
@@ -269,6 +276,12 @@ T('والموافقة تمضي — إرشادٌ لا منع', dlg === 2 && await
 await dp.evaluate(() => goStep(2)); dp.once('dialog', d => { dlg++; d.accept(); });
 await dp.click('#step-2 .step-nav .btn-primary', { timeout: 3000 }); await dp.waitForTimeout(400);
 T('لا يُسأل مرّتين عن السجلّ نفسه', dlg === 2 && await dp.evaluate(() => currentStep === 3));
+await dp.evaluate(() => openTracker());
+await dp.click('#trk-forgot');
+T('«نسيت رقم الطلب» بلا سجلّ: يطلب كتابته ولا يرسل', recoverPosts.length === 2 && /السجل التجاري/.test(await dp.textContent('#trk-forgot-out')));
+await dp.fill('#trk-verify', '1010 555 002'); await dp.click('#trk-forgot'); await dp.waitForTimeout(300);
+T('«نسيت رقم الطلب» بالسجل: إجراء resend ورسالة شرطيّة', recoverPosts.length === 3 && recoverPosts[2].action === 'resend' && recoverPosts[2].cr === '1010555002'
+  && /إن وُجد طلب/.test(await dp.textContent('#trk-forgot-out')), JSON.stringify(recoverPosts));
 await dctx.close();
 
 /* ═══ جوال باللمس: تصوير الوثيقة بالكاميرا ═══ */

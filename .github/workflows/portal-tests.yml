@@ -23,6 +23,7 @@ on:
       - 'functions/api/_supplier-invite.js'
       - 'functions/api/receipt-reminder.js'
       - 'functions/api/_receipt-reminder.js'
+      - 'functions/api/reg-recover.js'
       - 'functions/api/_pr-shared.js'
       - 'functions/_middleware.js'
       - 'assets/**'
@@ -53,6 +54,7 @@ on:
       - 'functions/api/_supplier-invite.js'
       - 'functions/api/receipt-reminder.js'
       - 'functions/api/_receipt-reminder.js'
+      - 'functions/api/reg-recover.js'
       - 'functions/api/_pr-shared.js'
       - 'functions/_middleware.js'
       - 'assets/**'
@@ -92,6 +94,9 @@ jobs:
 
       - name: تذكير الاستلام لصاحب الطلب (JS)
         run: node db/portal-tests/receipt-reminder.test.mjs
+
+      - name: «نسيت رقم طلبي» و«اطلب رابط تحديث» (JS)
+        run: node db/portal-tests/reg-recover.test.mjs
 
       - name: عقد الواجهة المؤسسية ومعاينة المستندات
         run: node scripts/e2e/enterprise-ui-contract.test.mjs

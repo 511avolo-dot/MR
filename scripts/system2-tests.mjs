@@ -6904,6 +6904,18 @@ G('٦٤ — أرقام سجلّ/ضريبيّ مشتركة بين موردين م
   T('الدليل يعرض الرابط حين توجد مجموعات، ولا تصحيح آليّ', /supShowIdCollisions\(\)/.test(CODE) && /لا يُصحَّح شيء آليّاً/.test(CODE));
 })();
 
+G('٦٥ — «نسيت رقم طلبي» و«اطلب رابط تحديث»');
+(() => {
+  const REG = fs.readFileSync(path.join(ROOT, 'register.html'), 'utf8');
+  const W = new Function([grabConst('WF_NOTIF_INFO_TITLES'), grabConst('WF_NOTIF_REG_TITLE'), grab('wfNotifRegId'), grab('wfNotifState')].join('\n\n')
+    + '; return { wfNotifState };')();
+  T('تنبيه «يطلب تحديث بياناته» يبقى إنذاراً في الجرس (لا يُسوّى كتسجيل منتهٍ)',
+    W.wfNotifState({ title: 'مورّد معتمد يطلب تحديث بياناته', body: 'معتمدة (DG-APPR01) — أرسِل له رابط التحديث' }, new Set()) === 'action');
+  T('الصفحة لا تَعِد بما لا تعرفه: الرسالة شرطيّة «إن وُجد/إن كانت»', /إن وُجد طلب بهذا السجل فقد أرسلنا رقمه/.test(REG) && /إن كانت المنشأة مسجّلة لدينا/.test(REG));
+  T('mailto المشتريات حلّ محلّه «اطلب رابط تحديث» عبر النقطة', /regRecover\('update', this\)/.test(REG) && !/mailto:supply@aldeyabi\.com\?subject=/.test(REG));
+  T('الصفحة لا ترسل عنوان بريد للنقطة — السجل والإجراء فقط', /body: JSON\.stringify\(\{ action, cr \}\)/.test(REG));
+})();
+
 G('٦٣ — زمن تسجيل الموردين: الوسيط وزمن العمل الفعليّ والخطوة الأبطأ');
 (() => {
   const { regMedian, regTimingSummary, regTimingHtml } = api;

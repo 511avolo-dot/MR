@@ -2168,6 +2168,11 @@ input[type="date"]:focus::-webkit-calendar-picker-indicator { opacity: 0.8; }
 }
 .cr-dup-note { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 4px 0 16px; padding: 12px 14px; border-radius: var(--r-md); border: 1px solid var(--line-gold); background: var(--accent-wash); font-size: var(--text-sm); color: var(--ink); }
 .cr-dup-note[hidden] { display: none; }
+.cr-dup-out { flex-basis: 100%; font-size: var(--text-xs); color: var(--ink); }
+.cr-dup-out:empty { display: none; }
+.trk-forgot { display: block; margin: 10px auto 0; background: none; border: 0; color: var(--accent-deep); font: inherit; font-size: var(--text-xs); font-weight: 600; text-decoration: underline; cursor: pointer; min-height: 36px; }
+.trk-forgot:disabled { opacity: .6; cursor: default; }
+.trk-forgot-out { font-size: var(--text-xs); color: var(--ink); text-align: center; }
 .cr-dup-note b { flex-basis: 100%; }
 .cr-dup-note span { flex: 1 1 260px; color: var(--ink-2, var(--ink)); }
 .cr-dup-note .btn { min-height: 40px; }
@@ -2980,6 +2985,8 @@ html[lang="en"] .doc-card.optional-badge::after { content: 'Optional'; }
       <button type="button" class="btn btn-gold" id="trk-btn" style="width:100%;justify-content:center;margin-top:6px" onclick="checkStatus()">
         <span data-i18n="عرض الحالة">عرض الحالة</span>
       </button>
+      <button type="button" class="trk-forgot" id="trk-forgot" onclick="regRecoverFromTracker()">نسيت رقم الطلب؟ أرسله إلى بريدي</button>
+      <div class="trk-forgot-out" id="trk-forgot-out" role="status" aria-live="polite"></div>
     </div>
     <div class="tracker-result" id="tracker-result"></div>
   </div>
@@ -4523,19 +4530,59 @@ function renderCrDup() {
     box.className = 'cr-dup-note review';
     box.innerHTML = `<b>${en ? 'An application with this CR is already under review.' : 'يوجد طلب تسجيل قيد المراجعة بهذا السجل التجاري.'}</b>
       <span>${en ? 'No need to apply again — track it with the application number sent in the “Received” email.' : 'لا حاجة لطلب جديد — تابع طلبك برقم الطلب المرسَل في بريد «تم الاستلام».'}</span>
-      <button type="button" class="btn btn-ghost" onclick="openTracker()">${en ? 'Track my application' : 'تتبّع طلبي'}</button>`;
+      <button type="button" class="btn btn-ghost" onclick="openTracker()">${en ? 'Track my application' : 'تتبّع طلبي'}</button>
+      <button type="button" class="btn btn-ghost" onclick="regRecover('resend', this)">${en ? 'Email me the application number' : 'أرسل رقم الطلب إلى بريدي'}</button>
+      <span class="cr-dup-out" role="status" aria-live="polite"></span>`;
     box.hidden = false;
   } else if (_crDupState === 'registered') {
     box.className = 'cr-dup-note done';
     box.innerHTML = `<b>${en ? 'Your company is already registered and approved with us.' : 'منشأتكم مسجّلة ومعتمدة لدينا بهذا السجل التجاري.'}</b>
-      <span>${en ? 'To update your details, email Procurement and we will send you a private update link — no need to fill the form again.' : 'لتحديث بياناتكم راسلوا إدارة المشتريات وسنرسل لكم رابط تحديث خاصّاً — دون تعبئة الطلب من جديد.'}</span>
-      <a class="btn btn-ghost" href="mailto:supply@aldeyabi.com?subject=${encodeURIComponent('طلب تحديث بيانات مورد — سجل تجاري ' + (_crDupFor || ''))}">${en ? 'Email Procurement' : 'راسِل المشتريات'}</a>`;
+      <span>${en ? 'To update your details, request an update link — Procurement will send it to the email on your registration. No need to fill the form again.' : 'لتحديث بياناتكم اطلبوا رابط تحديث — يرسله فريق المشتريات إلى البريد المسجّل في طلبكم، دون تعبئة النموذج من جديد.'}</span>
+      <button type="button" class="btn btn-ghost" onclick="regRecover('update', this)">${en ? 'Request an update link' : 'اطلب رابط تحديث'}</button>
+      <span class="cr-dup-out" role="status" aria-live="polite"></span>`;
     box.hidden = false;
   } else {
     box.hidden = true; box.innerHTML = '';
   }
 }
 document.getElementById('f-cr')?.addEventListener('input', crDupSchedule);
+/* «أرسل رقم الطلب» و«اطلب رابط تحديث» — /api/reg-recover. الردّ واحدٌ دائماً (لا يكشف وجود
+   طلب)، فالرسالة تقول «إن كان…» ولا تَعِد بشيء لا نعرفه. البريد يذهب لعنوان الطلب المخزَّن فقط. */
+async function regRecoverPost(action, cr) {
+  try {
+    const r = await fetch('/api/reg-recover', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action, cr }) });
+    return r.ok;
+  } catch (_) { return false; }
+}
+function regRecoverMsg(action, ok) {
+  const en = LANG === 'en';
+  if (!ok) return en ? 'Could not send right now. Please try again shortly.' : 'تعذّر الإرسال الآن. أعد المحاولة بعد قليل.';
+  return action === 'update'
+    ? (en ? 'Request received. If this company is registered with us, Procurement will send an update link to the email on its registration.' : 'استلمنا طلبكم. إن كانت المنشأة مسجّلة لدينا فسيرسل فريق المشتريات رابط التحديث إلى البريد المسجّل في طلبها.')
+    : (en ? 'If an application exists for this CR, its number was sent to the email on that application.' : 'إن وُجد طلب بهذا السجل فقد أرسلنا رقمه إلى البريد المسجّل في الطلب.');
+}
+async function regRecover(action, btn) {
+  const cr = _crDupFor || String((document.getElementById('f-cr') || {}).value || '').replace(/\D/g, '');
+  if (btn) btn.disabled = true;
+  const ok = await regRecoverPost(action, cr);
+  const out = btn && btn.parentElement && btn.parentElement.querySelector('.cr-dup-out');
+  if (out) out.textContent = regRecoverMsg(action, ok);
+  if (btn && !ok) btn.disabled = false;
+}
+async function regRecoverFromTracker() {
+  const out = document.getElementById('trk-forgot-out');
+  const cr = String((document.getElementById('trk-verify') || {}).value || '').replace(/\D/g, '');
+  if (cr.length < 7) {
+    if (out) out.textContent = LANG === 'en' ? 'Enter your Commercial Registration number in the field above first.' : 'اكتب رقم السجل التجاري في الحقل أعلاه أولاً.';
+    document.getElementById('trk-verify')?.focus();
+    return;
+  }
+  const b = document.getElementById('trk-forgot'); if (b) b.disabled = true;
+  const ok = await regRecoverPost('resend', cr);
+  if (out) out.textContent = regRecoverMsg('resend', ok);
+  if (b && !ok) b.disabled = false;
+}
 async function step2Next() {
   const st = await crDupCheck();
   if (st !== 'none' && _crDupAckFor !== _crDupFor) {
@@ -4977,7 +5024,7 @@ const DICT = {
   'رفع الوثائق النظامية':'Upload Official Documents',
   'يرجى رفع الوثائق الرسمية المطلوبة — الوثائق الإلزامية ضرورية لإكمال الطلب وستتم مراجعتها من قِبل الفريق المختص':'Please upload the required official documents — mandatory documents are needed to complete the application and will be reviewed by the dedicated team.',
   'الوثائق الإلزامية':'Mandatory Documents','وثائق إضافية':'Additional Documents','(اختيارية — تُقوّي طلبك)':'(optional — strengthen your application)',
-  'اسحب أو انقر للرفع':'Drag or click to upload','انقر للرفع أو صوِّر الوثيقة':'Tap to upload or take a photo','صوِّر':'Photo','تصوير الوثيقة بالكاميرا':'Photograph the document',
+  'اسحب أو انقر للرفع':'Drag or click to upload','نسيت رقم الطلب؟ أرسله إلى بريدي':'Forgot the application number? Email it to me','انقر للرفع أو صوِّر الوثيقة':'Tap to upload or take a photo','صوِّر':'Photo','تصوير الوثيقة بالكاميرا':'Photograph the document',
   'الوثائق المطلوب إعادة رفعها:':'Documents to re-upload:','الأقسام التي تحتاج مراجعة:':'Sections to review:','رقم الطلب المحفوظ:':'Saved application no.:',
   'تم إرجاع طلبك للمراجعة':'Your application was returned for revision',
   // أمثلة الحقول (placeholders) + تسميات

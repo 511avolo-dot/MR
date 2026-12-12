@@ -56,6 +56,7 @@ if command -v node >/dev/null 2>&1; then
   node "$HERE/supplier-invite.test.mjs" | tail -1
   echo "▶ تذكير الاستلام لصاحب الطلب (/api/receipt-reminder?sweep=1)"
   node "$HERE/receipt-reminder.test.mjs" | tail -1
+  node "$HERE/reg-recover.test.mjs" | tail -1
   echo "▶ حارس هدف E2E المعزول (ref+url، رفض الإنتاج)"
   node "$ROOT/scripts/e2e/target-guard.test.mjs" | tail -1
 fi
