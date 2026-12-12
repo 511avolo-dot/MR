@@ -32437,6 +32437,175 @@ function docvFromSupplier(){
   docvOpen(docvListFromReg(reg), 0, docvWho(reg), reg);
 }
 
+/* ═══ فحص طلب تسجيل المورّد قبل القرار (2026-12-12) ═══════════════════════════
+   كان المراجِع يقرأ ستّين حقلاً بعينه، **ولا يرى الناقص أصلاً**: كل حقل فارغ كان يُحذَف من
+   العرض فيبدو الطلب مكتملاً. الآن يُفحَص الطلب آلياً قبل أن يقرّر — الوثائق الإلزامية ·
+   صيغ السجل والضريبة والآيبان (بخوارزمية mod-97 لا بالطول وحده) · مطابقة صاحب الحساب
+   للمنشأة · الصلاحيات المنتهية · تطابقه مع مورد قائم · وما تغيّر منذ أُعيد للتعديل.
+   ⚠️ الفحص **إرشاد لا منع**: القرار للمراجِع، والفحص يقول له أين ينظر. */
+const REG_REQUIRED_DOC_IDS = ['cr','vat','gosi','chamber','natl_addr','iban_cert'];
+const REG_DOC_LABELS = {cr:'السجل التجاري', vat:'شهادة الزكاة/VAT', gosi:'شهادة التأمينات', chamber:'الغرفة التجارية',
+  natl_addr:'العنوان الوطني', iban_cert:'شهادة الآيبان', municipal:'رخصة البلدية', local_content:'شهادة المحتوى المحلي'
+};
+const REG_FIELD_LABELS = {
+  legal_name_ar:'الاسم القانوني (عربي)', legal_name_en:'الاسم القانوني (إنجليزي)', trade_name:'الاسم التجاري',
+  entity_type:'نوع الكيان', city:'المدينة', country:'الدولة', commercial_reg:'رقم السجل التجاري',
+  cr_issue_date:'تاريخ إصدار السجل', cr_expiry_date:'تاريخ انتهاء السجل', vat_number:'الرقم الضريبي',
+  zakat_number:'رقم الزكاة', gosi_number:'رقم التأمينات', chamber:'الغرفة التجارية', chamber_membership:'رقم عضوية الغرفة',
+  chamber_expiry:'انتهاء عضوية الغرفة', address:'العنوان', postal_code:'الرمز البريدي', po_box:'ص.ب',
+  phone:'هاتف المنشأة', email:'البريد الإلكتروني', website:'الموقع الإلكتروني',
+  bank_name:'اسم البنك', account_holder:'صاحب الحساب', iban:'الآيبان', account_number:'رقم الحساب',
+  contact_name:'الشخص الرئيسي', contact_title:'منصبه', contact_mobile:'جواله', contact_email:'بريده',
+  sales_name:'مسؤول المبيعات', sales_mobile:'جوال المبيعات', finance_name:'مسؤول المالية', finance_mobile:'جوال المالية',
+  business_description:'وصف النشاط', paid_capital:'رأس المال', employees_total:'إجمالي الموظفين',
+  employees_saudi:'الموظفون السعوديون', sectors:'القطاعات', business_scope:'نطاق العمل', contractor_grade:'تصنيف المقاولين',
+  rep_name:'ممثل المنشأة', rep_title:'منصب الممثل', rep_id_number:'هوية الممثل',
+  local_content_has:'شهادة المحتوى المحلي', local_content_cert_no:'رقم شهادة المحتوى المحلي',
+  local_content_percentage:'نسبة المحتوى المحلي', local_content_expiry:'انتهاء شهادة المحتوى المحلي',
+  products_services:'المنتجات والخدمات', doc_paths:'الوثائق'
+};
+function regIbanValid(iban){
+  const v = String(iban || '').replace(/\s+/g,'').toUpperCase();
+  if (!/^SA\d{22}$/.test(v)) return false;
+  const re = (v.slice(4) + v.slice(0,4)).replace(/[A-Z]/g, c => String(c.charCodeAt(0) - 55));
+  let mod = 0;
+  for (const ch of re) mod = (mod * 10 + (+ch)) % 97;
+  return mod === 1;
+}
+function regDaysUntil(dateStr, today){
+  const m = String(dateStr || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return null;
+  const t = today ? new Date(today) : new Date();
+  const a = Date.UTC(+m[1], +m[2]-1, +m[3]);
+  const b = Date.UTC(t.getFullYear(), t.getMonth(), t.getDate());
+  return Math.round((a - b) / 86400000);
+}
+function regBlank(v){
+  if (v == null) return true;
+  if (Array.isArray(v)) return v.length === 0;
+  return typeof supVal === 'function' ? !supVal(v) : !String(v).trim();
+}
+// الفحوص: [{level:'ok'|'warn'|'bad', label, detail, docs?:[], secs?:[]}]  — docs/secs تُحدِّد مسبقاً
+// خانات «إعادة للتعديل» التي تخصّ الفحص الساقط، فلا يبحث المراجِع عنها.
+function regReviewChecks(r, suppliers, today){
+  const out = [];
+  const add = (level, label, detail, extra) => out.push(Object.assign({level, label, detail: detail || ''}, extra || {}));
+  const docs = r.doc_paths || {};
+  const missDocs = REG_REQUIRED_DOC_IDS.filter(id => !docs[id]);
+  if (missDocs.length) add('bad', 'وثائق إلزامية ناقصة', missDocs.map(id => REG_DOC_LABELS[id]).join('، '), {docs: missDocs});
+  else add('ok', 'الوثائق الإلزامية الستّ مرفوعة');
+
+  const ESSENTIAL = [['legal_name_ar','general_info'],['city','general_info'],['phone','general_info'],
+    ['commercial_reg','general_info'],['contact_name','contact_info'],['contact_mobile','contact_info'],
+    ['business_description','activity_info'],['sectors','activity_info'],['rep_name','activity_info']];
+  const missF = ESSENTIAL.filter(([k]) => regBlank(r[k]));
+  if (missF.length) add('bad', 'بيانات أساسية ناقصة', missF.map(([k]) => REG_FIELD_LABELS[k]).join('، '),
+    {secs: [...new Set(missF.map(([, s]) => s))]});
+
+  const cr = String(r.commercial_reg || '').replace(/\s+/g,'');
+  if (cr && !/^\d{10}$/.test(cr)) add('warn', 'رقم السجل التجاري ليس 10 أرقام', cr, {docs:['cr'], secs:['general_info']});
+  const vat = String(r.vat_number || '').replace(/\s+/g,'');
+  if (vat && !/^3\d{13}3$/.test(vat)) add('warn', 'الرقم الضريبي لا يطابق الصيغة (15 رقماً يبدأ وينتهي بـ3)', vat, {docs:['vat'], secs:['general_info']});
+  if (cr && /^\d{10}$/.test(cr) && (!vat || /^3\d{13}3$/.test(vat))) add('ok', 'صيغة السجل التجاري والرقم الضريبي سليمة');
+
+  if (!regBlank(r.iban)) {
+    if (!regIbanValid(r.iban)) add('bad', 'الآيبان غير صالح', 'فشل التحقّق الحسابيّ (mod-97) — رقم مكتوب خطأً', {docs:['iban_cert'], secs:['general_info']});
+    else add('ok', 'الآيبان صالح حسابياً');
+    const holder = supKeyStrong(r.account_holder || ''), name = supKeyStrong(r.legal_name_ar || '');
+    const nameEn = String(r.legal_name_en || '').toLowerCase().replace(/[^a-z0-9]/g,'');
+    const holderEn = String(r.account_holder || '').toLowerCase().replace(/[^a-z0-9]/g,'');
+    const same = holder && name && (holder === name || holder.includes(name) || name.includes(holder))
+              || (holderEn && nameEn && (holderEn.includes(nameEn) || nameEn.includes(holderEn)));
+    if (regBlank(r.account_holder)) add('warn', 'اسم صاحب الحساب غير مُدخَل', 'لا يمكن مطابقة الحساب بالمنشأة', {secs:['general_info']});
+    else if (!same) add('warn', 'صاحب الحساب يختلف عن اسم المنشأة',
+      `الحساب: ${r.account_holder} · المنشأة: ${r.legal_name_ar || '—'} — تأكّد قبل اعتماد بيانات الصرف`, {docs:['iban_cert']});
+  } else add('warn', 'لا بيانات بنكية', 'تلزم قبل أي صرف لهذا المورد');
+
+  [['cr_expiry_date','السجل التجاري','cr'],['chamber_expiry','عضوية الغرفة','chamber'],
+   ['local_content_expiry','شهادة المحتوى المحلي','local_content']].forEach(([k, label, doc]) => {
+    const d = regDaysUntil(r[k], today);
+    if (d == null) return;
+    if (d < 0) add('bad', `${label} منتهية`, `انتهت منذ ${poDays(-d)}`, {docs:[doc]});
+    else if (d <= 30) add('warn', `${label} تنتهي قريباً`, `خلال ${poDays(d)}`);
+  });
+  if (regBlank(r.cr_expiry_date)) add('warn', 'تاريخ انتهاء السجل غير مُدخَل', '', {secs:['general_info']});
+
+  if (r.local_content_has && !docs.local_content) add('bad', 'أعلن شهادة محتوى محلي بلا مرفق', 'الادّعاء بلا دليل لا يُعتمَد');
+
+  const email = r.email || r.contact_email;
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) add('warn', 'البريد الإلكتروني غير صالح', email, {secs:['contact_info']});
+
+  // تطابق مع مورد قائم — بالاعتماد تُكمَل بطاقته لا تُنشأ ثانية
+  const list = suppliers || [];
+  const crHit = cr && list.find(s => String(s.commercial_reg || '').replace(/\s+/g,'') === cr);
+  const vatHit = !crHit && vat && list.find(s => String(s.tax_id || '').replace(/\s+/g,'') === vat);
+  const key = supKeyStrong(r.legal_name_ar || '');
+  const nameHits = (!crHit && !vatHit && key) ? list.filter(s => supKeyStrong(s.name || '') === key) : [];
+  const hit = crHit || vatHit || (nameHits.length === 1 ? nameHits[0] : null);
+  if (r.link_supplier_id) add('ok', 'مرتبط ببطاقة مورد قائمة (رابط دعوة)', 'الاعتماد يُكمل البطاقة نفسها');
+  else if (hit) add('warn', 'يطابق مورداً قائماً في الدليل',
+    `${hit.name} — ${crHit ? 'بالسجل التجاري' : vatHit ? 'بالرقم الضريبي' : 'بالاسم'} · الاعتماد يُكمل بطاقته ولا يُنشئ ثانية`);
+  else if (nameHits.length > 1) add('warn', 'اسمه يطابق أكثر من مورد', nameHits.map(s => s.name).join('، ') + ' — راجع قبل الاعتماد');
+  else add('ok', 'مورد جديد — لا تطابق في الدليل');
+  return out;
+}
+// ما تغيّر منذ آخر إعادة للتعديل (من resubmission_history) — يراجع المراجِع الفرق لا الطلب كلّه.
+function regResubmitDiff(r){
+  const h = Array.isArray(r.resubmission_history) ? r.resubmission_history : [];
+  if (!h.length) return null;
+  const last = h[h.length - 1], prev = last.data || {};
+  const norm = v => v == null ? '' : (typeof v === 'object' ? JSON.stringify(v) : String(v).trim());
+  // عمودٌ غائب عن الصورة (أُضيف للجدول بعدها) ليس «تغييراً» — لا يُقارَن إلا ما حُفظ فعلاً
+  const changes = Object.keys(REG_FIELD_LABELS).filter(k => Object.prototype.hasOwnProperty.call(prev, k) && norm(prev[k]) !== norm(r[k])).map(k => {
+    if (k === 'doc_paths') {
+      const a = prev.doc_paths || {}, b = r.doc_paths || {};
+      const docs = [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(d => a[d] !== b[d]);
+      return {key: k, label: 'الوثائق', from: '', to: docs.map(d => (REG_DOC_LABELS[d] || d) + (b[d] ? ' (جديدة)' : ' (أُزيلت)')).join('، ')};
+    }
+    const show = v => Array.isArray(v) ? v.join('، ') : (v && typeof v === 'object' ? '(جدول)' : (v == null || v === '' ? '—' : String(v)));
+    return {key: k, label: REG_FIELD_LABELS[k], from: show(prev[k]), to: show(r[k])};
+  });
+  let notes = '';
+  try { const n = JSON.parse(last.review_notes || '{}'); notes = n.general || ''; } catch(_) { notes = last.review_notes || ''; }
+  return {at: last.at, rounds: h.length, notes, changes};
+}
+function regReviewPanelHTML(checks, diff){
+  const n = {ok:0, warn:0, bad:0}; checks.forEach(c => n[c.level]++);
+  const C = {ok:['#15803d','#f0fdf4','✓'], warn:['#b45309','#fffbeb','!'], bad:['#b91c1c','#fef2f2','✕']};
+  const order = {bad:0, warn:1, ok:2};
+  const rows = checks.slice().sort((a,b) => order[a.level] - order[b.level]).map(c => `
+    <div class="reg-chk reg-chk-${c.level}" style="display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;background:${C[c.level][1]}">
+      <span aria-hidden="true" style="flex:0 0 20px;height:20px;border-radius:50%;background:${C[c.level][0]};color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center">${C[c.level][2]}</span>
+      <div style="min-width:0"><div style="font-size:12.5px;font-weight:700;color:${C[c.level][0]}">${escapeHtml(c.label)}</div>
+      ${c.detail ? `<div style="font-size:11.5px;color:#475569;overflow-wrap:anywhere">${escapeHtml(c.detail)}</div>` : ''}</div>
+    </div>`).join('');
+  const verdict = n.bad ? `${n.bad} ${n.bad === 1 ? 'ملاحظة تمنع' : 'ملاحظات تمنع'} الاعتماد المباشر` : n.warn ? `جاهز للقرار — ${n.warn} ${n.warn === 1 ? 'تنبيه' : 'تنبيهات'} للمراجعة` : 'كل الفحوص سليمة — جاهز للاعتماد';
+  let diffHTML = '';
+  if (diff) {
+    const when = diff.at ? new Date(diff.at).toLocaleDateString('ar-SA') : '';
+    diffHTML = `<div id="reg-diff" style="margin-top:12px;border:1.5px solid #c7d2fe;background:#eef2ff;border-radius:10px;padding:12px 14px">
+      <div style="font-size:13px;font-weight:800;color:#3730a3;margin-bottom:6px">ما تغيّر منذ أُعيد للتعديل ${when ? '(' + when + ')' : ''} · الجولة ${diff.rounds}</div>
+      ${diff.notes ? `<div style="font-size:12px;color:#4338ca;margin-bottom:8px">طلبنا: ${escapeHtml(diff.notes)}</div>` : ''}
+      ${diff.changes.length ? `<div style="display:grid;gap:4px">${diff.changes.map(c => `
+        <div class="reg-diff-row" style="font-size:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:baseline">
+          <b style="color:#1e1b4b">${escapeHtml(c.label)}:</b>
+          ${c.from ? `<span style="color:#9f1239;text-decoration:line-through">${escapeHtml(c.from)}</span><span aria-hidden="true">←</span>` : ''}
+          <span style="color:#166534;font-weight:700">${escapeHtml(c.to)}</span>
+        </div>`).join('')}</div>`
+        : `<div style="font-size:12px;color:#b45309;font-weight:700">⚠ أُعيد التقديم بلا أي تغيير في البيانات أو الوثائق</div>`}
+    </div>`;
+  }
+  return `<div id="reg-review" style="margin-bottom:18px;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;background:#fff">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+      <div style="font-size:14px;font-weight:800;color:#0B1B36">فحص الطلب</div>
+      <div id="reg-review-verdict" style="font-size:12px;font-weight:700;color:${n.bad ? '#b91c1c' : n.warn ? '#b45309' : '#15803d'}">${verdict}</div>
+      <div style="margin-inline-start:auto;font-size:11.5px;color:#64748b">${n.ok} سليم · ${n.warn} تنبيه · ${n.bad} يمنع</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:6px">${rows}</div>
+    ${diffHTML}
+  </div>`;
+}
+
 async function openRegDetail(jsonStr) {
   let r;
   try { r = JSON.parse(jsonStr); }
@@ -32456,8 +32625,9 @@ async function openRegDetail(jsonStr) {
   const statusBg    = {pending:'#fef3c7', approved:'#f0fdf4', rejected:'#fef2f2', needs_revision:'#fffbeb'};
   const st = r.status || 'pending';
 
+  // ⚠️ الصفّ الثالث `true` = حقل أساسي: يُعرَض فارغاً «غير مُدخَل» بدل أن يُحذَف — الصمت يُقرأ سلامةً.
   const sect = (label, rows) => {
-    const filled = rows.filter(([,v]) => v != null && v !== '');
+    const filled = rows.filter(([,v,req]) => (v != null && v !== '') || req);
     if (!filled.length) return '';
     return `<div style="margin-bottom:20px">
       <div style="font-size:12px;font-weight:700;color:var(--navy,#1a3a5c);background:#f0f4f8;padding:6px 10px;border-radius:6px;margin-bottom:8px;letter-spacing:.3px">${label}</div>
@@ -32465,7 +32635,7 @@ async function openRegDetail(jsonStr) {
         ${filled.map(([k, v]) =>
           `<div style="display:flex;flex-direction:column;font-size:12px;padding:7px 10px;border-bottom:1px solid #f1f5f9">
             <span style="color:#94a3b8;font-size:11px;margin-bottom:2px">${k}</span>
-            <span style="font-weight:600;color:#1a1f2e">${escapeHtml(String(v))}</span>
+            ${(v == null || v === '') ? '<span class="reg-missing" style="font-weight:700;color:#b91c1c">⚠ غير مُدخَل</span>' : `<span style="font-weight:600;color:#1a1f2e">${escapeHtml(String(v))}</span>`}
           </div>`
         ).join('')}
       </div>
@@ -32544,18 +32714,20 @@ async function openRegDetail(jsonStr) {
     </div>`;
   }
 
-  body.innerHTML = statusBanner + notifyChip + metricsChip + [
+  const _regChecks = regReviewChecks(r, STATE.suppliers);
+  _regDetailCurrent._checks = _regChecks;
+  body.innerHTML = statusBanner + regReviewPanelHTML(_regChecks, regResubmitDiff(r)) + notifyChip + metricsChip + [
     sect('المعلومات العامة', [
-      ['الاسم القانوني (عربي)', r.legal_name_ar],
+      ['الاسم القانوني (عربي)', r.legal_name_ar, true],
       ['الاسم القانوني (إنجليزي)', r.legal_name_en],
       ['الاسم التجاري', r.trade_name],
       ['نوع الكيان', r.entity_type],
       ['المدينة / الدولة', [r.city, r.country].filter(Boolean).join(' — ')],
       ['تاريخ التأسيس', r.established_date],
       ['تاريخ التأسيس (هجري)', r.established_hijri],
-      ['رقم السجل التجاري', r.commercial_reg],
+      ['رقم السجل التجاري', r.commercial_reg, true],
       ['تاريخ إصدار السجل', r.cr_issue_date],
-      ['تاريخ انتهاء السجل', r.cr_expiry_date],
+      ['تاريخ انتهاء السجل', r.cr_expiry_date, true],
       ['الرقم الضريبي (VAT)', r.vat_number],
       ['رقم الزكاة', r.zakat_number],
       ['رقم التأمينات (GOSI)', r.gosi_number],
@@ -32565,7 +32737,7 @@ async function openRegDetail(jsonStr) {
       ['العنوان', r.address],
       ['الرمز البريدي', r.postal_code],
       ['ص.ب', r.po_box],
-      ['هاتف المنشأة', r.phone],
+      ['هاتف المنشأة', r.phone, true],
       ['الفاكس', r.fax],
       ['البريد الإلكتروني', r.email],
       ['الموقع الإلكتروني', r.website],
@@ -32573,13 +32745,13 @@ async function openRegDetail(jsonStr) {
     sect('البيانات البنكية', [
       ['اسم البنك', r.bank_name],
       ['اسم صاحب الحساب', r.account_holder],
-      ['رقم الآيبان (IBAN)', r.iban],
+      ['رقم الآيبان (IBAN)', r.iban, true],
       ['رقم الحساب', r.account_number],
     ]),
     sect('التواصل', [
-      ['الشخص الرئيسي', r.contact_name],
+      ['الشخص الرئيسي', r.contact_name, true],
       ['منصبه', r.contact_title],
-      ['جواله', r.contact_mobile],
+      ['جواله', r.contact_mobile, true],
       ['بريده الإلكتروني', r.contact_email],
       ['مسؤول المبيعات', r.sales_name],
       ['جوال المبيعات', r.sales_mobile],
@@ -32587,17 +32759,17 @@ async function openRegDetail(jsonStr) {
       ['جوال المالية', r.finance_mobile],
     ]),
     sect('النشاط والخدمات', [
-      ['وصف النشاط', r.business_description],
+      ['وصف النشاط', r.business_description, true],
       ['سنة بدء النشاط', r.activity_start_year],
       ['رأس المال المدفوع', r.paid_capital ? r.paid_capital + ' ريال' : null],
       ['إجمالي الموظفين', r.employees_total],
       ['الموظفون السعوديون', r.employees_saudi],
       ['نطاق العمل', scopeLabel],
-      ['القطاعات', sectorsLabel],
+      ['القطاعات', sectorsLabel, true],
       ['تصنيف المقاولين', r.contractor_grade],
     ]),
     sect('ممثل المنشأة', [
-      ['الاسم', r.rep_name],
+      ['الاسم', r.rep_name, true],
       ['المنصب', r.rep_title],
       ['رقم الهوية / الإقامة', r.rep_id_number],
     ]),
@@ -32899,6 +33071,11 @@ async function approveRegistration(reg) {
   if (!CLOUD || !CLOUD.enabled) return;
   // حماية من الموافقة المزدوجة (نقر مزدوج أو إعادة فتح طلب موافَق عليه)
   if (reg.status === 'approved') { toast('info', 'هذا الطلب موافَق عليه مسبقاً'); return; }
+  // ملاحظات «تمنع» من فحص الطلب: الاعتماد ممكن (القرار للمراجِع) لكن **بإقرار صريح** يسمّيها
+  const _blocking = (reg._checks || []).filter(c => c.level === 'bad');
+  if (_blocking.length && !confirm('فحص الطلب وجد ملاحظات تمنع الاعتماد المباشر:\n\n• '
+      + _blocking.map(c => c.label + (c.detail ? ' — ' + c.detail : '')).join('\n• ')
+      + '\n\nالأفضل «إعادة للتعديل». هل تعتمد الطلب رغم ذلك؟')) return;
   try {
     // بطاقة قائمة؟ لا نُنشئ نسخة مكرّرة — نُكمِل عليها (regMatchExistingSupplier)
     let suppId = null, alreadyExisted = false, filledCount = 0, filledKeys = [];
@@ -33010,6 +33187,20 @@ function openRevisionPanel(regId) {
   if (!panel) return;
   panel.style.display = panel.style.display === 'none' ? '' : 'none';
   if (regId) panel.dataset.regId = regId;
+  // تحديد مسبق من الفحوص الساقطة (وثيقة ناقصة/منتهية · قسم ناقص) — المراجِع يؤكّد أو يعدّل،
+  // ونصّ الملاحظات يُقترَح من الفحوص نفسها إن كان فارغاً.
+  if (panel.style.display !== 'none' && !panel.dataset.prefilled) {
+    panel.dataset.prefilled = '1';
+    const fails = ((_regDetailCurrent && _regDetailCurrent._checks) || []).filter(c => c.level !== 'ok');
+    const docs = new Set(), secs = new Set();
+    fails.forEach(c => { (c.docs || []).forEach(d => docs.add(d)); (c.secs || []).forEach(x => secs.add(x)); });
+    panel.querySelectorAll('.rev-doc-cb').forEach(cb => { if (docs.has(cb.value)) cb.checked = true; });
+    panel.querySelectorAll('.rev-sec-cb').forEach(cb => { if (secs.has(cb.value)) cb.checked = true; });
+    const note = document.getElementById('reg-reject-note');
+    const bad = fails.filter(c => c.docs || c.secs || c.level === 'bad');
+    if (note && !note.value.trim() && bad.length)
+      note.value = 'نرجو استكمال/تصحيح ما يلي: ' + bad.map(c => c.label + (c.detail ? ' (' + c.detail + ')' : '')).join('؛ ');
+  }
 }
 
 function copyToClipboard(text) {
