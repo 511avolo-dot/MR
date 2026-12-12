@@ -134,6 +134,47 @@ const picked = await page.evaluate(() => [...document.querySelectorAll('#revisio
 T('الإعادة للتعديل: الحقول بعينها مُحدَّدة من الفحوص', picked.includes('iban') && picked.includes('contact_mobile'), picked.join());
 await page.screenshot({ path: path.join(SHOTS, '3-revision-keys.png') });
 
+/* ═══ ⑤ طابور المراجعة ═══ */
+await page.setViewportSize({ width: 1280, height: 900 });
+const q5 = await page.evaluate(async () => {
+  closeRegDetail?.();
+  const day = 86400000, now = Date.now();
+  const rows = [
+    { id:'DG-OLD001', legal_name_ar:'مورّد قديم', status:'pending', submitted_at:new Date(now - 9*day).toISOString(), doc_paths:{cr:1,vat:1,gosi:1,chamber:1,natl_addr:1,iban_cert:1} },
+    { id:'DG-MID001', legal_name_ar:'مورّد بنقص', status:'pending', submitted_at:new Date(now - 4*day).toISOString(), doc_paths:{cr:1,vat:1} },
+    { id:'DG-UPD001', legal_name_ar:'مورّد معتمد', status:'approved', submitted_at:'2026-01-01T00:00:00Z', update_status:'submitted', update_submitted_at:new Date(now - day).toISOString(), doc_paths:{cr:1} },
+  ];
+  window.__regQ = [];
+  CLOUD = { enabled: true, client: { from: () => { const o = { _eq:{}, _ord:null, _cols:'',
+    select(c, opt){ o._cols = c; o._head = opt && opt.head; return o; }, order(c, a){ o._ord = [c, a.ascending]; return o; }, range(){ return o; },
+    eq(c, v){ o._eq[c] = v; return o; }, or(){ return o; }, limit(){ return o; },
+    then(res){ window.__regQ.push({ eq:{...o._eq}, ord:o._ord, cols:o._cols });
+      let d = rows.filter(r => Object.entries(o._eq).every(([k, v]) => r[k] === v));
+      return Promise.resolve({ data: o._head ? null : d, count: d.length, error: null }).then(res); } }; return o; } } };
+  document.getElementById('reg-filter').value = 'pending';
+  await loadRegistrations(1);
+  await new Promise(r => setTimeout(r, 300));
+  const trs = [...document.querySelectorAll('#reg-tbody tr')];
+  const ordP = window.__regQ.find(q => q.eq.status === 'pending' && q.ord)?.ord;
+  document.getElementById('reg-filter').value = 'update_submitted';
+  await loadRegistrations(1);
+  await new Promise(r => setTimeout(r, 300));
+  return { ordP, ages: trs.map(tr => tr.querySelector('.reg-age')?.textContent), short: trs.map(tr => !!tr.querySelector('.reg-docs-short')),
+    upd: document.querySelectorAll('#reg-tbody .reg-upd-chip').length,
+    updQ: window.__regQ.find(q => q.eq.update_status === 'submitted' && q.ord),
+    badge: document.getElementById('count-regs')?.textContent };
+});
+T('الطابور المعلّق يُطلب بالأقدم أولاً', q5.ordP && q5.ordP[0] === 'submitted_at' && q5.ordP[1] === true, JSON.stringify(q5.ordP));
+T('عمر الطلب في كل صفّ', q5.ages.every(Boolean) && /9 أيام/.test(q5.ages[0]), JSON.stringify(q5.ages));
+T('نقص الوثائق الإلزامية معلَّم أحمر', q5.short[0] === false && q5.short[1] === true, JSON.stringify(q5.short));
+T('مرشّح «تحديثات بانتظارك» يطلب update_status=submitted ويُظهر الشارة', !!q5.updQ && q5.upd === 1, JSON.stringify(q5.updQ));
+T('شارة القائمة الجانبية = معلّق + تحديثات', q5.badge === '3', q5.badge);
+await page.evaluate(() => { document.getElementById('reg-filter').value = 'pending'; return loadRegistrations(1); });
+await page.waitForTimeout(300);
+await page.evaluate(() => navigate && navigate('registrations'));
+await page.waitForTimeout(400);
+await page.screenshot({ path: path.join(SHOTS, '5-queue.png') });
+
 /* ═══ الجوال ═══ */
 await page.setViewportSize({ width: 393, height: 852 });
 await install(Object.assign({}, BASE_ROW, { update_status: 'submitted', pending_update: Object.assign({}, BASE_ROW, { iban: 'SA4420000001234567891234' }) }));
@@ -142,6 +183,7 @@ const mv = await page.evaluate(() => { const m = document.getElementById('modal-
 T('الجوال: لوحة الفروق بلا انزلاق وزرّ القبول هدف لمس', mv.over <= 0 && mv.h >= 40, JSON.stringify(mv));
 await page.screenshot({ path: path.join(SHOTS, '4-mobile-diff.png') });
 
+T('لا إشعار يطبع «undefined»', !(await page.evaluate(() => /undefined/.test(document.getElementById('toast-container')?.textContent || ''))));
 T('صفر خطأ صفحة', errs.length === 0, errs.join(' | ').slice(0, 300));
 T('صفر انتهاك CSP', csp.length === 0, csp.join(' | ').slice(0, 300));
 await browser.close();

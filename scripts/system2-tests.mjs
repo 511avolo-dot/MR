@@ -307,7 +307,7 @@ const NEEDED_FNS = [
   'rrCanManage', 'deepLinkAwaitPO',
   // فحص طلب تسجيل المورّد قبل القرار + ما تغيّر منذ الإعادة للتعديل
   'regIbanValid', 'regDaysUntil', 'regBlank', 'regReviewChecks', 'regResubmitDiff', 'regReviewPanelHTML',
-  'regUpdateDiff', 'regUpdateCardPatch', 'regPendingUpdatePanelHTML', 'regKeyPickerHTML', 'regUpdateLink', 'usernameToEmail', 'loginIdToUsername', 'resolveLoginProfile', 'normScopeSectors', 'myScopeSectors', 'isScopedUser',
+  'regQueueAge', 'regUpdateDiff', 'regUpdateCardPatch', 'regPendingUpdatePanelHTML', 'regKeyPickerHTML', 'regUpdateLink', 'usernameToEmail', 'loginIdToUsername', 'resolveLoginProfile', 'normScopeSectors', 'myScopeSectors', 'isScopedUser',
 ];
 // متغيّرات وحدة قابلة للتغيّر تحتاجها الدوال (ذاكرة فهرس الأصناف + فهرس المشاريع)
 const NEEDED_LETS = ['__poItemIdx', '_prjIdx', '_poZipCrcT', 'SI_LEARNED_ALIASES', 'SI_ALIASES_BY_CODE', 'SI_ALIAS_SCOPED', '_supCatIdx', '_supEvIdx', '_supCat', 'REGCAMP_SENDS', 'REGCAMP_AUTO'];
@@ -6807,6 +6807,23 @@ G('٥٩ — تحديث بيانات المورّد المعتمد · قبول ح
   T('البريد: أعمدة التحديث تُطلب لحدثها وحده (لا يكسر الإشعارات قبل الهجرة)', /\+ \(event === 'update_requested' \? ',update_status,update_token,update_notes' : ''\)/.test(NOTIFY));
   T('البريد: لا إرسال بلا طلب تحديث قائم', /row\.update_status !== 'requested' \|\| !row\.update_token/.test(NOTIFY));
   T('البريد: شهادة الآيبان باسمها لا بمعرّفها', /iban_cert: \{ ar: 'شهادة الآيبان'/.test(NOTIFY));
+})();
+
+G('٦٠ — طابور مراجعة التسجيلات: العمر · الوثائق الإلزامية · التحديثات');
+(() => {
+  const { regQueueAge } = api;
+  const NOW = '2026-12-12T12:00:00Z';
+  T('المعلّق اليوم ⇒ «اليوم» هادئ', regQueueAge({ status:'pending', submitted_at:'2026-12-12T08:00:00Z' }, NOW).t === 'اليوم');
+  T('4 أيام ⇒ تنبيه', (a => a.d === 4 && a.c === '#b45309' && a.t === 'منذ 4 أيام')(regQueueAge({ status:'pending', submitted_at:'2026-12-08T08:00:00Z' }, NOW)));
+  T('8 أيام ⇒ متأخّر (وعدُنا 3–5 أيام عمل)', regQueueAge({ status:'pending', submitted_at:'2026-12-04T08:00:00Z' }, NOW).c === '#b91c1c');
+  T('المقبول بلا تحديث مُرسَل لا عمر له (ليس في الطابور)', regQueueAge({ status:'approved', submitted_at:'2026-01-01' }, NOW) === null);
+  T('التحديث المُرسَل يُعَدّ من إرساله لا من التسجيل', regQueueAge({ status:'approved', submitted_at:'2026-01-01', update_status:'submitted', update_submitted_at:'2026-12-10T08:00:00Z' }, NOW).d === 2);
+  T('المعلّق طابورٌ: الأقدم أولاً', /\{ascending: filter === 'pending' \|\| filter === 'update_submitted'\}/.test(CODE));
+  T('أعمدة التحديث متسامحة قبل الهجرة (سقوط للأساسية)', /REG_HAS_UPDATE_COLS = false;/.test(CODE) && /buildQ\(REG_LIST_COLS\)/.test(CODE));
+  T('شارة الوثائق تعُدّ الإلزامية الستّ لا كل الملفّات', /const reqDocs   = REG_REQUIRED_DOC_IDS\.filter/.test(CODE) && /\$\{reqDocs\}\/6/.test(CODE));
+  T('شارة القائمة = معلّق + تحديثات مُرسَلة', /const waiting = counts\.pending \+ counts\.update_submitted;/.test(CODE));
+  T('الإشعار بعنوان وحده لا يطبع «undefined»', /const hasMsg = msg != null && String\(msg\)\.trim\(\) !== '';/.test(CODE) && /\$\{hasMsg \?/.test(CODE));
+  T('مرشّح «تحديثات بانتظار المراجعة»', /<option value="update_submitted">/.test(HTML));
 })();
 
 {

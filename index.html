@@ -4405,6 +4405,7 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
               <option value="needs_revision">يحتاج تعديل</option>
               <option value="approved">مقبول</option>
               <option value="rejected">مرفوض</option>
+              <option value="update_submitted">تحديثات بانتظار المراجعة</option>
               <option value="all">الكل</option>
             </select>
           </div>
@@ -9235,7 +9236,9 @@ function toast(type,title,msg){
   const icon = type==='success'? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>'
               : type==='error'? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
               : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
-  el.innerHTML = `<div class="toast-icon">${icon}</div><div class="toast-content"><div class="toast-title">${title}</div><div class="toast-msg">${msg}</div></div>`;
+  // سطر التفصيل اختياري: نداءٌ بعنوان وحده كان يطبع «undefined» تحته (19 موضعاً قائماً)
+  const hasMsg = msg != null && String(msg).trim() !== '';
+  el.innerHTML = `<div class="toast-icon">${icon}</div><div class="toast-content"><div class="toast-title">${title == null ? '' : title}</div>${hasMsg ? `<div class="toast-msg">${msg}</div>` : ''}</div>`;
   c.appendChild(el);
   setTimeout(()=>{el.style.opacity='0';el.style.transform='translateX(-20px)';el.style.transition='all 0.3s'; setTimeout(()=>el.remove(),300)},3500);
 }
@@ -30582,6 +30585,18 @@ const REG_BUCKET = 'supplier-docs';
 const REG_PAGE_SIZE = 50;
 /* أعمدة القائمة فقط — لا doc_paths ولا products_services ولا metrics */
 const REG_LIST_COLS = 'id,legal_name_ar,legal_name_en,city,entity_type,phone,contact_mobile,submitted_at,status,doc_paths';
+const REG_UPDATE_COLS = ',update_status,update_submitted_at';
+let REG_HAS_UPDATE_COLS = true;
+// عمر الطلب في طابور المراجعة: لا يُعرَض إلا لما ينتظر قرارنا (معلّق · تحديث مُرسَل)،
+// ويتدرّج: يومان فأقلّ هادئ · 3–6 أيام تنبيه · 7 فأكثر متأخّر (وعدُنا للمورّد 3–5 أيام عمل).
+function regQueueAge(r, now){
+  const t = r.update_status === 'submitted' ? r.update_submitted_at : (r.status === 'pending' ? r.submitted_at : null);
+  if (!t) return null;
+  const d = Math.floor(((now ? new Date(now) : new Date()) - new Date(t)) / 86400000);
+  if (!isFinite(d) || d < 0) return null;
+  const txt = d === 0 ? 'اليوم' : 'منذ ' + poDays(d);
+  return { d, t: txt, c: d >= 7 ? '#b91c1c' : d >= 3 ? '#b45309' : '#64748b' };
+}
 let REG_PAGE = 1, REG_TOTAL = 0;
 let _regSearchTimer = null;
 function regSearchDebounced(){
@@ -30613,11 +30628,18 @@ async function loadRegistrations(page) {
 
   try {
     const from = (REG_PAGE - 1) * REG_PAGE_SIZE;
-    let query = CLOUD.client.from(REG_TABLE)
-      .select(REG_LIST_COLS, {count: 'exact'})
-      .order('submitted_at', {ascending: false})
-      .range(from, from + REG_PAGE_SIZE - 1);
-    if (filter !== 'all') query = query.eq('status', filter);
+    /* المعلّق طابورٌ: الأقدم أولاً (من ينتظر أطول يُراجَع أولاً)؛ وبقيّة الحالات أرشيفٌ: الأحدث أولاً.
+       وأعمدة التحديث تُطلب ما دامت موجودة — قاعدةٌ قبل هجرتها تُعيد 400 فنسقط للأعمدة الأساسية. */
+    const buildQ = (cols) => {
+      let q = CLOUD.client.from(REG_TABLE)
+        .select(cols, {count: 'exact'})
+        .order(filter === 'update_submitted' ? 'update_submitted_at' : 'submitted_at', {ascending: filter === 'pending' || filter === 'update_submitted'})
+        .range(from, from + REG_PAGE_SIZE - 1);
+      if (filter === 'update_submitted') q = q.eq('update_status', 'submitted');
+      else if (filter !== 'all') q = q.eq('status', filter);
+      return q;
+    };
+    let query = buildQ(REG_HAS_UPDATE_COLS ? REG_LIST_COLS + REG_UPDATE_COLS : REG_LIST_COLS);
     if (term) {
       const p = `%${term}%`;
       query = query.or([
@@ -30626,7 +30648,12 @@ async function loadRegistrations(page) {
         `phone.ilike.${p}`, `contact_mobile.ilike.${p}`, `email.ilike.${p}`, `city.ilike.${p}`,
       ].join(','));
     }
-    const {data, error, count} = await query;
+    let {data, error, count} = await query;
+    if (error && REG_HAS_UPDATE_COLS && /update_s/.test(error.message || '')) {
+      REG_HAS_UPDATE_COLS = false;
+      if (filter === 'update_submitted') throw new Error('تحديثات الموردين تتطلّب تطبيق هجرة التحديث على القاعدة');
+      ({data, error, count} = await buildQ(REG_LIST_COLS));
+    }
     if (error) throw error;
     REG_TOTAL = count == null ? (data ? data.length : 0) : count;
 
@@ -30660,8 +30687,12 @@ async function loadRegistrations(page) {
     if (!tbody) return;
     tbody.innerHTML = data.map((r, i) => {
       const docCount  = Object.keys(r.doc_paths || {}).length;
+      const reqDocs   = REG_REQUIRED_DOC_IDS.filter(k => (r.doc_paths || {})[k]).length;
       const date      = r.submitted_at ? new Date(r.submitted_at).toLocaleDateString('ar-SA') : '—';
+      const age       = regQueueAge(r);
       const st        = STMAP[r.status] || {label: r.status, c:'#475569', bg:'#f1f5f9'};
+      const upd       = r.update_status === 'submitted' ? '<span class="reg-upd-chip" style="display:inline-block;margin-top:4px;background:#dbeafe;color:#1d4ed8;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700">↻ تحديث بانتظارك</span>'
+                      : r.update_status === 'requested' ? '<span class="reg-upd-chip" style="display:inline-block;margin-top:4px;background:#f1f5f9;color:#475569;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:600">↻ طلبنا تحديثاً</span>' : '';
       const ent       = entityShort[r.entity_type] || r.entity_type || '';
       const name      = escapeHtml(r.legal_name_ar || r.legal_name_en || '—');
       const sub       = [escapeHtml(r.city||''), escapeHtml(ent)].filter(Boolean).join(' · ');
@@ -30677,12 +30708,12 @@ async function loadRegistrations(page) {
           </div>
         </td>
         <td style="padding:12px 14px;direction:ltr;text-align:right;color:var(--ink-2,#334155)">${phone}</td>
-        <td style="padding:12px 14px;color:var(--muted,#64748b);white-space:nowrap">${date}</td>
+        <td style="padding:12px 14px;color:var(--muted,#64748b);white-space:nowrap">${date}${age ? `<div class="reg-age" style="font-size:11px;font-weight:700;margin-top:2px;color:${age.c}">${age.t}</div>` : ''}</td>
         <td style="padding:12px 14px;text-align:center">
-          <span style="display:inline-flex;align-items:center;gap:4px;background:#eef2f7;color:#475569;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600">${docCount}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M13 2v7h7"/></svg></span>
+          <span title="${reqDocs} من 6 وثائق إلزامية · ${docCount} إجمالاً" class="reg-docs-chip${reqDocs < 6 ? ' reg-docs-short' : ''}" style="display:inline-flex;align-items:center;gap:4px;background:${reqDocs < 6 ? '#fee2e2' : '#eef2f7'};color:${reqDocs < 6 ? '#b91c1c' : '#475569'};padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600">${reqDocs}/6<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M13 2v7h7"/></svg></span>
         </td>
         <td style="padding:12px 14px">
-          <span style="display:inline-flex;align-items:center;gap:6px;background:${st.bg};color:${st.c};padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700"><span style="width:7px;height:7px;border-radius:50%;background:${st.c}"></span>${st.label}</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;background:${st.bg};color:${st.c};padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700"><span style="width:7px;height:7px;border-radius:50%;background:${st.c}"></span>${st.label}</span>${upd ? '<br>' + upd : ''}
         </td>
         <td style="padding:12px 14px;text-align:center">
           <button onclick="openRegById('${escapeAttr(r.id)}')" style="background:var(--navy,#0B1B36);color:#fff;border:none;border-radius:9px;padding:7px 16px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:opacity .15s" onmouseover="this.style.opacity=.85" onmouseout="this.style.opacity=1">مراجعة</button>
@@ -31725,10 +31756,18 @@ async function renderRegStats() {
     };
     const [total, cPending, cRevision, cApproved, cRejected] = await Promise.all(
       [null, 'pending', 'needs_revision', 'approved', 'rejected'].map(headCount));
-    const counts = {pending:cPending, needs_revision:cRevision, approved:cApproved, rejected:cRejected};
+    // تحديثات الموردين المعتمدين بانتظار المراجعة — عدٌّ متسامح (قبل الهجرة لا عمود فيُعدّ صفراً)
+    let cUpd = 0;
+    if (REG_HAS_UPDATE_COLS) {
+      try { const {count, error} = await CLOUD.client.from(REG_TABLE).select('id', {count:'exact', head:true}).eq('update_status', 'submitted');
+            if (!error) cUpd = count || 0; } catch(_) {}
+    }
+    const counts = {pending:cPending, needs_revision:cRevision, approved:cApproved, rejected:cRejected, update_submitted:cUpd};
     /* شارة القائمة الجانبية تتبع العدّ الحقيقي لا صفحة النتائج المعروضة */
     const badge = document.getElementById('count-regs');
-    if (badge) { badge.textContent = counts.pending; badge.style.display = counts.pending ? '' : 'none'; }
+    // الشارة = ما ينتظر قرارنا: طلبات معلّقة + تحديثات مُرسَلة
+    const waiting = counts.pending + counts.update_submitted;
+    if (badge) { badge.textContent = waiting; badge.style.display = waiting ? '' : 'none'; }
     /* مؤشّرات الكفاءة من عيّنة حديثة محدودة — لا نجلب كل الصفوف لأجل متوسّط */
     let data = [];
     try {
@@ -31743,6 +31782,7 @@ async function renderRegStats() {
       {k:'needs_revision', label:'يحتاج تعديل',  c:'#c2410c', bg:'#ffedd5', n:counts.needs_revision},
       {k:'approved',       label:'مقبول',        c:'#15803d', bg:'#dcfce7', n:counts.approved},
       {k:'rejected',       label:'مرفوض',        c:'#b91c1c', bg:'#fee2e2', n:counts.rejected},
+      ...(counts.update_submitted ? [{k:'update_submitted', label:'تحديثات بانتظارك', c:'#1d4ed8', bg:'#dbeafe', n:counts.update_submitted}] : []),
     ];
     wrap.style.display = 'flex';
     const statusCards = defs.map(d => {
