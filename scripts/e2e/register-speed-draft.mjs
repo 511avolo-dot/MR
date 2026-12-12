@@ -1,0 +1,195 @@
+/* فحص متصفّح تحت **CSP الإنتاج** لصفحة تسجيل الموردين (نظام 1) — 2026-12-12.
+ *
+ * ثلاثة أسباب مقيسة لارتفاع متوسط دقائق التسجيل، وعلاج كلٍّ:
+ *   ① 48 خطّاً مضمَّنة base64 (1.59MB مضغوطاً في كل فتح) ⇒ ملفّات مستقلّة مُكاشة.
+ *   ② قراءة الوثائق بالذكاء **واحدةً تلو الأخرى** خلف شاشة انتظار عند «التالي»
+ *      ⇒ تبدأ لحظة اختيار الملف، ثلاث قراءات معاً، والإلزامية فقط.
+ *   ③ رفع الوثائق **متتابعاً** عند الإرسال ⇒ ثلاث وثائق معاً.
+ *   ④ لا حفظ: إغلاق التبويب يُفقد كل شيء ⇒ مسودّة على الجهاز تُستعاد بنقرة.
+ *
+ * ⚠️ لا شيء هنا يلمس الإنتاج: مكتبة Supabase مُستبدَلة بكعب، و/api/ai و/api/reg-doc
+ *    مُعترَضتان، وكل طلب لـsupabase.co مُجهَض.
+ * التشغيل: node scripts/csp-preview-server.mjs &  ثمّ  node scripts/e2e/register-speed-draft.mjs
+ */
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { resolveChromiumExecutable } from './chromium-path.mjs';
+const { chromium } = await import('../../node_modules/playwright/index.mjs');
+
+const BASE = process.env.BASE || 'http://127.0.0.1:8812';
+const SHOTS = process.env.REG_SHOTS || path.join(os.tmpdir(), 'aldeyabi-register-speed');
+fs.mkdirSync(SHOTS, { recursive: true });
+const results = []; const T = (n, ok, d) => { results.push([n, !!ok, d || '']); };
+
+// PNG صالح بأصغر حجم (التوقيع السحريّ يُفحَص قبل الرفع)
+const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+const FAKE_SB = `window.supabase = { createClient: () => {
+  const q = { select(){return q}, eq(){return q}, limit(){return q}, order(){return q},
+    maybeSingle(){return Promise.resolve({data:null,error:null})},
+    then(res){return Promise.resolve({data:[],error:null}).then(res)} };
+  return { from: () => ({ ...q, insert: (row) => { window.__inserted = row; return Promise.resolve({error:null}); } }),
+           rpc: () => Promise.resolve({error:null}),
+           storage: { from: () => ({}) } };
+} };`;
+
+const AI_DELAY = 600;
+const UP_DELAY = 400;
+const ep = resolveChromiumExecutable();
+const browser = await chromium.launch(ep ? { headless: true, executablePath: ep } : { headless: true });
+const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+const page = await ctx.newPage();
+const pageErrors = [], csp = [];
+page.on('pageerror', e => pageErrors.push(String(e)));
+page.on('console', m => { if (/Content Security Policy/i.test(m.text())) csp.push(m.text()); });
+
+let aiActive = 0, aiMax = 0, aiPosts = 0; const aiDocs = [];
+let upActive = 0, upMax = 0, upPosts = 0;
+const fontReqs = [];
+page.on('response', r => { if (/\/assets\/fonts\/reg\//.test(r.url())) fontReqs.push(r.status()); });
+await ctx.route(/supabase\.co/, r => r.abort());
+await ctx.route(/cdn\.jsdelivr\.net|unpkg\.com/, r => r.abort());
+await ctx.route('**/lib/supabase.min.js', r => r.fulfill({ status: 200, contentType: 'application/javascript', body: FAKE_SB }));
+await ctx.route('**/api/ai', async r => {
+  if (r.request().method() === 'GET')
+    return r.fulfill({ status: 200, contentType: 'application/json', body: '{"models":[]}' });
+  aiPosts++; aiActive++; aiMax = Math.max(aiMax, aiActive);
+  const prompt = (r.request().postDataJSON()?.body?.contents?.[0]?.parts?.[0]?.text) || '';
+  const m = prompt.match(/document type is "([^"]+)"/); aiDocs.push(m ? m[1] : '?');
+  await new Promise(res => setTimeout(res, AI_DELAY));
+  aiActive--;
+  let out = {};
+  if (/سجل|تجاري/.test(m?.[1] || '')) out = { legal_name_ar: 'شركة الاختبار للتجارة', commercial_reg: '1010123456', city: 'الرياض' };
+  if (/ضريب|زكاة/.test(m?.[1] || '')) out = { vat_number: '310123456700003' };
+  return r.fulfill({ status: 200, contentType: 'application/json',
+    body: JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(out) }] } }] }) });
+});
+await ctx.route('**/api/reg-doc**', async r => {
+  upPosts++; upActive++; upMax = Math.max(upMax, upActive);
+  await new Promise(res => setTimeout(res, UP_DELAY));
+  upActive--;
+  const u = new URL(r.request().url());
+  return r.fulfill({ status: 200, contentType: 'application/json',
+    body: JSON.stringify({ ok: true, path: `${u.searchParams.get('reg_id')}/${u.searchParams.get('doc')}/x.png` }) });
+});
+
+/* ═══ ① الوزن والخطوط ═══ */
+const html = fs.readFileSync(new URL('../../register.html', import.meta.url), 'utf8');
+T('لا خطّ مضمَّن base64 في صفحة التسجيل', !/data:font\//.test(html));
+T('الصفحة دون 600KB (كانت 2.27MB)', Buffer.byteLength(html) < 600_000, Buffer.byteLength(html) + ' بايت');
+await page.goto(`${BASE}/register.html`, { waitUntil: 'load' });
+await page.waitForFunction(() => !document.getElementById('main-form').classList.contains('hidden'), null, { timeout: 15000 });
+await page.evaluate(() => document.fonts.ready);
+T('ملفّات الخطوط تُجلَب من نفس الأصل بنجاح', fontReqs.length >= 1 && fontReqs.every(s => s === 200), JSON.stringify(fontReqs));
+T('والخطّ الأساس (Neo Sans Arabic) مُحمَّل فعلاً لا سقوطاً صامتاً',
+  await page.evaluate(() => [...document.fonts].some(f => /Neo Sans Arabic/.test(f.family) && f.status === 'loaded')));
+
+/* ═══ ② القراءة الذكية في الخلفية ═══ */
+const docIds = await page.evaluate(() => REQUIRED_DOCS.map(d => d.id));
+const optId = await page.evaluate(() => OPTIONAL_DOCS[0]?.id);
+for (const id of docIds) {
+  await page.setInputFiles(`#fi-${id}`, { name: `${id}.png`, mimeType: 'image/png', buffer: PNG });
+}
+if (optId) await page.setInputFiles(`#fi-${optId}`, { name: `${optId}.png`, mimeType: 'image/png', buffer: PNG });
+await page.waitForTimeout(150);
+T('القراءة تبدأ لحظة اختيار الملفات (قبل ضغط «التالي»)', aiPosts >= 1, `طلبات قبل التالي=${aiPosts}`);
+const t0 = Date.now();
+await page.click('#step-1 button.btn-primary');
+await page.waitForFunction(() => !document.getElementById('step-2').classList.contains('hidden'), null, { timeout: 20000 });
+const waited = Date.now() - t0;
+const serial = docIds.length * AI_DELAY;
+T(`القراءة متوازية: حدّ أقصى ٣ معاً وبلغته (${aiMax})`, aiMax === 3, `max=${aiMax}`);
+T('الوثائق الاختيارية لا تُقرأ (لا حقل لها في النموذج)', aiPosts === docIds.length, `posts=${aiPosts} required=${docIds.length}`);
+T(`الانتظار بعد «التالي» أقلّ من نصف التتابعيّ (${waited}ms مقابل ${serial}ms)`, waited < serial / 2, `${waited}ms`);
+const f = await page.evaluate(() => ({ ar: document.getElementById('f-legal-ar').value, vat: document.getElementById('f-vat').value }));
+T('النتائج تُدمَج وتُعبّئ النموذج (السجل التجاري + الضريبة)', f.ar === 'شركة الاختبار للتجارة' && f.vat === '310123456700003', JSON.stringify(f));
+await page.screenshot({ path: path.join(SHOTS, '1-step2-autofilled.png') });
+
+/* ═══ ④ المسودّة ═══ */
+await page.fill('#f-phone', '0112345678');   // كتابة حقيقية (isTrusted) — شرط الحفظ
+await page.fill('#f-iban', 'SA0380000000608010167519');
+await page.waitForTimeout(900);
+const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('reg_draft_v1') || 'null'));
+T('المسودّة تُحفَظ أثناء الكتابة', saved && saved.fields && saved.fields['f-phone'] === '0112345678', JSON.stringify(saved?.fields || {}).slice(0, 120));
+T('ولا يُحفَظ الآيبان ولا رقم الهوية', saved && !('f-iban' in saved.fields) && !('f-rep-id' in saved.fields));
+
+await page.reload({ waitUntil: 'load' });
+await page.waitForFunction(() => !!document.getElementById('reg-draft-banner'), null, { timeout: 15000 });
+T('عند العودة يظهر عرض الاستعادة', true);
+await page.screenshot({ path: path.join(SHOTS, '2-draft-banner.png') });
+await page.click('#reg-draft-restore');
+const r = await page.evaluate(() => ({ ar: document.getElementById('f-legal-ar').value, phone: document.getElementById('f-phone').value,
+  iban: document.getElementById('f-iban').value, banner: !!document.getElementById('reg-draft-banner') }));
+T('«استعادة» تُعيد الحقول وتُخفي الشريط', r.ar === 'شركة الاختبار للتجارة' && r.phone === '0112345678' && !r.banner, JSON.stringify(r));
+T('والآيبان لا يُستعاد (لم يُحفَظ أصلاً)', r.iban === '');
+
+/* الاستعادة لا تكتب فوق حقل مملوء (رابط الدعوة قد عبّأه) */
+const noOverwrite = await page.evaluate(() => {
+  document.getElementById('f-city').value = 'جدة';
+  regDraftApply({ v: 1, at: Date.now(), fields: { 'f-city': 'الدمام' }, sector: [], services: [] });
+  return document.getElementById('f-city').value;
+});
+T('الاستعادة لا تكتب فوق حقل مملوء', noOverwrite === 'جدة', noOverwrite);
+
+/* «البدء من جديد» يحذف المسودّة */
+await page.reload({ waitUntil: 'load' });
+await page.waitForFunction(() => !!document.getElementById('reg-draft-banner'), null, { timeout: 15000 });
+await page.click('#reg-draft-discard');
+T('«البدء من جديد» يحذف المسودّة', await page.evaluate(() => localStorage.getItem('reg_draft_v1') === null));
+
+/* ═══ ③ الرفع المتوازي + مسح المسودّة بعد الإرسال ═══ */
+await page.reload({ waitUntil: 'load' });
+await page.waitForFunction(() => !document.getElementById('main-form').classList.contains('hidden'), null, { timeout: 15000 });
+for (const id of docIds) await page.setInputFiles(`#fi-${id}`, { name: `${id}.png`, mimeType: 'image/png', buffer: PNG });
+await page.evaluate(() => goStep(2));
+await page.fill('#f-legal-ar', 'شركة الإرسال');
+await page.waitForTimeout(900);
+T('قبل الإرسال توجد مسودّة (فالمسح بعده ليس فراغيّاً)', await page.evaluate(() => !!localStorage.getItem('reg_draft_v1')));
+const sub = await page.evaluate(async () => {
+  document.querySelectorAll('.comp-chk').forEach(c => { c.checked = true; });
+  document.getElementById('f-rep-name').value = 'ممثل';
+  document.getElementById('f-rep-title').value = 'مدير';
+  document.getElementById('f-rep-id').value = '1000000000';
+  const t = Date.now(); await submitForm(); return { ms: Date.now() - t,
+    success: getComputedStyle(document.getElementById('success-screen')).display !== 'none',
+    paths: Object.keys(window.__inserted?.doc_paths || {}).length,
+    draft: localStorage.getItem('reg_draft_v1') };
+});
+T(`الرفع متوازٍ: ٣ معاً (${upMax})`, upMax === 3, `max=${upMax} posts=${upPosts}`);
+T('كل الوثائق رُفعت ومساراتها في الطلب', sub.paths === docIds.length, `paths=${sub.paths}`);
+T('الإرسال اكتمل وظهرت شاشة النجاح', sub.success, JSON.stringify(sub));
+T('والمسودّة مُسحت بعد الإرسال', sub.draft === null);
+await page.waitForTimeout(1000);
+T('ولا تُعاد كتابتها بعد النجاح', await page.evaluate(() => localStorage.getItem('reg_draft_v1') === null));
+
+/* ═══ الجوال ═══ */
+const mob = await browser.newContext({ viewport: { width: 393, height: 852 }, deviceScaleFactor: 2 });
+const mp = await mob.newPage();
+await mob.route(/supabase\.co|cdn\.jsdelivr\.net|unpkg\.com/, r2 => r2.abort());
+await mob.route('**/lib/supabase.min.js', r2 => r2.fulfill({ status: 200, contentType: 'application/javascript', body: FAKE_SB }));
+await mob.route('**/api/ai', r2 => r2.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"x"}' }));
+await mp.goto(`${BASE}/register.html`, { waitUntil: 'load' });
+await mp.waitForFunction(() => !document.getElementById('main-form').classList.contains('hidden'), null, { timeout: 15000 });
+await mp.evaluate(() => localStorage.setItem('reg_draft_v1', JSON.stringify({ v: 1, at: Date.now() - 3 * 3600e3, step: 2, fields: { 'f-legal-ar': 'س' }, sector: [], services: [] })));
+await mp.reload({ waitUntil: 'load' });
+await mp.waitForFunction(() => !!document.getElementById('reg-draft-banner'), null, { timeout: 15000 });
+await mp.reload({ waitUntil: 'load' });   // مغادرة بلا كتابة: يجب ألّا تُستبدَل المسودّة بالقيم الافتراضية
+await mp.waitForFunction(() => !!document.getElementById('reg-draft-banner'), null, { timeout: 15000 });
+T('مغادرة الصفحة بلا كتابة لا تكتب فوق المسودّة المعروضة',
+  await mp.evaluate(() => JSON.parse(localStorage.getItem('reg_draft_v1')).fields['f-legal-ar'] === 'س'));
+const mv = await mp.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
+  btn: Math.round(document.getElementById('reg-draft-restore').getBoundingClientRect().height),
+  ago: document.querySelector('#reg-draft-banner strong').textContent }));
+T('الجوال: شريط الاستعادة بلا انزلاق أفقيّ', mv.sw <= mv.cw, JSON.stringify(mv));
+T('الجوال: زرّ الاستعادة هدف لمس ≥44px', mv.btn >= 44, `${mv.btn}px`);
+T('صيغة الوقت عربية صحيحة («قبل 3 ساعات»)', /قبل 3 ساعات/.test(mv.ago), mv.ago);
+await mp.screenshot({ path: path.join(SHOTS, '3-mobile-draft.png') });
+
+T('صفر خطأ صفحة', pageErrors.length === 0, pageErrors.join(' | ').slice(0, 300));
+T('صفر انتهاك CSP', csp.length === 0, csp.join(' | ').slice(0, 300));
+
+await browser.close();
+let fail = 0;
+for (const [n, ok, d] of results) { console.log(`${ok ? '✓' : '✗'} ${n}${ok ? '' : '  — ' + d}`); if (!ok) fail++; }
+console.log(`\n${results.length - fail}/${results.length} — لقطات: ${SHOTS}`);
+process.exit(fail ? 1 : 0);
