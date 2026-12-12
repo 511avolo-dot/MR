@@ -44,7 +44,7 @@ async function boot(viewport){
     ];
     navigate('suppliers');
   });
-  await page.waitForSelector('#supplier-grid > *');
+  await page.waitForSelector('#supplier-grid > *', { state: 'attached' });
   return { page, errs, csp };
 }
 const names = (page) => page.evaluate(() => [...document.querySelectorAll('#supplier-grid .sup-row .sup-nm')].map(e => e.textContent.trim()));
