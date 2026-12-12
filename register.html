@@ -2173,6 +2173,22 @@ input[type="date"]:focus::-webkit-calendar-picker-indicator { opacity: 0.8; }
 .trk-forgot { display: block; margin: 10px auto 0; background: none; border: 0; color: var(--accent-deep); font: inherit; font-size: var(--text-xs); font-weight: 600; text-decoration: underline; cursor: pointer; min-height: 36px; }
 .trk-forgot:disabled { opacity: .6; cursor: default; }
 .trk-forgot-out { font-size: var(--text-xs); color: var(--ink); text-align: center; }
+.su-steps { list-style: none; counter-reset: su; margin: 0 0 18px; padding: 0; display: grid; gap: 10px; }
+.su-steps li { counter-increment: su; display: grid; grid-template-columns: 28px 1fr; column-gap: 10px; align-items: start; font-size: 13px; line-height: 1.6; }
+.su-steps li::before { content: counter(su); grid-row: span 2; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-wash); color: var(--accent-deep); font-weight: 700; font-size: 12.5px; border: 1px solid var(--line-gold); }
+.su-steps b { color: var(--ink); font-weight: 700; }
+.su-steps span { color: var(--muted); font-size: 12.5px; }
+.su-out { font-size: var(--text-xs); color: var(--ink); line-height: 1.7; margin-top: 10px; }
+.su-out:empty { display: none; }
+.su-notice { margin: -6px 0 16px; background: #fff7ed; border: 1px solid #fdba74; border-radius: var(--r-md); padding: 10px 12px; color: #9a3412; font-size: 13px; }
+.su-out.ok { background: var(--accent-wash); border: 1px solid var(--line-gold); border-radius: var(--r-md); padding: 10px 12px; }
+.su-help { margin-top: 16px; border-top: 1px solid var(--border); padding-top: 12px; font-size: 12.5px; color: var(--muted); }
+.su-help summary { cursor: pointer; font-weight: 600; color: var(--accent-deep); min-height: 36px; display: flex; align-items: center; }
+.su-help ul { margin: 6px 0 10px; padding-inline-start: 18px; line-height: 1.8; }
+.su-help .btn { min-height: 40px; }
+.su-new { margin: 14px 0 0; font-size: 12.5px; color: var(--muted); text-align: center; }
+.su-link { background: none; border: 0; padding: 0; font: inherit; color: var(--accent-deep); text-decoration: underline; cursor: pointer; min-height: 32px; }
+.upd-howto { margin: 8px 0 0; padding-inline-start: 18px; line-height: 1.8; }
 .cr-dup-note b { flex-basis: 100%; }
 .cr-dup-note span { flex: 1 1 260px; color: var(--ink-2, var(--ink)); }
 .cr-dup-note .btn { min-height: 40px; }
@@ -2341,6 +2357,10 @@ html[lang="en"] .doc-card.optional-badge::after { content: 'Optional'; }
   <!-- Header -->
   <div class="reg-header">
     <div class="reg-topbar">
+      <button type="button" class="topbar-btn" id="upd-open" onclick="openSelfUpdate()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+        <span data-i18n="تحديث بياناتي">تحديث بياناتي</span>
+      </button>
       <button type="button" class="topbar-btn" id="track-open" onclick="openTracker()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
         <span data-i18n="تتبّع طلبي">تتبّع طلبي</span>
@@ -2992,6 +3012,50 @@ html[lang="en"] .doc-card.optional-badge::after { content: 'Optional'; }
   </div>
 </div>
 
+<!-- ════ SELF-SERVICE UPDATE (approved suppliers) ════
+     المورّد المعتمد يطلب رابط التحديث بنفسه. الرابط يذهب **للبريد المسجّل في طلبه** وحده،
+     والردّ واحد سواء وُجد السجل أم لا (لا تُكشَف قائمة الموردين). /api/reg-recover action=selfupdate -->
+<div id="selfupd-overlay" class="tracker-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="su-title">
+  <div class="tracker-card">
+    <button type="button" class="tracker-close" onclick="closeSelfUpdate()" aria-label="إغلاق">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="tracker-head">
+      <div class="tracker-eyebrow">بوابة الموردين</div>
+      <h2 id="su-title">تحديث بيانات منشأة مسجّلة لدينا</h2>
+      <p>للموردين المعتمدين لدى مجموعة الذيابي: غيّرتم الآيبان أو جدّدتم السجل أو تغيّر مسؤول التواصل؟ حدّثوا بياناتكم بأنفسكم — بلا تعبئة النموذج من جديد.</p>
+    </div>
+    <div class="su-out su-notice" id="su-notice" role="alert"></div>
+    <ol class="su-steps">
+      <li><b>اكتبوا رقم السجل التجاري</b><span>ثمّ اضغطوا «أرسل رابط التحديث».</span></li>
+      <li><b>افتحوا البريد المسجّل لدينا</b><span>يصله رابط خاصّ بمنشأتكم خلال دقائق، صالح 14 يوماً ولمرّة واحدة.</span></li>
+      <li><b>عدّلوا ما تغيّر فقط ثمّ أرسلوا</b><span>يعرض الرابط بياناتكم الحالية، وارفعوا الوثيقة الجديدة إن تجدّدت.</span></li>
+      <li><b>يراجع فريق المشتريات التعديل</b><span>بياناتكم الحالية تبقى سارية حتى يُعتمد التعديل.</span></li>
+    </ol>
+    <div class="tracker-body">
+      <label class="field">
+        <span class="field-label">رقم السجل التجاري</span>
+        <input type="text" id="su-cr" inputmode="numeric" autocomplete="off" placeholder="1010xxxxxxx" dir="ltr">
+      </label>
+      <button type="button" class="btn btn-gold" id="su-btn" style="width:100%;justify-content:center" onclick="selfUpdateSend()">
+        <span>أرسل رابط التحديث إلى بريدنا المسجّل</span>
+      </button>
+      <div class="su-out" id="su-out" role="status" aria-live="polite"></div>
+      <details class="su-help" id="su-help">
+        <summary>لم يصلكم البريد، أو تغيّر بريدكم المسجّل؟</summary>
+        <ul>
+          <li>انتظروا بضع دقائق وتحقّقوا من مجلّد البريد غير المرغوب (Spam).</li>
+          <li>يذهب الرابط فقط إلى البريد المسجّل في طلب تسجيلكم — لحماية بياناتكم البنكية لا نرسله لعنوان آخر.</li>
+          <li>إن تغيّر ذلك البريد أو لم يعد يعمل، اطلبوا المساعدة وسيتواصل معكم فريق المشتريات للتحقّق ثمّ تحديثه.</li>
+        </ul>
+        <button type="button" class="btn btn-ghost" id="su-help-btn" onclick="selfUpdateHelp()">اطلبوا المساعدة من المشتريات</button>
+        <div class="su-out" id="su-help-out" role="status" aria-live="polite"></div>
+      </details>
+      <p class="su-new">منشأتكم غير مسجّلة بعد؟ <button type="button" class="su-link" onclick="closeSelfUpdate()">سجّلوا من النموذج</button></p>
+    </div>
+  </div>
+</div>
+
 <script>
 /* ══════════════════════════════════════════════════════
    الإعدادات — يُعدّها المسؤول قبل النشر
@@ -3494,8 +3558,15 @@ async function loadResumeData() {
     if (error) throw error;
     if (!data) {
       hideProc();
-      toast('error', 'رابط التعديل غير صالح أو منتهي الصلاحية — تواصل مع المشتريات للحصول على رابط جديد');
       showMainForm();
+      if (_updateMode) {
+        // رابط التحديث منتهٍ (14 يوماً) أو استُعمل — المخرج ليس «تواصل مع المشتريات» بل طلب رابط جديد بنقرة
+        openSelfUpdate(LANG === 'en'
+          ? 'This update link has expired or was already used. Enter your CR below and we will email you a new link.'
+          : 'انتهت صلاحية رابط التحديث هذا أو سبق استعماله. اكتبوا رقم السجل التجاري وسنرسل لكم رابطاً جديداً.');
+      } else {
+        toast('error', 'رابط التعديل غير صالح أو منتهي الصلاحية — تواصل مع المشتريات للحصول على رابط جديد');
+      }
       return;
     }
     // Defense-in-depth: تأكيد مطابقة الـ token (الدالة تفرضه أصلاً)
@@ -3534,6 +3605,20 @@ async function loadResumeData() {
   }
 }
 
+/* شرح وضع التحديث في رأس النموذج: ثلاث خطوات + أجل الرابط (من الخادم: update_expires_at) */
+function updateHowtoHtml() {
+  const exp = _resumeData && _resumeData.update_expires_at;
+  let until = '';
+  try { if (exp) until = new Date(exp).toLocaleDateString(LANG === 'en' ? 'en-GB' : 'ar-SA-u-ca-gregory-nu-latn', { year: 'numeric', month: 'long', day: 'numeric' }); } catch (_) {}
+  const _e = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return `<div class="resume-detail">بياناتكم المعتمدة سارية كما هي، ولا يتغيّر شيء قبل مراجعة فريق المشتريات.</div>
+    <ol class="resume-detail upd-howto" id="upd-howto">
+      <li>راجعوا البيانات أدناه — هي بياناتكم المعتمدة الحالية.</li>
+      <li>عدّلوا ما تغيّر فقط، وارفعوا الوثيقة الجديدة إن تجدّدت (السجل، الآيبان، الغرفة…).</li>
+      <li>انتقلوا إلى الخطوة الأخيرة واضغطوا «إرسال».</li>
+    </ol>
+    ${until ? `<div class="resume-detail" id="upd-expiry">الرابط صالح حتى <b>${_e(until)}</b> ويُستعمَل مرّة واحدة.</div>` : ''}`;
+}
 function showResumeBanner(rv) {
   const DOC_NAMES_R = {cr:'السجل التجاري', vat:'شهادة الزكاة/VAT', gosi:'شهادة التأمينات', chamber:'الغرفة التجارية', natl_addr:'العنوان الوطني', iban_cert:'شهادة الآيبان', municipal:'رخصة البلدية'};
   const SEC_NAMES_R = {general_info:'المعلومات العامة', contact_info:'بيانات التواصل', activity_info:'النشاط والخدمات'};
@@ -3549,7 +3634,7 @@ function showResumeBanner(rv) {
       <svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
       ${_updateMode ? 'طلب تحديث بياناتكم المعتمدة' : 'تم إرجاع طلبك للمراجعة'}
     </div>
-    ${_updateMode ? '<div class="resume-detail">بياناتكم المعتمدة سارية كما هي. عدّلوا المطلوب ثم أرسلوا، وتُعتمد التعديلات بعد مراجعة فريق المشتريات.</div>' : ''}
+    ${_updateMode ? updateHowtoHtml() : ''}
     ${rv.general ? `<div class="resume-detail">${_esc(rv.general)}</div>` : ''}
     ${docsList ? `<div class="resume-detail"><b>الوثائق المطلوب إعادة رفعها:</b> ${_esc(docsList)}</div>` : ''}
     ${secsList ? `<div class="resume-detail"><b>الأقسام التي تحتاج مراجعة:</b> ${_esc(secsList)}</div>` : ''}
@@ -4537,8 +4622,9 @@ function renderCrDup() {
   } else if (_crDupState === 'registered') {
     box.className = 'cr-dup-note done';
     box.innerHTML = `<b>${en ? 'Your company is already registered and approved with us.' : 'منشأتكم مسجّلة ومعتمدة لدينا بهذا السجل التجاري.'}</b>
-      <span>${en ? 'To update your details, request an update link — Procurement will send it to the email on your registration. No need to fill the form again.' : 'لتحديث بياناتكم اطلبوا رابط تحديث — يرسله فريق المشتريات إلى البريد المسجّل في طلبكم، دون تعبئة النموذج من جديد.'}</span>
-      <button type="button" class="btn btn-ghost" onclick="regRecover('update', this)">${en ? 'Request an update link' : 'اطلب رابط تحديث'}</button>
+      <span>${en ? 'No need to fill the form again. To update your details, we will email a private update link to the address on your registration — you change only what is different.' : 'لا حاجة لتعبئة النموذج من جديد. لتحديث بياناتكم نرسل رابط تحديث خاصّاً إلى البريد المسجّل في طلبكم، وتعدّلون ما تغيّر فقط.'}</span>
+      <button type="button" class="btn btn-ghost" onclick="regRecover('selfupdate', this)">${en ? 'Email me an update link' : 'أرسل رابط التحديث إلى بريدنا'}</button>
+      <button type="button" class="btn btn-ghost" onclick="openSelfUpdate()">${en ? 'How does it work?' : 'كيف يعمل التحديث؟'}</button>
       <span class="cr-dup-out" role="status" aria-live="polite"></span>`;
     box.hidden = false;
   } else {
@@ -4558,8 +4644,11 @@ async function regRecoverPost(action, cr) {
 function regRecoverMsg(action, ok) {
   const en = LANG === 'en';
   if (!ok) return en ? 'Could not send right now. Please try again shortly.' : 'تعذّر الإرسال الآن. أعد المحاولة بعد قليل.';
+  if (action === 'selfupdate') return en
+    ? 'Done. If this CR belongs to a company registered with us, we sent a private update link to the email on its registration — check your inbox (and Spam) in a few minutes. If an update is already under review, the email says so instead.'
+    : 'تمّ. إن كان هذا السجل لمنشأة مسجّلة لدينا فقد أرسلنا رابط تحديث خاصّاً إلى البريد المسجّل في طلبها — راجعوا البريد (والبريد غير المرغوب) خلال دقائق. وإن كان لديكم تحديث قيد المراجعة فستصلكم رسالة بذلك بدل الرابط.';
   return action === 'update'
-    ? (en ? 'Request received. If this company is registered with us, Procurement will send an update link to the email on its registration.' : 'استلمنا طلبكم. إن كانت المنشأة مسجّلة لدينا فسيرسل فريق المشتريات رابط التحديث إلى البريد المسجّل في طلبها.')
+    ? (en ? 'Request received. If this company is registered with us, Procurement will contact you to verify and update your email.' : 'استلمنا طلبكم. إن كانت المنشأة مسجّلة لدينا فسيتواصل معكم فريق المشتريات للتحقّق وتحديث بريدكم.')
     : (en ? 'If an application exists for this CR, its number was sent to the email on that application.' : 'إن وُجد طلب بهذا السجل فقد أرسلنا رقمه إلى البريد المسجّل في الطلب.');
 }
 async function regRecover(action, btn) {
@@ -4583,6 +4672,45 @@ async function regRecoverFromTracker() {
   if (out) out.textContent = regRecoverMsg('resend', ok);
   if (b && !ok) b.disabled = false;
 }
+/* ── «تحديث بياناتي» — المورّد المعتمد يطلب رابط التحديث بنفسه ── */
+function openSelfUpdate(notice) {
+  const ov = document.getElementById('selfupd-overlay'); if (!ov) return;
+  const n = document.getElementById('su-notice'); if (n) n.textContent = notice || '';
+  const out = document.getElementById('su-out'); if (out) { out.textContent = ''; out.className = 'su-out'; }
+  const b = document.getElementById('su-btn'); if (b) b.disabled = false;
+  const cr = document.getElementById('su-cr');
+  const typed = String((document.getElementById('f-cr') || {}).value || '').replace(/\D/g, '');
+  if (cr && !cr.value && typed.length >= 7) cr.value = typed;
+  ov.classList.remove('hidden');
+  applyLang(LANG);
+  setTimeout(() => cr && cr.focus(), 50);
+}
+function closeSelfUpdate() { document.getElementById('selfupd-overlay')?.classList.add('hidden'); }
+function selfUpdateCr() {
+  const cr = String((document.getElementById('su-cr') || {}).value || '').replace(/\D/g, '');
+  if (cr.length >= 7 && cr.length <= 15) return cr;
+  const out = document.getElementById('su-out');
+  if (out) { out.className = 'su-out'; out.textContent = LANG === 'en' ? 'Enter your Commercial Registration number (digits only).' : 'اكتبوا رقم السجل التجاري (أرقام فقط).'; }
+  document.getElementById('su-cr')?.focus();
+  return '';
+}
+async function selfUpdateSend() {
+  const cr = selfUpdateCr(); if (!cr) return;
+  const b = document.getElementById('su-btn'), out = document.getElementById('su-out');
+  if (b) b.disabled = true;
+  const ok = await regRecoverPost('selfupdate', cr);
+  if (out) { out.className = ok ? 'su-out ok' : 'su-out'; out.textContent = regRecoverMsg('selfupdate', ok); }
+  if (b && !ok) b.disabled = false;
+}
+async function selfUpdateHelp() {
+  const cr = selfUpdateCr(); if (!cr) return;
+  const b = document.getElementById('su-help-btn'), out = document.getElementById('su-help-out');
+  if (b) b.disabled = true;
+  const ok = await regRecoverPost('update', cr);
+  if (out) { out.className = ok ? 'su-out ok' : 'su-out'; out.textContent = regRecoverMsg('update', ok); }
+  if (b && !ok) b.disabled = false;
+}
+document.getElementById('su-cr')?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); selfUpdateSend(); } });
 async function step2Next() {
   const st = await crDupCheck();
   if (st !== 'none' && _crDupAckFor !== _crDupFor) {
@@ -5017,6 +5145,32 @@ const DICT = {
   'تسجيل المورّدين':'Supplier Registration',
   'نُرحّب بانضمامكم إلى منظومة المورّدين المعتمدين لدى مجموعة الذيابي. تُعبَّأ الحقول التالية بدقّة لضمان سرعة المراجعة والاعتماد.':'Welcome to the approved-suppliers network of Al-Deyabi Group. Please complete the following fields accurately to ensure fast review and approval.',
   'تتبّع طلبي':'Track my application',
+  'تحديث بياناتي':'Update my details',
+  'بياناتكم المعتمدة سارية كما هي، ولا يتغيّر شيء قبل مراجعة فريق المشتريات.':'Your approved details stay as they are; nothing changes before Procurement reviews it.',
+  'راجعوا البيانات أدناه — هي بياناتكم المعتمدة الحالية.':'Review the details below — they are your current approved details.',
+  'عدّلوا ما تغيّر فقط، وارفعوا الوثيقة الجديدة إن تجدّدت (السجل، الآيبان، الغرفة…).':'Change only what is different, and upload the new document if one was renewed (CR, IBAN, Chamber…).',
+  'انتقلوا إلى الخطوة الأخيرة واضغطوا «إرسال».':'Go to the last step and press “Submit”.',
+  'الرابط صالح حتى':'The link is valid until',
+  'ويُستعمَل مرّة واحدة.':'and works once.',
+  'تحديث بيانات منشأة مسجّلة لدينا':'Update a company registered with us',
+  'للموردين المعتمدين لدى مجموعة الذيابي: غيّرتم الآيبان أو جدّدتم السجل أو تغيّر مسؤول التواصل؟ حدّثوا بياناتكم بأنفسكم — بلا تعبئة النموذج من جديد.':'For approved Al-Deyabi suppliers: changed your IBAN, renewed your CR, or have a new contact person? Update your details yourself — no need to fill the form again.',
+  'اكتبوا رقم السجل التجاري':'Enter your Commercial Registration number',
+  'ثمّ اضغطوا «أرسل رابط التحديث».':'then press “Send the update link”.',
+  'افتحوا البريد المسجّل لدينا':'Open the email registered with us',
+  'يصله رابط خاصّ بمنشأتكم خلال دقائق، صالح 14 يوماً ولمرّة واحدة.':'A private link for your company arrives within minutes. It is valid for 14 days and works once.',
+  'عدّلوا ما تغيّر فقط ثمّ أرسلوا':'Change only what is different, then submit',
+  'يعرض الرابط بياناتكم الحالية، وارفعوا الوثيقة الجديدة إن تجدّدت.':'The link shows your current details; upload the new document if one was renewed.',
+  'يراجع فريق المشتريات التعديل':'Procurement reviews the change',
+  'بياناتكم الحالية تبقى سارية حتى يُعتمد التعديل.':'Your current details stay valid until the change is approved.',
+  'رقم السجل التجاري':'Commercial Registration number',
+  'أرسل رابط التحديث إلى بريدنا المسجّل':'Send the update link to our registered email',
+  'لم يصلكم البريد، أو تغيّر بريدكم المسجّل؟':'No email arrived, or your registered email changed?',
+  'انتظروا بضع دقائق وتحقّقوا من مجلّد البريد غير المرغوب (Spam).':'Wait a few minutes and check your Spam folder.',
+  'يذهب الرابط فقط إلى البريد المسجّل في طلب تسجيلكم — لحماية بياناتكم البنكية لا نرسله لعنوان آخر.':'The link only goes to the email on your registration — to protect your bank details we never send it anywhere else.',
+  'إن تغيّر ذلك البريد أو لم يعد يعمل، اطلبوا المساعدة وسيتواصل معكم فريق المشتريات للتحقّق ثمّ تحديثه.':'If that email changed or no longer works, ask for help and Procurement will contact you to verify and update it.',
+  'اطلبوا المساعدة من المشتريات':'Ask Procurement for help',
+  'منشأتكم غير مسجّلة بعد؟':'Not registered yet?',
+  'سجّلوا من النموذج':'Register using the form',
   'تتبّع حالة الطلب':'Track application status',
   // Step labels
   'الوثائق':'Documents','بيانات المنشأة':'Company Info','التواصل':'Contact','النشاط':'Activity','الإقرار':'Declaration',
@@ -5166,7 +5320,7 @@ function applyLang(lang){
   html.setAttribute('lang', LANG);
   html.setAttribute('dir', LANG==='en' ? 'ltr' : 'rtl');
   const toEN = LANG==='en';
-  ['main-form','success-screen','tracker-overlay','setup-screen'].forEach(id=>{
+  ['main-form','success-screen','tracker-overlay','selfupd-overlay','setup-screen'].forEach(id=>{
     const el=document.getElementById(id); if(el){ _trTextNodes(el,toEN); _trAttrs(el,toEN); }
   });
   const lb=document.getElementById('lang-toggle'); if(lb) lb.textContent = toEN ? 'العربية' : 'English';

@@ -34,12 +34,17 @@ const USERS = [
 ];
 
 function net(o = {}) {
-  const calls = { resend: [], notifs: [], audit: [], regsQuery: null };
+  const calls = { resend: [], notifs: [], audit: [], regsQuery: null, rpc: [] };
   const real = globalThis.fetch;
   globalThis.fetch = async (url, init = {}) => {
     const u = String(url), m = (init.method || 'GET').toUpperCase();
     const ok = (b) => new Response(JSON.stringify(b), { status: 200, headers: { 'Content-Type': 'application/json' } });
     if (u.startsWith('https://api.resend.com')) { calls.resend.push(JSON.parse(init.body)); return ok({ id: 'em' }); }
+    if (u.includes('/rpc/self_request_registration_update')) {
+      calls.rpc.push({ body: JSON.parse(init.body), auth: (init.headers || {}).Authorization });
+      if (o.rpcFail) return new Response('x', { status: 404 });
+      return ok(o.selfRes || { state: 'link', token: 'f'.repeat(64), reused: false, expires_at: '2026-12-26T10:00:00Z', by_reviewer: false });
+    }
     if (u.includes('/proc_supplier_registrations')) {
       calls.regsQuery = u;
       if (o.regsFail) return new Response('x', { status: 500 });
@@ -100,7 +105,36 @@ T('update لطلب غير معتمد: لا تنبيه ولا بريد', r.resend
 r = await run({ action: 'update', cr: '1010555001' });
 T('update للمعتمد: تنبيه في جرس المراجِعين', r.notifs.length === 2 && r.notifs.every(n => n.link === 'registrations' && /DG-APPR01/.test(n.body)), JSON.stringify(r.notifs.map(n => n.recipient)));
 T('المراجِع المُنطَّق ومن سُحبت منه المراجعة لا يُنبَّهان', !r.notifs.some(n => n.recipient === 'field' || n.recipient === 'norev'));
-T('update: تأكيد للمورّد على بريده المخزَّن بلا رابط تحديث (المراجِع يرسله)', r.resend.length === 1 && r.resend[0].to[0] === 'appr@x.sa' && !/update=/.test(r.resend[0].html) && /تحديث/.test(r.resend[0].subject));
+T('update («المساعدة»): تأكيد للمورّد على بريده المخزَّن بلا رابط تحديث', r.resend.length === 1 && r.resend[0].to[0] === 'appr@x.sa' && !/update=/.test(r.resend[0].html) && /المساعدة/.test(r.resend[0].subject));
+T('update: التنبيه يطلب التواصل والتحقّق من البريد المسجّل', r.notifs.every(n => /المساعدة/.test(n.title) && /البريد المسجّل/.test(n.body)));
+T('update: لا يُصدَر رابط تحديث في القاعدة', r.rpc.length === 0);
+
+/* ── selfupdate — رابط التحديث الذاتيّ ── */
+r = await run({ action: 'selfupdate', cr: '1010555001', to: 'attacker@evil.example' });
+T('selfupdate: الرابط يُصدَر في القاعدة بمفتاح الخدمة للطلب المعتمد', r.rpc.length === 1 && r.rpc[0].body.p_id === 'DG-APPR01' && r.rpc[0].auth === 'Bearer svc-key');
+T('selfupdate: بريد واحد إلى البريد المخزَّن وحده', r.resend.length === 1 && r.resend[0].to.length === 1 && r.resend[0].to[0] === 'appr@x.sa' && !JSON.stringify(r.resend).includes('evil.example'));
+T('selfupdate: البريد يحمل رابط التحديث برمزه', /register\.html\?update=DG-APPR01&(amp;)?t=f{64}/.test(r.resend[0]?.html || ''));
+T('selfupdate: البريد يشرح الخطوات الثلاث ويذكر الأجل', /<ol/.test(r.resend[0]?.html || '') && (r.resend[0].html.match(/<li>/g) || []).length === 3 && /صالح حتى/.test(r.resend[0].html) && /valid until/.test(r.resend[0].html));
+T('selfupdate: يقول إن البيانات الحالية سارية حتى المراجعة', /تبقى سارية/.test(r.resend[0]?.html || ''));
+T('selfupdate: يُقيَّد بإجرائه وحالة الرابط', r.audit.length === 1 && r.audit[0].action === 'selfupdate' && r.audit[0].new_value.link_state === 'link' && r.audit[0].new_value.reused === false);
+T('selfupdate: لا تنبيه للمراجِعين (المورّد يخدم نفسه)', r.notifs.length === 0);
+T('الردّ موحّد في selfupdate أيضاً', r.body === '{"ok":true}');
+r = await run({ action: 'selfupdate', cr: '1010555001' }, { selfRes: { state: 'link', token: 'e'.repeat(64), reused: true, expires_at: '2026-12-20T10:00:00Z', by_reviewer: true } });
+T('selfupdate برابط المراجِع الحيّ: الرمز نفسه + تنويه بأنه رابط المشتريات', /t=e{64}/.test(r.resend[0]?.html || '') && /أرسله فريق المشتريات سابقاً/.test(r.resend[0].html));
+r = await run({ action: 'selfupdate', cr: '1010555001' }, { selfRes: { state: 'under_review', submitted_at: '2026-12-10T08:00:00Z' } });
+T('selfupdate وتحديثٌ قيد المراجعة: بريد «قيد المراجعة» بلا رابط', r.resend.length === 1 && /قيد المراجعة/.test(r.resend[0].subject) && !/update=/.test(r.resend[0].html));
+r = await run({ action: 'selfupdate', cr: '1010555001' }, { rpcFail: true });
+T('تعذّر إصدار الرابط (هجرة غير مطبَّقة) ⇒ لا بريد بلا رابط', r.resend.length === 0 && r.body === '{"ok":true}');
+r = await run({ action: 'selfupdate', cr: '1010555001' }, { selfRes: { state: 'link', token: '<script>' } });
+T('رمزٌ بشكل غير متوقَّع ⇒ لا يُضمَّن في بريد', r.resend.length === 0);
+r = await run({ action: 'selfupdate', cr: '1010555001' }, { selfRes: { state: 'not_eligible' } });
+T('not_eligible ⇒ لا بريد', r.resend.length === 0);
+r = await run({ action: 'selfupdate', cr: '1010555003' });
+T('selfupdate لطلب «يحتاج تعديل»: رابط الاستكمال بدل التحديث، بلا إصدار رمز', r.rpc.length === 0 && r.resend.length === 1 && /resume=DG-REV001/.test(r.resend[0].html) && !/update=/.test(r.resend[0].html));
+r = await run({ action: 'selfupdate', cr: '1010555001' }, { recent: true });
+T('selfupdate خلال 15 دقيقة ⇒ لا إصدار ولا بريد', r.rpc.length === 0 && r.resend.length === 0);
+r = await run({ action: 'selfupdate', cr: '1010555001' }, { throttleFail: true });
+T('selfupdate وتعذّر الخانق ⇒ لا إصدار (فشل مغلق)', r.rpc.length === 0 && r.resend.length === 0);
 
 /* ── الخانق ── */
 r = await run({ action: 'resend', cr: '1010555002' }, { recent: true });

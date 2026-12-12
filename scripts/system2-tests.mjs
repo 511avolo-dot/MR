@@ -308,7 +308,7 @@ const NEEDED_FNS = [
   // فحص طلب تسجيل المورّد قبل القرار + ما تغيّر منذ الإعادة للتعديل
   'regIbanValid', 'regDaysUntil', 'regBlank', 'regReviewChecks', 'regResubmitDiff', 'regReviewPanelHTML',
   'supRegId', 'supIdKey', 'supIdentityCollisions', 'regMedian', 'regTimingSummary', 'regTimingHtml', 'sdIbanFmt', 'sdEmptyHtml', 'sdRegEmptyHtml', 'supContactActionsHtml', 'supCityKey', 'supFacetMatch', 'supCityOptions', 'supRowHtml', 'supListHeadHtml',
-  'regQueueAge', 'regUpdateDiff', 'regUpdateCardPatch', 'regPendingUpdatePanelHTML', 'regKeyPickerHTML', 'regUpdateLink', 'usernameToEmail', 'loginIdToUsername', 'resolveLoginProfile', 'normScopeSectors', 'myScopeSectors', 'isScopedUser',
+  'regQueueAge', 'regUpdateDiff', 'regUpdateCardPatch', 'regPendingUpdatePanelHTML', 'regKeyPickerHTML', 'regUpdateLink', 'regUpdateLinkInfo', 'regUpdateRequestedHTML', 'usernameToEmail', 'loginIdToUsername', 'resolveLoginProfile', 'normScopeSectors', 'myScopeSectors', 'isScopedUser',
 ];
 // متغيّرات وحدة قابلة للتغيّر تحتاجها الدوال (ذاكرة فهرس الأصناف + فهرس المشاريع)
 const NEEDED_LETS = ['__poItemIdx', '_prjIdx', '_poZipCrcT', 'SI_LEARNED_ALIASES', 'SI_ALIASES_BY_CODE', 'SI_ALIAS_SCOPED', '_supCatIdx', '_supEvIdx', '_supCat', 'REGCAMP_SENDS', 'REGCAMP_AUTO'];
@@ -318,7 +318,7 @@ function grabLet(name){
   if (i < 0) throw new Error('متغيّر غير موجود: ' + name);
   return lines[i];
 }
-const NEEDED_CONSTS = ['SUP_ID_FIELDS', 'REG_STEP_NAMES', 'REG_LONG_OPEN_MIN', 'REG_BANK_KEYS', 'REG_UPDATE_DOCS', 'REG_REQUIRED_DOC_IDS', 'REG_DOC_LABELS', 'REG_FIELD_LABELS', 'AUTH_EMAIL_DOMAIN', 'AUTH_EMAIL_MAP', 'RR_AUTO_KEY', 'RR_EVERY_DAYS', 'RR_AFTER_REPLY_DAYS', 'RR_TERMINAL', 'RR_PR_DONE', 'RR_SLACK', 'RR_DAY', 'RR_WAIT_REASONS', 'RR_SETTINGS_PERMS', 'REGCAMP_STAGES', 'REGCAMP_AUTO_KEY', 'SI_NORM_CACHE', 'SI_NORM_CACHE_MAX', 'SI_SPEC_UNITS', 'SI_UNIT_TOL', 'SI_UNIT_TOL_DEFAULT', 'SI_QUAL_GROUPS', 'SI_MATCH_AUTO', 'SI_MATCH_SUGGEST', 'SI_UNIT_STOP', 'SI_TIE_EPSILON', 'SI_WORD_TYPO', 'priceRecWord', 'priceObsWord', 'priceGroupWord', 'siImportItemWord', 'PRICE_STALE_DAYS', 'PRICE_DEVIATION_WARN', 'SUP_REQUIRED_DOCS', 'SUP_EXPIRY_SOON_DAYS', 'REG_PLAN_LIMITS', 'DOCV_NAMES', 'SI_SYNONYM_MAP', 'SI_BILINGUAL_MAP', 'SI_PREBI_CACHE', 'SI_CAT_LEGACY_DEFAULT', 'SI_CAT_FLOOR', 'PO_PRICE_REF', 'PO_ENUMS', 'PO_STATUS_META', 'PO_BOARD_ORDER', 'PO_STEPPER', 'PO_TERMINAL', 'PO_STATUS_ALIAS', 'PO_SEGMENTS',
+const NEEDED_CONSTS = ['REG_LINK_EMAIL_KEYS', 'REG_UPDATE_TTL_DAYS', 'SUP_ID_FIELDS', 'REG_STEP_NAMES', 'REG_LONG_OPEN_MIN', 'REG_BANK_KEYS', 'REG_UPDATE_DOCS', 'REG_REQUIRED_DOC_IDS', 'REG_DOC_LABELS', 'REG_FIELD_LABELS', 'AUTH_EMAIL_DOMAIN', 'AUTH_EMAIL_MAP', 'RR_AUTO_KEY', 'RR_EVERY_DAYS', 'RR_AFTER_REPLY_DAYS', 'RR_TERMINAL', 'RR_PR_DONE', 'RR_SLACK', 'RR_DAY', 'RR_WAIT_REASONS', 'RR_SETTINGS_PERMS', 'REGCAMP_STAGES', 'REGCAMP_AUTO_KEY', 'SI_NORM_CACHE', 'SI_NORM_CACHE_MAX', 'SI_SPEC_UNITS', 'SI_UNIT_TOL', 'SI_UNIT_TOL_DEFAULT', 'SI_QUAL_GROUPS', 'SI_MATCH_AUTO', 'SI_MATCH_SUGGEST', 'SI_UNIT_STOP', 'SI_TIE_EPSILON', 'SI_WORD_TYPO', 'priceRecWord', 'priceObsWord', 'priceGroupWord', 'siImportItemWord', 'PRICE_STALE_DAYS', 'PRICE_DEVIATION_WARN', 'SUP_REQUIRED_DOCS', 'SUP_EXPIRY_SOON_DAYS', 'REG_PLAN_LIMITS', 'DOCV_NAMES', 'SI_SYNONYM_MAP', 'SI_BILINGUAL_MAP', 'SI_PREBI_CACHE', 'SI_CAT_LEGACY_DEFAULT', 'SI_CAT_FLOOR', 'PO_PRICE_REF', 'PO_ENUMS', 'PO_STATUS_META', 'PO_BOARD_ORDER', 'PO_STEPPER', 'PO_TERMINAL', 'PO_STATUS_ALIAS', 'PO_SEGMENTS',
   'PRJ_SETTINGS_KEY', 'PRJ_LOCAL_KEY', 'PRJ', 'PRJ_STOPWORDS', 'PRJ_SIM_STRONG', 'PRJ_SIM_WEAK',
   'RT_MAP',
   'SUP_SECTORS', 'SUP_CAT_NONE', 'SUP_CAT_PREFIX_MIN', 'SUP_CAT_SYNONYMS', '_supProfCache', 'SUP_CARD_CATS',
@@ -358,6 +358,7 @@ function saveUserEntry(){}
 function deleteUserEntry(){}
 function todayStr(){ return new Date().toISOString().slice(0,10); }
 const localStorage = { getItem:()=>null, setItem(){}, removeItem(){} };
+const location = { origin: 'https://suppliers.aldeyabi.com', pathname: '/index.html', search: '' };
 /* الكود يقرأ \`CLOUD\` مجرّداً و\`window.CLOUD\` معاً — فليكونا المرجع نفسه */
 let CLOUD = null;
 const window = { get CLOUD(){ return CLOUD; }, set CLOUD(v){ CLOUD = v; } };
@@ -6805,7 +6806,7 @@ G('٥٩ — تحديث بيانات المورّد المعتمد · قبول ح
   T('زرّ طلب التحديث للمعتمد وبصلاحية المراجعة', /\(r\.status === 'approved' && r\.update_status !== 'submitted' && hasPermission\('can_review_registrations'\)\) \? regUpdateRequestPanelHTML\(\)/.test(CODE));
   const NOTIFY = fs.readFileSync(path.join(ROOT, 'functions/api/notify.js'), 'utf8');
   T('البريد: حدث update_requested برابط ?update=', /'update_requested'\]\);/.test(NOTIFY) && /register\.html\?update=/.test(NOTIFY));
-  T('البريد: أعمدة التحديث تُطلب لحدثها وحده (لا يكسر الإشعارات قبل الهجرة)', /\+ \(event === 'update_requested' \? ',update_status,update_token,update_notes' : ''\)/.test(NOTIFY));
+  T('البريد: أعمدة التحديث تُطلب لحدثها وحده (لا يكسر الإشعارات قبل الهجرة)', /\+ \(event === 'update_requested' \? ',update_status,update_token,update_notes,update_requested_at' : ''\)/.test(NOTIFY));
   T('البريد: لا إرسال بلا طلب تحديث قائم', /row\.update_status !== 'requested' \|\| !row\.update_token/.test(NOTIFY));
   T('البريد: شهادة الآيبان باسمها لا بمعرّفها', /iban_cert: \{ ar: 'شهادة الآيبان'/.test(NOTIFY));
 })();
@@ -6912,7 +6913,7 @@ G('٦٥ — «نسيت رقم طلبي» و«اطلب رابط تحديث»');
   T('تنبيه «يطلب تحديث بياناته» يبقى إنذاراً في الجرس (لا يُسوّى كتسجيل منتهٍ)',
     W.wfNotifState({ title: 'مورّد معتمد يطلب تحديث بياناته', body: 'معتمدة (DG-APPR01) — أرسِل له رابط التحديث' }, new Set()) === 'action');
   T('الصفحة لا تَعِد بما لا تعرفه: الرسالة شرطيّة «إن وُجد/إن كانت»', /إن وُجد طلب بهذا السجل فقد أرسلنا رقمه/.test(REG) && /إن كانت المنشأة مسجّلة لدينا/.test(REG));
-  T('mailto المشتريات حلّ محلّه «اطلب رابط تحديث» عبر النقطة', /regRecover\('update', this\)/.test(REG) && !/mailto:supply@aldeyabi\.com\?subject=/.test(REG));
+  T('mailto المشتريات حلّ محلّه رابط التحديث عبر النقطة', /regRecover\('selfupdate', this\)/.test(REG) && !/mailto:supply@aldeyabi\.com\?subject=/.test(REG));
   T('الصفحة لا ترسل عنوان بريد للنقطة — السجل والإجراء فقط', /body: JSON\.stringify\(\{ action, cr \}\)/.test(REG));
 })();
 
@@ -6947,6 +6948,55 @@ G('٦٣ — زمن تسجيل الموردين: الوسيط وزمن العمل
   T('السجل المسجّل مسبقاً: يُفحَص بعد قراءة الوثيقة بالذكاء لا بالكتابة وحدها', /crDupSchedule\(\);[^\n]*\n  return filled;/.test(REG));
   T('السجل المسجّل مسبقاً: الصفحة لا تقبل من الدالّة إلا القيمتين', /data === 'in_review' \|\| data === 'registered'\)\) st = data;/.test(REG));
   T('صفحة التسجيل: الطلب يحمل زمن كل خطوة ووسم المسودّة المستعادة', /step_min: Object\.fromEntries/.test(REG) && /draft_restored: REG_DRAFT_RESTORED/.test(REG) && /REG_DRAFT_RESTORED = true;/.test(REG));
+})();
+
+
+G('٦٦ — التحديث الذاتيّ للمورّد · أجل رابط التحديث · بريد الروابط حسّاس');
+(() => {
+  const { regUpdateDiff, regPendingUpdatePanelHTML, regUpdateLinkInfo, regUpdateRequestedHTML, REG_UPDATE_TTL_DAYS } = api;
+  const NOW = Date.parse('2026-12-12T10:00:00Z');
+  /* الأجل: مرآة reg_update_ttl() */
+  const sql = fs.readFileSync(path.join(ROOT, 'db/system1-self-update.sql'), 'utf8');
+  T('أجل الرابط في الواجهة = أجله في القاعدة (14 يوماً)', REG_UPDATE_TTL_DAYS === 14 && /interval '14 days'/.test(sql));
+  const live = regUpdateLinkInfo({ update_requested_at: '2026-12-10T10:00:00Z', update_requested_by: 'supplier' }, NOW);
+  T('رابطٌ عمره يومان: حيّ وباقٍ 12 يوماً ومنسوب للمورّد', !live.expired && live.daysLeft === 12 && live.self);
+  const dead = regUpdateLinkInfo({ update_requested_at: '2026-11-20T10:00:00Z', update_requested_by: 'rev' }, NOW);
+  T('رابطٌ عمره 22 يوماً: منتهٍ', dead.expired && dead.daysLeft === 0 && !dead.self);
+  T('بلا تاريخ إصدار: يُعَدّ منتهياً (فشل مغلق)', regUpdateLinkInfo({ update_requested_at: null }, NOW).expired);
+
+  /* شاشة المراجِع */
+  const reqSelf = regUpdateRequestedHTML({ id: 'DG-1', update_token: 'f'.repeat(64), update_requested_by: 'supplier',
+    update_requested_at: new Date(Date.now() - 2 * 864e5).toISOString(), update_notes: '{"self":true}' });
+  T('طلبٌ ذاتيّ: يقول «طلبه المورّد بنفسه» لا «بواسطة supplier»', /طلبه المورّد بنفسه/.test(reqSelf) && !/بواسطة supplier/.test(reqSelf));
+  T('طلبٌ ذاتيّ بلا مطلوب: يشرح أن المراجِع يراجع كل تغيير', /تراجع أنت كل تغيير/.test(reqSelf));
+  T('رابطٌ حيّ: يعرض المدّة الباقية وزرّ النسخ', /class="upd-link-life">الرابط صالح/.test(reqSelf) && /نسخ رابط التحديث/.test(reqSelf));
+  const reqDead = regUpdateRequestedHTML({ id: 'DG-1', update_token: 'f'.repeat(64), update_requested_by: 'rev',
+    update_requested_at: new Date(Date.now() - 30 * 864e5).toISOString(), update_notes: '{}' });
+  T('رابطٌ منتهٍ: يُعلَن، ولا يُعرَض الرابط الميّت للنسخ', /upd-link-expired/.test(reqDead) && !/نسخ رابط التحديث/.test(reqDead) && !/f{64}/.test(reqDead));
+
+  /* تغيير البريد: حسّاس كالبنكيّ */
+  const P = { id: 'DG-1', contact_email: 'old@x.sa', email: 'co@x.sa', city: 'جدة', doc_paths: {},
+    pending_update: { contact_email: 'new@evil.example', city: 'مكة' } };
+  const d = regUpdateDiff(P);
+  T('تغيير بريد التواصل يُعلَّم «mail»، والمدينة لا', d.some(c => c.key === 'contact_email' && c.mail) && d.some(c => c.key === 'city' && !c.mail));
+  const h = regPendingUpdatePanelHTML(P, d);
+  T('لوحة القبول تحذّر عند تغيير البريد الذي تصله الروابط', /class="upd-mail-warn"/.test(h) && (h.match(/upd-mail-warn/g) || []).length === 1);
+  T('قبول تغيير البريد يطلب تأكيداً مستقلّاً', /const mail = keys\.filter\(k => REG_LINK_EMAIL_KEYS\.includes\(k\)\);\s*if \(mail\.length && !confirm\(/.test(CODE));
+  T('طلب المراجِع على رابط حيّ يقول إن الرابط لم يُبطَل', /data && data\.reused \? 'حُدّث المطلوب في رابط المورّد الحاليّ'/.test(CODE));
+
+  /* صفحة التسجيل */
+  const REG = fs.readFileSync(path.join(ROOT, 'register.html'), 'utf8');
+  T('زرّ «تحديث بياناتي» في الشريط العلويّ يفتح نافذة الشرح', /id="upd-open" onclick="openSelfUpdate\(\)"/.test(REG) && /id="selfupd-overlay"/.test(REG));
+  const steps = (REG.match(/<ol class="su-steps">([\s\S]*?)<\/ol>/) || [])[1] || '';
+  T('النافذة تشرح أربع خطوات بلغة المورّد', (steps.match(/<li>/g) || []).length === 4 && /14 يوماً/.test(steps) && /تبقى سارية/.test(steps));
+  T('الإرسال إلى البريد المسجّل وحده — لا حقل بريد في النافذة', !/id="su-email"|type="email"[^>]*su-/.test(REG.slice(REG.indexOf('id="selfupd-overlay"'), REG.indexOf('id="selfupd-overlay"') + 6000)));
+  T('النافذة تُرسل selfupdate، والمساعدة تُرسل update', /regRecoverPost\('selfupdate', cr\)/.test(REG) && /regRecoverPost\('update', cr\)/.test(REG));
+  T('رسالة النتيجة مشروطة («إن كان…») لا تكشف وجود المنشأة', /إن كان هذا السجل لمنشأة مسجّلة لدينا/.test(REG));
+  T('رابط تحديث منتهٍ يفتح نافذة طلب رابط جديد لا «تواصل مع المشتريات»', /if \(_updateMode\) \{\s*\/\/[^\n]*\n\s*openSelfUpdate\(/.test(REG));
+  T('شريط «منشأتكم مسجّلة» يُرسل الرابط مباشرةً', /onclick="regRecover\('selfupdate', this\)"/.test(REG));
+  T('وضع التحديث يشرح الخطوات ويعرض أجل الرابط من الخادم', /function updateHowtoHtml\(\)/.test(REG) && /_resumeData\.update_expires_at/.test(REG) && /\$\{_updateMode \? updateHowtoHtml\(\) : ''\}/.test(REG));
+  const dictKeys = ['تحديث بياناتي', 'أرسل رابط التحديث إلى بريدنا المسجّل', 'لم يصلكم البريد، أو تغيّر بريدكم المسجّل؟', 'اطلبوا المساعدة من المشتريات'];
+  T('نصوص النافذة مترجمة للإنجليزية', dictKeys.every(k => REG.includes(`'${k}':'`)) && /'selfupd-overlay'/.test(REG));
 })();
 
 {

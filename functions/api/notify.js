@@ -232,7 +232,7 @@ export async function onRequestPost({ request, env }) {
     // أعمدة التحديث تُطلب لحدثها وحده: لو طُلبت دائماً لأسقطت قاعدةٌ لم تُطبَّق عليها الهجرة
     // (400 على عمود مجهول) **كل** إشعارات التسجيل، بما فيها بريد الاستلام العامّ.
     const cols = 'id,legal_name_ar,legal_name_en,email,contact_email,status,revision_token,review_notes,last_notify'
-      + (event === 'update_requested' ? ',update_status,update_token,update_notes' : '');
+      + (event === 'update_requested' ? ',update_status,update_token,update_notes,update_requested_at' : '');
     const r = await fetch(
       `${base}/rest/v1/proc_supplier_registrations?id=eq.${encodeURIComponent(id)}&select=${cols}`,
       { headers });
@@ -249,6 +249,11 @@ export async function onRequestPost({ request, env }) {
   const expectStatus = event === 'received' ? 'pending' : event === 'update_requested' ? 'approved' : event;
   if (event === 'update_requested' && (row.update_status !== 'requested' || !row.update_token)) {
     return json({ skipped: true, reason: 'no_update_request' });
+  }
+  // رابطٌ منتهٍ (14 يوماً — reg_update_ttl) لا يُعاد إرساله: سيفتح على «انتهت الصلاحية»
+  if (event === 'update_requested' && row.update_requested_at
+      && Date.parse(row.update_requested_at) + 14 * 864e5 <= Date.now()) {
+    return json({ skipped: true, reason: 'update_link_expired' });
   }
   if (String(row.status) !== expectStatus) {
     return event === 'received' ? json({ ok: true }) : json({ skipped: true, reason: 'status_mismatch', status: row.status });
@@ -391,8 +396,8 @@ const DEFAULTS = {
   update_requested: {
     badge: ['تحديث بيانات', 'Data Update', '#2563eb'],
     subject: `نرجو تحديث بياناتكم لدى مجموعة الذيابي | Please update your supplier details`,
-    ar: `نشكركم على شراكتكم مع مجموعة الذيابي. نرجو تحديث بعض بياناتكم المسجّلة لدينا عبر الزر أدناه. بياناتكم المعتمدة الحالية تبقى سارية، وتُعتمد التعديلات بعد مراجعة فريق المشتريات.`,
-    en: `Thank you for your partnership with Al-Deyabi Group. Please update some of your registered details using the button below. Your current approved details remain valid; the changes take effect after review by our procurement team.`,
+    ar: `نشكركم على شراكتكم مع مجموعة الذيابي. نرجو تحديث بعض بياناتكم المسجّلة لدينا عبر الزر أدناه: يعرض بياناتكم الحالية، فعدّلوا ما تغيّر فقط ثمّ اضغطوا «إرسال». بياناتكم المعتمدة الحالية تبقى سارية، وتُعتمد التعديلات بعد مراجعة فريق المشتريات. الرابط صالح 14 يوماً ويُستعمَل مرّة واحدة — إن انتهى فاطلبوا رابطاً جديداً من زرّ «تحديث بياناتي» أعلى صفحة التسجيل.`,
+    en: `Thank you for your partnership with Al-Deyabi Group. Please update some of your registered details using the button below: it shows your current details, so change only what is different and press “Submit”. Your current approved details remain valid; the changes take effect after review by our procurement team. The link is valid for 14 days and works once — if it expires, request a new one from “Update my details” at the top of the registration page.`,
   },
   needs_revision: {
     badge: ['يحتاج تعديل', 'Action Required', '#d97706'],

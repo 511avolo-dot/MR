@@ -256,10 +256,10 @@ T('«أرسل رقم الطلب»: السجل والإجراء فقط إلى ا�
 T('السجل يُطبَّع أرقاماً قبل السؤال', await dp.evaluate(() => window.__crCalls.includes('1010555002')));
 await dp.fill('#f-cr', '1010555001'); await dp.waitForTimeout(800);
 cs = await crState();
-T('سجلّ معتمد ⇒ تنبيه «مسجّلة ومعتمدة» وزرّ «اطلب رابط تحديث»', cs.shown && /مسجّلة ومعتمدة/.test(cs.txt) && /اطلب رابط تحديث/.test(cs.txt), JSON.stringify(cs));
-await dp.click('#cr-dup-note button:has-text("اطلب رابط تحديث")'); await dp.waitForTimeout(300);
-T('«اطلب رابط تحديث» يرسل إجراء update للسجل', recoverPosts.length === 2 && recoverPosts[1].action === 'update' && recoverPosts[1].cr === '1010555001'
-  && /إن كانت المنشأة مسجّلة/.test(await dp.textContent('#cr-dup-note .cr-dup-out')), JSON.stringify(recoverPosts));
+T('سجلّ معتمد ⇒ تنبيه «مسجّلة ومعتمدة» وزرّ «أرسل رابط التحديث»', cs.shown && /مسجّلة ومعتمدة/.test(cs.txt) && /أرسل رابط التحديث إلى بريدنا/.test(cs.txt), JSON.stringify(cs));
+await dp.click('#cr-dup-note button:has-text("أرسل رابط التحديث إلى بريدنا")'); await dp.waitForTimeout(300);
+T('«أرسل رابط التحديث» يرسل إجراء selfupdate للسجل ورسالة شرطيّة', recoverPosts.length === 2 && recoverPosts[1].action === 'selfupdate' && recoverPosts[1].cr === '1010555001'
+  && /إن كان هذا السجل لمنشأة مسجّلة/.test(await dp.textContent('#cr-dup-note .cr-dup-out')), JSON.stringify(recoverPosts));
 await dp.fill('#f-cr', '1010'); await dp.waitForTimeout(800);
 T('أقلّ من 7 أرقام ⇒ لا سؤال ولا تنبيه', !(await crState()).shown && await dp.evaluate(() => !window.__crCalls.includes('1010')));
 await dp.fill('#f-cr', '1010555001'); await dp.waitForTimeout(800);
@@ -283,6 +283,78 @@ await dp.fill('#trk-verify', '1010 555 002'); await dp.click('#trk-forgot'); awa
 T('«نسيت رقم الطلب» بالسجل: إجراء resend ورسالة شرطيّة', recoverPosts.length === 3 && recoverPosts[2].action === 'resend' && recoverPosts[2].cr === '1010555002'
   && /إن وُجد طلب/.test(await dp.textContent('#trk-forgot-out')), JSON.stringify(recoverPosts));
 await dctx.close();
+
+/* ═══ «تحديث بياناتي» — المورّد المعتمد يطلب الرابط بنفسه (جوال) ═══ */
+const sctx = await browser.newContext({ viewport: { width: 393, height: 852 }, hasTouch: true, isMobile: true });
+const sp = await sctx.newPage();
+sp.on('pageerror', e => pageErrors.push(String(e)));
+sp.on('console', m => { if (/Content Security Policy/i.test(m.text())) csp.push(m.text()); });
+await sctx.route(/supabase\.co|cdn\.jsdelivr\.net|unpkg\.com/, r2 => r2.abort());
+await sctx.route('**/lib/supabase.min.js', r2 => r2.fulfill({ status: 200, contentType: 'application/javascript', body: FAKE_SB }));
+const suPosts = [];
+await sctx.route('**/api/reg-recover', r2 => { suPosts.push(r2.request().postDataJSON()); return r2.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }); });
+await sp.goto(`${BASE}/register.html`, { waitUntil: 'load' });
+await sp.waitForFunction(() => !document.getElementById('main-form').classList.contains('hidden'), null, { timeout: 15000 });
+const bar = await sp.evaluate(() => { const r = [...document.querySelectorAll('.reg-topbar .topbar-btn')].map(b => b.getBoundingClientRect());
+  return { n: r.length, inside: r.every(x => x.left >= 0 && x.right <= innerWidth), oneRow: new Set(r.map(x => Math.round(x.top))).size === 1,
+           over: document.documentElement.scrollWidth - innerWidth }; });
+T('الجوال: «تحديث بياناتي» في الشريط العلويّ، الأزرار الثلاثة داخل الشاشة', bar.n === 3 && bar.inside && bar.over <= 0, JSON.stringify(bar));
+await sp.tap('#upd-open'); await sp.waitForTimeout(200);
+const ov = await sp.evaluate(() => { const o = document.getElementById('selfupd-overlay'); const c = o.querySelector('.tracker-card').getBoundingClientRect();
+  const b = document.getElementById('su-btn').getBoundingClientRect();
+  return { shown: !o.classList.contains('hidden'), steps: o.querySelectorAll('.su-steps li').length, cardIn: c.left >= 0 && c.right <= innerWidth,
+           btnH: Math.round(b.height), focus: document.activeElement && document.activeElement.id, emailField: !!o.querySelector('input[type=email]'),
+           notice: document.getElementById('su-notice').textContent }; });
+T('النافذة تفتح وتشرح أربع خطوات وتركّز حقل السجل', ov.shown && ov.steps === 4 && ov.focus === 'su-cr' && !ov.notice, JSON.stringify(ov));
+T('لا حقل بريد — الرابط يذهب للبريد المسجّل وحده · زرّ ≥44px · البطاقة داخل الشاشة', !ov.emailField && ov.btnH >= 44 && ov.cardIn, JSON.stringify(ov));
+await sp.screenshot({ path: path.join(SHOTS, '5-self-update-mobile.png') });
+await sp.tap('#su-btn'); await sp.waitForTimeout(200);
+T('بلا سجلّ: يطلب كتابته ولا يرسل شيئاً', suPosts.length === 0 && /السجل التجاري/.test(await sp.textContent('#su-out')));
+await sp.fill('#su-cr', '1010-555-001'); await sp.tap('#su-btn'); await sp.waitForTimeout(300);
+const outTxt = await sp.textContent('#su-out');
+T('بالسجل: إجراء selfupdate بالسجل وحده، ورسالة شرطيّة تذكر البريد غير المرغوب', suPosts.length === 1 && suPosts[0].action === 'selfupdate' && suPosts[0].cr === '1010555001'
+  && Object.keys(suPosts[0]).length === 2 && /إن كان هذا السجل/.test(outTxt) && /غير المرغوب/.test(outTxt), JSON.stringify(suPosts) + ' ' + outTxt);
+T('الزرّ يُعطَّل بعد الإرسال (لا إغراق بالنقر المتكرّر)', await sp.evaluate(() => document.getElementById('su-btn').disabled));
+await sp.tap('#su-help summary'); await sp.waitForTimeout(150);
+await sp.tap('#su-help-btn'); await sp.waitForTimeout(300);
+T('«لم يصلكم البريد؟» يطلب المساعدة (update) بالسجل نفسه', suPosts.length === 2 && suPosts[1].action === 'update' && suPosts[1].cr === '1010555001'
+  && /سيتواصل معكم فريق المشتريات/.test(await sp.textContent('#su-help-out')), JSON.stringify(suPosts));
+await sp.evaluate(() => toggleLang()); await sp.waitForTimeout(150);
+const en = await sp.evaluate(() => ({ t: document.getElementById('su-title').textContent, b: document.getElementById('su-btn').textContent.trim(),
+  open: document.querySelector('#upd-open span').textContent }));
+T('الإنجليزية: النافذة والزرّ مترجمان', /Update a company/.test(en.t) && /Send the update link/.test(en.b) && /Update my details/.test(en.open), JSON.stringify(en));
+await sp.evaluate(() => { toggleLang(); closeSelfUpdate(); });
+await sctx.close();
+
+/* ═══ رابط تحديث منتهٍ / صالح ═══ */
+const xctx = await browser.newContext({ viewport: { width: 393, height: 852 } });
+const xp = await xctx.newPage();
+xp.on('pageerror', e => pageErrors.push(String(e)));
+await xctx.route(/supabase\.co|cdn\.jsdelivr\.net|unpkg\.com/, r2 => r2.abort());
+await xctx.route('**/lib/supabase.min.js', r2 => r2.fulfill({ status: 200, contentType: 'application/javascript', body: FAKE_SB }));
+await xp.goto(`${BASE}/register.html?update=DG-OLD1&t=${'a'.repeat(64)}`, { waitUntil: 'load' });
+await xp.waitForFunction(() => !document.getElementById('selfupd-overlay').classList.contains('hidden'), null, { timeout: 15000 }).catch(() => {});
+const ex = await xp.evaluate(() => ({ shown: !document.getElementById('selfupd-overlay').classList.contains('hidden'),
+  notice: document.getElementById('su-notice').textContent }));
+T('رابط تحديث منتهٍ أو مستعمَل ⇒ نافذة طلب رابط جديد بشرح السبب', ex.shown && /انتهت صلاحية رابط التحديث/.test(ex.notice), JSON.stringify(ex));
+await xp.screenshot({ path: path.join(SHOTS, '6-update-link-expired.png') });
+await xctx.close();
+
+const FAKE_SB_UPD = FAKE_SB.replace("rpc: () => Promise.resolve({error:null}),",
+  "rpc: (fn) => Promise.resolve(fn === 'get_registration_for_update' ? { data: { id: 'DG-UPD1', status: 'approved', legal_name_ar: 'مؤسسة التحديث', commercial_reg: '1010555001', city: 'الرياض', doc_paths: {}, update_notes: '{\"self\":true}', update_expires_at: '2026-12-26T10:00:00Z' }, error: null } : { error: null }),");
+const uctx = await browser.newContext({ viewport: { width: 393, height: 852 } });
+const up = await uctx.newPage();
+up.on('pageerror', e => pageErrors.push(String(e)));
+await uctx.route(/supabase\.co|cdn\.jsdelivr\.net|unpkg\.com/, r2 => r2.abort());
+await uctx.route('**/lib/supabase.min.js', r2 => r2.fulfill({ status: 200, contentType: 'application/javascript', body: FAKE_SB_UPD }));
+await up.goto(`${BASE}/register.html?update=DG-UPD1&t=${'b'.repeat(64)}`, { waitUntil: 'load' });
+await up.waitForSelector('#resume-banner', { timeout: 15000 }).catch(() => {});
+const ub = await up.evaluate(() => ({ howto: document.querySelectorAll('#upd-howto li').length,
+  exp: (document.getElementById('upd-expiry') || {}).textContent || '', city: document.getElementById('f-city').value,
+  overlay: !document.getElementById('selfupd-overlay').classList.contains('hidden') }));
+T('رابط صالح: الشرح بثلاث خطوات وأجل الرابط، والبيانات معبّأة، بلا نافذة', ub.howto === 3 && /صالح حتى/.test(ub.exp) && /2026|٢٠٢٦/.test(ub.exp) && ub.city === 'الرياض' && !ub.overlay, JSON.stringify(ub));
+await up.screenshot({ path: path.join(SHOTS, '7-update-mode-howto.png') });
+await uctx.close();
 
 /* ═══ جوال باللمس: تصوير الوثيقة بالكاميرا ═══ */
 const touch = await browser.newContext({ viewport: { width: 393, height: 852 }, hasTouch: true, isMobile: true });
