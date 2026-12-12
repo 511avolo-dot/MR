@@ -32500,40 +32500,40 @@ function regReviewChecks(r, suppliers, today){
     ['business_description','activity_info'],['sectors','activity_info'],['rep_name','activity_info']];
   const missF = ESSENTIAL.filter(([k]) => regBlank(r[k]));
   if (missF.length) add('bad', 'بيانات أساسية ناقصة', missF.map(([k]) => REG_FIELD_LABELS[k]).join('، '),
-    {secs: [...new Set(missF.map(([, s]) => s))]});
+    {secs: [...new Set(missF.map(([, s]) => s))], keys: missF.map(([k]) => k)});
 
   const cr = String(r.commercial_reg || '').replace(/\s+/g,'');
-  if (cr && !/^\d{10}$/.test(cr)) add('warn', 'رقم السجل التجاري ليس 10 أرقام', cr, {docs:['cr'], secs:['general_info']});
+  if (cr && !/^\d{10}$/.test(cr)) add('warn', 'رقم السجل التجاري ليس 10 أرقام', cr, {docs:['cr'], secs:['general_info'], keys:['commercial_reg']});
   const vat = String(r.vat_number || '').replace(/\s+/g,'');
-  if (vat && !/^3\d{13}3$/.test(vat)) add('warn', 'الرقم الضريبي لا يطابق الصيغة (15 رقماً يبدأ وينتهي بـ3)', vat, {docs:['vat'], secs:['general_info']});
+  if (vat && !/^3\d{13}3$/.test(vat)) add('warn', 'الرقم الضريبي لا يطابق الصيغة (15 رقماً يبدأ وينتهي بـ3)', vat, {docs:['vat'], secs:['general_info'], keys:['vat_number']});
   if (cr && /^\d{10}$/.test(cr) && (!vat || /^3\d{13}3$/.test(vat))) add('ok', 'صيغة السجل التجاري والرقم الضريبي سليمة');
 
   if (!regBlank(r.iban)) {
-    if (!regIbanValid(r.iban)) add('bad', 'الآيبان غير صالح', 'فشل التحقّق الحسابيّ (mod-97) — رقم مكتوب خطأً', {docs:['iban_cert'], secs:['general_info']});
+    if (!regIbanValid(r.iban)) add('bad', 'الآيبان غير صالح', 'فشل التحقّق الحسابيّ (mod-97) — رقم مكتوب خطأً', {docs:['iban_cert'], secs:['general_info'], keys:['iban']});
     else add('ok', 'الآيبان صالح حسابياً');
     const holder = supKeyStrong(r.account_holder || ''), name = supKeyStrong(r.legal_name_ar || '');
     const nameEn = String(r.legal_name_en || '').toLowerCase().replace(/[^a-z0-9]/g,'');
     const holderEn = String(r.account_holder || '').toLowerCase().replace(/[^a-z0-9]/g,'');
     const same = holder && name && (holder === name || holder.includes(name) || name.includes(holder))
               || (holderEn && nameEn && (holderEn.includes(nameEn) || nameEn.includes(holderEn)));
-    if (regBlank(r.account_holder)) add('warn', 'اسم صاحب الحساب غير مُدخَل', 'لا يمكن مطابقة الحساب بالمنشأة', {secs:['general_info']});
+    if (regBlank(r.account_holder)) add('warn', 'اسم صاحب الحساب غير مُدخَل', 'لا يمكن مطابقة الحساب بالمنشأة', {secs:['general_info'], keys:['account_holder']});
     else if (!same) add('warn', 'صاحب الحساب يختلف عن اسم المنشأة',
-      `الحساب: ${r.account_holder} · المنشأة: ${r.legal_name_ar || '—'} — تأكّد قبل اعتماد بيانات الصرف`, {docs:['iban_cert']});
+      `الحساب: ${r.account_holder} · المنشأة: ${r.legal_name_ar || '—'} — تأكّد قبل اعتماد بيانات الصرف`, {docs:['iban_cert'], keys:['account_holder']});
   } else add('warn', 'لا بيانات بنكية', 'تلزم قبل أي صرف لهذا المورد');
 
   [['cr_expiry_date','السجل التجاري','cr'],['chamber_expiry','عضوية الغرفة','chamber'],
    ['local_content_expiry','شهادة المحتوى المحلي','local_content']].forEach(([k, label, doc]) => {
     const d = regDaysUntil(r[k], today);
     if (d == null) return;
-    if (d < 0) add('bad', `${label} منتهية`, `انتهت منذ ${poDays(-d)}`, {docs:[doc]});
+    if (d < 0) add('bad', `${label} منتهية`, `انتهت منذ ${poDays(-d)}`, {docs:[doc], keys:[k]});
     else if (d <= 30) add('warn', `${label} تنتهي قريباً`, `خلال ${poDays(d)}`);
   });
-  if (regBlank(r.cr_expiry_date)) add('warn', 'تاريخ انتهاء السجل غير مُدخَل', '', {secs:['general_info']});
+  if (regBlank(r.cr_expiry_date)) add('warn', 'تاريخ انتهاء السجل غير مُدخَل', '', {secs:['general_info'], keys:['cr_expiry_date']});
 
   if (r.local_content_has && !docs.local_content) add('bad', 'أعلن شهادة محتوى محلي بلا مرفق', 'الادّعاء بلا دليل لا يُعتمَد');
 
   const email = r.email || r.contact_email;
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) add('warn', 'البريد الإلكتروني غير صالح', email, {secs:['contact_info']});
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) add('warn', 'البريد الإلكتروني غير صالح', email, {secs:['contact_info'], keys:[r.email ? 'email' : 'contact_email']});
 
   // تطابق مع مورد قائم — بالاعتماد تُكمَل بطاقته لا تُنشأ ثانية
   const list = suppliers || [];
@@ -32543,6 +32543,7 @@ function regReviewChecks(r, suppliers, today){
   const nameHits = (!crHit && !vatHit && key) ? list.filter(s => supKeyStrong(s.name || '') === key) : [];
   const hit = crHit || vatHit || (nameHits.length === 1 ? nameHits[0] : null);
   if (r.link_supplier_id) add('ok', 'مرتبط ببطاقة مورد قائمة (رابط دعوة)', 'الاعتماد يُكمل البطاقة نفسها');
+  else if (hit && r.status === 'approved') add('ok', 'بطاقته في دليل الموردين', hit.name);
   else if (hit) add('warn', 'يطابق مورداً قائماً في الدليل',
     `${hit.name} — ${crHit ? 'بالسجل التجاري' : vatHit ? 'بالرقم الضريبي' : 'بالاسم'} · الاعتماد يُكمل بطاقته ولا يُنشئ ثانية`);
   else if (nameHits.length > 1) add('warn', 'اسمه يطابق أكثر من مورد', nameHits.map(s => s.name).join('، ') + ' — راجع قبل الاعتماد');
@@ -32603,6 +32604,208 @@ function regReviewPanelHTML(checks, diff){
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:6px">${rows}</div>
     ${diffHTML}
+  </div>`;
+}
+
+/* ═══ تحديث بيانات المورّد المعتمد + الإعادة على مستوى الحقل (2026-12-12) ═══════════════
+   كان المورّد المعتمد لا يملك أي طريق لتحديث بياناته (آيبان جديد · سجل مُجدَّد · مسؤول تواصل
+   تغيّر)، فيُتابَع ذلك خارج النظام ويُكتب يدوياً بلا أثر. الآن: يطلب المراجِع التحديث
+   (بحقول بعينها إن شاء) ⇒ يعدّل المورّد بالرابط ⇒ يُحفَظ **معلَّقاً** ⇒ يقبل المراجِع حقلاً
+   حقلاً، فيُكتب المقبول في الطلب **وفي بطاقة المورّد** معاً، ويبقى ما قبله في السجلّ.
+   ⚠️ البيانات البنكية تُبرَز بتحذير: تغيير آيبان مورّد ناقل احتيال معروف. */
+const REG_BANK_KEYS = ['iban','bank_name','account_holder','account_number'];
+const REG_UPDATE_DOCS = ['cr','vat','gosi','chamber','natl_addr','iban_cert','municipal','local_content'];
+function regKeyPickerHTML(){
+  const opts = Object.entries(REG_FIELD_LABELS).filter(([k]) => k !== 'doc_paths' && k !== 'products_services')
+    .map(([k, l]) => `<option value="${k}">${escapeHtml(l)}</option>`).join('');
+  return `<div class="reg-key-picker" style="margin-bottom:12px">
+    <div style="font-size:12px;font-weight:600;color:#78350f;margin-bottom:6px">الحقول بعينها <span style="font-weight:400;color:#92400e">(تظهر للمورّد مُبرَزة في النموذج)</span>:</div>
+    <div class="reg-key-list" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px"></div>
+    <select class="reg-key-add" aria-label="إضافة حقل مطلوب" onchange="regKeyPickerAdd(this)" style="border:1px solid #fcd34d;border-radius:6px;padding:6px 8px;font-family:inherit;font-size:12px;background:#fff;max-width:100%">
+      <option value="">+ إضافة حقل…</option>${opts}</select>
+  </div>`;
+}
+function regKeyPickerFill(box, keys){
+  const list = box && box.querySelector('.reg-key-list');
+  if (!list) return;
+  (keys || []).forEach(k => {
+    if (!REG_FIELD_LABELS[k] || list.querySelector(`.rev-key-cb[value="${k}"]`)) return;
+    const lab = document.createElement('label');
+    lab.style.cssText = 'display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;background:#fff;padding:4px 10px;border-radius:6px;border:1px solid #fcd34d';
+    lab.innerHTML = `<input type="checkbox" class="rev-key-cb" value="${k}" checked> ${escapeHtml(REG_FIELD_LABELS[k])}`;
+    list.appendChild(lab);
+  });
+}
+function regKeyPickerAdd(sel){
+  if (sel.value) regKeyPickerFill(sel.closest('.reg-key-picker'), [sel.value]);
+  sel.value = '';
+}
+function regUpdateRequestPanelHTML(){
+  const docBox = REG_UPDATE_DOCS.map(id => `<label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;background:#fff;padding:4px 10px;border-radius:6px;border:1px solid #bfdbfe">
+      <input type="checkbox" class="upd-doc-cb" value="${id}"> ${escapeHtml(REG_DOC_LABELS[id] || id)}</label>`).join('');
+  return `<div id="update-panel" style="display:none;width:100%;margin-top:12px;background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:10px;padding:14px">
+    <div style="font-weight:700;color:#1e3a8a;font-size:13px;margin-bottom:4px">طلب تحديث بيانات المورّد</div>
+    <div style="font-size:12px;color:#1e40af;margin-bottom:10px">يصل المورّد رابط يعدّل به بياناته. تبقى بياناته المعتمدة سارية، ولا يُكتب أيّ تغيير قبل أن تقبله أنت هنا حقلاً حقلاً.</div>
+    <div style="font-size:12px;font-weight:600;color:#1e3a8a;margin-bottom:6px">وثائق مطلوب تجديدها:</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">${docBox}</div>
+    ${regKeyPickerHTML()}
+    <textarea id="upd-note" rows="2" placeholder="رسالة للمورّد — مثال: نرجو تحديث الآيبان بعد تغيير البنك وإرفاق الشهادة الجديدة" style="width:100%;border:1.5px solid #bfdbfe;border-radius:8px;padding:8px 12px;font-size:13px;font-family:inherit;resize:vertical"></textarea>
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+      <button id="upd-send" onclick="requestSupplierUpdate(_regDetailCurrent.id)" style="background:#1d4ed8;color:#fff;border:none;border-radius:8px;padding:9px 20px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;min-height:40px">إرسال طلب التحديث للمورّد</button>
+      <button onclick="document.getElementById('update-panel').style.display='none'" style="background:#f1f5f9;color:#64748b;border:1.5px solid #e2e8f0;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">إلغاء</button>
+    </div>
+  </div>`;
+}
+function regUpdateLink(id, token){
+  return `${location.origin}${location.pathname.replace(/\/[^\/]*$/, '/')}register.html?update=${encodeURIComponent(id)}&t=${encodeURIComponent(token)}`;
+}
+async function requestSupplierUpdate(regId){
+  if(!requirePermission('can_review_registrations', 'مراجعة طلبات التسجيل')) return;
+  if (!CLOUD || !CLOUD.enabled) return;
+  const panel = document.getElementById('update-panel');
+  const fields = [...panel.querySelectorAll('.upd-doc-cb:checked')].map(c => c.value);
+  const keys = [...panel.querySelectorAll('.rev-key-cb:checked')].map(c => c.value);
+  const general = (document.getElementById('upd-note')?.value || '').trim();
+  if (!general && !fields.length && !keys.length) { toast('warn', 'حدّد ما يحتاج تحديثاً أو اكتب رسالة للمورّد'); return; }
+  const btn = document.getElementById('upd-send'); if (btn) btn.disabled = true;
+  try {
+    const {data, error} = await CLOUD.client.rpc('request_registration_update', { p_id: regId, p_notes: {general, fields, keys} });
+    if (error) throw error;
+    notifyRegEmail(regId, 'update_requested');
+    try { logAudit('reg_update_request', 'supplier_registration', regId, {fields, keys}); } catch(e){ reportError('requestSupplierUpdate/audit', e); }
+    if (data && data.token) copyToClipboard(regUpdateLink(regId, data.token));
+    toast('success', 'أُرسل طلب التحديث للمورّد', 'ونُسخ الرابط لإرساله واتساب إن لزم');
+    openRegById(regId);
+  } catch(e) {
+    toast('error', 'تعذّر إرسال طلب التحديث', /request_registration_update|function/i.test(e.message || '') ? 'لم تُطبَّق هجرة التحديث على القاعدة بعد' : (e.message || ''));
+  } finally { if (btn) btn.disabled = false; }
+}
+// الفروق بين المعتمد والمعلَّق — صفّ لكل حقل تغيّر فعلاً، والوثائق وثيقةً وثيقة
+function regUpdateDiff(r){
+  const p = r && r.pending_update;
+  if (!p || typeof p !== 'object') return [];
+  const norm = v => v == null ? '' : (typeof v === 'object' ? JSON.stringify(v) : String(v).trim());
+  const show = v => Array.isArray(v) ? v.join('، ') : (v && typeof v === 'object' ? '(جدول)' : (v == null || v === '' ? '—' : String(v)));
+  const rows = [];
+  Object.keys(p).forEach(k => {
+    if (k === 'doc_paths') {
+      const a = r.doc_paths || {}, b = p.doc_paths || {};
+      const changed = [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(d => a[d] !== b[d]);
+      if (changed.length) rows.push({ key: 'doc_paths', label: 'الوثائق', from: '',
+        to: changed.map(d => (REG_DOC_LABELS[d] || d) + (b[d] ? (a[d] ? ' (نسخة جديدة)' : ' (جديدة)') : ' (أُزيلت)')).join('، '),
+        docs: changed.filter(d => b[d]), bank: changed.includes('iban_cert') });
+      return;
+    }
+    if (norm(r[k]) === norm(p[k])) return;
+    rows.push({ key: k, label: REG_FIELD_LABELS[k] || k, from: show(r[k]), to: show(p[k]), bank: REG_BANK_KEYS.includes(k) });
+  });
+  return rows;
+}
+function regPendingUpdatePanelHTML(r, rows){
+  const when = r.update_submitted_at ? new Date(r.update_submitted_at).toLocaleDateString('ar-SA') : '';
+  const body = rows.length ? rows.map(c => `
+    <label class="upd-row" style="display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;background:${c.bank ? '#fff7ed' : '#fff'};border:1px solid ${c.bank ? '#fdba74' : '#e2e8f0'};cursor:pointer">
+      <input type="checkbox" class="upd-accept-cb" value="${c.key}" checked style="margin-top:3px;width:18px;height:18px">
+      <span style="min-width:0;font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline">
+        <b style="color:#0B1B36">${escapeHtml(c.label)}${c.bank ? ' <span style="color:#c2410c">· بيانات بنكية — طابِقها بشهادة الآيبان قبل القبول</span>' : ''}${c.key === 'legal_name_ar' ? ' <span style="color:#64748b;font-weight:400">· يُحدَّث في الطلب، واسم البطاقة لا يتغيّر (مرتبط بأوامر الشراء)</span>' : ''}:</b>
+        ${c.from ? `<span style="color:#9f1239;text-decoration:line-through;overflow-wrap:anywhere">${escapeHtml(c.from)}</span><span aria-hidden="true">←</span>` : ''}
+        <span style="color:#166534;font-weight:700;overflow-wrap:anywhere">${escapeHtml(c.to)}</span>
+        ${c.docs && c.docs.length ? `<button type="button" onclick="event.preventDefault();regOpenPendingDocs()" style="background:#1a3a5c;color:#fff;border:none;border-radius:6px;padding:3px 10px;font-size:11.5px;cursor:pointer;font-family:inherit">عرض الوثائق الجديدة</button>` : ''}
+      </span>
+    </label>`).join('')
+    : '<div style="font-size:12.5px;color:#b45309;font-weight:700">⚠ أرسل المورّد التحديث بلا أي تغيير في البيانات أو الوثائق</div>';
+  return `<div id="reg-pending-update" style="margin-bottom:18px;border:1.5px solid #93c5fd;background:#eff6ff;border-radius:12px;padding:12px 14px">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+      <div style="font-size:14px;font-weight:800;color:#1e3a8a">تحديث بانتظار مراجعتك</div>
+      <div style="font-size:12px;color:#1e40af">${when ? 'أُرسل ' + when + ' · ' : ''}${rows.length} ${rows.length === 1 ? 'تغيير' : 'تغييرات'} — البيانات المعتمدة سارية حتى تقبل</div>
+    </div>
+    <div style="display:grid;gap:6px">${body}</div>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:flex-start">
+      ${rows.length ? `<button id="upd-apply" onclick="applySupplierUpdate(_regDetailCurrent.id)" style="background:#15803d;color:#fff;border:none;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;min-height:40px">قبول المحدَّد وتحديث بطاقة المورّد</button>` : ''}
+      <input id="upd-reject-reason" placeholder="سبب الرفض (يُحفظ في السجلّ)" aria-label="سبب رفض التحديث" style="flex:1;min-width:180px;border:1.5px solid #fecaca;border-radius:8px;padding:8px 12px;font-size:13px;font-family:inherit">
+      <button onclick="rejectSupplierUpdate(_regDetailCurrent.id)" style="background:#fef2f2;color:#dc2626;border:1.5px solid #fecaca;border-radius:8px;padding:8px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;min-height:40px">رفض التحديث</button>
+    </div>
+  </div>`;
+}
+function regOpenPendingDocs(){
+  const r = _regDetailCurrent; if (!r || !r.pending_update) return;
+  const view = Object.assign({}, r, { doc_paths: r.pending_update.doc_paths || {} });
+  const list = docvListFromReg(view).filter(d => (r.doc_paths || {})[d.id] !== (view.doc_paths || {})[d.id]);
+  docvOpen(list.length ? list : docvListFromReg(view), 0, docvWho(r), view);
+}
+// ما قُبل يُكتب على بطاقة المورّد **فوق** القائم (القرار بشريّ صريح) — والاسم لا يُمسّ أبداً
+function regUpdateCardPatch(values){
+  const v = values || {}, out = {};
+  const set = (col, val) => { if (val !== undefined) out[col] = (val == null || val === '') ? null : (Array.isArray(val) ? val.join('، ') : String(val).trim()); };
+  if ('contact_name' in v) set('contact', v.contact_name);
+  if ('phone' in v) set('phone', v.phone);
+  if ('contact_mobile' in v) set('mobile', v.contact_mobile);
+  if ('email' in v) set('email', v.email); else if ('contact_email' in v) set('email', v.contact_email);
+  ['address','city','commercial_reg','entity_type','business_description','bank_name','account_holder','account_number','iban','business_scope']
+    .forEach(k => { if (k in v) set(k, v[k]); });
+  if ('vat_number' in v) set('tax_id', v.vat_number);
+  if ('sectors' in v) set('specialty', v.sectors);
+  return out;
+}
+async function applySupplierUpdate(regId){
+  if(!requirePermission('can_review_registrations', 'مراجعة طلبات التسجيل')) return;
+  const r = _regDetailCurrent; if (!r || r.id !== regId) return;
+  const keys = [...document.querySelectorAll('#reg-pending-update .upd-accept-cb:checked')].map(c => c.value);
+  if (!keys.length) { toast('warn', 'حدّد ما تقبله، أو اكتب سبباً واضغط «رفض التحديث»'); return; }
+  const bank = keys.filter(k => REG_BANK_KEYS.includes(k) || k === 'doc_paths' && regUpdateDiff(r).some(c => c.key === 'doc_paths' && c.bank));
+  if (bank.length && !confirm('ستقبل تغييراً في البيانات البنكية للمورّد. تحقّقت من تطابقه مع شهادة الآيبان الجديدة؟')) return;
+  const btn = document.getElementById('upd-apply'); if (btn) btn.disabled = true;
+  try {
+    const before = Object.assign({}, r);
+    const {data, error} = await CLOUD.client.rpc('apply_registration_update', { p_id: regId, p_keys: keys });
+    if (error) throw error;
+    const applied = (data && data.applied) || keys;
+    const patch = regUpdateCardPatch((data && data.values) || {});
+    let cardId = null;
+    if (Object.keys(patch).length) {
+      const match = await regMatchExistingSupplier(before);
+      if (match) {
+        cardId = match.id;
+        patch.updated_by = STATE.currentUser?.username || null;
+        patch.updated_at = new Date().toISOString();
+        const {error: cErr} = await CLOUD.client.from('proc_suppliers').update(patch).eq('id', cardId);
+        if (cErr) toast('warn', 'قُبل التحديث في الطلب لكن تعذّر تحديث بطاقة المورّد', cErr.message || '');
+      } else {
+        toast('warn', 'قُبل التحديث في الطلب، ولم تُعثر على بطاقة المورّد لتحديثها');
+      }
+    }
+    try { logAudit('reg_update_apply', 'supplier_registration', regId, { applied, card: cardId, card_fields: Object.keys(patch) }); } catch(e){ reportError('applySupplierUpdate/audit', e); }
+    toast('success', `اعتُمد ${applied.length} ${applied.length === 1 ? 'تغيير' : 'تغييرات'}${cardId ? ' وحُدّثت بطاقة المورّد' : ''}`);
+    openRegById(regId);
+  } catch(e) {
+    toast('error', 'تعذّر قبول التحديث', e.message || '');
+  } finally { if (btn) btn.disabled = false; }
+}
+async function rejectSupplierUpdate(regId){
+  if(!requirePermission('can_review_registrations', 'مراجعة طلبات التسجيل')) return;
+  const reason = (document.getElementById('upd-reject-reason')?.value || '').trim();
+  if (reason.length < 3) { toast('warn', 'اكتب سبب الرفض — يُحفظ في سجلّ المورّد'); document.getElementById('upd-reject-reason')?.focus(); return; }
+  try {
+    const {error} = await CLOUD.client.rpc('reject_registration_update', { p_id: regId, p_reason: reason });
+    if (error) throw error;
+    try { logAudit('reg_update_reject', 'supplier_registration', regId, { reason }); } catch(e){ reportError('rejectSupplierUpdate/audit', e); }
+    toast('success', 'رُفض التحديث — البيانات المعتمدة كما هي');
+    openRegById(regId);
+  } catch(e) { toast('error', 'تعذّر رفض التحديث', e.message || ''); }
+}
+function regUpdateRequestedHTML(r){
+  let notes = {}; try { notes = JSON.parse(r.update_notes || '{}') || {}; } catch(_) {}
+  const what = [...(notes.fields || []).map(d => REG_DOC_LABELS[d] || d), ...(notes.keys || []).map(k => REG_FIELD_LABELS[k] || k)].join('، ');
+  const when = r.update_requested_at ? new Date(r.update_requested_at).toLocaleDateString('ar-SA') : '';
+  const link = r.update_token ? regUpdateLink(r.id, r.update_token) : '';
+  return `<div id="reg-update-requested" style="margin-bottom:16px;border:1.5px solid #bfdbfe;background:#eff6ff;border-radius:10px;padding:12px 14px">
+    <div style="font-weight:800;color:#1e3a8a;font-size:13px;margin-bottom:4px">↻ طلب تحديث بانتظار المورّد${when ? ' — أُرسل ' + when : ''}${r.update_requested_by ? ' بواسطة ' + escapeHtml(r.update_requested_by) : ''}</div>
+    ${notes.general ? `<div style="font-size:12.5px;color:#1e40af">${escapeHtml(notes.general)}</div>` : ''}
+    ${what ? `<div style="font-size:12px;color:#1e40af;margin-top:2px"><b>المطلوب:</b> ${escapeHtml(what)}</div>` : ''}
+    ${link ? `<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+      <button onclick="copyToClipboard('${escapeAttr(link)}');toast('success','تم نسخ رابط التحديث')" style="background:#1d4ed8;color:#fff;border:none;border-radius:7px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:inherit">نسخ رابط التحديث</button>
+      <button onclick="notifyRegEmail('${escapeAttr(r.id)}','update_requested');toast('success','أُعيد إرسال البريد')" style="background:#fff;color:#1d4ed8;border:1.5px solid #bfdbfe;border-radius:7px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:inherit">إعادة إرسال البريد</button>
+    </div>` : ''}
   </div>`;
 }
 
@@ -32685,7 +32888,7 @@ async function openRegDetail(jsonStr) {
   let notifyChip = '';
   if (r.last_notify) {
     const ln = r.last_notify;
-    const evMap = {received:'الاستلام', approved:'القبول', rejected:'الرفض', needs_revision:'طلب تعديل'};
+    const evMap = {received:'الاستلام', approved:'القبول', rejected:'الرفض', needs_revision:'طلب تعديل', update_requested:'طلب تحديث'};
     const when = ln.at ? new Date(ln.at).toLocaleString('ar-SA') : '';
     notifyChip = `<div style="display:flex;align-items:center;gap:8px;padding:8px 14px;background:${ln.sent?'#f0fdf4':'#fef2f2'};border:1px solid ${ln.sent?'#bbf7d0':'#fecaca'};border-radius:8px;margin-bottom:16px;font-size:12px;flex-wrap:wrap">
       <span style="font-size:14px">📧</span>
@@ -32716,7 +32919,9 @@ async function openRegDetail(jsonStr) {
 
   const _regChecks = regReviewChecks(r, STATE.suppliers);
   _regDetailCurrent._checks = _regChecks;
-  body.innerHTML = statusBanner + regReviewPanelHTML(_regChecks, regResubmitDiff(r)) + notifyChip + metricsChip + [
+  const _updBlock = r.update_status === 'submitted' ? regPendingUpdatePanelHTML(r, regUpdateDiff(r))
+                  : r.update_status === 'requested' ? regUpdateRequestedHTML(r) : '';
+  body.innerHTML = statusBanner + _updBlock + regReviewPanelHTML(_regChecks, regResubmitDiff(r)) + notifyChip + metricsChip + [
     sect('المعلومات العامة', [
       ['الاسم القانوني (عربي)', r.legal_name_ar, true],
       ['الاسم القانوني (إنجليزي)', r.legal_name_en],
@@ -32886,6 +33091,7 @@ async function openRegDetail(jsonStr) {
             }).join('')}
           </div>
         </div>
+        ${regKeyPickerHTML()}
         <div style="display:flex;gap:8px;margin-top:4px">
           <button onclick="returnForRevision(_regDetailCurrent.id)" style="background:#d97706;color:#fff;border:none;border-radius:8px;padding:9px 20px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">إرسال الطلب للتعديل</button>
           <button onclick="document.getElementById('revision-panel').style.display='none'" style="background:#f1f5f9;color:#64748b;border:1.5px solid #e2e8f0;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">إلغاء</button>
@@ -32904,11 +33110,14 @@ async function openRegDetail(jsonStr) {
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
         تعديل التصنيف
       </button>
+      ${(r.status === 'approved' && r.update_status !== 'submitted' && hasPermission('can_review_registrations')) ? `<button style="background:#eff6ff;color:#1d4ed8;border:1.5px solid #bfdbfe;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit"
+        onclick="const p=document.getElementById('update-panel');p.style.display=p.style.display==='none'?'':'none'">↻ ${r.update_status === 'requested' ? 'تعديل طلب التحديث وإعادة إرساله' : 'طلب تحديث بيانات من المورّد'}</button>` : ''}
       <span style="font-size:12px;color:#94a3b8;margin-inline-start:auto">${escapeHtml(processed)}</span>
       <button onclick="closeRegDetail()" style="background:#f1f5f9;color:#475569;border:1.5px solid #e2e8f0;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:6px">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         إغلاق
-      </button>`;
+      </button>
+      ${(r.status === 'approved' && r.update_status !== 'submitted' && hasPermission('can_review_registrations')) ? regUpdateRequestPanelHTML() : ''}`;
   }
 }
 
@@ -33196,6 +33405,8 @@ function openRevisionPanel(regId) {
     fails.forEach(c => { (c.docs || []).forEach(d => docs.add(d)); (c.secs || []).forEach(x => secs.add(x)); });
     panel.querySelectorAll('.rev-doc-cb').forEach(cb => { if (docs.has(cb.value)) cb.checked = true; });
     panel.querySelectorAll('.rev-sec-cb').forEach(cb => { if (secs.has(cb.value)) cb.checked = true; });
+    const keys = new Set(); fails.forEach(c => (c.keys || []).forEach(k => keys.add(k)));
+    regKeyPickerFill(panel.querySelector('.reg-key-picker'), [...keys]);
     const note = document.getElementById('reg-reject-note');
     const bad = fails.filter(c => c.docs || c.secs || c.level === 'bad');
     if (note && !note.value.trim() && bad.length)
@@ -33239,11 +33450,12 @@ async function returnForRevision(regId) {
   const note = document.getElementById('reg-reject-note')?.value?.trim() || '';
   const fields = [...document.querySelectorAll('.rev-doc-cb:checked')].map(c => c.value);
   const sections = [...document.querySelectorAll('.rev-sec-cb:checked')].map(c => c.value);
-  if (!note && !fields.length && !sections.length) {
+  const keys = [...document.querySelectorAll('#revision-panel .rev-key-cb:checked')].map(c => c.value);
+  if (!note && !fields.length && !sections.length && !keys.length) {
     toast('warn', 'يرجى تحديد سبب التعديل أو الحقول المطلوبة');
     return;
   }
-  const revisionData = {type: 'revision', general: note || '', fields, sections};
+  const revisionData = {type: 'revision', general: note || '', fields, sections, keys};
   let revisionToken;
   try {
     revisionToken = generateRevisionToken();

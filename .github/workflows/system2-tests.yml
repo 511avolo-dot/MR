@@ -72,6 +72,7 @@ on:
       - 'scripts/e2e/catalog-views.mjs'
       - 'scripts/e2e/register-speed-draft.mjs'
       - 'scripts/e2e/register-update-mode.mjs'
+      - 'scripts/e2e/reg-update-review.mjs'
       - 'assets/fonts/reg/**'
       - 'scripts/e2e/app-boot.mjs'
       - 'assets/po-template.xlsx'
@@ -146,6 +147,7 @@ on:
       - 'scripts/e2e/catalog-views.mjs'
       - 'scripts/e2e/register-speed-draft.mjs'
       - 'scripts/e2e/register-update-mode.mjs'
+      - 'scripts/e2e/reg-update-review.mjs'
       - 'assets/fonts/reg/**'
       - 'scripts/e2e/app-boot.mjs'
       - 'assets/po-template.xlsx'
@@ -252,6 +254,7 @@ jobs:
           node scripts/e2e/catalog-views.mjs
           node scripts/e2e/register-speed-draft.mjs
           node scripts/e2e/register-update-mode.mjs
+          node scripts/e2e/reg-update-review.mjs
           # ✅ `scoped-staff-screens.mjs` أُضيف هنا (2026-09-17) بعد **قياس** جذر
           # تقلّبه الذي بقي مجهولاً منذ 2026-09-15 (43/43 محليّاً · 31/43 ثمّ
           # 25/43 على العدّاء، بنمط «الهويّة والبيانات غائبتان»):

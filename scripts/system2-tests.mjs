@@ -306,7 +306,8 @@ const NEEDED_FNS = [
   'rrToday', 'rrDaysLate', 'rrIsOpenPO', 'rrLastReceiptAt', 'rrEventsFromAudit', 'rrPoDue', 'rrBuildDigests',
   'rrCanManage', 'deepLinkAwaitPO',
   // فحص طلب تسجيل المورّد قبل القرار + ما تغيّر منذ الإعادة للتعديل
-  'regIbanValid', 'regDaysUntil', 'regBlank', 'regReviewChecks', 'regResubmitDiff', 'regReviewPanelHTML', 'usernameToEmail', 'loginIdToUsername', 'resolveLoginProfile', 'normScopeSectors', 'myScopeSectors', 'isScopedUser',
+  'regIbanValid', 'regDaysUntil', 'regBlank', 'regReviewChecks', 'regResubmitDiff', 'regReviewPanelHTML',
+  'regUpdateDiff', 'regUpdateCardPatch', 'regPendingUpdatePanelHTML', 'regKeyPickerHTML', 'regUpdateLink', 'usernameToEmail', 'loginIdToUsername', 'resolveLoginProfile', 'normScopeSectors', 'myScopeSectors', 'isScopedUser',
 ];
 // متغيّرات وحدة قابلة للتغيّر تحتاجها الدوال (ذاكرة فهرس الأصناف + فهرس المشاريع)
 const NEEDED_LETS = ['__poItemIdx', '_prjIdx', '_poZipCrcT', 'SI_LEARNED_ALIASES', 'SI_ALIASES_BY_CODE', 'SI_ALIAS_SCOPED', '_supCatIdx', '_supEvIdx', '_supCat', 'REGCAMP_SENDS', 'REGCAMP_AUTO'];
@@ -316,7 +317,7 @@ function grabLet(name){
   if (i < 0) throw new Error('متغيّر غير موجود: ' + name);
   return lines[i];
 }
-const NEEDED_CONSTS = ['REG_REQUIRED_DOC_IDS', 'REG_DOC_LABELS', 'REG_FIELD_LABELS', 'AUTH_EMAIL_DOMAIN', 'AUTH_EMAIL_MAP', 'RR_AUTO_KEY', 'RR_EVERY_DAYS', 'RR_AFTER_REPLY_DAYS', 'RR_TERMINAL', 'RR_PR_DONE', 'RR_SLACK', 'RR_DAY', 'RR_WAIT_REASONS', 'RR_SETTINGS_PERMS', 'REGCAMP_STAGES', 'REGCAMP_AUTO_KEY', 'SI_NORM_CACHE', 'SI_NORM_CACHE_MAX', 'SI_SPEC_UNITS', 'SI_UNIT_TOL', 'SI_UNIT_TOL_DEFAULT', 'SI_QUAL_GROUPS', 'SI_MATCH_AUTO', 'SI_MATCH_SUGGEST', 'SI_UNIT_STOP', 'SI_TIE_EPSILON', 'SI_WORD_TYPO', 'priceRecWord', 'priceObsWord', 'priceGroupWord', 'siImportItemWord', 'PRICE_STALE_DAYS', 'PRICE_DEVIATION_WARN', 'SUP_REQUIRED_DOCS', 'SUP_EXPIRY_SOON_DAYS', 'REG_PLAN_LIMITS', 'DOCV_NAMES', 'SI_SYNONYM_MAP', 'SI_BILINGUAL_MAP', 'SI_PREBI_CACHE', 'SI_CAT_LEGACY_DEFAULT', 'SI_CAT_FLOOR', 'PO_PRICE_REF', 'PO_ENUMS', 'PO_STATUS_META', 'PO_BOARD_ORDER', 'PO_STEPPER', 'PO_TERMINAL', 'PO_STATUS_ALIAS', 'PO_SEGMENTS',
+const NEEDED_CONSTS = ['REG_BANK_KEYS', 'REG_UPDATE_DOCS', 'REG_REQUIRED_DOC_IDS', 'REG_DOC_LABELS', 'REG_FIELD_LABELS', 'AUTH_EMAIL_DOMAIN', 'AUTH_EMAIL_MAP', 'RR_AUTO_KEY', 'RR_EVERY_DAYS', 'RR_AFTER_REPLY_DAYS', 'RR_TERMINAL', 'RR_PR_DONE', 'RR_SLACK', 'RR_DAY', 'RR_WAIT_REASONS', 'RR_SETTINGS_PERMS', 'REGCAMP_STAGES', 'REGCAMP_AUTO_KEY', 'SI_NORM_CACHE', 'SI_NORM_CACHE_MAX', 'SI_SPEC_UNITS', 'SI_UNIT_TOL', 'SI_UNIT_TOL_DEFAULT', 'SI_QUAL_GROUPS', 'SI_MATCH_AUTO', 'SI_MATCH_SUGGEST', 'SI_UNIT_STOP', 'SI_TIE_EPSILON', 'SI_WORD_TYPO', 'priceRecWord', 'priceObsWord', 'priceGroupWord', 'siImportItemWord', 'PRICE_STALE_DAYS', 'PRICE_DEVIATION_WARN', 'SUP_REQUIRED_DOCS', 'SUP_EXPIRY_SOON_DAYS', 'REG_PLAN_LIMITS', 'DOCV_NAMES', 'SI_SYNONYM_MAP', 'SI_BILINGUAL_MAP', 'SI_PREBI_CACHE', 'SI_CAT_LEGACY_DEFAULT', 'SI_CAT_FLOOR', 'PO_PRICE_REF', 'PO_ENUMS', 'PO_STATUS_META', 'PO_BOARD_ORDER', 'PO_STEPPER', 'PO_TERMINAL', 'PO_STATUS_ALIAS', 'PO_SEGMENTS',
   'PRJ_SETTINGS_KEY', 'PRJ_LOCAL_KEY', 'PRJ', 'PRJ_STOPWORDS', 'PRJ_SIM_STRONG', 'PRJ_SIM_WEAK',
   'RT_MAP',
   'SUP_SECTORS', 'SUP_CAT_NONE', 'SUP_CAT_PREFIX_MIN', 'SUP_CAT_SYNONYMS', '_supProfCache', 'SUP_CARD_CATS',
@@ -6733,6 +6734,7 @@ G('٥٨ — فحص طلب تسجيل المورّد قبل القرار · ما 
   /* (هـ) التطابق مع الدليل */
   const SUPS = [{ id:1, name:'شركة النور للتجارة', commercial_reg:'1010123456' }, { id:2, name:'مؤسسة أخرى' }];
   T('يطابق مورداً قائماً بالسجل ⇒ يقول إنّ الاعتماد يُكمل بطاقته', /بالسجل التجاري/.test((regReviewChecks(good, SUPS, '2026-12-12').find(c => c.label.includes('يطابق مورداً')) || {}).detail || ''));
+  T('مورّد معتمد: بطاقته ليست «تكراراً» يُنبَّه عليه', lv(regReviewChecks({ ...good, status:'approved' }, SUPS, '2026-12-12'), 'بطاقته في دليل الموردين') === 'ok');
   T('رابط الدعوة يُقدَّم على كل مطابقة', lv(regReviewChecks({ ...good, link_supplier_id:'9' }, SUPS, '2026-12-12'), 'رابط دعوة') === 'ok');
 
   /* (و) ما تغيّر منذ الإعادة */
@@ -6757,6 +6759,65 @@ G('٥٨ — فحص طلب تسجيل المورّد قبل القرار · ما 
   T('الاعتماد رغم ملاحظات «تمنع» يتطلّب إقراراً يسمّيها', /const _blocking = \(reg\._checks \|\| \[\]\)\.filter\(c => c\.level === 'bad'\);\s*if \(_blocking\.length && !confirm\(/.test(CODE));
   T('وخانات «إعادة للتعديل» تُحدَّد من الفحوص الساقطة', /_regDetailCurrent\._checks/.test(CODE) && /\.rev-doc-cb'\)\.forEach\(cb => \{ if \(docs\.has\(cb\.value\)\)/.test(CODE));
 })();
+
+
+G('٥٩ — تحديث بيانات المورّد المعتمد · قبول حقلاً حقلاً · الإعادة على مستوى الحقل');
+(() => {
+  const { regUpdateDiff, regUpdateCardPatch, regPendingUpdatePanelHTML, regKeyPickerHTML, regReviewChecks } = api;
+  const R = { id:'DG-1', iban:'SA0380000000608010167519', city:'الرياض', bank_name:'الراجحي', legal_name_ar:'أ',
+    doc_paths:{ cr:'DG-1/cr/a.pdf', iban_cert:'DG-1/iban_cert/a.pdf' } };
+  const P = { ...R, pending_update: { iban:'SA4420000001234567891234', city:'الرياض', contact_mobile:'0555',
+    doc_paths:{ cr:'DG-1/cr/a.pdf', iban_cert:'DG-1/iban_cert/NEW.pdf', gosi:'DG-1/gosi/n.pdf' } } };
+  const d = regUpdateDiff(P);
+  T('الفروق: ما تغيّر فقط (المدينة نفسها لا تُدرَج)', d.length === 3 && !d.some(c => c.key === 'city'), JSON.stringify(d.map(c => c.key)));
+  T('الآيبان من→إلى ومعلَّم بنكيّاً', d.some(c => c.key === 'iban' && c.from === R.iban && c.to === 'SA4420000001234567891234' && c.bank));
+  T('حقل كان فارغاً يُعرَض «—» قبل', d.some(c => c.key === 'contact_mobile' && c.from === '—' && !c.bank));
+  const dd = d.find(c => c.key === 'doc_paths');
+  T('الوثائق وثيقةً وثيقة: مستبدَلة وجديدة', dd && /شهادة الآيبان \(نسخة جديدة\)/.test(dd.to) && /التأمينات \(جديدة\)/.test(dd.to) && !/السجل التجاري/.test(dd.to));
+  T('وشهادة الآيبان المستبدَلة تُعلَّم بنكيّاً', dd && dd.bank === true && dd.docs.includes('iban_cert'));
+  T('بلا معلَّق ⇒ لا فروق', regUpdateDiff(R).length === 0 && regUpdateDiff(null).length === 0);
+
+  const patch = regUpdateCardPatch({ iban:'SA44', vat_number:'3101', contact_mobile:'0555', sectors:['أ','ب'], legal_name_ar:'اسم جديد', email:'' });
+  T('البطاقة: أعمدتها لا أعمدة الطلب', patch.iban === 'SA44' && patch.tax_id === '3101' && patch.mobile === '0555' && patch.specialty === 'أ، ب');
+  T('والاسم لا يُمسّ أبداً (مفتاح أوامر الشراء والسجل السعريّ)', !('name' in patch) && !('legal_name_ar' in patch));
+  T('والقيمة الفارغة المقبولة تُكتب null (المراجِع قبل إفراغها)', patch.email === null);
+  T('وما لم يُقبل لا يُلمَس', !('city' in patch) && !('bank_name' in patch));
+
+  const html = regPendingUpdatePanelHTML(P, d);
+  T('لوحة المراجعة: خانة قبول لكل تغيير مُحدَّدة افتراضاً', (html.match(/class="upd-accept-cb" value="[a-z_]+" checked/g) || []).length === 3);
+  T('وتحذير بنكيّ على الآيبان', /بيانات بنكية — طابِقها بشهادة الآيبان/.test(html));
+  T('وزرّ عرض الوثائق الجديدة', /regOpenPendingDocs\(\)/.test(html));
+  T('وتهرّب القيم', !/<img/.test(regPendingUpdatePanelHTML(P, [{ key:'city', label:'م', from:'<img src=x>', to:'b' }])));
+  T('وتحديث بلا تغيير يُعلَن', /بلا أي تغيير/.test(regPendingUpdatePanelHTML(P, [])));
+
+  T('مُنتقي الحقول يعرض الحقول لا الوثائق ولا الجدول', /value="iban"/.test(regKeyPickerHTML()) && !/value="doc_paths"/.test(regKeyPickerHTML()) && !/value="products_services"/.test(regKeyPickerHTML()));
+  const ck = regReviewChecks({ id:'x', legal_name_ar:'أ', iban:'SA0380000000608010167591', account_holder:'ب', cr_expiry_date:'2026-01-01',
+    doc_paths:{ cr:1, vat:1, gosi:1, chamber:1, natl_addr:1, iban_cert:1 } }, [], '2026-12-12');
+  const keys = new Set(ck.flatMap(c => c.keys || []));
+  T('الفحوص الساقطة تحمل حقولها (للإعادة على مستوى الحقل)', keys.has('iban') && keys.has('account_holder') && keys.has('cr_expiry_date') && keys.has('contact_mobile'), [...keys].join(','));
+
+  T('الإعادة للتعديل تحمل الحقول', /const revisionData = \{type: 'revision', general: note \|\| '', fields, sections, keys\};/.test(CODE));
+  T('طلب التحديث عبر الـRPC لا كتابة مباشرة', /rpc\('request_registration_update'/.test(CODE) && !/update_status: 'requested'/.test(CODE));
+  T('القبول عبر الـRPC ثمّ بطاقة المورّد بالمقبول وحده', /rpc\('apply_registration_update'/.test(CODE) && /regUpdateCardPatch\(\(data && data\.values\) \|\| \{\}\)/.test(CODE));
+  T('قبول بيانات بنكية يتطلّب إقراراً', /البيانات البنكية للمورّد\. تحقّقت من تطابقه/.test(CODE));
+  T('الرفض يتطلّب سبباً', /if \(reason\.length < 3\)/.test(CODE) && /rpc\('reject_registration_update'/.test(CODE));
+  T('زرّ طلب التحديث للمعتمد وبصلاحية المراجعة', /\(r\.status === 'approved' && r\.update_status !== 'submitted' && hasPermission\('can_review_registrations'\)\) \? regUpdateRequestPanelHTML\(\)/.test(CODE));
+  const NOTIFY = fs.readFileSync(path.join(ROOT, 'functions/api/notify.js'), 'utf8');
+  T('البريد: حدث update_requested برابط ?update=', /'update_requested'\]\);/.test(NOTIFY) && /register\.html\?update=/.test(NOTIFY));
+  T('البريد: أعمدة التحديث تُطلب لحدثها وحده (لا يكسر الإشعارات قبل الهجرة)', /\+ \(event === 'update_requested' \? ',update_status,update_token,update_notes' : ''\)/.test(NOTIFY));
+  T('البريد: لا إرسال بلا طلب تحديث قائم', /row\.update_status !== 'requested' \|\| !row\.update_token/.test(NOTIFY));
+  T('البريد: شهادة الآيبان باسمها لا بمعرّفها', /iban_cert: \{ ar: 'شهادة الآيبان'/.test(NOTIFY));
+})();
+
+{
+  /* بريد «طلب التحديث» سلوكيّاً — يُبنى من القالب الفعليّ ويُقرأ مُخرَجه */
+  const { buildEmail } = await import('file://' + path.join(ROOT, 'functions/api/notify.js'));
+  const { subject, html } = buildEmail('update_requested', { legal_name_ar: 'مؤسسة الريان' }, 'DG-1',
+    'https://x/register.html?update=DG-1&t=abc', null, { general: 'غيّرنا البنك', keys: ['iban', 'bank_name'], fields: ['iban_cert'] }, '', 'https://x');
+  T('بريد التحديث: موضوعه يطلب تحديثاً لا تعديل طلب', /تحديث بياناتكم/.test(subject), subject);
+  T('بريد التحديث: يحمل رابط ?update= والحقول والوثيقة بأسمائها', /register\.html\?update=DG-1/.test(html) && /رقم الآيبان/.test(html) && /شهادة الآيبان/.test(html) && /غيّرنا البنك/.test(html));
+  T('بريد التحديث: يطمئن أنّ البيانات المعتمدة سارية', /المعتمدة الحالية تبقى سارية/.test(html));
+}
 
 /* ── النتيجة ─────────────────────────────────────────────────── */
 console.log(`\n${'─'.repeat(52)}`);
