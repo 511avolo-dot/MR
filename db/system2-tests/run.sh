@@ -32,7 +32,8 @@ for f in db/system2-tests/00_stub.sql db/system2-staff-scope.sql db/system2-test
          db/system2-anon-execute-hardening.sql db/system2-tests/28_anon_execute.sql \
          db/system2-tests/29_resubmit_full_fields.sql \
          db/system2-tests/30_supplier_update.sql \
-         db/system2-tests/31_cr_status.sql; do
+         db/system2-tests/31_cr_status.sql \
+         db/system2-tests/32_self_update.sql; do
   printf '  %-42s' "$(basename "$f")"
   psql -q -v ON_ERROR_STOP=1 -d "$DB" -f "$f" >/dev/null 2>/tmp/s2t.err \
     && echo "ok" \
@@ -61,6 +62,7 @@ psql -q -v ON_ERROR_STOP=1 -d "$DB" -f db/system2-staff-scope.sql >/dev/null 2>&
   && psql -q -v ON_ERROR_STOP=1 -d "$DB" -f db/system1-resubmit-full-fields.sql >/dev/null 2>&1 \
   && psql -q -v ON_ERROR_STOP=1 -d "$DB" -f db/system1-supplier-update-request.sql >/dev/null 2>&1 \
   && psql -q -v ON_ERROR_STOP=1 -d "$DB" -f db/system1-registration-cr-status.sql >/dev/null 2>&1 \
+  && psql -q -v ON_ERROR_STOP=1 -d "$DB" -f db/system1-self-update.sql >/dev/null 2>&1 \
   && echo "ok" || { echo "FAILED"; exit 1; }
 
 psql -q -d postgres -c "DROP DATABASE IF EXISTS $DB;" >/dev/null
@@ -71,4 +73,5 @@ echo "  مرفقات الطلب والمناقشة (PA1–PA12) · وضوح مس
 echo "  عنوان المراسلة (NE1–NE7) · الكتالوج والوحدات (IL0–IL9)"
 echo "  الإقفال عند الربط وتحرير الملغى (CO0–CO14) · سحب تنفيذ anon (AX0–AX7)"
 echo "  نظام 1: إعادة تقديم التسجيل بلا حقل يضيع (RS0–RS9)"
-echo "  نظام 1: تحديث بيانات المورّد المعتمد (SU1–SU12) · السجل المسجّل مسبقاً (CR0–CR8) — خروج 0"
+echo "  نظام 1: تحديث بيانات المورّد المعتمد (SU1–SU12) · السجل المسجّل مسبقاً (CR0–CR8)"
+echo "  نظام 1: التحديث الذاتيّ وأجل رابط التحديث (SS0–SS10) — خروج 0"

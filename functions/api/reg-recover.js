@@ -8,8 +8,12 @@
  *   POST { cr, action }   (عامّ — صفحة التسجيل بلا حساب، same-origin)
  *     action = 'resend' ⇒ يُرسَل رقم الطلب (ورابط الاستكمال إن كان «يحتاج تعديل»)
  *                         إلى **البريد المخزَّن في الطلب نفسه** — لا عنوان من العميل.
- *     action = 'update' ⇒ للمعتمَد فقط: تنبيه في جرس المراجِعين + تأكيد للمورّد بالبريد
- *                         المخزَّن. المراجِع يقرّر ويُرسل رابط التحديث من شاشة التسجيلات.
+ *     action = 'selfupdate' ⇒ للمعتمَد: **رابط التحديث نفسه** يُرسَل فوراً للبريد المخزَّن
+ *                         (self_request_registration_update — خادميّة بحتة): رابطٌ صالح يُعاد
+ *                         ولا يُبطَل، وتحديثٌ قيد المراجعة يُبلَّغ ولا يُستبدَل، والأجل 14 يوماً.
+ *                         وطلبٌ غير معتمد يُعامَل كـ'resend' (رقمه ورابط استكماله إن لزم).
+ *     action = 'update' ⇒ «لم يصلنا البريد أو تغيّر بريدنا»: تنبيه في جرس المراجِعين ليتواصلوا
+ *                         مع المورّد + تأكيد بالبريد المخزَّن. لا رابط يذهب لعنوانٍ من العميل أبداً.
  *
  * ⚠️ الردّ واحدٌ دائماً `{ok:true}` — وُجد الطلب أم لا، أُرسل البريد أم خُنِق — فلا تصير النقطة
  *    أوراكل لتعداد السجلات التجارية. (GET يكشف جاهزية الإعداد فقط، منطقيات بلا قيم.)
@@ -20,7 +24,8 @@
 import { fromAddress, replyTo, htmlToText, publicOrigin } from './_pr-shared.js';
 
 export const RECOVER_THROTTLE_MIN = 15;
-const ACTIONS = new Set(['resend', 'update']);
+const ACTIONS = new Set(['resend', 'update', 'selfupdate']);
+export const UPDATE_TTL_DAYS = 14;
 const LIVE = ['pending', 'needs_revision', 'approved'];
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
@@ -38,6 +43,12 @@ function sameOrigin(request) {
 function esc(s) {
   return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+export function fmtDate(v, lang) {
+  try {
+    return new Date(v).toLocaleDateString(lang === 'en' ? 'en-GB' : 'ar-SA-u-ca-gregory-nu-latn',
+      { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Riyadh' });
+  } catch (_) { return String(v || '').slice(0, 10); }
 }
 const configured = (env) => !!(env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY && env.RESEND_API_KEY);
 const svc = (env) => ({
@@ -67,11 +78,28 @@ export function recoverEmail(kind, row, links) {
   const id = esc(row.id);
   const btn = (href, ar, en) => href
     ? `<tr><td style="padding:6px 0"><a href="${esc(href)}" style="display:inline-block;background:${B.navy};color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px;font-size:14px">${ar} · ${en}</a></td></tr>` : '';
-  let subject, bodyAr, bodyEn, buttons = '';
-  if (kind === 'update') {
-    subject = 'استلمنا طلب تحديث بياناتكم — مجموعة الذيابي | Update request received';
-    bodyAr = `استلمنا طلبكم لتحديث بيانات منشأتكم المسجّلة لدينا. سيراجعه فريق المشتريات ويرسل إليكم رابط تحديث خاصّاً على هذا البريد. بياناتكم المعتمدة الحالية تبقى سارية.`;
-    bodyEn = `We received your request to update your registered company details. Our procurement team will review it and send you a private update link to this email. Your current approved details remain valid.`;
+  let subject, bodyAr, bodyEn, buttons = '', steps = '';
+  const until = links.expires ? fmtDate(links.expires) : '';
+  if (kind === 'selfupdate') {
+    subject = 'رابط تحديث بياناتكم — مجموعة الذيابي | Your update link';
+    bodyAr = `طلبتم تحديث بيانات منشأتكم المسجّلة لدينا. افتحوا الرابط أدناه — يعرض بياناتكم الحالية لتعدّلوا ما تغيّر فقط.`
+      + (until ? ` <b>الرابط صالح حتى ${esc(until)}</b>، ويُستعمَل مرّة واحدة.` : '');
+    bodyEn = `You asked to update your registered company details. Open the link below — it shows your current details so you only change what is different.`
+      + (until ? ` The link is valid until ${esc(fmtDate(links.expires, 'en'))} and works once.` : '');
+    buttons = btn(links.update, 'تحديث بياناتي', 'Update my details');
+    steps = `<ol style="margin:4px 0 14px;padding-inline-start:20px;color:${B.ink};font-size:13px;line-height:1.9">
+<li>افتحوا الرابط — تظهر بياناتكم المعتمدة الحالية.</li>
+<li>عدّلوا ما تغيّر فقط، وارفعوا الوثيقة الجديدة إن تجدّدت (السجل، الآيبان…).</li>
+<li>اضغطوا «إرسال» — يراجع فريق المشتريات التعديل خلال أيام العمل، وبياناتكم الحالية تبقى سارية حتى يعتمده.</li>
+</ol>${links.byReviewer ? `<p style="margin:0 0 12px;color:${B.soft};font-size:12.5px">ملاحظة: هذا الرابط نفسه الذي أرسله فريق المشتريات سابقاً، وفيه ما طلبوا تحديثه.</p>` : ''}`;
+  } else if (kind === 'under_review') {
+    subject = 'تحديث بياناتكم قيد المراجعة — مجموعة الذيابي | Update under review';
+    bodyAr = `وصلنا تحديث بيانات منشأتكم${links.submitted ? ' بتاريخ ' + esc(fmtDate(links.submitted)) : ''} وهو قيد المراجعة لدى فريق المشتريات. لا يلزمكم إرسال شيء الآن — سنبلغكم عند اعتماده. إن احتجتم إضافة تعديل آخر فردّوا على هذه الرسالة.`;
+    bodyEn = `We received your details update and it is under review by our procurement team. Nothing more is needed now — we will let you know once it is approved. To add another change, reply to this email.`;
+  } else if (kind === 'update') {
+    subject = 'استلمنا طلب المساعدة في تحديث بياناتكم — مجموعة الذيابي | Help request received';
+    bodyAr = `استلمنا طلبكم المساعدة في تحديث بيانات منشأتكم. سيتواصل معكم فريق المشتريات. بياناتكم المعتمدة الحالية تبقى سارية.`;
+    bodyEn = `We received your request for help updating your company details. Our procurement team will contact you. Your current approved details remain valid.`;
   } else {
     subject = `رقم طلب تسجيلكم ${row.id} — مجموعة الذيابي | Your application number`;
     bodyAr = row.status === 'needs_revision'
@@ -90,9 +118,9 @@ export function recoverEmail(kind, row, links) {
 ${name ? `<div style="font-weight:700;margin-bottom:8px">${name}</div>` : ''}
 <p style="margin:0 0 12px">${bodyAr}</p>
 ${kind === 'resend' ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:6px 0 14px"><tr><td style="border:1px solid ${B.gold};border-radius:10px;padding:10px 16px;font-size:13px;color:${B.soft}">رقم الطلب · Application No.<div dir="ltr" style="font-family:Consolas,monospace;font-size:20px;font-weight:700;color:${B.navy};letter-spacing:.04em">${id}</div></td></tr></table>` : ''}
-<table role="presentation" cellpadding="0" cellspacing="0">${buttons}</table>
+${steps}<table role="presentation" cellpadding="0" cellspacing="0">${buttons}</table>
 <p dir="ltr" style="margin:14px 0 0;color:${B.soft};font-size:13px;text-align:left">${bodyEn}</p>
-<p style="margin:16px 0 0;color:${B.soft};font-size:12px">إن لم تطلبوا هذه الرسالة فتجاهلوها — لم يتغيّر شيء في طلبكم.</p>
+<p style="margin:16px 0 0;color:${B.soft};font-size:12px">إن لم تطلبوا هذه الرسالة فتجاهلوها — لم يتغيّر شيء في طلبكم${kind === 'selfupdate' ? '، ولا يُكتب أي تعديل قبل مراجعة فريق المشتريات' : ''}.</p>
 </td></tr></table></td></tr></table></body></html>`;
   return { subject, html };
 }
@@ -123,8 +151,8 @@ async function notifyReviewers(env, base, row) {
   const notifs = recips.map(u => ({
     id: 'ntf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7) + '_' + u.username,
     recipient: u.username, type: 'system',
-    title: 'مورّد معتمد يطلب تحديث بياناته',
-    body: `${name} (${row.id}) — أرسِل له رابط التحديث من تفاصيل الطلب`,
+    title: 'مورّد معتمد يطلب المساعدة في تحديث بياناته',
+    body: `${name} (${row.id}) — لم يصله رابط التحديث أو تغيّر بريده: تواصل معه وتحقّق من البريد المسجّل`,
     link: 'registrations', read: false,
   }));
   if (!notifs.length) return 0;
@@ -160,20 +188,42 @@ export async function onRequestPost({ request, env }) {
   } catch (_) { return done(); }
   if (!row) return done();
   if (action === 'update' && row.status !== 'approved') return done();
+  // «حدّث بياناتي» على طلبٍ غير معتمد: ما يفيده هو رقم طلبه ورابط استكماله لا رابط تحديث
+  let kind = action === 'selfupdate' && row.status !== 'approved' ? 'resend' : action;
   const to = recipientOf(row);
   if (!to) return done();
+  // الخانق بالإجراء الذي طُلب (selfupdate) لا بما آل إليه، فلا يُلتفّ عليه بالتبديل بين الزرّين
   try { if (await recentlyDone(env, base, row.id, action)) return done(); } catch (_) { return done(); }
+
+  let selfRes = null;
+  if (kind === 'selfupdate') {
+    // الرابط يُصدَر في القاعدة (قفل الصفّ · إعادة الصالح · الأجل) — لا منطق رموز هنا
+    try {
+      const r = await fetch(`${base}/rest/v1/rpc/self_request_registration_update`, {
+        method: 'POST', headers: svc(env), body: JSON.stringify({ p_id: row.id }) });
+      selfRes = r.ok ? await r.json().catch(() => null) : null;
+    } catch (_) { selfRes = null; }
+    if (!selfRes) { console.error('[reg-recover] self_request_failed', row.id); return done(); }
+    if (selfRes.state === 'under_review') kind = 'under_review';
+    else if (selfRes.state !== 'link' || !/^[0-9a-f]{32,}$/.test(String(selfRes.token || ''))) return done();
+  }
 
   let origin = ''; try { origin = new URL(request.headers.get('origin') || request.headers.get('referer')).origin; } catch (_) {}
   origin = publicOrigin(env, origin);
   const links = {
+    update: (kind === 'selfupdate' && origin)
+      ? `${origin}/register.html?update=${encodeURIComponent(row.id)}&t=${encodeURIComponent(selfRes.token)}` : '',
+    expires: selfRes && selfRes.expires_at || '',
+    byReviewer: !!(selfRes && selfRes.by_reviewer),
+    submitted: selfRes && selfRes.submitted_at || '',
     track: origin ? `${origin}/register.html?track=${encodeURIComponent(row.id)}` : '',
     resume: (row.status === 'needs_revision' && row.revision_token && origin)
       ? `${origin}/register.html?resume=${encodeURIComponent(row.id)}&t=${encodeURIComponent(row.revision_token)}` : '',
   };
   let notified = 0;
-  if (action === 'update') { try { notified = await notifyReviewers(env, base, row); } catch (_) {} }
-  const { subject, html } = recoverEmail(action, row, links);
+  if (kind === 'update') { try { notified = await notifyReviewers(env, base, row); } catch (_) {} }
+  if (kind === 'selfupdate' && !links.update) return done();   // بلا أصلٍ عامّ لا رابط يُرسَل
+  const { subject, html } = recoverEmail(kind, row, links);
   let sent = false;
   try {
     const r = await fetch('https://api.resend.com/emails', {
@@ -187,7 +237,9 @@ export async function onRequestPost({ request, env }) {
     await audit(env, base, {
       username: 'supplier', display_name: 'بوابة الموردين', user_role: 'public',
       action, entity_type: 'reg_recover', entity_id: row.id,
-      new_value: { sent, notified, status: row.status }, meta: { kind: 'reg_recover' },
+      new_value: { sent, notified, status: row.status, kind,
+        ...(selfRes ? { link_state: selfRes.state, reused: !!selfRes.reused } : {}) },
+      meta: { kind: 'reg_recover' },
     });
   }
   return done();
