@@ -14,6 +14,17 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8812';
 const SHOTS = process.env.SUPPROF_SHOTS || path.join(os.tmpdir(), 'aldeyabi-sup-profile');
 fs.mkdirSync(SHOTS, { recursive: true });
 const results = []; const T = (n, ok, d) => { results.push([n, !!ok, d || '']); };
+/* انهيارٌ لاحق (نقرة على تبويب منطوٍ تنتظر حتى المهلة) لا يُخفي التأكيد الذي سبقه وفشل:
+   النتائج تُطبع عند الخروج أيّاً كان سببه. */
+let printed = false;
+function report(){
+  if (printed) return 0; printed = true;
+  let fail = 0;
+  for (const [n, ok, d] of results) { console.log(`${ok ? '✓' : '✗'} ${n}${ok ? '' : '  — ' + d}`); if (!ok) fail++; }
+  console.log(`\n${results.length - fail}/${results.length} — لقطات: ${SHOTS}`);
+  return fail;
+}
+process.on('exit', () => { report(); });
 const ep = resolveChromiumExecutable();
 const browser = await chromium.launch(ep ? { headless: true, executablePath: ep } : { headless: true });
 
@@ -41,12 +52,14 @@ async function boot(viewport, opts = {}){
   }, { canManage: opts.canManage !== false, seeMoney: opts.seeMoney !== false });
   return { page, errs, csp };
 }
+/* الظهور يُقاس **بالرسم** لا بسمة hidden: قاعدة display على الصنف تغلب السمة فتبقى
+   القسم مرسوماً وهي «مخفيّة» — وهذا بعينه العيب الذي يحرسه هذا الفحص. */
 const vis = (page, sel) => page.evaluate(s => { const e = document.querySelector(s); if (!e) return false;
-  const r = e.getBoundingClientRect(); return !e.closest('[hidden]') && r.height > 0 && getComputedStyle(e).display !== 'none'; }, sel);
+  const r = e.getBoundingClientRect(); return r.height > 0 && r.width > 0 && getComputedStyle(e).display !== 'none'; }, sel);
 
 /* ── سطح المكتب: مورد ببيانات كاملة ── */
 {
-  const { page, errs, csp } = await boot({ width: 1440, height: 900 });
+  const { page, errs, csp } = await boot({ width: 1280, height: 600 });   // ارتفاع يفيض به الجسم: الانطواء لا يقع إلا عند الفيض
   await page.evaluate(() => openSupplierDetail('شركة النخبة'));
   await page.waitForSelector('#modal-supplier.active');
   const tabsH = await page.evaluate(() => document.querySelector('.sd-tabs').getBoundingClientRect().height);
@@ -62,7 +75,7 @@ const vis = (page, sel) => page.evaluate(s => { const e = document.querySelector
   T('مجموعة البنك ناقصة ⇒ زرّ «إكمال» لمن يملك إدارة الموردين', await vis(page, '#sd-fix-bank .sd-fix-btn') && !(await vis(page, '#sd-fix-identity .sd-fix-btn')));
   await page.screenshot({ path: path.join(SHOTS, '1-overview.png') });
 
-  await page.click('.sd-tab[data-sdtab="prices"]');
+  await page.click('.sd-tab[data-sdtab="prices"]', { timeout: 4000 });
   T('تبويب الأسعار: يظهر وحده ويعلن حالته', await vis(page, '#sd-pane-prices') && !(await vis(page, '#sd-pane-overview'))
     && await page.getAttribute('.sd-tab[data-sdtab="prices"]', 'aria-selected') === 'true');
   T('عدّاد الأسعار على التبويب', (await page.textContent('#sd-tab-prices-n')).trim() === '10');
@@ -92,7 +105,7 @@ const vis = (page, sel) => page.evaluate(s => { const e = document.querySelector
   T('«—» المخزَّنة تُعرَض «غير مُدخَل»', (await page.textContent('#sd-mobile')).trim() === 'غير مُدخَل');
   T('بلا صلاحية الإدارة ⇒ لا زرّ «إكمال»', await page.locator('.sd-fix-btn').count() === 0);
   await page.evaluate(() => openSupplierDetail('شركة النخبة'));
-  await page.click('.sd-tab[data-sdtab="prices"]');
+  await page.click('.sd-tab[data-sdtab="prices"]', { timeout: 4000 });
   const cell = (await page.textContent('#sd-tbody tr:first-child .mini-price')).trim();
   T('من لا يرى المبالغ: «—» بلا «ر.س»', cell === '—', cell);
   T('صفر خطأ صفحة (بلا صلاحيات)', !errs.length, errs.join(' | ').slice(0, 200));
@@ -101,12 +114,13 @@ const vis = (page, sel) => page.evaluate(s => { const e = document.querySelector
 
 /* ── الجوال ── */
 {
-  const { page, errs, csp } = await boot({ width: 393, height: 852 });
+  const { page, errs, csp } = await boot({ width: 393, height: 680 });
   await page.evaluate(() => openSupplierDetail('شركة النخبة'));
   await page.waitForSelector('#modal-supplier.active');
+  T('الجوال: شريط التبويبات مرسوم بارتفاعه', await page.evaluate(() => document.querySelector('.sd-tabs').getBoundingClientRect().height >= 36));
   T('الجوال: أهداف التواصل ≥ 44px', await page.evaluate(() => [...document.querySelectorAll('#sd-actions a')].every(a => a.getBoundingClientRect().height >= 44)));
   T('الجوال: الحقول عمود واحد', await page.evaluate(() => getComputedStyle(document.querySelector('.sd-fields')).gridTemplateColumns.split(' ').length === 1));
-  await page.click('.sd-tab[data-sdtab="prices"]');
+  await page.click('.sd-tab[data-sdtab="prices"]', { timeout: 4000 });
   T('الجوال: التبويب يعمل باللمس', await vis(page, '#sd-pane-prices') && !(await vis(page, '#sd-pane-overview')));
   T('الجوال: لا انزلاق أفقيّ', await page.evaluate(() => { document.documentElement.style.overflowX = 'visible';
     const o = document.documentElement.scrollWidth <= document.documentElement.clientWidth; document.documentElement.style.overflowX = ''; return o; }));
@@ -116,7 +130,4 @@ const vis = (page, sel) => page.evaluate(s => { const e = document.querySelector
 }
 
 await browser.close();
-let fail = 0;
-for (const [n, ok, d] of results) { console.log(`${ok ? '✓' : '✗'} ${n}${ok ? '' : '  — ' + d}`); if (!ok) fail++; }
-console.log(`\n${results.length - fail}/${results.length} — لقطات: ${SHOTS}`);
-process.exit(fail ? 1 : 0);
+process.exit(report() ? 1 : 0);
