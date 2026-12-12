@@ -350,8 +350,41 @@ const hv2 = await hp.evaluate(() => { const c = document.querySelector('#selfupd
   return { help: document.getElementById('su-help-out').textContent, crVisible: f.top >= c.top && f.bottom <= c.bottom }; });
 T('المساعدة بلا سجلّ: لا إرسال، وشرح بجوار الزرّ، وتُعاد الخانة إلى النظر', hPosts.length === 0 && /في الخانة أعلاه أولاً/.test(hv2.help) && hv2.crVisible, JSON.stringify(hv2));
 await hp.fill('#su-cr', '1010555001'); await hp.tap('#su-help-btn'); await hp.waitForTimeout(300);
-T('ثمّ بالسجل: يصل طلب المساعدة (update)', hPosts.length === 1 && hPosts[0].action === 'update' && hPosts[0].cr === '1010555001', JSON.stringify(hPosts));
+T('ثمّ بالسجل: يصل طلب المساعدة (update) — وتعذّر فحص السجل لا يمنع الإرسال', hPosts.length === 1 && hPosts[0].action === 'update' && hPosts[0].cr === '1010555001', JSON.stringify(hPosts));
 await hp.screenshot({ path: path.join(SHOTS, '8-self-update-help-short.png') });
+
+/* ═══ سجلّ غير مسجّل / قيد المراجعة — بلاغ المالك: رقمٌ عشوائيّ قُبِل طلب مساعدته ═══ */
+await hp.evaluate(() => { window.__suCr = [];
+  SB.rpc = async (fn, args) => { if (fn !== 'reg_cr_status') return { error: null }; window.__suCr.push(args.p_cr);
+    return { data: args.p_cr === '1010555001' ? 'registered' : args.p_cr === '1010555002' ? 'in_review' : 'none', error: null }; }; });
+const suOutOf = id => hp.evaluate(i => { const o = document.getElementById(i);
+  return { txt: o.textContent.replace(/\s+/g, ' ').trim(), btns: [...o.querySelectorAll('button')].map(b => b.textContent.trim()) }; }, id);
+await hp.fill('#su-cr', '9999999999'); await hp.tap('#su-help-btn'); await hp.waitForTimeout(300);
+let mo = await suOutOf('su-help-out');
+T('مساعدة بسجلّ غير مسجّل: لا إرسال، و«لا توجد بيانات… قدّموا طلب تسجيل جديداً»', hPosts.length === 1 && /لا توجد بيانات/.test(mo.txt) && mo.btns.includes('تقديم طلب تسجيل جديد'), JSON.stringify(mo));
+T('ورسالة الخطأ القديمة فوق تُمسَح (لا رسالتان متناقضتان)', (await hp.textContent('#su-out')) === '');
+await hp.waitForTimeout(500);
+const missIn = await hp.evaluate(() => { const c = document.querySelector('#selfupd-overlay .tracker-card').getBoundingClientRect();
+  const b = document.querySelector('#su-help-out button').getBoundingClientRect(); return { b: Math.round(b.bottom), c: Math.round(c.bottom) }; });
+T('الشرح وزرّه يظهران داخل النافذة بلا تمرير يدويّ', missIn.b <= missIn.c, JSON.stringify(missIn));
+await hp.tap('#su-btn'); await hp.waitForTimeout(300);
+mo = await suOutOf('su-out');
+T('رابط التحديث بسجلّ غير مسجّل: لا إرسال، والشرح نفسه', hPosts.length === 1 && /لا توجد بيانات/.test(mo.txt) && (await hp.textContent('#su-help-out')) === '', JSON.stringify(mo));
+await hp.tap('#su-out button'); await hp.waitForTimeout(500);
+const toForm = await hp.evaluate(() => ({ closed: document.getElementById('selfupd-overlay').classList.contains('hidden'), cr: document.getElementById('f-cr').value }));
+T('«تقديم طلب تسجيل جديد» يغلق النافذة ويضع السجل في النموذج', toForm.closed && toForm.cr.replace(/\D/g, '') === '9999999999', JSON.stringify(toForm));
+await hp.evaluate(() => openSelfUpdate()); await hp.fill('#su-cr', '1010555002'); await hp.tap('#su-btn'); await hp.waitForTimeout(300);
+mo = await suOutOf('su-out');
+T('سجلّ قيد المراجعة: لا إرسال، وتتبّع الطلب أو إرسال رقمه', hPosts.length === 1 && /قيد المراجعة/.test(mo.txt) && mo.btns.includes('تتبّع طلبي') && mo.btns.includes('أرسل رقم الطلب إلى بريدي'), JSON.stringify(mo));
+await hp.tap('#su-out button:nth-of-type(2)'); await hp.waitForTimeout(300);
+T('«أرسل رقم الطلب» من هنا يرسل resend بالسجل', hPosts.length === 2 && hPosts[1].action === 'resend' && hPosts[1].cr === '1010555002', JSON.stringify(hPosts));
+await hp.fill('#su-cr', '1010555001'); await hp.tap('#su-btn'); await hp.waitForTimeout(300);
+T('سجلّ معتمد: يُرسَل رابط التحديث (selfupdate)', hPosts.length === 3 && hPosts[2].action === 'selfupdate' && hPosts[2].cr === '1010555001'
+  && (await hp.evaluate(() => window.__suCr.length)) >= 4, JSON.stringify(hPosts));
+await hp.evaluate(() => { document.getElementById('su-help').open = true; }); await hp.tap('#su-help-btn'); await hp.waitForTimeout(300);
+T('طلب المساعدة بعد إرسال الرابط بالسجل نفسه: تبقى رسالة واحدة (الأحدث)', hPosts.length === 4 && hPosts[3].action === 'update'
+  && (await hp.textContent('#su-out')) === '' && /استلمنا طلبكم/.test(await hp.textContent('#su-help-out')), JSON.stringify(hPosts));
+await hp.screenshot({ path: path.join(SHOTS, '9-self-update-no-record.png') });
 await hctx.close();
 
 /* ═══ رابط تحديث منتهٍ / صالح ═══ */
