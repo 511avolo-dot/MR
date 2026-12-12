@@ -304,7 +304,11 @@ const NEEDED_FNS = [
   'supCatIndex', 'supCatToken', 'supSplitSpecialty', 'supEvidenceIndex', 'supCatProfile', 'supInCategory', 'supCardCatsHtml',
   // تذكير الاستلام لصاحب الطلب — مرآة `_receipt-reminder.js` + الرابط العميق
   'rrToday', 'rrDaysLate', 'rrIsOpenPO', 'rrLastReceiptAt', 'rrEventsFromAudit', 'rrPoDue', 'rrBuildDigests',
-  'rrCanManage', 'deepLinkAwaitPO', 'normScopeSectors', 'myScopeSectors', 'isScopedUser',
+  'rrCanManage', 'deepLinkAwaitPO',
+  // فحص طلب تسجيل المورّد قبل القرار + ما تغيّر منذ الإعادة للتعديل
+  'regIbanValid', 'regDaysUntil', 'regBlank', 'regReviewChecks', 'regResubmitDiff', 'regReviewPanelHTML',
+  'supRegId', 'supIdKey', 'supIdentityCollisions', 'regMedian', 'regTimingSummary', 'regTimingHtml', 'sdIbanFmt', 'sdEmptyHtml', 'sdRegEmptyHtml', 'supContactActionsHtml', 'supCityKey', 'supFacetMatch', 'supCityOptions', 'supRowHtml', 'supListHeadHtml',
+  'regQueueAge', 'regUpdateDiff', 'regUpdateCardPatch', 'regPendingUpdatePanelHTML', 'regKeyPickerHTML', 'regUpdateLink', 'usernameToEmail', 'loginIdToUsername', 'resolveLoginProfile', 'normScopeSectors', 'myScopeSectors', 'isScopedUser',
 ];
 // متغيّرات وحدة قابلة للتغيّر تحتاجها الدوال (ذاكرة فهرس الأصناف + فهرس المشاريع)
 const NEEDED_LETS = ['__poItemIdx', '_prjIdx', '_poZipCrcT', 'SI_LEARNED_ALIASES', 'SI_ALIASES_BY_CODE', 'SI_ALIAS_SCOPED', '_supCatIdx', '_supEvIdx', '_supCat', 'REGCAMP_SENDS', 'REGCAMP_AUTO'];
@@ -314,7 +318,7 @@ function grabLet(name){
   if (i < 0) throw new Error('متغيّر غير موجود: ' + name);
   return lines[i];
 }
-const NEEDED_CONSTS = ['RR_AUTO_KEY', 'RR_EVERY_DAYS', 'RR_AFTER_REPLY_DAYS', 'RR_TERMINAL', 'RR_PR_DONE', 'RR_SLACK', 'RR_DAY', 'RR_WAIT_REASONS', 'RR_SETTINGS_PERMS', 'REGCAMP_STAGES', 'REGCAMP_AUTO_KEY', 'SI_NORM_CACHE', 'SI_NORM_CACHE_MAX', 'SI_SPEC_UNITS', 'SI_UNIT_TOL', 'SI_UNIT_TOL_DEFAULT', 'SI_QUAL_GROUPS', 'SI_MATCH_AUTO', 'SI_MATCH_SUGGEST', 'SI_UNIT_STOP', 'SI_TIE_EPSILON', 'SI_WORD_TYPO', 'priceRecWord', 'priceObsWord', 'priceGroupWord', 'siImportItemWord', 'PRICE_STALE_DAYS', 'PRICE_DEVIATION_WARN', 'SUP_REQUIRED_DOCS', 'SUP_EXPIRY_SOON_DAYS', 'REG_PLAN_LIMITS', 'DOCV_NAMES', 'SI_SYNONYM_MAP', 'SI_BILINGUAL_MAP', 'SI_PREBI_CACHE', 'SI_CAT_LEGACY_DEFAULT', 'SI_CAT_FLOOR', 'PO_PRICE_REF', 'PO_ENUMS', 'PO_STATUS_META', 'PO_BOARD_ORDER', 'PO_STEPPER', 'PO_TERMINAL', 'PO_STATUS_ALIAS', 'PO_SEGMENTS',
+const NEEDED_CONSTS = ['SUP_ID_FIELDS', 'REG_STEP_NAMES', 'REG_LONG_OPEN_MIN', 'REG_BANK_KEYS', 'REG_UPDATE_DOCS', 'REG_REQUIRED_DOC_IDS', 'REG_DOC_LABELS', 'REG_FIELD_LABELS', 'AUTH_EMAIL_DOMAIN', 'AUTH_EMAIL_MAP', 'RR_AUTO_KEY', 'RR_EVERY_DAYS', 'RR_AFTER_REPLY_DAYS', 'RR_TERMINAL', 'RR_PR_DONE', 'RR_SLACK', 'RR_DAY', 'RR_WAIT_REASONS', 'RR_SETTINGS_PERMS', 'REGCAMP_STAGES', 'REGCAMP_AUTO_KEY', 'SI_NORM_CACHE', 'SI_NORM_CACHE_MAX', 'SI_SPEC_UNITS', 'SI_UNIT_TOL', 'SI_UNIT_TOL_DEFAULT', 'SI_QUAL_GROUPS', 'SI_MATCH_AUTO', 'SI_MATCH_SUGGEST', 'SI_UNIT_STOP', 'SI_TIE_EPSILON', 'SI_WORD_TYPO', 'priceRecWord', 'priceObsWord', 'priceGroupWord', 'siImportItemWord', 'PRICE_STALE_DAYS', 'PRICE_DEVIATION_WARN', 'SUP_REQUIRED_DOCS', 'SUP_EXPIRY_SOON_DAYS', 'REG_PLAN_LIMITS', 'DOCV_NAMES', 'SI_SYNONYM_MAP', 'SI_BILINGUAL_MAP', 'SI_PREBI_CACHE', 'SI_CAT_LEGACY_DEFAULT', 'SI_CAT_FLOOR', 'PO_PRICE_REF', 'PO_ENUMS', 'PO_STATUS_META', 'PO_BOARD_ORDER', 'PO_STEPPER', 'PO_TERMINAL', 'PO_STATUS_ALIAS', 'PO_SEGMENTS',
   'PRJ_SETTINGS_KEY', 'PRJ_LOCAL_KEY', 'PRJ', 'PRJ_STOPWORDS', 'PRJ_SIM_STRONG', 'PRJ_SIM_WEAK',
   'RT_MAP',
   'SUP_SECTORS', 'SUP_CAT_NONE', 'SUP_CAT_PREFIX_MIN', 'SUP_CAT_SYNONYMS', '_supProfCache', 'SUP_CARD_CATS',
@@ -6645,6 +6649,315 @@ await (async () => {
   T('الخادم مُطفأ افتراضاً: يشترط enabled === true', /v\.enabled === true/.test(fs.readFileSync(path.join(ROOT, 'functions/api/receipt-reminder.js'), 'utf8')));
   T('صندوق التذكير مرسوم في لوحة الإنذارات', /<div id="rr-box"><\/div>/.test(CODE) && /try\{ rrRenderBox\(\); \}/.test(CODE));
 })();
+
+G('٥٧ — الدخول: البريد في خانة الاسم · الحرف الكبير التلقائيّ · الملفّ القانونيّ');
+(() => {
+  const { usernameToEmail, loginIdToUsername, resolveLoginProfile } = api;
+  /* (أ) ما يُكتب في الخانة → اسم مستخدم/بريد مصادقة */
+  T('البريد الكامل لا يُضاعَف نطاقه', usernameToEmail('m.elsobky@aldeyabi.com') === 'm.elsobky@aldeyabi.com');
+  T('الاسم يبقى كما كان', usernameToEmail('m.elsobky') === 'm.elsobky@aldeyabi.com' && usernameToEmail('Mostafa') === 'supply@aldeyabi.com');
+  T('البريد → الاسم (بحروف كبيرة ومسافة لاحقة)', loginIdToUsername(' M.Elsobky@Aldeyabi.com ') === 'm.elsobky');
+  T('بريد الخريطة يعود لاسمه (supply@ ⇒ mostafa)', loginIdToUsername('supply@aldeyabi.com') === 'mostafa');
+  T('الاسم بلا بريد لا تُطوى حالته هنا', loginIdToUsername('Abdullah') === 'Abdullah');
+  T('مسافة الإكمال التلقائيّ تسقط', loginIdToUsername('m.elsobky ') === 'm.elsobky');
+  T('بريد خارج النطاق يبقى بريداً', loginIdToUsername('x@gmail.com') === 'x@gmail.com' && usernameToEmail('x@gmail.com') === 'x@gmail.com');
+
+  /* (ب) الملفّ — صفوف بشكل الإنتاج حرفيّاً */
+  const ALL = {
+    // الموقوف أوّلاً عمداً: ترتيب الصفوف ليس عقداً، و«أوّل مطابقة» تُعيده هو
+    abdullah:  { username: 'abdullah',  email: '', active: false, role: 'user' },
+    Abdullah:  { username: 'Abdullah',  email: '', active: true,  role: 'admin' },
+    Mostafa:   { username: 'Mostafa',   email: '', active: true,  role: 'admin' },
+    'm.elsobky': { username: 'm.elsobky', email: 'm.elsobky@aldeyabi.com', active: true, role: 'user' },
+  };
+  const R = (t, e) => (resolveLoginProfile(ALL, t, e) || {}).username;
+  T('الآيفون يكبّر الحرف الأوّل ⇒ يُوجد ملفّ السبكي', R('M.elsobky', 'm.elsobky@aldeyabi.com') === 'm.elsobky');
+  T('بالبريد وحده (اسمٌ مكتوب خطأً) ⇒ ملفّه', R('elsobky', 'm.elsobky@aldeyabi.com') === 'm.elsobky');
+  T('«mostafa» بحروف صغيرة ⇒ صفّ Mostafa (كان يدخل بلا ملفّ)', R('mostafa', 'supply@aldeyabi.com') === 'Mostafa');
+  T('«abdullah» ⇒ الأدمن النشط لا الموقوف (كما تحلّه proc_me)', R('abdullah', 'abdullah@aldeyabi.com') === 'Abdullah');
+  T('الاسم الدقيق النشط يُقدَّم', R('Abdullah', 'abdullah@aldeyabi.com') === 'Abdullah');
+  const ONLY_OFF = { bakr: { username: 'bakr', email: '', active: false } };
+  T('موقوفٌ بلا بديل نشط ⇒ يُعاد (فتظهر «الحساب معطّل»)', resolveLoginProfile(ONLY_OFF, 'Bakr', 'bakr@aldeyabi.com').active === false);
+  T('لا ملفّ ⇒ null لا استثناء', resolveLoginProfile(ALL, 'ghost', 'ghost@aldeyabi.com') === null && resolveLoginProfile(null, 'x', '') === null);
+
+  /* (ج) الربط */
+  T('زرّ الدخول يمرّ بـloginIdToUsername', /const username = loginIdToUsername\(document\.getElementById\('login-username'\)\.value\);/.test(CODE));
+  T('الملفّ يُحلّ بـresolveLoginProfile لا all[username]', /profile = resolveLoginProfile\(all, username, authData\.user\.email\);/.test(CODE)
+    && !/profile = all && all\[username\]/.test(CODE));
+  T('الجلسة تُبنى على الاسم القانونيّ', /validUser = \(profile && profile\.username\) \? profile\.username : username;/.test(CODE));
+  T('خانة الاسم بلا تكبير/تصحيح تلقائيّ', /id="login-username"[^>]*autocapitalize="none"[^>]*autocorrect="off"[^>]*spellcheck="false"/.test(HTML));
+})();
+
+
+G('٥٨ — فحص طلب تسجيل المورّد قبل القرار · ما تغيّر منذ الإعادة للتعديل');
+(() => {
+  const { regIbanValid, regReviewChecks, regResubmitDiff, regReviewPanelHTML, regDaysUntil } = api;
+  /* (أ) الآيبان بالتحقّق الحسابيّ لا بالطول وحده */
+  T('آيبان سعوديّ صحيح يمرّ (mod-97)', regIbanValid('SA03 8000 0000 6080 1016 7519'));
+  T('آيبان بطول صحيح ورقم مقلوب يُرفَض', !regIbanValid('SA0380000000608010167591'));
+  T('غير سعوديّ/قصير يُرفَض', !regIbanValid('GB82WEST12345698765432') && !regIbanValid('SA038000'));
+  T('الأيام حتى التاريخ', regDaysUntil('2026-12-22', '2026-12-12T10:00:00') === 10 && regDaysUntil('2026-12-02', '2026-12-12') === -10 && regDaysUntil('', '2026-12-12') === null);
+
+  const DOCS = { cr:'a', vat:'b', gosi:'c', chamber:'d', natl_addr:'e', iban_cert:'f' };
+  const good = { id:'DG-1', legal_name_ar:'شركة النور للتجارة', legal_name_en:'Al Noor Trading', city:'الرياض', phone:'0112345678',
+    commercial_reg:'1010123456', vat_number:'310123456700003', iban:'SA0380000000608010167519', account_holder:'شركة النور للتجارة',
+    cr_expiry_date:'2028-01-01', contact_name:'أحمد', contact_mobile:'0500000000', business_description:'توريد',
+    sectors:['مواد البناء'], rep_name:'أحمد', email:'a@noor.sa', doc_paths: DOCS };
+  const lv = (cs, label) => (cs.find(c => c.label.includes(label)) || {}).level;
+  const g = regReviewChecks(good, [], '2026-12-12');
+  T('طلب سليم ⇒ صفر «يمنع»', g.every(c => c.level !== 'bad'), JSON.stringify(g.filter(c => c.level === 'bad')));
+  T('ويُعلَن مورداً جديداً لا تطابق له', lv(g, 'مورد جديد') === 'ok');
+
+  /* (ب) الصمت يُقرأ سلامةً — الناقص يُسمّى */
+  const miss = regReviewChecks({ ...good, doc_paths: { cr:'a', vat:'b' }, contact_mobile:'', sectors:[] }, [], '2026-12-12');
+  const md = miss.find(c => c.label === 'وثائق إلزامية ناقصة');
+  T('الوثائق الناقصة تُسمّى بأسمائها', md && md.level === 'bad' && /التأمينات/.test(md.detail) && /الآيبان/.test(md.detail));
+  T('وتحمل معرّفاتها لتحديد خانات الإعادة', md && md.docs.includes('gosi') && md.docs.includes('iban_cert') && !md.docs.includes('cr'));
+  const mf = miss.find(c => c.label === 'بيانات أساسية ناقصة');
+  T('الحقول الأساسية الفارغة تُسمّى + أقسامها', mf && /جواله/.test(mf.detail) && /القطاعات/.test(mf.detail)
+    && mf.secs.includes('contact_info') && mf.secs.includes('activity_info'));
+  T('«—» النائبة تُعدّ فراغاً', !!regReviewChecks({ ...good, city:'—' }, [], '2026-12-12').find(c => c.label === 'بيانات أساسية ناقصة'));
+
+  /* (ج) الصيغ والمطابقة البنكية */
+  const bad = regReviewChecks({ ...good, commercial_reg:'101012', vat_number:'123', iban:'SA0380000000608010167591', account_holder:'مؤسسة أخرى' }, [], '2026-12-12');
+  T('سجل تجاري ليس 10 أرقام ⇒ تنبيه', lv(bad, 'السجل التجاري ليس') === 'warn');
+  T('رقم ضريبي بصيغة خاطئة ⇒ تنبيه', lv(bad, 'الرقم الضريبي لا يطابق') === 'warn');
+  T('آيبان يفشل التحقّق ⇒ يمنع', lv(bad, 'الآيبان غير صالح') === 'bad');
+  T('صاحب حساب يختلف عن المنشأة ⇒ تنبيه يسمّي الاثنين', (bad.find(c => c.label.includes('صاحب الحساب يختلف')) || {}).detail?.includes('مؤسسة أخرى'));
+  T('صاحب الحساب بالإنجليزية يطابق الاسم الإنجليزيّ', !regReviewChecks({ ...good, account_holder:'AL NOOR TRADING CO' }, [], '2026-12-12').some(c => c.label.includes('صاحب الحساب يختلف')));
+
+  /* (د) الصلاحيات */
+  const ex = regReviewChecks({ ...good, cr_expiry_date:'2026-12-01', chamber_expiry:'2026-12-25' }, [], '2026-12-12');
+  T('سجل منتهٍ ⇒ يمنع بصيغة عربية', (ex.find(c => c.label === 'السجل التجاري منتهية') || {}).detail === 'انتهت منذ 11 يوماً');
+  T('عضوية تنتهي خلال 30 يوماً ⇒ تنبيه', lv(ex, 'عضوية الغرفة تنتهي قريباً') === 'warn');
+  T('شهادة محتوى محلي معلنة بلا مرفق ⇒ يمنع', lv(regReviewChecks({ ...good, local_content_has:true }, [], '2026-12-12'), 'بلا مرفق') === 'bad');
+
+  /* (هـ) التطابق مع الدليل */
+  const SUPS = [{ id:1, name:'شركة النور للتجارة', commercial_reg:'1010123456' }, { id:2, name:'مؤسسة أخرى' }];
+  T('يطابق مورداً قائماً بالسجل ⇒ يقول إنّ الاعتماد يُكمل بطاقته', /بالسجل التجاري/.test((regReviewChecks(good, SUPS, '2026-12-12').find(c => c.label.includes('يطابق مورداً')) || {}).detail || ''));
+  T('مورّد معتمد: بطاقته ليست «تكراراً» يُنبَّه عليه', lv(regReviewChecks({ ...good, status:'approved' }, SUPS, '2026-12-12'), 'بطاقته في دليل الموردين') === 'ok');
+  T('رابط الدعوة يُقدَّم على كل مطابقة', lv(regReviewChecks({ ...good, link_supplier_id:'9' }, SUPS, '2026-12-12'), 'رابط دعوة') === 'ok');
+
+  /* (و) ما تغيّر منذ الإعادة */
+  T('بلا سجلّ جولات ⇒ لا فرق', regResubmitDiff(good) === null);
+  const hist = [{ at:'2026-12-10T08:00:00Z', review_notes: JSON.stringify({ general:'صحّح الآيبان' }),
+    data: { ...good, iban:'SA0000', doc_paths: { ...DOCS, iban_cert:'old' } } }];
+  const d = regResubmitDiff({ ...good, resubmission_history: hist });
+  T('الفرق يلتقط الحقل المصحَّح من→إلى', d && d.changes.some(c => c.key === 'iban' && c.from === 'SA0000' && c.to === good.iban));
+  T('والوثيقة المستبدَلة', d && d.changes.some(c => c.key === 'doc_paths' && /شهادة الآيبان/.test(c.to)));
+  T('ولا يُدرج ما لم يتغيّر', d && !d.changes.some(c => c.key === 'city'));
+  T('ويحمل ما طلبناه وعدد الجولات', d && d.notes === 'صحّح الآيبان' && d.rounds === 1);
+  const same = regResubmitDiff({ ...good, resubmission_history: [{ at:'x', data: { ...good } }] });
+  T('إعادة تقديم بلا تغيير ⇒ صفر فروق', same && same.changes.length === 0);
+  T('واللوحة تُعلنها صراحةً', /بلا أي تغيير/.test(regReviewPanelHTML([], same)));
+
+  /* (ز) اللوحة */
+  const html = regReviewPanelHTML(miss, d);
+  T('اللوحة: «يمنع» أوّلاً وحكم بالعدد', html.indexOf('reg-chk-bad') < html.indexOf('reg-chk-ok') && /ملاحظات تمنع/.test(html));
+  T('واللوحة تهرّب المدخلات', !/<img/.test(regReviewPanelHTML([{ level:'warn', label:'<img src=x>', detail:'' }], null)));
+  T('تفاصيل الطلب تعرض اللوحة', /regReviewPanelHTML\(_regChecks, regResubmitDiff\(r\)\)/.test(CODE));
+  T('والحقل الأساسيّ الفارغ يُعرَض «غير مُدخَل» لا يُحذَف', /\(v != null && v !== ''\) \|\| req/.test(CODE) && /غير مُدخَل/.test(CODE));
+  T('الاعتماد رغم ملاحظات «تمنع» يتطلّب إقراراً يسمّيها', /const _blocking = \(reg\._checks \|\| \[\]\)\.filter\(c => c\.level === 'bad'\);\s*if \(_blocking\.length && !confirm\(/.test(CODE));
+  T('وخانات «إعادة للتعديل» تُحدَّد من الفحوص الساقطة', /_regDetailCurrent\._checks/.test(CODE) && /\.rev-doc-cb'\)\.forEach\(cb => \{ if \(docs\.has\(cb\.value\)\)/.test(CODE));
+})();
+
+
+G('٥٩ — تحديث بيانات المورّد المعتمد · قبول حقلاً حقلاً · الإعادة على مستوى الحقل');
+(() => {
+  const { regUpdateDiff, regUpdateCardPatch, regPendingUpdatePanelHTML, regKeyPickerHTML, regReviewChecks } = api;
+  const R = { id:'DG-1', iban:'SA0380000000608010167519', city:'الرياض', bank_name:'الراجحي', legal_name_ar:'أ',
+    doc_paths:{ cr:'DG-1/cr/a.pdf', iban_cert:'DG-1/iban_cert/a.pdf' } };
+  const P = { ...R, pending_update: { iban:'SA4420000001234567891234', city:'الرياض', contact_mobile:'0555',
+    doc_paths:{ cr:'DG-1/cr/a.pdf', iban_cert:'DG-1/iban_cert/NEW.pdf', gosi:'DG-1/gosi/n.pdf' } } };
+  const d = regUpdateDiff(P);
+  T('الفروق: ما تغيّر فقط (المدينة نفسها لا تُدرَج)', d.length === 3 && !d.some(c => c.key === 'city'), JSON.stringify(d.map(c => c.key)));
+  T('الآيبان من→إلى ومعلَّم بنكيّاً', d.some(c => c.key === 'iban' && c.from === R.iban && c.to === 'SA4420000001234567891234' && c.bank));
+  T('حقل كان فارغاً يُعرَض «—» قبل', d.some(c => c.key === 'contact_mobile' && c.from === '—' && !c.bank));
+  const dd = d.find(c => c.key === 'doc_paths');
+  T('الوثائق وثيقةً وثيقة: مستبدَلة وجديدة', dd && /شهادة الآيبان \(نسخة جديدة\)/.test(dd.to) && /التأمينات \(جديدة\)/.test(dd.to) && !/السجل التجاري/.test(dd.to));
+  T('وشهادة الآيبان المستبدَلة تُعلَّم بنكيّاً', dd && dd.bank === true && dd.docs.includes('iban_cert'));
+  T('بلا معلَّق ⇒ لا فروق', regUpdateDiff(R).length === 0 && regUpdateDiff(null).length === 0);
+
+  const patch = regUpdateCardPatch({ iban:'SA44', vat_number:'3101', contact_mobile:'0555', sectors:['أ','ب'], legal_name_ar:'اسم جديد', email:'' });
+  T('البطاقة: أعمدتها لا أعمدة الطلب', patch.iban === 'SA44' && patch.tax_id === '3101' && patch.mobile === '0555' && patch.specialty === 'أ، ب');
+  T('والاسم لا يُمسّ أبداً (مفتاح أوامر الشراء والسجل السعريّ)', !('name' in patch) && !('legal_name_ar' in patch));
+  T('والقيمة الفارغة المقبولة تُكتب null (المراجِع قبل إفراغها)', patch.email === null);
+  T('وما لم يُقبل لا يُلمَس', !('city' in patch) && !('bank_name' in patch));
+
+  const html = regPendingUpdatePanelHTML(P, d);
+  T('لوحة المراجعة: خانة قبول لكل تغيير مُحدَّدة افتراضاً', (html.match(/class="upd-accept-cb" value="[a-z_]+" checked/g) || []).length === 3);
+  T('وتحذير بنكيّ على الآيبان', /بيانات بنكية — طابِقها بشهادة الآيبان/.test(html));
+  T('وزرّ عرض الوثائق الجديدة', /regOpenPendingDocs\(\)/.test(html));
+  T('وتهرّب القيم', !/<img/.test(regPendingUpdatePanelHTML(P, [{ key:'city', label:'م', from:'<img src=x>', to:'b' }])));
+  T('وتحديث بلا تغيير يُعلَن', /بلا أي تغيير/.test(regPendingUpdatePanelHTML(P, [])));
+
+  T('مُنتقي الحقول يعرض الحقول لا الوثائق ولا الجدول', /value="iban"/.test(regKeyPickerHTML()) && !/value="doc_paths"/.test(regKeyPickerHTML()) && !/value="products_services"/.test(regKeyPickerHTML()));
+  const ck = regReviewChecks({ id:'x', legal_name_ar:'أ', iban:'SA0380000000608010167591', account_holder:'ب', cr_expiry_date:'2026-01-01',
+    doc_paths:{ cr:1, vat:1, gosi:1, chamber:1, natl_addr:1, iban_cert:1 } }, [], '2026-12-12');
+  const keys = new Set(ck.flatMap(c => c.keys || []));
+  T('الفحوص الساقطة تحمل حقولها (للإعادة على مستوى الحقل)', keys.has('iban') && keys.has('account_holder') && keys.has('cr_expiry_date') && keys.has('contact_mobile'), [...keys].join(','));
+
+  T('الإعادة للتعديل تحمل الحقول', /const revisionData = \{type: 'revision', general: note \|\| '', fields, sections, keys\};/.test(CODE));
+  T('طلب التحديث عبر الـRPC لا كتابة مباشرة', /rpc\('request_registration_update'/.test(CODE) && !/update_status: 'requested'/.test(CODE));
+  T('القبول عبر الـRPC ثمّ بطاقة المورّد بالمقبول وحده', /rpc\('apply_registration_update'/.test(CODE) && /regUpdateCardPatch\(\(data && data\.values\) \|\| \{\}\)/.test(CODE));
+  T('قبول بيانات بنكية يتطلّب إقراراً', /البيانات البنكية للمورّد\. تحقّقت من تطابقه/.test(CODE));
+  T('الرفض يتطلّب سبباً', /if \(reason\.length < 3\)/.test(CODE) && /rpc\('reject_registration_update'/.test(CODE));
+  T('زرّ طلب التحديث للمعتمد وبصلاحية المراجعة', /\(r\.status === 'approved' && r\.update_status !== 'submitted' && hasPermission\('can_review_registrations'\)\) \? regUpdateRequestPanelHTML\(\)/.test(CODE));
+  const NOTIFY = fs.readFileSync(path.join(ROOT, 'functions/api/notify.js'), 'utf8');
+  T('البريد: حدث update_requested برابط ?update=', /'update_requested'\]\);/.test(NOTIFY) && /register\.html\?update=/.test(NOTIFY));
+  T('البريد: أعمدة التحديث تُطلب لحدثها وحده (لا يكسر الإشعارات قبل الهجرة)', /\+ \(event === 'update_requested' \? ',update_status,update_token,update_notes' : ''\)/.test(NOTIFY));
+  T('البريد: لا إرسال بلا طلب تحديث قائم', /row\.update_status !== 'requested' \|\| !row\.update_token/.test(NOTIFY));
+  T('البريد: شهادة الآيبان باسمها لا بمعرّفها', /iban_cert: \{ ar: 'شهادة الآيبان'/.test(NOTIFY));
+})();
+
+G('٦٠ — طابور مراجعة التسجيلات: العمر · الوثائق الإلزامية · التحديثات');
+(() => {
+  const { regQueueAge } = api;
+  const NOW = '2026-12-12T12:00:00Z';
+  T('المعلّق اليوم ⇒ «اليوم» هادئ', regQueueAge({ status:'pending', submitted_at:'2026-12-12T08:00:00Z' }, NOW).t === 'اليوم');
+  T('4 أيام ⇒ تنبيه', (a => a.d === 4 && a.c === '#b45309' && a.t === 'منذ 4 أيام')(regQueueAge({ status:'pending', submitted_at:'2026-12-08T08:00:00Z' }, NOW)));
+  T('8 أيام ⇒ متأخّر (وعدُنا 3–5 أيام عمل)', regQueueAge({ status:'pending', submitted_at:'2026-12-04T08:00:00Z' }, NOW).c === '#b91c1c');
+  T('المقبول بلا تحديث مُرسَل لا عمر له (ليس في الطابور)', regQueueAge({ status:'approved', submitted_at:'2026-01-01' }, NOW) === null);
+  T('التحديث المُرسَل يُعَدّ من إرساله لا من التسجيل', regQueueAge({ status:'approved', submitted_at:'2026-01-01', update_status:'submitted', update_submitted_at:'2026-12-10T08:00:00Z' }, NOW).d === 2);
+  T('المعلّق طابورٌ: الأقدم أولاً', /\{ascending: filter === 'pending' \|\| filter === 'update_submitted'\}/.test(CODE));
+  T('أعمدة التحديث متسامحة قبل الهجرة (سقوط للأساسية)', /REG_HAS_UPDATE_COLS = false;/.test(CODE) && /buildQ\(REG_LIST_COLS\)/.test(CODE));
+  T('شارة الوثائق تعُدّ الإلزامية الستّ لا كل الملفّات', /const reqDocs   = REG_REQUIRED_DOC_IDS\.filter/.test(CODE) && /\$\{reqDocs\}\/6/.test(CODE));
+  T('شارة القائمة = معلّق + تحديثات مُرسَلة', /const waiting = counts\.pending \+ counts\.update_submitted;/.test(CODE));
+  T('الإشعار بعنوان وحده لا يطبع «undefined»', /const hasMsg = msg != null && String\(msg\)\.trim\(\) !== '';/.test(CODE) && /\$\{hasMsg \?/.test(CODE));
+  T('مرشّح «تحديثات بانتظار المراجعة»', /<option value="update_submitted">/.test(HTML));
+})();
+
+G('٦١ — دليل الموردين: وضع القائمة · شريط التصفية · المرشّحات النشطة');
+(() => {
+  const { supRegId, supFacetMatch, supCityOptions, supRowHtml, supListHeadHtml } = api;
+  const A = { name:'شركة أ', city:'الرياض', offers_count: 12, notes:'مسجّل عبر بوابة التسجيل الإلكترونية. رقم الطلب: DG-AB12CD' };
+  const B = { name:'مؤسسة ب', city:'الرياض ', offers_count: 0 };
+  const C = { name:'مصنع ج', city:'جده', offers_count: 3 };
+  const D = { name:'د', city:'—' };
+  T('رقم طلب التسجيل يُقرأ من ملاحظات البطاقة', supRegId(A) === 'DG-AB12CD' && supRegId(B) === '');
+  T('المدينة: كتابتان لمدينة واحدة (مسافة لاحقة) = خيار واحد بعددها', (o => o.length === 2 && o[0].n === 2 && o[0].label === 'الرياض')(supCityOptions([A, B, C, D])));
+  T('و«—» ليست مدينة', !supCityOptions([D]).length);
+  const rk = supCityOptions([A])[0].k;
+  T('مرشّح المدينة', supFacetMatch(A, { city: rk }) && supFacetMatch(B, { city: rk }) && !supFacetMatch(C, { city: rk }));
+  T('مرشّح التعامل: له عروض / لم يقدّم', supFacetMatch(A, { activity:'active' }) && !supFacetMatch(B, { activity:'active' }) && supFacetMatch(B, { activity:'idle' }));
+  T('مرشّح التسجيل عبر البوابة', supFacetMatch(A, { reg:'yes' }) && !supFacetMatch(B, { reg:'yes' }) && supFacetMatch(B, { reg:'no' }));
+  T('بلا مرشّحات ⇒ يمرّ الكل', [A, B, C, D].every(x => supFacetMatch(x, {})));
+  const row = supRowHtml(Object.assign({ mobile:'0501234567', commercial_reg:'1010101010', tax_id:'310000000000003', email:'a@b.sa' }, A), 12);
+  T('صفّ القائمة: الاسم والتواصل والهويّة والعروض وشارة البوابة', /شركة أ/.test(row) && /tel:/.test(row) && /س\.ت 1010101010/.test(row)
+    && /ض 310000000000003/.test(row) && /class="sup-portal"/.test(row) && />12</.test(row));
+  T('الصفّ قابل للوصول بلوحة المفاتيح (tabindex + Enter)', /tabindex="0"/.test(row) && /event\.key==='Enter'/.test(row) && /openSupplierDetail\(/.test(row));
+  T('شريط العروض نسبيّ للأعلى، ولا شريط لمن لم يقدّم', /sup-off-bar" style="width:100%"/.test(row) && !/sup-off-bar/.test(supRowHtml(Object.assign({}, A, { offers_count: 0 }), 12)));
+  T('التصنيفات في الصفّ محدودة باثنين (+n للبقيّة) وبلا سطر «سعّر فعلاً»', !/sup-ev-line/.test(row));
+  T('رأس القائمة: أعمدة قابلة للفرز تعلن اتجاهها', /aria-sort="descending"/.test(supListHeadHtml('offers')) && /aria-sort="ascending"/.test(supListHeadHtml('name')));
+  T('الاسم مهرَّب في الصفّ', !/<img/.test(supRowHtml({ name:'<img src=x>' }, 0)));
+  T('القائمة افتراضيّة وتُحفظ لكل مستخدم', /localStorage\.getItem\('proc_sup_view'\) \|\| 'list'/.test(CODE) && /localStorage\.setItem\('proc_sup_view'/.test(CODE));
+  T('شريط التصفية وشرائح المرشّحات النشطة في الصفحة', /id="sup-filterbar"/.test(HTML) && /id="sup-active"/.test(HTML) && /id="sup-city"/.test(HTML) && /id="sup-reg"/.test(HTML));
+  T('الجوال: التصفية خلف زرّ والتصنيفات صفّ واحد يُمرَّر', /#page-suppliers:not\(\.sup-filters-open\) \.sup-filterbar>\.select\{display:none\}/.test(HTML) && /#sup-cats\{flex-wrap:nowrap;overflow-x:auto/.test(HTML));
+  T('خيارات المدينة تُبنى قبل مرشّحها (لا تختفي بقيّة المدن)', /supFacetMatch\(x, Object\.assign\(\{\}, facets, \{city:''\}\)\)/.test(CODE));
+})();
+
+G('٦٢ — ملف المورد: أقسام · تواصل مباشر · الفارغ معلَن');
+(() => {
+  const { sdIbanFmt, sdEmptyHtml, sdRegEmptyHtml, supContactActionsHtml } = api;
+  const CSS = HTML.replace(/\/\*[\s\S]*?\*\//g, '');
+  T('الآيبان يُعرَض مجمَّعاً أربعةً أربعة، وغير الآيبان كما هو', sdIbanFmt('sa0380000000608010167519') === 'SA03 8000 0000 6080 1016 7519' && sdIbanFmt('123-45') === '123-45');
+  const mob = supContactActionsHtml({ name:'أ', mobile:'0501234567', email:'x@y.sa' });
+  T('مورد بجوال وبريد ⇒ اتصال + واتساب + بريد', /href="tel:0501234567"/.test(mob) && /href="https:\/\/wa\.me\/966501234567"/.test(mob) && /href="mailto:x@y\.sa"/.test(mob));
+  const land = supContactActionsHtml({ name:'ب', phone:'0114066999' });
+  T('هاتف أرضيّ وحده ⇒ اتصال بلا واتساب', /href="tel:0114066999"/.test(land) && !/wa\.me/.test(land));
+  T('رقم دوليّ بصيغة +966 يُطبَّع قبل الاتصال', /href="tel:0501234567"/.test(supContactActionsHtml({ mobile:'+966 50 123 4567' })));
+  const none = supContactActionsHtml({ name:'ج', mobile:'—', email:'—' });
+  T('بلا وسيلة تواصل ⇒ دعوة لإضافتها لا أزرار ميتة', /sd-noact/.test(none) && !/href="tel:/.test(none) && /sdFix\(\)/.test(none));
+  T('البريد بلا @ لا يصير رابط mailto', !/mailto:/.test(supContactActionsHtml({ email:'غير متوفر' })));
+  T('الفارغ يُعلَن «غير مُدخَل» لا شرطة', /غير مُدخَل/.test(sdEmptyHtml()));
+  T('تعذّر قراءة التسجيل يُعلَن ولا يُقرأ «لم يسجّل»', /تعذّر/.test(sdRegEmptyHtml({}, 'error')) && !/لم يسجّل/.test(sdRegEmptyHtml({}, 'error')) && /لم يسجّل/.test(sdRegEmptyHtml({}, 'none')));
+  T('مسار الخطأ في جلب التسجيل لم يعُد صامتاً', /catch \(_\) \{[\s\S]{0,160}sdRegEmptyHtml\(sup, 'error'\)/.test(CODE));
+  const modal = HTML.slice(HTML.indexOf('id="modal-supplier"'), HTML.indexOf('id="modal-supplier-form"'));
+  T('ثلاثة أقسام بتبويبات قابلة للوصول (role=tab / tabpanel)', (modal.match(/role="tab"/g) || []).length === 3 && (modal.match(/role="tabpanel"/g) || []).length === 3);
+  T('«إجمالي القيمة» أُسقِط (مجموع أسعار وحدات بلا معنى) وحلّ محلّه «أول تعامل»', !/إجمالي القيمة/.test(modal) && /id="sd-first"/.test(modal));
+  T('السعر يمرّ بـsdPriceCell: لا «— ر.س» لمن لا يرى المبالغ', /function sdPriceCell[\s\S]{0,120}v === '—' \? '—'/.test(CODE) && (b => !!b && /sdPriceCell\(h\.price\)/.test(b) && !/ر\.س<\/span>/.test(b))(CODE.slice(CODE.indexOf('function sdRenderPrices'), CODE.indexOf('function openSupplierDetail'))));
+  T('بحث الأسعار يمرّ بـhistRowMatches (لا includes خامّ)', /function sdRenderPrices[\s\S]{0,200}histRowMatches\(h, q\)/.test(CODE));
+  T('الأقسام المخفيّة لا تُعرَض (display على الصنف يغلب hidden)', /\.sd-pane\[hidden\]\{display:none\}/.test(CSS));
+  T('أبناء جسم الملف لا تتقلّص (شريط التبويبات كان ينطوي إلى خطّ)', /\.sd-body > \*\{flex-shrink:0\}/.test(CSS));
+  T('زرّ «إكمال» محكوم بصلاحية إدارة الموردين (بوّابة الزرّ = بوّابة الفعل)', /function sdGroupFix[\s\S]{0,200}hasPermission\('can_manage_suppliers'\)/.test(CODE));
+})();
+
+G('٦٤ — أرقام سجلّ/ضريبيّ مشتركة بين موردين مختلفين');
+(() => {
+  const { supIdKey, supIdentityCollisions } = api;
+  T('المفتاح أرقام فقط، ودون 7 أرقام لا مفتاح', supIdKey('1010-555 001') === '1010555001' && supIdKey('12345') === '' && supIdKey('—') === '' && supIdKey(null) === '');
+  const L = [
+    { name: 'قمة امال', commercial_reg: '7004942491' },
+    { name: 'الراشد للإطارات', commercial_reg: '7004 942 491' },
+    { name: 'شبكة دبي', tax_id: '310079237600003' },
+    { name: 'ارتباط التكنولوجيا', tax_id: '310079237600003' },
+    { name: 'مؤسسة النور', commercial_reg: '1010101010' },
+    { name: 'مؤسسه النور', commercial_reg: '1010101010' },     // الاسم نفسه بكتابة أخرى — «أسماء مكرّرة» لا هويّة مشتركة
+    { name: 'منفرد', commercial_reg: '2020202020', tax_id: '310000000000003' },
+    { name: 'قصير', commercial_reg: '123' }, { name: 'قصير ٢', commercial_reg: '123' },
+  ];
+  const g = supIdentityCollisions(L);
+  T('سجلٌّ يحمله موردان باسمين مختلفين ⇒ مجموعة (بعد تطبيع الكتابة)', g.some(x => x.field === 'commercial_reg' && x.value === '7004942491' && x.suppliers.length === 2));
+  T('والرقم الضريبي كذلك', g.some(x => x.field === 'tax_id' && x.value === '310079237600003'));
+  T('الاسم نفسه بكتابتين لا يُعَدّ هنا (له نافذة الأسماء المكرّرة)', !g.some(x => x.value === '1010101010'));
+  T('المنفرد والقصير لا يُعَدّان — مجموعتان لا غير', g.length === 2, String(g.length));
+  T('الدليل يعرض الرابط حين توجد مجموعات، ولا تصحيح آليّ', /supShowIdCollisions\(\)/.test(CODE) && /لا يُصحَّح شيء آليّاً/.test(CODE));
+})();
+
+G('٦٥ — «نسيت رقم طلبي» و«اطلب رابط تحديث»');
+(() => {
+  const REG = fs.readFileSync(path.join(ROOT, 'register.html'), 'utf8');
+  const W = new Function([grabConst('WF_NOTIF_INFO_TITLES'), grabConst('WF_NOTIF_REG_TITLE'), grab('wfNotifRegId'), grab('wfNotifState')].join('\n\n')
+    + '; return { wfNotifState };')();
+  T('تنبيه «يطلب تحديث بياناته» يبقى إنذاراً في الجرس (لا يُسوّى كتسجيل منتهٍ)',
+    W.wfNotifState({ title: 'مورّد معتمد يطلب تحديث بياناته', body: 'معتمدة (DG-APPR01) — أرسِل له رابط التحديث' }, new Set()) === 'action');
+  T('الصفحة لا تَعِد بما لا تعرفه: الرسالة شرطيّة «إن وُجد/إن كانت»', /إن وُجد طلب بهذا السجل فقد أرسلنا رقمه/.test(REG) && /إن كانت المنشأة مسجّلة لدينا/.test(REG));
+  T('mailto المشتريات حلّ محلّه «اطلب رابط تحديث» عبر النقطة', /regRecover\('update', this\)/.test(REG) && !/mailto:supply@aldeyabi\.com\?subject=/.test(REG));
+  T('الصفحة لا ترسل عنوان بريد للنقطة — السجل والإجراء فقط', /body: JSON\.stringify\(\{ action, cr \}\)/.test(REG));
+})();
+
+G('٦٣ — زمن تسجيل الموردين: الوسيط وزمن العمل الفعليّ والخطوة الأبطأ');
+(() => {
+  const { regMedian, regTimingSummary, regTimingHtml } = api;
+  T('الوسيط: فرديّ وزوجيّ ويتجاهل غير الأرقام', regMedian([5, 1, 3]) === 3 && regMedian([1, 2, 3, 4]) === 2.5 && regMedian([null, 'x', 7]) === 7 && regMedian([]) === null);
+  const st = (a, b, c, d, e) => ({ 1: a, 2: b, 3: c, 4: d, 5: e });
+  const ms = [
+    { duration_min: 12, active_min: 10, step_min: st(2, 5, 1, 1.5, .5), clicks: 40, auto_fill_rate: 60, ai_used: true, metrics_v: 2 },
+    { duration_min: 14, active_min: 11, step_min: st(3, 6, 1, 1, .5), clicks: 50, auto_fill_rate: 50, ai_used: true, metrics_v: 2 },
+    { duration_min: 300, active_min: 13, step_min: st(2, 7, 2, 1.5, .5), clicks: 60, auto_fill_rate: 40, ai_used: false, metrics_v: 2 },   // تبويب تُرِك مفتوحاً
+    { duration_min: 16, clicks: 45 },                                                    // طلب قديم بلا قياس خطوات
+    { duration_min: 2, active_min: 1, step_min: st(.2, .3, .2, .2, .1), draft_restored: true, metrics_v: 2 },  // مسودّة مستعادة
+  ];
+  const t = regTimingSummary(ms);
+  T('تبويبٌ مفتوح خمس ساعات لا يرفع الرقم: الوسيط 14 والمتوسط كان سيكون ~69', t.medWall === 14, String(t.medWall));
+  T('ويُعَدّ ويُعلَن (تُرِك مفتوحاً أكثر من ساعة)', t.longOpen === 1);
+  T('زمن العمل الفعليّ من الطلبات المقيسة وحدها (بلا المسودّة المستعادة)', t.nTimed === 3 && t.medActive === 11);
+  T('الخطوة الأبطأ بالوسيط', t.slowest && t.slowest.label === 'بيانات المنشأة' && t.slowest.med === 6);
+  T('الطلب المُعاد تقديمه لا يدخل الزمن (يبدأ من نصف الطريق)', regTimingSummary([{ duration_min: 1, resumed: true }, { duration_min: 20 }]).medWall === 20);
+  const h = regTimingHtml(t);
+  T('العرض يقول «الوسيط» ويسمّي الخطوة الأبطأ ويرسم خمس خطوات', /الوسيط/.test(h) && /class="reg-eff-step slow"><span class="n">بيانات المنشأة/.test(h) && (h.match(/class="reg-eff-step[ "]/g) || []).length === 5);
+  const old = regTimingHtml(regTimingSummary([{ duration_min: 10 }, { duration_min: 20 }]));
+  T('بلا طلبات مقيسة: لا أشرطة فارغة، بل سطر يشرح متى تظهر', !/reg-eff-step/.test(old) && /للطلبات الجديدة فقط/.test(old));
+  T('بلا بيانات إطلاقاً: لا شيء يُرسَم', regTimingHtml(regTimingSummary([])) === '');
+  T('شاشة التسجيلات تستعمل الملخّص لا متوسطاً مضمَّناً', /const effBar = regTimingHtml\(regTimingSummary\(ms\)\)/.test(CODE) && !/ec\('متوسط الزمن'/.test(CODE));
+  const REG = fs.readFileSync(path.join(ROOT, 'register.html'), 'utf8');
+  T('صفحة التسجيل: الوقت لا يُحتسب والصفحة مخفيّة أو بعد دقيقتين بلا تفاعل', /if \(document\.visibilityState !== 'visible'\) return;/.test(REG) && /now - _regLastInteract > REG_IDLE_CAP_MS\) return;/.test(REG) && /REG_IDLE_CAP_MS = 120000/.test(REG));
+  T('صفحة التسجيل: الانتقال بين الخطوات ينسب الوقت للخطوة المغادَرة', /function goStep\(n\) \{\n  regTimeTick\(\);/.test(REG));
+  T('السجل المسجّل مسبقاً: الاستئناف والتحديث مستثنيان (الطلب طلبه)', /async function crDupCheck\(\) \{\n  if \(_resumeId\) return 'none';/.test(REG));
+  T('السجل المسجّل مسبقاً: يُفحَص بعد قراءة الوثيقة بالذكاء لا بالكتابة وحدها', /crDupSchedule\(\);[^\n]*\n  return filled;/.test(REG));
+  T('السجل المسجّل مسبقاً: الصفحة لا تقبل من الدالّة إلا القيمتين', /data === 'in_review' \|\| data === 'registered'\)\) st = data;/.test(REG));
+  T('صفحة التسجيل: الطلب يحمل زمن كل خطوة ووسم المسودّة المستعادة', /step_min: Object\.fromEntries/.test(REG) && /draft_restored: REG_DRAFT_RESTORED/.test(REG) && /REG_DRAFT_RESTORED = true;/.test(REG));
+})();
+
+{
+  /* بريد «طلب التحديث» سلوكيّاً — يُبنى من القالب الفعليّ ويُقرأ مُخرَجه */
+  const { buildEmail } = await import('file://' + path.join(ROOT, 'functions/api/notify.js'));
+  const { subject, html } = buildEmail('update_requested', { legal_name_ar: 'مؤسسة الريان' }, 'DG-1',
+    'https://x/register.html?update=DG-1&t=abc', null, { general: 'غيّرنا البنك', keys: ['iban', 'bank_name'], fields: ['iban_cert'] }, '', 'https://x');
+  T('بريد التحديث: موضوعه يطلب تحديثاً لا تعديل طلب', /تحديث بياناتكم/.test(subject), subject);
+  T('بريد التحديث: يحمل رابط ?update= والحقول والوثيقة بأسمائها', /register\.html\?update=DG-1/.test(html) && /رقم الآيبان/.test(html) && /شهادة الآيبان/.test(html) && /غيّرنا البنك/.test(html));
+  T('بريد التحديث: يطمئن أنّ البيانات المعتمدة سارية', /المعتمدة الحالية تبقى سارية/.test(html));
+}
 
 /* ── النتيجة ─────────────────────────────────────────────────── */
 console.log(`\n${'─'.repeat(52)}`);

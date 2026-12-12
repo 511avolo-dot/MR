@@ -7,7 +7,7 @@ import { fileURLToPath } from 'url';
 const hdr = fs.readFileSync(new URL('../_headers', import.meta.url),'utf8');
 const CSP = (hdr.match(/Content-Security-Policy:\s*(.+)/)||[])[1].trim();
 console.log('CSP قيد التطبيق:', CSP.slice(0,90)+'…');
-const types={'.html':'text/html','.mjs':'application/javascript','.js':'application/javascript','.pdf':'application/pdf','.png':'image/png','.webmanifest':'application/manifest+json'};
+const types={'.html':'text/html','.mjs':'application/javascript','.js':'application/javascript','.pdf':'application/pdf','.png':'image/png','.webmanifest':'application/manifest+json','.woff2':'font/woff2','.woff':'font/woff','.css':'text/css','.json':'application/json'};
 const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 http.createServer((req,res)=>{
   const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);

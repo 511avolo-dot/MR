@@ -33,6 +33,10 @@ on:
       - 'db/system2-item-lookup-and-units.sql'
       - 'db/system2-closure-on-link.sql'
       - 'db/system2-anon-execute-hardening.sql'
+      - 'db/system1-resubmit-full-fields.sql'
+      - 'db/system1-supplier-update-request.sql'
+      - 'db/secure-resume.sql'
+      - 'register.html'
       - 'db/system2-item-alias-scope.sql'
       - 'functions/api/pr-action.js'
       - 'functions/api/pr-doc.js'
@@ -66,6 +70,12 @@ on:
       - 'scripts/e2e/pr-print-one-page.mjs'
       - 'scripts/e2e/smart-pricing.mjs'
       - 'scripts/e2e/catalog-views.mjs'
+      - 'scripts/e2e/register-speed-draft.mjs'
+      - 'scripts/e2e/register-update-mode.mjs'
+      - 'scripts/e2e/reg-update-review.mjs'
+      - 'scripts/e2e/supplier-directory-list.mjs'
+      - 'scripts/e2e/supplier-profile.mjs'
+      - 'assets/fonts/reg/**'
       - 'scripts/e2e/app-boot.mjs'
       - 'assets/po-template.xlsx'
       - 'scripts/e2e/chromium-path.mjs'
@@ -100,6 +110,10 @@ on:
       - 'db/system2-item-lookup-and-units.sql'
       - 'db/system2-closure-on-link.sql'
       - 'db/system2-anon-execute-hardening.sql'
+      - 'db/system1-resubmit-full-fields.sql'
+      - 'db/system1-supplier-update-request.sql'
+      - 'db/secure-resume.sql'
+      - 'register.html'
       - 'db/system2-item-alias-scope.sql'
       - 'functions/api/pr-action.js'
       - 'functions/api/pr-doc.js'
@@ -133,6 +147,12 @@ on:
       - 'scripts/e2e/pr-print-one-page.mjs'
       - 'scripts/e2e/smart-pricing.mjs'
       - 'scripts/e2e/catalog-views.mjs'
+      - 'scripts/e2e/register-speed-draft.mjs'
+      - 'scripts/e2e/register-update-mode.mjs'
+      - 'scripts/e2e/reg-update-review.mjs'
+      - 'scripts/e2e/supplier-directory-list.mjs'
+      - 'scripts/e2e/supplier-profile.mjs'
+      - 'assets/fonts/reg/**'
       - 'scripts/e2e/app-boot.mjs'
       - 'assets/po-template.xlsx'
       - 'scripts/e2e/chromium-path.mjs'
@@ -236,6 +256,11 @@ jobs:
           node scripts/e2e/pr-print-one-page.mjs
           node scripts/e2e/smart-pricing.mjs
           node scripts/e2e/catalog-views.mjs
+          node scripts/e2e/register-speed-draft.mjs
+          node scripts/e2e/register-update-mode.mjs
+          node scripts/e2e/reg-update-review.mjs
+          node scripts/e2e/supplier-directory-list.mjs
+          node scripts/e2e/supplier-profile.mjs
           # ✅ `scoped-staff-screens.mjs` أُضيف هنا (2026-09-17) بعد **قياس** جذر
           # تقلّبه الذي بقي مجهولاً منذ 2026-09-15 (43/43 محليّاً · 31/43 ثمّ
           # 25/43 على العدّاء، بنمط «الهويّة والبيانات غائبتان»):

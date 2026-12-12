@@ -29,7 +29,10 @@ for f in db/system2-tests/00_stub.sql db/system2-staff-scope.sql db/system2-test
          db/system2-notify-email.sql db/system2-tests/25_notify_email.sql \
          db/system2-item-lookup-and-units.sql db/system2-tests/26_item_lookup_units.sql \
          db/system2-closure-on-link.sql db/system2-tests/27_closure_on_link.sql \
-         db/system2-anon-execute-hardening.sql db/system2-tests/28_anon_execute.sql; do
+         db/system2-anon-execute-hardening.sql db/system2-tests/28_anon_execute.sql \
+         db/system2-tests/29_resubmit_full_fields.sql \
+         db/system2-tests/30_supplier_update.sql \
+         db/system2-tests/31_cr_status.sql; do
   printf '  %-42s' "$(basename "$f")"
   psql -q -v ON_ERROR_STOP=1 -d "$DB" -f "$f" >/dev/null 2>/tmp/s2t.err \
     && echo "ok" \
@@ -55,6 +58,9 @@ psql -q -v ON_ERROR_STOP=1 -d "$DB" -f db/system2-staff-scope.sql >/dev/null 2>&
   && psql -q -v ON_ERROR_STOP=1 -d "$DB" -f db/system2-item-lookup-and-units.sql >/dev/null 2>&1 \
   && psql -q -v ON_ERROR_STOP=1 -d "$DB" -f db/system2-closure-on-link.sql >/dev/null 2>&1 \
   && psql -q -v ON_ERROR_STOP=1 -d "$DB" -f db/system2-anon-execute-hardening.sql >/dev/null 2>&1 \
+  && psql -q -v ON_ERROR_STOP=1 -d "$DB" -f db/system1-resubmit-full-fields.sql >/dev/null 2>&1 \
+  && psql -q -v ON_ERROR_STOP=1 -d "$DB" -f db/system1-supplier-update-request.sql >/dev/null 2>&1 \
+  && psql -q -v ON_ERROR_STOP=1 -d "$DB" -f db/system1-registration-cr-status.sql >/dev/null 2>&1 \
   && echo "ok" || { echo "FAILED"; exit 1; }
 
 psql -q -d postgres -c "DROP DATABASE IF EXISTS $DB;" >/dev/null
@@ -63,4 +69,6 @@ echo "  الترقيم (NM1–NM6) · أقلّ امتياز (LP1–LP5) · ال�
 echo "  هويّة المعتمِدين (AI1–AI9) · ختم رمز البريد بالإصدار (TK1–TK8)"
 echo "  مرفقات الطلب والمناقشة (PA1–PA12) · وضوح مساحة الطلبات (WC1–WC10)"
 echo "  عنوان المراسلة (NE1–NE7) · الكتالوج والوحدات (IL0–IL9)"
-echo "  الإقفال عند الربط وتحرير الملغى (CO0–CO14) · سحب تنفيذ anon (AX0–AX7) — خروج 0"
+echo "  الإقفال عند الربط وتحرير الملغى (CO0–CO14) · سحب تنفيذ anon (AX0–AX7)"
+echo "  نظام 1: إعادة تقديم التسجيل بلا حقل يضيع (RS0–RS9)"
+echo "  نظام 1: تحديث بيانات المورّد المعتمد (SU1–SU12) · السجل المسجّل مسبقاً (CR0–CR8) — خروج 0"

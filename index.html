@@ -517,6 +517,64 @@ textarea.form-input{min-height:70px;resize:vertical;font-family:inherit}
 .preview-supplier strong{color:var(--ink);font-weight:500}
 
 /* ============ SUPPLIERS ============ */
+
+/* ── دليل الموردين: وضع القائمة + شريط التصفية (2026-12-12) ── */
+
+.sup-filter-toggle{display:none}
+.sup-filter-n:not(:empty){background:var(--accent,#b8923d);color:#fff;border-radius:999px;padding:0 7px;font-size:11px;margin-inline-start:4px}
+@media (max-width:900px){
+  .sup-filter-toggle{display:inline-flex}
+  #page-suppliers:not(.sup-filters-open) .sup-filterbar>.select{display:none}
+  /* مُحدِّد المعرّف لا الصنف: القاعدة العامّة للشريط تأتي لاحقاً في الملف فتغلب المُحدِّد المساوي */
+  #sup-cats{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  #sup-cats .sup-cat-chip{flex:0 0 auto}
+  #sup-cats .sup-cat-more{display:none}
+  #sup-count{font-size:11.5px}
+}
+.sup-filterbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-6px 0 10px}
+.sup-filterbar .select{min-height:36px;font-size:13px}
+.sup-view-toggle{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface)}
+.sup-view-toggle button{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;min-height:36px}
+.sup-view-toggle button[aria-pressed="true"]{background:var(--ink,#0B1B36);color:#fff}
+.sup-view-toggle button:focus-visible,.sup-row:focus-visible,.sup-th-sort:focus-visible{outline:2px solid var(--accent,#b8923d);outline-offset:2px}
+.sup-active{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.sup-active:empty{display:none}
+.sup-chip{display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--accent,#b8923d) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--accent,#b8923d) 35%,transparent);color:var(--ink);border-radius:999px;padding:4px 6px 4px 12px;font-size:12.5px;font-weight:600}
+.sup-chip button{border:0;background:rgba(0,0,0,.08);color:inherit;width:22px;height:22px;border-radius:50%;cursor:pointer;font-size:14px;line-height:1;display:grid;place-items:center}
+.sup-chip-clear{border:0;background:none;color:var(--muted);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:4px 8px}
+.supplier-grid.sup-list-mode{display:block;border:1px solid var(--border);border-radius:var(--radius,14px);background:var(--surface);overflow:hidden}
+.sup-row,.sup-head{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1.7fr) minmax(0,1.4fr) minmax(0,1.1fr) 96px minmax(0,1.1fr);gap:14px;align-items:center;padding:11px 16px}
+.sup-head{background:var(--ink,#0B1B36);color:#fff;font-size:12px;font-weight:700;position:sticky;top:0;z-index:1}
+.sup-th-sort{border:0;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer;padding:0;display:inline-flex;gap:4px;align-items:center}
+.sup-th-sort[aria-sort="descending"]::after{content:'▼';font-size:9px}
+.sup-th-sort[aria-sort="ascending"]::after{content:'▲';font-size:9px}
+.sup-row{border-top:1px solid var(--border);cursor:pointer;transition:background .12s}
+.sup-row:hover{background:color-mix(in srgb,var(--accent,#b8923d) 6%,transparent)}
+.sup-who{display:flex;gap:10px;align-items:center;min-width:0}
+.sup-av{flex:0 0 34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#0B1B36,#22457e);color:#fff;display:grid;place-items:center;font-weight:700}
+.sup-nm{font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sup-sub{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sup-cell{min-width:0;font-size:12.5px;color:var(--ink-2,#334155)}
+.sup-cell a{color:inherit;text-decoration:none;unicode-bidi:isolate}
+.sup-cell a:hover{text-decoration:underline}
+.sup-cell .sup-cats-line{margin:0;display:flex;flex-wrap:wrap;gap:4px}
+.sup-cell .sup-cat-tag{font-size:11px;padding:2px 8px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.sup-id{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--muted)}
+.sup-off{display:flex;flex-direction:column;gap:3px;font-variant-numeric:tabular-nums;font-weight:700}
+.sup-off-bar{height:4px;border-radius:2px;background:color-mix(in srgb,var(--accent,#b8923d) 70%,transparent)}
+.sup-st{display:flex;flex-wrap:wrap;gap:4px}
+.sup-ok{font-size:11.5px;font-weight:700;color:#15803d}
+.sup-portal{font-size:11px;font-weight:700;background:#dbeafe;color:#1d4ed8;border-radius:999px;padding:1px 8px}
+.sup-empty{padding:40px 16px;text-align:center;color:var(--muted)}
+.sup-empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+@media (max-width:900px){
+  .sup-head{display:none}
+  .sup-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"who off" "cats cats" "contact st";gap:6px 10px;padding:12px}
+  .sup-row>.c-who{grid-area:who}.sup-row>.c-off{grid-area:off}.sup-row>.c-cats{grid-area:cats}
+  .sup-row>.c-contact{grid-area:contact}.sup-row>.c-st{grid-area:st;justify-content:flex-end}.sup-row>.c-id{display:none}
+  .sup-off{align-items:flex-end}.sup-off-bar{display:none}
+  .sup-filterbar .select{flex:1 1 140px}
+}
 .supplier-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
 .supplier-card{
   background:var(--surface);border:1px solid var(--border);
@@ -713,6 +771,88 @@ body.dark .sup-cat-tag.ev{background:rgba(74,222,128,.10);color:#86efac;border-c
 .detail-meta-row{display:flex;flex-direction:column;gap:3px;min-width:0}
 .detail-meta-label{font-size:11px;color:var(--muted);font-weight:500}
 .detail-meta-value{font-size:13.5px;font-weight:500;color:var(--ink);overflow:hidden;text-overflow:ellipsis}
+
+/* ============ SHARED IDENTIFIERS ============ */
+.idc-group{border:1px solid var(--border);border-radius:10px;margin-bottom:12px;overflow:hidden}
+.idc-head{padding:8px 14px;background:var(--surface-2);border-bottom:1px solid var(--border);font-size:12.5px;color:var(--ink-2)}
+.idc-head b{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--ink);unicode-bidi:isolate}
+.idc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid var(--border)}
+.idc-row:first-of-type{border-top:0}
+.idc-name{font-size:13.5px;font-weight:600;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.idc-meta{display:block;font-size:11.5px;font-weight:400;color:var(--muted)}
+/* ============ REGISTRATION TIMING ============ */
+.reg-eff{flex-basis:100%;display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.reg-eff-head{font-size:11.5px;font-weight:700;color:var(--ink-2)}
+.reg-eff-cards{display:flex;flex-wrap:wrap;gap:8px}
+.reg-eff-card{text-align:center;padding:8px 12px;background:var(--surface);border:1px solid var(--border);border-radius:10px;min-width:104px}
+.reg-eff-card .v{font-size:16px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.reg-eff-card .l{font-size:10.5px;color:var(--muted)}
+.reg-eff-card .s{font-size:9.5px;color:var(--muted)}
+.reg-eff-steps{display:grid;gap:4px;max-width:520px}
+.reg-eff-step{display:grid;grid-template-columns:96px minmax(0,1fr) 56px;align-items:center;gap:8px;font-size:12px;color:var(--ink-2)}
+.reg-eff-step .bar{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden}
+.reg-eff-step .bar span{display:block;height:100%;background:var(--border-strong);border-radius:4px}
+.reg-eff-step.slow .bar span{background:var(--gold)}
+.reg-eff-step.slow .n{font-weight:700;color:var(--ink)}
+.reg-eff-step .m{font-variant-numeric:tabular-nums;text-align:end}
+.reg-eff-note{font-size:11.5px;color:var(--muted)}
+/* ============ SUPPLIER PROFILE ============ */
+.sd-body{display:flex;flex-direction:column;gap:14px}
+/* ⚠️ عمود مرن داخل جسم نافذة محدود الارتفاع يُقلِّص أبناءه، وشريط التبويبات (overflow-x)
+   حدّه الأدنى صفر فينطوي إلى خطّ — فلا يتقلّص أيّ ابن. */
+.sd-body > *{flex-shrink:0}
+.sd-body .detail-stats{margin-bottom:0}
+.sd-badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sd-badges:empty{display:none}
+.sd-badges .sup-cats-line{display:contents}
+.sd-badges .sup-ev-line{flex-basis:100%;font-size:11.5px;color:var(--muted)}
+.sd-actions{display:flex;flex-wrap:wrap;gap:8px}
+.sd-actions:empty{display:none}
+.sd-act{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);font-size:13px;font-weight:600;text-decoration:none;transition:background .15s,border-color .15s}
+.sd-act svg{width:15px;height:15px;flex:none}
+.sd-act:hover{background:var(--surface-2);border-color:var(--primary)}
+.sd-act:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.sd-act.wa{color:#0f7a4a;border-color:#bfe3cf}
+.sd-noact{font-size:12.5px;color:var(--muted)}
+.sd-tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.sd-tab{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:0;background:none;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--muted);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.sd-tab:hover{color:var(--ink)}
+.sd-tab.on{color:var(--ink);border-bottom-color:var(--gold)}
+.sd-tab:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
+.sd-tab-n{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:var(--muted);background:var(--surface-2);border-radius:999px;padding:1px 7px}
+.sd-tab-n:empty{display:none}
+.sd-pane{display:flex;flex-direction:column;gap:12px}
+/* ⚠️ `display` على الصنف يغلب سمة hidden — فبدونه تظهر الأقسام الثلاثة معاً */
+.sd-pane[hidden]{display:none}
+.sd-group{border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.sd-group-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:var(--surface-2);border-bottom:1px solid var(--border);font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.sd-fix-btn{border:1px solid var(--border-strong);background:var(--surface);color:var(--primary);border-radius:6px;padding:3px 10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.sd-fix-btn:hover{border-color:var(--primary)}
+.sd-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;padding:12px 14px}
+.sd-field{display:flex;flex-direction:column;gap:3px;min-width:0}
+.sd-field.sd-wide{grid-column:1/-1}
+.sd-label{font-size:11px;color:var(--muted);font-weight:500}
+.sd-value{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:13.5px;font-weight:500;color:var(--ink);overflow-wrap:anywhere}
+.sd-value a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--border-strong)}
+.sd-value a:hover{color:var(--primary)}
+.sd-ltr{unicode-bidi:isolate;text-align:right;font-variant-numeric:tabular-nums}
+.sd-empty{color:var(--muted);font-weight:400;font-size:12.5px;font-style:normal}
+.sd-copy{flex:none;min-height:0;height:auto;line-height:1.6;border:1px solid var(--border);background:var(--surface);color:var(--muted);border-radius:5px;padding:1px 8px;font:inherit;font-size:11px;cursor:pointer}
+.sd-copy:hover{color:var(--ink);border-color:var(--border-strong)}
+.sd-price-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.sd-price-bar .form-input{flex:1 1 240px;min-width:0}
+.sd-price-count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sd-date{white-space:nowrap;font-variant-numeric:tabular-nums}
+.sd-reg-state{padding:18px 16px;border:1px dashed var(--border-strong);border-radius:10px;font-size:13px;line-height:1.8;color:var(--ink-2)}
+.sd-reg-state.warn{border-color:var(--warn);color:var(--warn)}
+@media(max-width:560px){
+  .sd-fields{grid-template-columns:minmax(0,1fr)}
+  .sd-tab{padding:0 10px;font-size:13px}
+  .sd-act{flex:1 1 0;justify-content:center;min-height:44px}
+  .sd-body .detail-stats{gap:8px}
+  .sd-body .detail-stat{padding:9px 12px}
+  .sd-body .detail-stat-value{font-size:15px}
+}
 
 /* ============ CHART (SVG) ============ */
 .chart-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;position:relative}
@@ -3378,7 +3518,7 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
     <form id="login-form" class="login-form" autocomplete="off">
       <label class="login-field">
         <span class="login-label">اسم المستخدم</span>
-        <input type="text" id="login-username" autocomplete="username" required>
+        <input type="text" id="login-username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" dir="ltr" required>
       </label>
       <label class="login-field">
         <span class="login-label">كلمة المرور</span>
@@ -4062,15 +4202,6 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
         </div>
         <div class="toolbar">
           <input type="text" class="input" id="sup-search" placeholder="ابحث: الاسم · ما يورّده (صنف أو تخصص) · الهاتف · البريد · السجل التجاري" style="flex:1;max-width:420px">
-          <select class="select" id="sup-gaps" onchange="renderSuppliers()" data-tooltip="تصفية حسب اكتمال البيانات">
-            <option value="">كل الموردين</option>
-            <option value="any">⚠ بيانات ناقصة</option>
-            <option value="contact">بلا وسيلة تواصل</option>
-            <option value="identity">بلا سجل تجاري/ضريبي</option>
-            <option value="specialty">بلا تخصص</option>
-            <option value="city">بلا مدينة</option>
-            <option value="ok">✓ بيانات مكتملة</option>
-          </select>
           <select class="select" id="sup-sort" onchange="renderSuppliers()">
             <option value="offers">الأكثر عروضاً</option>
             <option value="name">الاسم (أ–ي)</option>
@@ -4087,6 +4218,38 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
             </button>
           </div>
         </div>
+        <div class="sup-filterbar" id="sup-filterbar">
+          <button type="button" class="btn btn-ghost btn-sm sup-filter-toggle" id="sup-filter-toggle" aria-expanded="false" aria-controls="sup-filterbar"
+            onclick="const p=document.getElementById('page-suppliers');const o=p.classList.toggle('sup-filters-open');this.setAttribute('aria-expanded',String(o))">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54z"/></svg>تصفية<span class="sup-filter-n" id="sup-filter-n"></span></button>
+          <div class="sup-view-toggle" role="group" aria-label="طريقة العرض">
+            <button type="button" data-supview="list" onclick="supSetView('list')" aria-pressed="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>قائمة</button>
+            <button type="button" data-supview="cards" onclick="supSetView('cards')" aria-pressed="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>بطاقات</button>
+          </div>
+          <select class="select" id="sup-city" onchange="renderSuppliers()" aria-label="المدينة"><option value="">كل المدن</option></select>
+          <select class="select" id="sup-activity" onchange="renderSuppliers()" aria-label="التعامل">
+            <option value="">كل التعاملات</option>
+            <option value="active">له عروض أسعار</option>
+            <option value="idle">لم يقدّم عروضاً</option>
+          </select>
+          <select class="select" id="sup-gaps" onchange="renderSuppliers()" aria-label="اكتمال البيانات">
+            <option value="">كل حالات البيانات</option>
+            <option value="any">⚠ بيانات ناقصة</option>
+            <option value="contact">بلا وسيلة تواصل</option>
+            <option value="identity">بلا سجل تجاري/ضريبي</option>
+            <option value="specialty">بلا تخصص</option>
+            <option value="city">بلا مدينة</option>
+            <option value="ok">✓ بيانات مكتملة</option>
+          </select>
+          <select class="select" id="sup-reg" onchange="renderSuppliers()" aria-label="التسجيل الإلكتروني">
+            <option value="">مسجّل وغير مسجّل</option>
+            <option value="yes">مسجّل عبر البوابة</option>
+            <option value="no">لم يسجّل بعد</option>
+          </select>
+        </div>
+        <div class="sup-active" id="sup-active" aria-live="polite"></div>
         <div class="sup-cats" id="sup-cats" role="group" aria-label="التصفّح حسب التصنيف"></div>
         <div id="sup-count" style="font-size:12.5px;color:var(--muted,#64748b);margin:-4px 0 12px"></div>
         <div class="supplier-grid" id="supplier-grid"></div>
@@ -4405,6 +4568,7 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
               <option value="needs_revision">يحتاج تعديل</option>
               <option value="approved">مقبول</option>
               <option value="rejected">مرفوض</option>
+              <option value="update_submitted">تحديثات بانتظار المراجعة</option>
               <option value="all">الكل</option>
             </select>
           </div>
@@ -5156,39 +5320,63 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
     </div>
-    <div class="modal-body">
+    <div class="modal-body sd-body">
+      <div class="sd-badges" id="sd-badges"></div>
+      <div class="sd-actions" id="sd-actions"></div>
       <div class="detail-stats">
         <div class="detail-stat"><div class="detail-stat-label">عدد العروض</div><div class="detail-stat-value" id="sd-offers">—</div></div>
         <div class="detail-stat"><div class="detail-stat-label">عدد الأصناف</div><div class="detail-stat-value" id="sd-items">—</div></div>
-        <div class="detail-stat"><div class="detail-stat-label">إجمالي القيمة</div><div class="detail-stat-value" id="sd-total">—</div></div>
+        <div class="detail-stat"><div class="detail-stat-label">أول تعامل</div><div class="detail-stat-value" id="sd-first">—</div></div>
         <div class="detail-stat"><div class="detail-stat-label">آخر نشاط</div><div class="detail-stat-value" id="sd-last">—</div></div>
       </div>
-      <div class="detail-meta-grid">
-        <div class="detail-meta-row"><span class="detail-meta-label">جهة الاتصال</span><span class="detail-meta-value" id="sd-contact">—</span></div>
-        <div class="detail-meta-row"><span class="detail-meta-label">الهاتف</span><span class="detail-meta-value" id="sd-phone" dir="ltr" style="unicode-bidi:isolate;text-align:right">—</span></div>
-        <div class="detail-meta-row"><span class="detail-meta-label">الجوال</span><span class="detail-meta-value" id="sd-mobile" dir="ltr" style="unicode-bidi:isolate;text-align:right">—</span></div>
-        <div class="detail-meta-row"><span class="detail-meta-label">البريد</span><span class="detail-meta-value" id="sd-email">—</span></div>
-        <div class="detail-meta-row"><span class="detail-meta-label">السجل التجاري</span><span class="detail-meta-value" id="sd-cr">—</span></div>
-        <div class="detail-meta-row"><span class="detail-meta-label">الرقم الضريبي</span><span class="detail-meta-value" id="sd-tax">—</span></div>
-        <div class="detail-meta-row"><span class="detail-meta-label">اسم البنك</span><span class="detail-meta-value" id="sd-bank-name">—</span></div>
-        <div class="detail-meta-row"><span class="detail-meta-label">اسم صاحب الحساب</span><span class="detail-meta-value" id="sd-account-holder">—</span></div>
-        <div class="detail-meta-row"><span class="detail-meta-label">رقم الآيبان</span><span class="detail-meta-value" id="sd-iban" dir="ltr" style="unicode-bidi:isolate;text-align:right">—</span></div>
-        <div class="detail-meta-row"><span class="detail-meta-label">رقم الحساب</span><span class="detail-meta-value" id="sd-account-number" dir="ltr" style="unicode-bidi:isolate;text-align:right">—</span></div>
+      <div class="sd-tabs" role="tablist" aria-label="أقسام ملف المورد">
+        <button type="button" class="sd-tab on" role="tab" data-sdtab="overview" aria-selected="true" onclick="sdTab('overview')">البيانات</button>
+        <button type="button" class="sd-tab" role="tab" data-sdtab="prices" aria-selected="false" onclick="sdTab('prices')">الأسعار <span class="sd-tab-n" id="sd-tab-prices-n"></span></button>
+        <button type="button" class="sd-tab" role="tab" data-sdtab="reg" aria-selected="false" onclick="sdTab('reg')">التسجيل والوثائق <span class="sd-tab-n" id="sd-tab-reg-n"></span></button>
       </div>
-      <div id="sd-reg-extra"></div>
-      <div class="chart-header" style="margin-bottom:10px">
-        <div>
-          <div class="chart-title">جميع الأسعار من هذا المورد</div>
-          <div class="chart-subtitle" id="sd-records">—</div>
+      <div class="sd-pane" id="sd-pane-overview" role="tabpanel">
+        <div class="sd-group">
+          <div class="sd-group-head"><span>التواصل</span><span class="sd-group-fix" id="sd-fix-contact"></span></div>
+          <div class="sd-fields">
+            <div class="sd-field"><span class="sd-label">جهة الاتصال</span><span class="sd-value" id="sd-contact">—</span></div>
+            <div class="sd-field"><span class="sd-label">الجوال</span><span class="sd-value sd-ltr" id="sd-mobile" dir="ltr">—</span></div>
+            <div class="sd-field"><span class="sd-label">الهاتف</span><span class="sd-value sd-ltr" id="sd-phone" dir="ltr">—</span></div>
+            <div class="sd-field"><span class="sd-label">البريد</span><span class="sd-value sd-ltr" id="sd-email" dir="ltr">—</span></div>
+          </div>
+        </div>
+        <div class="sd-group">
+          <div class="sd-group-head"><span>الهوية النظامية</span><span class="sd-group-fix" id="sd-fix-identity"></span></div>
+          <div class="sd-fields">
+            <div class="sd-field"><span class="sd-label">السجل التجاري</span><span class="sd-value sd-ltr" id="sd-cr" dir="ltr">—</span></div>
+            <div class="sd-field"><span class="sd-label">الرقم الضريبي</span><span class="sd-value sd-ltr" id="sd-tax" dir="ltr">—</span></div>
+          </div>
+        </div>
+        <div class="sd-group">
+          <div class="sd-group-head"><span>البيانات البنكية</span><span class="sd-group-fix" id="sd-fix-bank"></span></div>
+          <div class="sd-fields">
+            <div class="sd-field"><span class="sd-label">اسم البنك</span><span class="sd-value" id="sd-bank-name">—</span></div>
+            <div class="sd-field"><span class="sd-label">اسم صاحب الحساب</span><span class="sd-value" id="sd-account-holder">—</span></div>
+            <div class="sd-field sd-wide"><span class="sd-label">رقم الآيبان</span><span class="sd-value sd-ltr" id="sd-iban" dir="ltr">—</span></div>
+            <div class="sd-field"><span class="sd-label">رقم الحساب</span><span class="sd-value sd-ltr" id="sd-account-number" dir="ltr">—</span></div>
+          </div>
         </div>
       </div>
-      <div class="table-wrap" style="border-radius:10px;border:1px solid var(--border)">
-        <div class="table-scroll" style="max-height:380px">
-          <table class="mini-table">
-            <thead><tr><th>التاريخ</th><th>الصنف</th><th>الفئة</th><th>السعر</th><th>المرجع</th></tr></thead>
-            <tbody id="sd-tbody"></tbody>
-          </table>
+      <div class="sd-pane" id="sd-pane-prices" role="tabpanel" hidden>
+        <div class="sd-price-bar">
+          <input type="search" class="form-input" id="sd-price-q" placeholder="ابحث بالصنف أو الكود أو المرجع" aria-label="بحث في أسعار المورد" oninput="sdRenderPrices()">
+          <span class="sd-price-count" id="sd-records">—</span>
         </div>
+        <div class="table-wrap" style="border-radius:10px;border:1px solid var(--border)">
+          <div class="table-scroll" style="max-height:380px">
+            <table class="mini-table">
+              <thead><tr><th>التاريخ</th><th>الصنف</th><th>الفئة</th><th>السعر</th><th>المرجع</th></tr></thead>
+              <tbody id="sd-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="sd-pane" id="sd-pane-reg" role="tabpanel" hidden>
+        <div id="sd-reg-extra"></div>
       </div>
     </div>
     <div class="modal-footer">
@@ -6297,7 +6485,37 @@ const AUTH_EMAIL_MAP = {
 };
 function usernameToEmail(u){
   const k = String(u || '').trim().toLowerCase();
+  // ⚠️ من يكتب بريده كاملاً في خانة «اسم المستخدم» (وهو أمرٌ طبيعيّ) كان يُرسَل
+  // للمصادقة «x@aldeyabi.com@aldeyabi.com» فيُرفَض كأنّ كلمة المرور خاطئة.
+  if(k.includes('@')) return k;
   return AUTH_EMAIL_MAP[k] || (k + '@' + AUTH_EMAIL_DOMAIN);
+}
+// ما يكتبه المستخدم في خانة الدخول → اسم مستخدم: يقبل الاسم أو البريد، ويُسقِط
+// المسافات (لوحات الجوال تُلحِق مسافة بعد الإكمال التلقائيّ). مرآة `emailToUsername`
+// في functions/api/admin-users.js. الحالة لا تُطوى هنا — الأسماء القديمة تحمل
+// حروفاً كبيرة (Abdullah · Mostafa) ويحلّها `resolveLoginProfile`.
+function loginIdToUsername(raw){
+  const s = String(raw || '').replace(/\s+/g, '');
+  if(!s.includes('@')) return s;
+  const e = s.toLowerCase();
+  for(const [u, m] of Object.entries(AUTH_EMAIL_MAP)){ if(m.toLowerCase() === e) return u; }
+  return e.endsWith('@' + AUTH_EMAIL_DOMAIN) ? e.slice(0, -(AUTH_EMAIL_DOMAIN.length + 1)) : e;
+}
+// ملفّ proc_users لمن صادقه Supabase. كان البحث `all[username]` حرفيّاً، فمن
+// كتب «M.elsobky» (الآيفون يكبّر الحرف الأول) يُصادَق بنجاح ثمّ لا يُوجد ملفّه
+// فيدخل بلا وظيفة ولا قطاع ولا صلاحيات. الترتيب يطابق `proc_me()` في القاعدة:
+// بريد الدخول أوّلاً، ثمّ الاسم بلا حساسية حالة — والنشط يسبق الموقوف (الإنتاج
+// يحمل `Abdullah` نشطاً و`abdullah` موقوفاً لحساب دخول واحد).
+function resolveLoginProfile(all, typed, authEmail){
+  if(!all) return null;
+  const rows = Object.values(all).filter(Boolean);
+  const em = String(authEmail || '').toLowerCase();
+  const t = String(typed || '').toLowerCase();
+  const byEmail = em ? rows.filter(r => String(r.email || '').toLowerCase() === em) : [];
+  const byName = rows.filter(r => String(r.username || '').toLowerCase() === t);
+  const pick = list => list.find(r => r.active !== false) || null;
+  return pick(byEmail) || (all[typed] && all[typed].active !== false ? all[typed] : null)
+      || pick(byName) || all[typed] || byEmail[0] || byName[0] || null;
 }
 
 // ── إدارة المستخدمين عبر الخادم (service_role) ──
@@ -6551,14 +6769,15 @@ async function attemptLogin(username, password){
       let profile = null;
       try{
         const all = await fetchCloudUsers(true);
-        profile = all && all[username] ? all[username] : null;
+        profile = resolveLoginProfile(all, username, authData.user.email);
       }catch(e){ /* ignore — fall back to defaults */ }
 
       if(profile && profile.active === false){
         try{ await CLOUD.client.auth.signOut(); }catch(e){}
         return { ok:false, error: 'هذا الحساب معطّل. اتصل بالمسؤول لتفعيله.', lockedOut: false };
       }
-      validUser = username;
+      // الاسم القانونيّ من الملفّ لا كما كُتب — تُبنى عليه الجلسة وآخر دخول والتدقيق.
+      validUser = (profile && profile.username) ? profile.username : username;
       validRole = profile ? profile.role : 'user';
       validDisplayName = (profile && profile.displayName) ? profile.displayName : username;
       validPermissions = (profile && profile.permissions) ? profile.permissions
@@ -6873,7 +7092,7 @@ function setupLoginForm(){
   form.addEventListener('submit', async e=>{
     e.preventDefault();
     clearLoginError();
-    const username = document.getElementById('login-username').value.trim();
+    const username = loginIdToUsername(document.getElementById('login-username').value);
     const password = document.getElementById('login-password').value;
     if(!username || !password){
       showLoginError('الرجاء إدخال اسم المستخدم وكلمة المرور.');
@@ -8796,7 +9015,8 @@ let _supCat = '', _supCatsOpen = false;
 const SUP_CATS_COLLAPSED = 8;  // تصنيفات تظهر قبل «المزيد» — الباقي بنقرة لا بتمرير
 const SUP_CATS_COLLAPSED_NARROW = 4;  // الجوال: أهداف اللمس 44px فتأخذ 8 تصنيفات خمسة أسطر
 function supCatsCollapsedN(){
-  try{ if(window.matchMedia && window.matchMedia('(max-width:600px)').matches) return SUP_CATS_COLLAPSED_NARROW; }catch(e){}
+  // الجوال: الشريط صفٌّ واحد يُمرَّر أفقياً (CSS) فيُعرض كلّه — الطيّ كان يكدّس صفوفاً تأكل الشاشة الأولى
+  try{ if(window.matchMedia && window.matchMedia('(max-width:900px)').matches) return Infinity; }catch(e){}
   return SUP_CATS_COLLAPSED;
 }
 function supSetCat(cat){
@@ -8837,6 +9057,86 @@ function supRenderCatRail(base){
         : '');
 }
 
+/* ═══ دليل الموردين: وضع القائمة · شريط التصفية · الفلاتر النشطة (2026-12-12) ═══════════
+   البطاقة الواحدة ~380px فلا يظهر في الشاشة إلا ثلاثة موردين، والصفحة 4,500px. القائمة
+   صفّ لكل مورد بالأعمدة التي يقارن بها المشتري فعلاً (التصنيف · التواصل · الهويّة · العروض ·
+   الحالة)، والبطاقات تبقى خياراً. والتصفية صارت مرئية: كل مرشّح نشِط شريحة تُزال بنقرة. */
+let _supView = (() => { try { return localStorage.getItem('proc_sup_view') || 'list'; } catch(e) { return 'list'; } })();
+function supSetView(v){
+  _supView = v === 'cards' ? 'cards' : 'list';
+  try { localStorage.setItem('proc_sup_view', _supView); } catch(e) {}
+  renderSuppliers();
+}
+function supRegId(s){ const m = String((s && s.notes) || '').match(/رقم الطلب:\s*(DG-[A-Z0-9]+)/); return m ? m[1] : ''; }
+function supCityKey(s){ return arNorm(supVal(s && s.city)); }
+// مرشّحات الشريط (مدينة · تعامل · تسجيل) — منطق خالص قابل للاختبار
+function supFacetMatch(s, f){
+  f = f || {};
+  if (f.city && supCityKey(s) !== f.city) return false;
+  if (f.activity === 'active' && !((s.offers_count || 0) > 0)) return false;
+  if (f.activity === 'idle' && (s.offers_count || 0) > 0) return false;
+  if (f.reg === 'yes' && !supRegId(s)) return false;
+  if (f.reg === 'no' && supRegId(s)) return false;
+  return true;
+}
+function supCityOptions(list){
+  const m = new Map();
+  (list || []).forEach(s => { const k = supCityKey(s); if (!k) return;
+    const e = m.get(k) || { k, label: supVal(s.city), n: 0 }; e.n++; m.set(k, e); });
+  return [...m.values()].sort((a, b) => b.n - a.n || a.label.localeCompare(b.label, 'ar'));
+}
+function supFacetState(){
+  return { city: document.getElementById('sup-city')?.value || '', activity: document.getElementById('sup-activity')?.value || '',
+           reg: document.getElementById('sup-reg')?.value || '' };
+}
+function supClearFilter(k){
+  const ids = { q:'sup-search', gap:'sup-gaps', city:'sup-city', activity:'sup-activity', reg:'sup-reg' };
+  if (k === 'cat') { _supCat = ''; }
+  else if (k === 'all') { Object.values(ids).forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; }); _supCat = ''; }
+  else { const el = document.getElementById(ids[k]); if (el) el.value = ''; }
+  renderSuppliers();
+}
+function supActiveChipsHtml(){
+  const chips = [];
+  const sel = id => { const el = document.getElementById(id); return el && el.value ? (el.options[el.selectedIndex] || {}).text : ''; };
+  const q = (document.getElementById('sup-search')?.value || '').trim();
+  if (q) chips.push(['q', 'بحث: ' + q]);
+  if (_supCat) chips.push(['cat', 'التصنيف: ' + (_supCat === SUP_CAT_NONE ? 'غير مصنّف' : _supCat)]);
+  [['gap','sup-gaps'],['city','sup-city'],['activity','sup-activity'],['reg','sup-reg']].forEach(([k, id]) => {
+    const t = sel(id); if (t) chips.push([k, t.replace(/\s*\(\d+\)\s*$/, '')]); });
+  if (!chips.length) return '';
+  return chips.map(([k, t]) => `<span class="sup-chip">${escapeHtml(t)}<button type="button" aria-label="إزالة: ${escapeAttr(t)}" onclick="supClearFilter('${k}')">×</button></span>`).join('')
+    + (chips.length > 1 ? `<button type="button" class="sup-chip-clear" onclick="supClearFilter('all')">مسح كل المرشّحات</button>` : '');
+}
+function supSortBy(col){
+  const el = document.getElementById('sup-sort'); if (!el) return;
+  el.value = col; renderSuppliers();
+}
+function supListHeadHtml(sort){
+  const th = (col, label) => `<button type="button" class="sup-th-sort" onclick="supSortBy('${col}')" aria-sort="${sort === col ? (col === 'name' ? 'ascending' : 'descending') : 'none'}">${label}</button>`;
+  return `<div class="sup-head" role="row"><div>${th('name','المورّد')}</div><div>التصنيفات</div><div>التواصل</div><div>السجل · الضريبي</div><div>${th('offers','العروض')}</div><div>${th('recent','الحالة')}</div></div>`;
+}
+function supRowHtml(s, maxOffers){
+  const safe = escapeAttr(s.name || '');
+  const ph = [s.mobile, s.phone].map(supVal).find(Boolean);
+  const em = supVal(s.email);
+  const gaps = supGapBadge(s);
+  const reg = supRegId(s);
+  const off = s.offers_count || 0;
+  const w = (off && maxOffers) ? Math.max(4, Math.round(off / maxOffers * 100)) : 0;   // صفر عروض ⇒ لا شريط (شريطٌ أدنى يوحي بعروض)
+  const sub = [supVal(s.city), supVal(s.contact)].filter(Boolean).join(' · ');
+  return `<div class="sup-row" role="row" tabindex="0" data-supplier="${safe}"
+      onclick="if(!event.target.closest('a'))openSupplierDetail('${safe.replace(/'/g, "\\'")}')"
+      onkeydown="if(event.key==='Enter'){event.preventDefault();openSupplierDetail('${safe.replace(/'/g, "\\'")}')}">
+    <div class="sup-cell c-who"><div class="sup-who"><div class="sup-av" aria-hidden="true">${escapeHtml((s.name || '—').trim().charAt(0))}</div>
+      <div style="min-width:0"><div class="sup-nm">${escapeHtml(s.name || '—')}</div>${sub ? `<div class="sup-sub">${escapeHtml(sub)}</div>` : ''}</div></div></div>
+    <div class="sup-cell c-cats">${supCardCatsHtml(s, 2).replace(/<div class="sup-ev-line"[\s\S]*$/, '') || '<span class="sup-sub">غير مصنّف</span>'}</div>
+    <div class="sup-cell c-contact">${ph ? `<div><a href="tel:${escapeAttr(normalizeSaudiPhone(ph))}" dir="ltr">${escapeHtml(normalizeSaudiPhone(ph))}</a></div>` : ''}${em ? `<div class="sup-sub"><a href="mailto:${escapeAttr(em)}">${escapeHtml(em)}</a></div>` : ''}${!ph && !em ? '<span class="sup-sub">—</span>' : ''}</div>
+    <div class="sup-cell c-id">${supVal(s.commercial_reg) ? `<div class="sup-id">س.ت ${escapeHtml(s.commercial_reg)}</div>` : ''}${supVal(s.tax_id) ? `<div class="sup-id">ض ${escapeHtml(s.tax_id)}</div>` : ''}${!supVal(s.commercial_reg) && !supVal(s.tax_id) ? '<span class="sup-sub">—</span>' : ''}</div>
+    <div class="sup-cell c-off"><div class="sup-off" title="${off} عرض سعر في السجل">${off}${w ? `<span class="sup-off-bar" style="width:${w}%"></span>` : ''}</div></div>
+    <div class="sup-cell c-st"><div class="sup-st">${gaps || '<span class="sup-ok">✓ مكتمل</span>'}${reg ? `<span class="sup-portal" title="سجّل عبر البوابة — ${escapeAttr(reg)}">البوابة</span>` : ''}</div></div>
+  </div>`;
+}
 function renderSuppliers(more){
   // Recompute fresh stats
   recomputeSupplierStats();
@@ -8844,7 +9144,8 @@ function renderSuppliers(more){
   const raw = (document.getElementById('sup-search')?.value||'').trim();
   const sort = document.getElementById('sup-sort')?.value || 'offers';
   const gapFilter = document.getElementById('sup-gaps')?.value || '';
-  const key = raw + '\u0000' + _supCat + '\u0000' + sort + '\u0000' + gapFilter;
+  const facets = supFacetState();
+  const key = raw + '\u0000' + _supCat + '\u0000' + sort + '\u0000' + gapFilter + '\u0000' + JSON.stringify(facets) + '\u0000' + _supView;
   if(!more || key !== _supLast) _supShown = SUP_PAGE;   // أي تغيير للمرشّح يعيد الدفعة الأولى
   _supLast = key;
 
@@ -8853,6 +9154,16 @@ function renderSuppliers(more){
   const digits = supQueryDigits(raw);
   if(terms.length || digits) list = list.filter(s => supMatches(s, terms, digits));
   if(gapFilter) list = list.filter(s=>supGapMatch(s, gapFilter));
+  // خيارات المدينة تُبنى على ما قبل مرشّح المدينة (فلا تختفي بقيّة المدن عند اختيار إحداها)
+  const citySel = document.getElementById('sup-city');
+  if (citySel) {
+    const cur = citySel.value;
+    const opts = supCityOptions(list.filter(x => supFacetMatch(x, Object.assign({}, facets, {city:''}))));
+    citySel.innerHTML = '<option value="">كل المدن</option>' + opts.map(o => `<option value="${escapeAttr(o.k)}">${escapeHtml(o.label)} (${o.n})</option>`).join('');
+    citySel.value = opts.some(o => o.k === cur) ? cur : '';
+    facets.city = citySel.value;
+  }
+  list = list.filter(x => supFacetMatch(x, facets));
   supRenderCatRail(list);                     // العدّاد على ما قبل مرشّح التصنيف
   if(_supCat) list = list.filter(s => supInCategory(supCatProfile(s), _supCat));
   if(sort === 'name') list.sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'ar'));
@@ -8866,13 +9177,25 @@ function renderSuppliers(more){
   else list.sort((a,b)=>(b.offers_count||0)-(a.offers_count||0));
 
   const shown = list.slice(0, _supShown);
-  document.getElementById('supplier-grid').innerHTML = shown.length
-    ? shown.map(s=>supplierCard(s)).join('')
-    : `<div class="empty" style="grid-column:1/-1"><div class="empty-title">لا توجد نتائج</div></div>`;
+  const grid = document.getElementById('supplier-grid');
+  grid.classList.toggle('sup-list-mode', _supView === 'list');
+  document.querySelectorAll('[data-supview]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.supview === _supView)));
+  const act = document.getElementById('sup-active'); if (act) act.innerHTML = supActiveChipsHtml();
+  const fN = ['sup-gaps','sup-city','sup-activity','sup-reg'].filter(id => document.getElementById(id)?.value).length;
+  const fEl = document.getElementById('sup-filter-n'); if (fEl) fEl.textContent = fN ? String(fN) : '';
+  const emptyHtml = `<div class="sup-empty" style="grid-column:1/-1"><b>لا موردين يطابقون</b>${supActiveChipsHtml() ? 'جرّب إزالة أحد المرشّحات أعلاه.' : 'أضف مورداً أو ادعُ موردين للتسجيل.'}</div>`;
+  if (_supView === 'list') {
+    const maxOff = list.reduce((m, x) => Math.max(m, x.offers_count || 0), 0);
+    grid.setAttribute('role', 'table');
+    grid.innerHTML = shown.length ? supListHeadHtml(sort) + shown.map(s => supRowHtml(s, maxOff)).join('') : emptyHtml;
+  } else {
+    grid.removeAttribute('role');
+    grid.innerHTML = shown.length ? shown.map(s=>supplierCard(s)).join('') : emptyHtml;
+  }
 
   const cnt = document.getElementById('sup-count');
   const specFilter = _supCat;
-  const filtered = !!(terms.length || digits || specFilter);
+  const filtered = !!(terms.length || digits || specFilter || gapFilter || facets.city || facets.activity || facets.reg);
   const bd = supSourceBreakdown();
   if(cnt) cnt.innerHTML = list.length
     ? `عرض <b>${shown.length}</b> من <b>${list.length}</b> مورد${filtered?` (من ${STATE.suppliers.length} إجمالاً)`:''}`
@@ -8880,6 +9203,7 @@ function renderSuppliers(more){
       // تركيب العدد: يجيب «كيف صار العدد كذا؟» بلا تخمين — والبذرة غير المرفوعة تُميَّز
       + (!filtered && bd.seed ? ` · <b>${bd.cloud}</b> من السحابة · <b>${bd.seed}</b> من بذرة الإكسل <span style="opacity:.75">(لم تُرفع للسحابة بعد)</span>` : '')
       + (bd.dupGroups ? ` · <a href="#" onclick="event.preventDefault();supShowDupes()" style="color:#b45309">⚠ ${bd.dupGroups} اسماً مكرّراً</a>` : '')
+      + ((n => n ? ` · <a href="#" onclick="event.preventDefault();supShowIdCollisions()" style="color:#b91c1c">⚠ أرقام سجلّ/ضريبيّ مشتركة بين موردين: ${n}</a>` : '')(supIdentityCollisions(STATE.suppliers).length))
       // ملخّص النقص + روابط تُفعّل المرشّح مباشرةً (لا بحث يدويّ عمّن ينقصه ماذا)
       + (!gapFilter ? supGapSummaryHtml() : '')
     : '';
@@ -8981,6 +9305,52 @@ function supShowDupes(){
   document.body.appendChild(m); syncScrollLock();
   try{ a11yWire(m); mobileTableWrap(m); }catch(e){}
 }
+/* السجل التجاري والرقم الضريبي **يخصّان منشأة واحدة** — فإن حملهما موردان باسمين مختلفين
+   فإحدى البطاقتين تحمل رقماً خاطئاً (أو هما المنشأة نفسها بكتابتين). لا يُصحَّح آليّاً:
+   القرار يخصّ المالك (درس «سراكو»: السجل التجاري هو الفاصل، والتشابه ليس دليلاً).
+   البطاقات بالاسم نفسه مُستثناة هنا — تلك «أسماء مكرّرة» ولها نافذتها. */
+const SUP_ID_FIELDS = [['commercial_reg', 'السجل التجاري'], ['tax_id', 'الرقم الضريبي']];
+function supIdKey(v){ const d = String(v == null ? '' : v).replace(/\D/g, ''); return d.length >= 7 ? d : ''; }
+function supIdentityCollisions(list){
+  const groups = [];
+  for (const [field, label] of SUP_ID_FIELDS){
+    const m = new Map();
+    (list || []).forEach(s => { const k = supIdKey(s && s[field]); if (!k) return; if (!m.has(k)) m.set(k, []); m.get(k).push(s); });
+    m.forEach((arr, k) => { if (new Set(arr.map(s => supKey(s.name))).size > 1) groups.push({ field, label, value: k, suppliers: arr }); });
+  }
+  return groups;
+}
+function supShowIdCollisions(){
+  const groups = supIdentityCollisions(STATE.suppliers);
+  if (!groups.length) return;
+  const rows = groups.map(g => `<div class="idc-group">
+      <div class="idc-head">${escapeHtml(g.label)} <b dir="ltr">${escapeHtml(g.value)}</b> — يحمله ${g.suppliers.length} موردين</div>
+      ${g.suppliers.map(s => {
+        const nm = escapeAttr(s.name || '').replace(/'/g, "\\'");
+        const tel = normalizeSaudiPhone(supVal(s.mobile) || supVal(s.phone) || '');
+        return `<div class="idc-row">
+          <div class="idc-name">${escapeHtml(s.name || '—')}${supRegId(s) ? ' <span class="sup-portal">البوابة</span>' : ''}
+            <span class="idc-meta">${s.offers_count ? s.offers_count + ' عرض' : 'بلا عروض'}${tel ? ' · <span dir="ltr">' + escapeHtml(tel) + '</span>' : ''}</span></div>
+          <button class="btn btn-ghost btn-sm" onclick="supCloseIdCollisions();openSupplierDetail('${nm}')">فتح الملف</button>
+        </div>`; }).join('')}
+    </div>`).join('');
+  const m = document.createElement('div'); m.className = 'modal-overlay active'; m.id = 'modal-sup-idc'; m.dataset.ephemeral = '1';
+  m.innerHTML = `<div class="modal" style="max-width:680px;width:96vw" role="dialog" aria-modal="true" aria-labelledby="idc-title">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border,#eee)">
+      <h3 id="idc-title" style="margin:0;font-size:16px">أرقام مشتركة بين موردين</h3>
+      <button class="modal-close" onclick="supCloseIdCollisions()" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div style="padding:16px 20px;max-height:62vh;overflow:auto">
+      <p style="font-size:12.5px;color:var(--muted,#777);margin:0 0 12px;line-height:1.8">السجل التجاري والرقم الضريبي يخصّان منشأة واحدة، فإحدى البطاقات في كل مجموعة تحمل رقماً خاطئاً أو هما المنشأة نفسها بكتابتين. افتح كل ملف وقارن: البطاقة المسجّلة عبر البوابة رقمها من وثيقة رسمية. لا يُصحَّح شيء آليّاً.</p>
+      ${rows}
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;padding:14px 20px;border-top:1px solid var(--border,#eee)">
+      <button class="btn btn-ghost btn-sm" onclick="supCloseIdCollisions()">إغلاق</button>
+    </div></div>`;
+  document.body.appendChild(m); syncScrollLock();
+  try { a11yWire(m); } catch(e) {}
+}
+function supCloseIdCollisions(){ const m = document.getElementById('modal-sup-idc'); if (m) m.remove(); syncScrollLock(); }
 function supCloseDupes(){ const m=document.getElementById('modal-sup-dupes'); if(m) m.remove(); syncScrollLock(); }
 
 function supplierCard(s, criticalGapsOnly){
@@ -9007,7 +9377,8 @@ function supplierCard(s, criticalGapsOnly){
    المُثبَت بعروض أسعار يتقدّم ويُميَّز (✓)، والمُعلَن وحده بعده، ثمّ الوسوم الحرّة
    التي لم تُطابَق — لا يضيع منها شيء. وسطر «سعّر فعلاً» بفئات الأصناف الدقيقة. */
 const SUP_CARD_CATS = 3;
-function supCardCatsHtml(s){
+function supCardCatsHtml(s, limit){
+  const LIM = limit || SUP_CARD_CATS;
   const p = supCatProfile(s);
   if(!p.all.size && !p.extra.length) return '';
   const order = SUP_SECTORS;
@@ -9020,14 +9391,14 @@ function supCardCatsHtml(s){
   });
   const free = p.extra.map(t => `<span class="sup-cat-tag free" title="تخصص كُتب نصّاً ولم يُطابِق تصنيفاً معتمداً">${escapeHtml(t)}</span>`);
   const all = tags.concat(free);
-  const more = all.length - SUP_CARD_CATS;
+  const more = all.length - LIM;
   const evLine = p.evRaw.length
     ? `<div class="sup-ev-line" title="فئات الأصناف التي سعّرها في السجل السعري">سعّر فعلاً: ${
         p.evRaw.slice(0, 3).map(([c, n]) => `${escapeHtml(c)} <span class="n">${n}</span>`).join(' · ')}${
         p.evRaw.length > 3 ? ' …' : ''}</div>`
     : '';
-  return `<div class="sup-cats-line">${all.slice(0, SUP_CARD_CATS).join('')}${
-      more > 0 ? `<span class="sup-cat-tag more" title="${escapeAttr(cats.concat(p.extra).slice(SUP_CARD_CATS).join(' · '))}">+${more}</span>` : ''}</div>${evLine}`;
+  return `<div class="sup-cats-line">${all.slice(0, LIM).join('')}${
+      more > 0 ? `<span class="sup-cat-tag more" title="${escapeAttr(cats.concat(p.extra).slice(LIM).join(' · '))}">+${more}</span>` : ''}</div>${evLine}`;
 }
 
 /* ========== REFERENCE ========== */
@@ -9204,7 +9575,9 @@ function toast(type,title,msg){
   const icon = type==='success'? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>'
               : type==='error'? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
               : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
-  el.innerHTML = `<div class="toast-icon">${icon}</div><div class="toast-content"><div class="toast-title">${title}</div><div class="toast-msg">${msg}</div></div>`;
+  // سطر التفصيل اختياري: نداءٌ بعنوان وحده كان يطبع «undefined» تحته (19 موضعاً قائماً)
+  const hasMsg = msg != null && String(msg).trim() !== '';
+  el.innerHTML = `<div class="toast-icon">${icon}</div><div class="toast-content"><div class="toast-title">${title == null ? '' : title}</div>${hasMsg ? `<div class="toast-msg">${msg}</div>` : ''}</div>`;
   c.appendChild(el);
   setTimeout(()=>{el.style.opacity='0';el.style.transform='translateX(-20px)';el.style.transition='all 0.3s'; setTimeout(()=>el.remove(),300)},3500);
 }
@@ -10549,41 +10922,129 @@ function openItemDetail(code){
 }
 
 let CURRENT_SUPPLIER = null;
+/* ملف المورد — ثلاثة أقسام بدل صفحة طويلة واحدة: البيانات · الأسعار · التسجيل والوثائق.
+   الفارغ يُعلَن «غير مُدخَل» لا «—» (الشرطة تُقرأ قيمةً)، ولكل مجموعة ناقصة زرّ إكمال
+   يفتح التعديل. و«إجمالي القيمة» أُسقِط: مجموع أسعار وحدات أصناف مختلفة رقمٌ بلا معنى. */
+let _sdRecords = [];
+function sdEmptyHtml(){ return '<span class="sd-empty">غير مُدخَل</span>'; }
+function sdIbanFmt(v){
+  const t = String(v || '').replace(/\s+/g, '').toUpperCase();
+  return /^[A-Z]{2}\d{2}[A-Z0-9]+$/.test(t) ? t.replace(/(.{4})/g, '$1 ').trim() : String(v || '');
+}
+function sdSetField(id, val, opts){
+  const el = document.getElementById(id);
+  if(!el) return false;
+  const v = supVal(val);
+  if(!v){ el.innerHTML = sdEmptyHtml(); return false; }
+  const shown = opts && opts.fmt ? opts.fmt(v) : v;
+  const href = opts && opts.href ? opts.href(v) : '';
+  const copy = opts && opts.copy
+    ? ` <button type="button" class="sd-copy" title="نسخ" aria-label="نسخ ${escapeAttr(opts.copy)}" onclick="sdCopy(this,'${escapeAttr(String(v).replace(/\s+/g,'')).replace(/'/g,"\\'")}')">نسخ</button>` : '';
+  el.innerHTML = (href ? `<a href="${escapeAttr(href)}">${escapeHtml(shown)}</a>` : escapeHtml(shown)) + copy;
+  return true;
+}
+function sdCopy(btn, text){
+  const done = () => { if(btn){ const o = btn.textContent; btn.textContent = 'نُسِخ ✓'; setTimeout(()=>{ btn.textContent = o; }, 1400); } };
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, ()=>{}); return; }
+  }catch(e){}
+  try{ const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); }catch(e){}
+}
+/* أزرار التواصل المباشر — ما يحتاجه من يفتح ملف مورد في الغالب: اتصال أو واتساب أو بريد.
+   الرقم يمرّ بـnormalizeSaudiPhone، وواتساب بـregCampWaPhone (جوال سعودي فقط). */
+function supContactActionsHtml(sup){
+  if(!sup) return '';
+  const out = [];
+  const mob = normalizeSaudiPhone(supVal(sup.mobile));
+  const tel = normalizeSaudiPhone(supVal(sup.phone));
+  const call = mob || tel;
+  if(call) out.push(`<a class="sd-act" href="tel:${escapeAttr(call)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>اتصال</a>`);
+  const wa = (typeof regCampWaPhone === 'function') ? regCampWaPhone(sup) : '';
+  if(wa) out.push(`<a class="sd-act wa" href="https://wa.me/${escapeAttr(wa)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>واتساب</a>`);
+  const em = supVal(sup.email);
+  if(em && /@/.test(em)) out.push(`<a class="sd-act" href="mailto:${escapeAttr(em)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>بريد</a>`);
+  if(!out.length) return `<div class="sd-noact">لا وسيلة تواصل مسجَّلة لهذا المورد. <a href="#" onclick="sdFix();return false">أضِف رقماً أو بريداً</a></div>`;
+  return out.join('');
+}
+function sdFix(){ const s = CURRENT_SUPPLIER; if(!s) return; closeAllModals(); setTimeout(()=>openEditSupplier(s), 150); }
+function sdGroupFix(id, missing){
+  const el = document.getElementById(id);
+  if(!el) return;
+  const can = (typeof hasPermission !== 'function') || hasPermission('can_manage_suppliers');
+  el.innerHTML = missing && can ? `<button type="button" class="sd-fix-btn" onclick="sdFix()">إكمال</button>` : '';
+}
+function sdTab(key){
+  ['overview','prices','reg'].forEach(k=>{
+    const pane = document.getElementById('sd-pane-' + k);
+    if(pane) pane.hidden = k !== key;
+  });
+  document.querySelectorAll('#modal-supplier .sd-tab').forEach(b=>{
+    const on = b.dataset.sdtab === key;
+    b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+}
+/* المبلغ يمرّ بـfmtPrice وحدها، ووحدة العملة لا تُلصَق بـ«—» (من لا يرى المبالغ كان يرى «— ر.س»). */
+function sdPriceCell(price){
+  const v = fmtPrice(price);
+  return v === '—' ? '—' : v + ' ر.س';
+}
+function sdRenderPrices(){
+  const q = (document.getElementById('sd-price-q') || {}).value || '';
+  const rows = _sdRecords.filter(h => histRowMatches(h, q));
+  const items = new Set(_sdRecords.map(h=>h.code));
+  const cnt = document.getElementById('sd-records');
+  if(cnt) cnt.textContent = q.trim()
+    ? `${rows.length} من ${_sdRecords.length} سجلّاً`
+    : `${_sdRecords.length} سجلّاً · ${items.size} صنفاً مختلفاً`;
+  const tb = document.getElementById('sd-tbody');
+  if(!tb) return;
+  tb.innerHTML = rows.length ? rows.map(h=>`
+    <tr>
+      <td class="sd-date">${fmtDate(h.date)}</td>
+      <td><a href="#" class="code-cell" onclick="closeAllModals();setTimeout(()=>openItemDetail('${escapeAttr(h.code)}'),150);return false">${escapeHtml(h.code||'')}</a><br><span style="font-size:11.5px;color:var(--muted)">${escapeHtml(h.name||'')}</span></td>
+      <td><span class="badge gold">${escapeHtml(h.category||'—')}</span></td>
+      <td><span class="mini-price">${sdPriceCell(h.price)}</span></td>
+      <td class="muted" style="font-family:'IBM Plex Mono',monospace;font-size:11.5px">${escapeHtml(h.reference||'—')}</td>
+    </tr>`).join('')
+    : `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px">${_sdRecords.length ? 'لا سجلّ يطابق البحث' : 'لا توجد أسعار مسجّلة لهذا المورد'}</td></tr>`;
+}
 function openSupplierDetail(name){
   const sup = STATE.suppliers.find(s=>s.name===name);
   CURRENT_SUPPLIER = sup;
   document.getElementById('sd-name').textContent = name;
-  document.getElementById('sd-specialty').textContent = sup?.specialty||'';
-  document.getElementById('sd-contact').textContent = sup?.contact||'—';
-  document.getElementById('sd-phone').textContent = normalizeSaudiPhone(sup?.phone)||'—';
-  document.getElementById('sd-mobile').textContent = normalizeSaudiPhone(sup?.mobile)||'—';
-  document.getElementById('sd-email').textContent = sup?.email||'—';
-  document.getElementById('sd-cr').textContent = sup?.commercial_reg||'—';
-  document.getElementById('sd-tax').textContent = sup?.tax_id||'—';
-  document.getElementById('sd-bank-name').textContent = sup?.bank_name||'—';
-  document.getElementById('sd-account-holder').textContent = sup?.account_holder||'—';
-  document.getElementById('sd-iban').textContent = sup?.iban||'—';
-  document.getElementById('sd-account-number').textContent = sup?.account_number||'—';
+  // التخصص الخامّ يُستبدَل بشرائح التصنيف (قد يصل 24 تخصصاً في سطر واحد)
+  document.getElementById('sd-specialty').textContent = sup && supRegId(sup) ? 'مسجَّل عبر بوابة الموردين · ' + supRegId(sup) : '';
+  const badges = document.getElementById('sd-badges');
+  if(badges) badges.innerHTML = sup ? (supCardCatsHtml(sup, 8) + supGapBadge(sup)) : '';
+  const acts = document.getElementById('sd-actions');
+  if(acts) acts.innerHTML = supContactActionsHtml(sup);
+  const tel = v => normalizeSaudiPhone(v);
+  const c1 = sdSetField('sd-contact', sup?.contact);
+  const c2 = sdSetField('sd-mobile', sup?.mobile, { fmt: tel, href: v => 'tel:' + tel(v) });
+  const c3 = sdSetField('sd-phone', sup?.phone, { fmt: tel, href: v => 'tel:' + tel(v) });
+  const c4 = sdSetField('sd-email', sup?.email, { href: v => /@/.test(v) ? 'mailto:' + v : '' });
+  sdGroupFix('sd-fix-contact', !(c2 || c3 || c4) || !c1);
+  const i1 = sdSetField('sd-cr', sup?.commercial_reg, { copy: 'السجل التجاري' });
+  const i2 = sdSetField('sd-tax', sup?.tax_id, { copy: 'الرقم الضريبي' });
+  sdGroupFix('sd-fix-identity', !(i1 && i2));
+  const b1 = sdSetField('sd-bank-name', sup?.bank_name);
+  const b2 = sdSetField('sd-account-holder', sup?.account_holder);
+  const b3 = sdSetField('sd-iban', sup?.iban, { fmt: sdIbanFmt, copy: 'الآيبان' });
+  const b4 = sdSetField('sd-account-number', sup?.account_number, { copy: 'رقم الحساب' });
+  sdGroupFix('sd-fix-bank', !(b1 && b2 && b3));
   // History records for this supplier
   const records = STATE.history.filter(h=>h.supplier===name);
-  const total = records.reduce((s,h)=>s+(Number(h.price)||0),0);
   const items = new Set(records.map(h=>h.code));
-  const lastDate = records.map(h=>h.date).filter(Boolean).sort().reverse()[0]||'—';
+  const dates = records.map(h=>h.date).filter(Boolean).sort();
   document.getElementById('sd-offers').textContent = records.length;
   document.getElementById('sd-items').textContent = items.size;
-  document.getElementById('sd-total').textContent = fmtPrice(total);
-  document.getElementById('sd-last').textContent = lastDate;
-  document.getElementById('sd-records').textContent = `${records.length} سجل · ${items.size} صنف مختلف`;
-  const rec = [...records].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
-  document.getElementById('sd-tbody').innerHTML = rec.length? rec.map(h=>`
-    <tr>
-      <td>${fmtDate(h.date)}</td>
-      <td><a href="#" class="code-cell" onclick="closeAllModals();setTimeout(()=>openItemDetail('${escapeAttr(h.code)}'),150);return false">${escapeHtml(h.code||'')}</a><br><span style="font-size:11.5px;color:var(--muted)">${escapeHtml((h.name||'').slice(0,50))}${(h.name||'').length>50?'…':''}</span></td>
-      <td><span class="badge gold">${escapeHtml(h.category||'—')}</span></td>
-      <td><span class="mini-price">${fmtPrice(h.price)} ر.س</span></td>
-      <td class="muted" style="font-family:'IBM Plex Mono',monospace;font-size:11.5px">${escapeHtml(h.reference||'—')}</td>
-    </tr>
-  `).join('') : `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px">لا توجد سجلات</td></tr>`;
+  document.getElementById('sd-first').textContent = dates[0] ? fmtDate(dates[0]) : '—';
+  document.getElementById('sd-last').textContent = dates.length ? fmtDate(dates[dates.length-1]) : '—';
+  _sdRecords = [...records].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  const pq = document.getElementById('sd-price-q'); if(pq) pq.value = '';
+  const pn = document.getElementById('sd-tab-prices-n'); if(pn) pn.textContent = records.length ? String(records.length) : '';
+  sdRenderPrices();
+  sdTab('overview');
   _loadSupplierRegLink(sup);   // أتِح بيانات التسجيل الكاملة المحفوظة (لا تُحذف بعد الموافقة)
   openModal('modal-supplier');
 }
@@ -10594,8 +11055,11 @@ let _supplierRegCache = null;
 async function _loadSupplierRegLink(sup) {
   const box = document.getElementById('sd-reg-extra');
   if (!box) return;
-  box.innerHTML = ''; _supplierRegCache = null;
-  if (!CLOUD || !CLOUD.enabled || !sup) return;
+  _supplierRegCache = null;
+  const tabN = document.getElementById('sd-tab-reg-n');
+  if (tabN) tabN.textContent = '';
+  if (!CLOUD || !CLOUD.enabled || !sup) { box.innerHTML = sdRegEmptyHtml(sup, 'offline'); return; }
+  box.innerHTML = '<div class="sd-reg-state">جارٍ البحث عن طلب تسجيل هذا المورد…</div>';
   try {
     let reg = null;
     /* الأقوى أولاً: طلب سُجِّل عبر رابط دعوة يحمل معرّف هذه البطاقة — يعمل حتى
@@ -10615,9 +11079,10 @@ async function _loadSupplierRegLink(sup) {
       const m = String(sup.notes).match(/DG-[A-Z0-9]+/ig);
       if (m && m.length) { const { data } = await CLOUD.client.from(REG_TABLE).select('*').eq('id', m[m.length-1]).maybeSingle(); reg = data || null; }
     }
-    if (!reg) return;
+    if (!reg) { box.innerHTML = sdRegEmptyHtml(sup, 'none'); return; }
     _supplierRegCache = reg;
     const docCount = reg.doc_paths ? Object.keys(reg.doc_paths).length : 0;
+    if (tabN) tabN.textContent = docCount ? String(docCount) : '✓';
     // تُعرض كل بيانات التسجيل (نصّية) مرتّبةً مباشرةً داخل بطاقة المورد — بياناته
     // ووثائقه تبقى محفوظة في النظام بعد الموافقة، وتُفتح داخله بعارض المستندات.
     const E = (v) => escapeHtml(String(v));
@@ -10685,7 +11150,16 @@ async function _loadSupplierRegLink(sup) {
       </div>
       ${sectionsHtml || '<div style="font-size:12px;color:#94a3b8">لا توجد بيانات تسجيل إضافية.</div>'}
     </div>`;
-  } catch (_) { /* صامت — المورد قد يكون مُضافاً يدوياً بلا طلب تسجيل */ }
+  } catch (_) {
+    // تعذّر القراءة يُعلَن — الصمت كان يُقرأ «لم يسجّل» فيُدعى من سجّل فعلاً
+    box.innerHTML = sdRegEmptyHtml(sup, 'error');
+  }
+}
+/* حالة «لا طلب تسجيل» تقول ماذا يعني ذلك وما الخطوة التالية، بدل قسمٍ فارغ. */
+function sdRegEmptyHtml(sup, why){
+  if (why === 'error') return '<div class="sd-reg-state warn">تعذّر الوصول لبيانات التسجيل الآن. أعِد فتح الملف بعد قليل.</div>';
+  if (why === 'offline') return '<div class="sd-reg-state">بيانات التسجيل تظهر عند الاتصال بالسحابة.</div>';
+  return '<div class="sd-reg-state"><b>لم يسجّل هذا المورد عبر بوابة الموردين.</b><br>بياناته أُدخلت يدويّاً أو من عروض الأسعار، فلا وثائق نظامية محفوظة له. ادعُه لإكمال تسجيله من <a href="#" onclick="closeAllModals();setTimeout(()=>navigate(\'registrations\'),150);return false">شاشة التسجيلات ← حملة الدعوة</a>.</div>';
 }
 /* متابعة المورد: صلاحية وثائقه النظامية. التواريخ موجودة في بيانات التسجيل
    (cr_expiry_date · chamber_expiry) ولم تكن تُعرض في أي مكان — فمورد بسجل
@@ -30551,6 +31025,18 @@ const REG_BUCKET = 'supplier-docs';
 const REG_PAGE_SIZE = 50;
 /* أعمدة القائمة فقط — لا doc_paths ولا products_services ولا metrics */
 const REG_LIST_COLS = 'id,legal_name_ar,legal_name_en,city,entity_type,phone,contact_mobile,submitted_at,status,doc_paths';
+const REG_UPDATE_COLS = ',update_status,update_submitted_at';
+let REG_HAS_UPDATE_COLS = true;
+// عمر الطلب في طابور المراجعة: لا يُعرَض إلا لما ينتظر قرارنا (معلّق · تحديث مُرسَل)،
+// ويتدرّج: يومان فأقلّ هادئ · 3–6 أيام تنبيه · 7 فأكثر متأخّر (وعدُنا للمورّد 3–5 أيام عمل).
+function regQueueAge(r, now){
+  const t = r.update_status === 'submitted' ? r.update_submitted_at : (r.status === 'pending' ? r.submitted_at : null);
+  if (!t) return null;
+  const d = Math.floor(((now ? new Date(now) : new Date()) - new Date(t)) / 86400000);
+  if (!isFinite(d) || d < 0) return null;
+  const txt = d === 0 ? 'اليوم' : 'منذ ' + poDays(d);
+  return { d, t: txt, c: d >= 7 ? '#b91c1c' : d >= 3 ? '#b45309' : '#64748b' };
+}
 let REG_PAGE = 1, REG_TOTAL = 0;
 let _regSearchTimer = null;
 function regSearchDebounced(){
@@ -30582,11 +31068,18 @@ async function loadRegistrations(page) {
 
   try {
     const from = (REG_PAGE - 1) * REG_PAGE_SIZE;
-    let query = CLOUD.client.from(REG_TABLE)
-      .select(REG_LIST_COLS, {count: 'exact'})
-      .order('submitted_at', {ascending: false})
-      .range(from, from + REG_PAGE_SIZE - 1);
-    if (filter !== 'all') query = query.eq('status', filter);
+    /* المعلّق طابورٌ: الأقدم أولاً (من ينتظر أطول يُراجَع أولاً)؛ وبقيّة الحالات أرشيفٌ: الأحدث أولاً.
+       وأعمدة التحديث تُطلب ما دامت موجودة — قاعدةٌ قبل هجرتها تُعيد 400 فنسقط للأعمدة الأساسية. */
+    const buildQ = (cols) => {
+      let q = CLOUD.client.from(REG_TABLE)
+        .select(cols, {count: 'exact'})
+        .order(filter === 'update_submitted' ? 'update_submitted_at' : 'submitted_at', {ascending: filter === 'pending' || filter === 'update_submitted'})
+        .range(from, from + REG_PAGE_SIZE - 1);
+      if (filter === 'update_submitted') q = q.eq('update_status', 'submitted');
+      else if (filter !== 'all') q = q.eq('status', filter);
+      return q;
+    };
+    let query = buildQ(REG_HAS_UPDATE_COLS ? REG_LIST_COLS + REG_UPDATE_COLS : REG_LIST_COLS);
     if (term) {
       const p = `%${term}%`;
       query = query.or([
@@ -30595,7 +31088,12 @@ async function loadRegistrations(page) {
         `phone.ilike.${p}`, `contact_mobile.ilike.${p}`, `email.ilike.${p}`, `city.ilike.${p}`,
       ].join(','));
     }
-    const {data, error, count} = await query;
+    let {data, error, count} = await query;
+    if (error && REG_HAS_UPDATE_COLS && /update_s/.test(error.message || '')) {
+      REG_HAS_UPDATE_COLS = false;
+      if (filter === 'update_submitted') throw new Error('تحديثات الموردين تتطلّب تطبيق هجرة التحديث على القاعدة');
+      ({data, error, count} = await buildQ(REG_LIST_COLS));
+    }
     if (error) throw error;
     REG_TOTAL = count == null ? (data ? data.length : 0) : count;
 
@@ -30629,8 +31127,12 @@ async function loadRegistrations(page) {
     if (!tbody) return;
     tbody.innerHTML = data.map((r, i) => {
       const docCount  = Object.keys(r.doc_paths || {}).length;
+      const reqDocs   = REG_REQUIRED_DOC_IDS.filter(k => (r.doc_paths || {})[k]).length;
       const date      = r.submitted_at ? new Date(r.submitted_at).toLocaleDateString('ar-SA') : '—';
+      const age       = regQueueAge(r);
       const st        = STMAP[r.status] || {label: r.status, c:'#475569', bg:'#f1f5f9'};
+      const upd       = r.update_status === 'submitted' ? '<span class="reg-upd-chip" style="display:inline-block;margin-top:4px;background:#dbeafe;color:#1d4ed8;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700">↻ تحديث بانتظارك</span>'
+                      : r.update_status === 'requested' ? '<span class="reg-upd-chip" style="display:inline-block;margin-top:4px;background:#f1f5f9;color:#475569;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:600">↻ طلبنا تحديثاً</span>' : '';
       const ent       = entityShort[r.entity_type] || r.entity_type || '';
       const name      = escapeHtml(r.legal_name_ar || r.legal_name_en || '—');
       const sub       = [escapeHtml(r.city||''), escapeHtml(ent)].filter(Boolean).join(' · ');
@@ -30646,12 +31148,12 @@ async function loadRegistrations(page) {
           </div>
         </td>
         <td style="padding:12px 14px;direction:ltr;text-align:right;color:var(--ink-2,#334155)">${phone}</td>
-        <td style="padding:12px 14px;color:var(--muted,#64748b);white-space:nowrap">${date}</td>
+        <td style="padding:12px 14px;color:var(--muted,#64748b);white-space:nowrap">${date}${age ? `<div class="reg-age" style="font-size:11px;font-weight:700;margin-top:2px;color:${age.c}">${age.t}</div>` : ''}</td>
         <td style="padding:12px 14px;text-align:center">
-          <span style="display:inline-flex;align-items:center;gap:4px;background:#eef2f7;color:#475569;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600">${docCount}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M13 2v7h7"/></svg></span>
+          <span title="${reqDocs} من 6 وثائق إلزامية · ${docCount} إجمالاً" class="reg-docs-chip${reqDocs < 6 ? ' reg-docs-short' : ''}" style="display:inline-flex;align-items:center;gap:4px;background:${reqDocs < 6 ? '#fee2e2' : '#eef2f7'};color:${reqDocs < 6 ? '#b91c1c' : '#475569'};padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600">${reqDocs}/6<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M13 2v7h7"/></svg></span>
         </td>
         <td style="padding:12px 14px">
-          <span style="display:inline-flex;align-items:center;gap:6px;background:${st.bg};color:${st.c};padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700"><span style="width:7px;height:7px;border-radius:50%;background:${st.c}"></span>${st.label}</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;background:${st.bg};color:${st.c};padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700"><span style="width:7px;height:7px;border-radius:50%;background:${st.c}"></span>${st.label}</span>${upd ? '<br>' + upd : ''}
         </td>
         <td style="padding:12px 14px;text-align:center">
           <button onclick="openRegById('${escapeAttr(r.id)}')" style="background:var(--navy,#0B1B36);color:#fff;border:none;border-radius:9px;padding:7px 16px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:opacity .15s" onmouseover="this.style.opacity=.85" onmouseout="this.style.opacity=1">مراجعة</button>
@@ -31694,10 +32196,18 @@ async function renderRegStats() {
     };
     const [total, cPending, cRevision, cApproved, cRejected] = await Promise.all(
       [null, 'pending', 'needs_revision', 'approved', 'rejected'].map(headCount));
-    const counts = {pending:cPending, needs_revision:cRevision, approved:cApproved, rejected:cRejected};
+    // تحديثات الموردين المعتمدين بانتظار المراجعة — عدٌّ متسامح (قبل الهجرة لا عمود فيُعدّ صفراً)
+    let cUpd = 0;
+    if (REG_HAS_UPDATE_COLS) {
+      try { const {count, error} = await CLOUD.client.from(REG_TABLE).select('id', {count:'exact', head:true}).eq('update_status', 'submitted');
+            if (!error) cUpd = count || 0; } catch(_) {}
+    }
+    const counts = {pending:cPending, needs_revision:cRevision, approved:cApproved, rejected:cRejected, update_submitted:cUpd};
     /* شارة القائمة الجانبية تتبع العدّ الحقيقي لا صفحة النتائج المعروضة */
     const badge = document.getElementById('count-regs');
-    if (badge) { badge.textContent = counts.pending; badge.style.display = counts.pending ? '' : 'none'; }
+    // الشارة = ما ينتظر قرارنا: طلبات معلّقة + تحديثات مُرسَلة
+    const waiting = counts.pending + counts.update_submitted;
+    if (badge) { badge.textContent = waiting; badge.style.display = waiting ? '' : 'none'; }
     /* مؤشّرات الكفاءة من عيّنة حديثة محدودة — لا نجلب كل الصفوف لأجل متوسّط */
     let data = [];
     try {
@@ -31712,6 +32222,7 @@ async function renderRegStats() {
       {k:'needs_revision', label:'يحتاج تعديل',  c:'#c2410c', bg:'#ffedd5', n:counts.needs_revision},
       {k:'approved',       label:'مقبول',        c:'#15803d', bg:'#dcfce7', n:counts.approved},
       {k:'rejected',       label:'مرفوض',        c:'#b91c1c', bg:'#fee2e2', n:counts.rejected},
+      ...(counts.update_submitted ? [{k:'update_submitted', label:'تحديثات بانتظارك', c:'#1d4ed8', bg:'#dbeafe', n:counts.update_submitted}] : []),
     ];
     wrap.style.display = 'flex';
     const statusCards = defs.map(d => {
@@ -31721,24 +32232,68 @@ async function renderRegStats() {
         <span style="font-size:12.5px;font-weight:600;color:${active?d.c:'var(--muted,#64748b)'}">${d.label}</span>
       </button>`;
     }).join('');
-    // مؤشّرات كفاءة التسجيل المجمّعة (متوسط الزمن/النقرات/نسبة التعبئة التلقائية)
+    // مؤشّرات كفاءة التسجيل — الوسيط لا المتوسط (انظر regTimingSummary)
     const ms = (data||[]).map(r => r.metrics).filter(m => m && typeof m === 'object');
-    let effBar = '';
-    if (ms.length) {
-      const avg = (sel) => { const v = ms.map(sel).filter(x => typeof x === 'number' && isFinite(x)); return v.length ? v.reduce((a,b)=>a+b,0)/v.length : null; };
-      const f1 = (x) => x==null ? '—' : (Math.round(x*10)/10);
-      const aiPct = Math.round(ms.filter(m=>m.ai_used).length / ms.length * 100);
-      const ec = (label, val, sub) => `<div style="text-align:center;padding:8px 12px;background:var(--surface,#fff);border:1px solid var(--border,#e6e8ee);border-radius:10px;min-width:96px"><div style="font-size:16px;font-weight:800;color:#0B1B36">${val}</div><div style="font-size:10.5px;color:var(--muted,#64748b)">${label}</div>${sub?`<div style="font-size:9.5px;color:#94a3b8">${sub}</div>`:''}</div>`;
-      effBar = `<div style="flex-basis:100%;height:0"></div>
-        <div style="flex-basis:100%;font-size:11.5px;font-weight:700;color:#475569;margin:4px 0 2px">⚡ كفاءة تسجيل الموردين — متوسط ${ms.length} طلب</div>
-        ${ec('متوسط الزمن', f1(avg(m=>m.duration_min)) + ' د')}
-        ${ec('متوسط النقرات', f1(avg(m=>m.clicks)))}
-        ${ec('تعبئة تلقائية', f1(avg(m=>m.auto_fill_rate)) + '%', 'بالذكاء الاصطناعي')}
-        ${ec('حقول/طلب', f1(avg(m=>m.fields_filled)), 'تلقائي '+f1(avg(m=>m.fields_auto))+' · يدوي '+f1(avg(m=>m.fields_manual)))}
-        ${ec('استُخدم الذكاء', aiPct + '%', 'من الطلبات')}`;
-    }
+    const effBar = regTimingHtml(regTimingSummary(ms));
     wrap.innerHTML = statusCards + effBar;
   } catch(e) { wrap.style.display = 'none'; }
+}
+
+/* زمن التسجيل: **الوسيط** لا المتوسط. الزمن من فتح الصفحة حتى الإرسال يضمّ تبويباً
+   تُرِك مفتوحاً ساعات، وطلبٌ واحد كهذا يرفع المتوسط كلّه — فيبدو الموردون أبطأ وهم ليسوا كذلك.
+   الطلبات الحديثة (metrics_v ≥ 2) تحمل زمن العمل الفعليّ لكل خطوة (الصفحة ظاهرة وفي آخر
+   دقيقتين تفاعل)، ومنها تُعرف الخطوة الأبطأ. ما قبلها يُعرض زمنه الكلّيّ وحده. */
+const REG_STEP_NAMES = { 1: 'الوثائق', 2: 'بيانات المنشأة', 3: 'التواصل', 4: 'النشاط', 5: 'الإقرار' };
+const REG_LONG_OPEN_MIN = 60;
+function regMedian(arr){
+  const v = (arr || []).filter(x => typeof x === 'number' && isFinite(x)).sort((a, b) => a - b);
+  if (!v.length) return null;
+  const m = Math.floor(v.length / 2);
+  return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+}
+function regTimingSummary(ms){
+  const list = (ms || []).filter(m => m && typeof m === 'object');
+  const timed = list.filter(m => m.step_min && typeof m.step_min === 'object' && !m.draft_restored && !m.resumed);
+  const steps = Object.keys(REG_STEP_NAMES).map(k => ({ k, label: REG_STEP_NAMES[k],
+    med: regMedian(timed.map(m => Number(m.step_min[k]))) }));
+  const ranked = steps.filter(x => x.med != null && x.med > 0).sort((a, b) => b.med - a.med);
+  const fresh = list.filter(m => !m.resumed);
+  return {
+    n: list.length,
+    nTimed: timed.length,
+    medWall: regMedian(fresh.map(m => m.duration_min)),
+    medActive: regMedian(timed.map(m => m.active_min)),
+    longOpen: fresh.filter(m => Number(m.duration_min) > REG_LONG_OPEN_MIN).length,
+    steps,
+    slowest: ranked[0] || null,
+    medClicks: regMedian(list.map(m => m.clicks)),
+    autoRate: regMedian(list.map(m => m.auto_fill_rate)),
+    aiPct: list.length ? Math.round(list.filter(m => m.ai_used).length / list.length * 100) : 0,
+  };
+}
+function regTimingHtml(t){
+  if (!t || !t.n) return '';
+  const f1 = (x) => x == null ? '—' : (Math.round(x * 10) / 10);
+  const ec = (label, val, sub) => `<div class="reg-eff-card"><div class="v">${val}</div><div class="l">${label}</div>${sub ? `<div class="s">${sub}</div>` : ''}</div>`;
+  const maxStep = Math.max(0, ...t.steps.map(x => x.med || 0));
+  const stepRows = t.nTimed ? `<div class="reg-eff-steps" aria-label="الزمن الفعليّ لكل خطوة (وسيط)">${t.steps.map(x => {
+      const w = maxStep && x.med ? Math.max(4, Math.round(x.med / maxStep * 100)) : 0;
+      const slow = t.slowest && t.slowest.k === x.k;
+      return `<div class="reg-eff-step${slow ? ' slow' : ''}"><span class="n">${escapeHtml(x.label)}</span>
+        <span class="bar"><span style="width:${w}%"></span></span><span class="m">${x.med == null ? '—' : f1(x.med) + ' د'}</span></div>`;
+    }).join('')}</div>` : `<div class="reg-eff-note">زمن كل خطوة يُقاس للطلبات الجديدة فقط — يظهر هنا بعد أول طلب يصل بعد هذا التحديث.</div>`;
+  return `<div style="flex-basis:100%;height:0"></div>
+    <div class="reg-eff">
+      <div class="reg-eff-head">⚡ زمن تسجيل الموردين — الوسيط لآخر ${t.n} طلب</div>
+      <div class="reg-eff-cards">
+        ${ec('من فتح الصفحة للإرسال', f1(t.medWall) + ' د', t.longOpen ? `${t.longOpen} تُرِك مفتوحاً أكثر من ساعة` : 'وسيط')}
+        ${ec('زمن العمل الفعليّ', t.medActive == null ? '—' : f1(t.medActive) + ' د', t.nTimed ? `من ${t.nTimed} طلب مقيس` : 'للطلبات الجديدة')}
+        ${ec('الخطوة الأبطأ', t.slowest ? escapeHtml(t.slowest.label) : '—', t.slowest ? f1(t.slowest.med) + ' د وسيطاً' : '')}
+        ${ec('النقرات', f1(t.medClicks))}
+        ${ec('تعبئة تلقائية', f1(t.autoRate) + '%', `الذكاء في ${t.aiPct}% من الطلبات`)}
+      </div>
+      ${stepRows}
+    </div>`;
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -32406,6 +32961,378 @@ function docvFromSupplier(){
   docvOpen(docvListFromReg(reg), 0, docvWho(reg), reg);
 }
 
+/* ═══ فحص طلب تسجيل المورّد قبل القرار (2026-12-12) ═══════════════════════════
+   كان المراجِع يقرأ ستّين حقلاً بعينه، **ولا يرى الناقص أصلاً**: كل حقل فارغ كان يُحذَف من
+   العرض فيبدو الطلب مكتملاً. الآن يُفحَص الطلب آلياً قبل أن يقرّر — الوثائق الإلزامية ·
+   صيغ السجل والضريبة والآيبان (بخوارزمية mod-97 لا بالطول وحده) · مطابقة صاحب الحساب
+   للمنشأة · الصلاحيات المنتهية · تطابقه مع مورد قائم · وما تغيّر منذ أُعيد للتعديل.
+   ⚠️ الفحص **إرشاد لا منع**: القرار للمراجِع، والفحص يقول له أين ينظر. */
+const REG_REQUIRED_DOC_IDS = ['cr','vat','gosi','chamber','natl_addr','iban_cert'];
+const REG_DOC_LABELS = {cr:'السجل التجاري', vat:'شهادة الزكاة/VAT', gosi:'شهادة التأمينات', chamber:'الغرفة التجارية',
+  natl_addr:'العنوان الوطني', iban_cert:'شهادة الآيبان', municipal:'رخصة البلدية', local_content:'شهادة المحتوى المحلي'
+};
+const REG_FIELD_LABELS = {
+  legal_name_ar:'الاسم القانوني (عربي)', legal_name_en:'الاسم القانوني (إنجليزي)', trade_name:'الاسم التجاري',
+  entity_type:'نوع الكيان', city:'المدينة', country:'الدولة', commercial_reg:'رقم السجل التجاري',
+  cr_issue_date:'تاريخ إصدار السجل', cr_expiry_date:'تاريخ انتهاء السجل', vat_number:'الرقم الضريبي',
+  zakat_number:'رقم الزكاة', gosi_number:'رقم التأمينات', chamber:'الغرفة التجارية', chamber_membership:'رقم عضوية الغرفة',
+  chamber_expiry:'انتهاء عضوية الغرفة', address:'العنوان', postal_code:'الرمز البريدي', po_box:'ص.ب',
+  phone:'هاتف المنشأة', email:'البريد الإلكتروني', website:'الموقع الإلكتروني',
+  bank_name:'اسم البنك', account_holder:'صاحب الحساب', iban:'الآيبان', account_number:'رقم الحساب',
+  contact_name:'الشخص الرئيسي', contact_title:'منصبه', contact_mobile:'جواله', contact_email:'بريده',
+  sales_name:'مسؤول المبيعات', sales_mobile:'جوال المبيعات', finance_name:'مسؤول المالية', finance_mobile:'جوال المالية',
+  business_description:'وصف النشاط', paid_capital:'رأس المال', employees_total:'إجمالي الموظفين',
+  employees_saudi:'الموظفون السعوديون', sectors:'القطاعات', business_scope:'نطاق العمل', contractor_grade:'تصنيف المقاولين',
+  rep_name:'ممثل المنشأة', rep_title:'منصب الممثل', rep_id_number:'هوية الممثل',
+  local_content_has:'شهادة المحتوى المحلي', local_content_cert_no:'رقم شهادة المحتوى المحلي',
+  local_content_percentage:'نسبة المحتوى المحلي', local_content_expiry:'انتهاء شهادة المحتوى المحلي',
+  products_services:'المنتجات والخدمات', doc_paths:'الوثائق'
+};
+function regIbanValid(iban){
+  const v = String(iban || '').replace(/\s+/g,'').toUpperCase();
+  if (!/^SA\d{22}$/.test(v)) return false;
+  const re = (v.slice(4) + v.slice(0,4)).replace(/[A-Z]/g, c => String(c.charCodeAt(0) - 55));
+  let mod = 0;
+  for (const ch of re) mod = (mod * 10 + (+ch)) % 97;
+  return mod === 1;
+}
+function regDaysUntil(dateStr, today){
+  const m = String(dateStr || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return null;
+  const t = today ? new Date(today) : new Date();
+  const a = Date.UTC(+m[1], +m[2]-1, +m[3]);
+  const b = Date.UTC(t.getFullYear(), t.getMonth(), t.getDate());
+  return Math.round((a - b) / 86400000);
+}
+function regBlank(v){
+  if (v == null) return true;
+  if (Array.isArray(v)) return v.length === 0;
+  return typeof supVal === 'function' ? !supVal(v) : !String(v).trim();
+}
+// الفحوص: [{level:'ok'|'warn'|'bad', label, detail, docs?:[], secs?:[]}]  — docs/secs تُحدِّد مسبقاً
+// خانات «إعادة للتعديل» التي تخصّ الفحص الساقط، فلا يبحث المراجِع عنها.
+function regReviewChecks(r, suppliers, today){
+  const out = [];
+  const add = (level, label, detail, extra) => out.push(Object.assign({level, label, detail: detail || ''}, extra || {}));
+  const docs = r.doc_paths || {};
+  const missDocs = REG_REQUIRED_DOC_IDS.filter(id => !docs[id]);
+  if (missDocs.length) add('bad', 'وثائق إلزامية ناقصة', missDocs.map(id => REG_DOC_LABELS[id]).join('، '), {docs: missDocs});
+  else add('ok', 'الوثائق الإلزامية الستّ مرفوعة');
+
+  const ESSENTIAL = [['legal_name_ar','general_info'],['city','general_info'],['phone','general_info'],
+    ['commercial_reg','general_info'],['contact_name','contact_info'],['contact_mobile','contact_info'],
+    ['business_description','activity_info'],['sectors','activity_info'],['rep_name','activity_info']];
+  const missF = ESSENTIAL.filter(([k]) => regBlank(r[k]));
+  if (missF.length) add('bad', 'بيانات أساسية ناقصة', missF.map(([k]) => REG_FIELD_LABELS[k]).join('، '),
+    {secs: [...new Set(missF.map(([, s]) => s))], keys: missF.map(([k]) => k)});
+
+  const cr = String(r.commercial_reg || '').replace(/\s+/g,'');
+  if (cr && !/^\d{10}$/.test(cr)) add('warn', 'رقم السجل التجاري ليس 10 أرقام', cr, {docs:['cr'], secs:['general_info'], keys:['commercial_reg']});
+  const vat = String(r.vat_number || '').replace(/\s+/g,'');
+  if (vat && !/^3\d{13}3$/.test(vat)) add('warn', 'الرقم الضريبي لا يطابق الصيغة (15 رقماً يبدأ وينتهي بـ3)', vat, {docs:['vat'], secs:['general_info'], keys:['vat_number']});
+  if (cr && /^\d{10}$/.test(cr) && (!vat || /^3\d{13}3$/.test(vat))) add('ok', 'صيغة السجل التجاري والرقم الضريبي سليمة');
+
+  if (!regBlank(r.iban)) {
+    if (!regIbanValid(r.iban)) add('bad', 'الآيبان غير صالح', 'فشل التحقّق الحسابيّ (mod-97) — رقم مكتوب خطأً', {docs:['iban_cert'], secs:['general_info'], keys:['iban']});
+    else add('ok', 'الآيبان صالح حسابياً');
+    const holder = supKeyStrong(r.account_holder || ''), name = supKeyStrong(r.legal_name_ar || '');
+    const nameEn = String(r.legal_name_en || '').toLowerCase().replace(/[^a-z0-9]/g,'');
+    const holderEn = String(r.account_holder || '').toLowerCase().replace(/[^a-z0-9]/g,'');
+    const same = holder && name && (holder === name || holder.includes(name) || name.includes(holder))
+              || (holderEn && nameEn && (holderEn.includes(nameEn) || nameEn.includes(holderEn)));
+    if (regBlank(r.account_holder)) add('warn', 'اسم صاحب الحساب غير مُدخَل', 'لا يمكن مطابقة الحساب بالمنشأة', {secs:['general_info'], keys:['account_holder']});
+    else if (!same) add('warn', 'صاحب الحساب يختلف عن اسم المنشأة',
+      `الحساب: ${r.account_holder} · المنشأة: ${r.legal_name_ar || '—'} — تأكّد قبل اعتماد بيانات الصرف`, {docs:['iban_cert'], keys:['account_holder']});
+  } else add('warn', 'لا بيانات بنكية', 'تلزم قبل أي صرف لهذا المورد');
+
+  [['cr_expiry_date','السجل التجاري','cr'],['chamber_expiry','عضوية الغرفة','chamber'],
+   ['local_content_expiry','شهادة المحتوى المحلي','local_content']].forEach(([k, label, doc]) => {
+    const d = regDaysUntil(r[k], today);
+    if (d == null) return;
+    if (d < 0) add('bad', `${label} منتهية`, `انتهت منذ ${poDays(-d)}`, {docs:[doc], keys:[k]});
+    else if (d <= 30) add('warn', `${label} تنتهي قريباً`, `خلال ${poDays(d)}`);
+  });
+  if (regBlank(r.cr_expiry_date)) add('warn', 'تاريخ انتهاء السجل غير مُدخَل', '', {secs:['general_info'], keys:['cr_expiry_date']});
+
+  if (r.local_content_has && !docs.local_content) add('bad', 'أعلن شهادة محتوى محلي بلا مرفق', 'الادّعاء بلا دليل لا يُعتمَد');
+
+  const email = r.email || r.contact_email;
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) add('warn', 'البريد الإلكتروني غير صالح', email, {secs:['contact_info'], keys:[r.email ? 'email' : 'contact_email']});
+
+  // تطابق مع مورد قائم — بالاعتماد تُكمَل بطاقته لا تُنشأ ثانية
+  const list = suppliers || [];
+  const crHit = cr && list.find(s => String(s.commercial_reg || '').replace(/\s+/g,'') === cr);
+  const vatHit = !crHit && vat && list.find(s => String(s.tax_id || '').replace(/\s+/g,'') === vat);
+  const key = supKeyStrong(r.legal_name_ar || '');
+  const nameHits = (!crHit && !vatHit && key) ? list.filter(s => supKeyStrong(s.name || '') === key) : [];
+  const hit = crHit || vatHit || (nameHits.length === 1 ? nameHits[0] : null);
+  if (r.link_supplier_id) add('ok', 'مرتبط ببطاقة مورد قائمة (رابط دعوة)', 'الاعتماد يُكمل البطاقة نفسها');
+  else if (hit && r.status === 'approved') add('ok', 'بطاقته في دليل الموردين', hit.name);
+  else if (hit) add('warn', 'يطابق مورداً قائماً في الدليل',
+    `${hit.name} — ${crHit ? 'بالسجل التجاري' : vatHit ? 'بالرقم الضريبي' : 'بالاسم'} · الاعتماد يُكمل بطاقته ولا يُنشئ ثانية`);
+  else if (nameHits.length > 1) add('warn', 'اسمه يطابق أكثر من مورد', nameHits.map(s => s.name).join('، ') + ' — راجع قبل الاعتماد');
+  else add('ok', 'مورد جديد — لا تطابق في الدليل');
+  return out;
+}
+// ما تغيّر منذ آخر إعادة للتعديل (من resubmission_history) — يراجع المراجِع الفرق لا الطلب كلّه.
+function regResubmitDiff(r){
+  const h = Array.isArray(r.resubmission_history) ? r.resubmission_history : [];
+  if (!h.length) return null;
+  const last = h[h.length - 1], prev = last.data || {};
+  const norm = v => v == null ? '' : (typeof v === 'object' ? JSON.stringify(v) : String(v).trim());
+  // عمودٌ غائب عن الصورة (أُضيف للجدول بعدها) ليس «تغييراً» — لا يُقارَن إلا ما حُفظ فعلاً
+  const changes = Object.keys(REG_FIELD_LABELS).filter(k => Object.prototype.hasOwnProperty.call(prev, k) && norm(prev[k]) !== norm(r[k])).map(k => {
+    if (k === 'doc_paths') {
+      const a = prev.doc_paths || {}, b = r.doc_paths || {};
+      const docs = [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(d => a[d] !== b[d]);
+      return {key: k, label: 'الوثائق', from: '', to: docs.map(d => (REG_DOC_LABELS[d] || d) + (b[d] ? ' (جديدة)' : ' (أُزيلت)')).join('، ')};
+    }
+    const show = v => Array.isArray(v) ? v.join('، ') : (v && typeof v === 'object' ? '(جدول)' : (v == null || v === '' ? '—' : String(v)));
+    return {key: k, label: REG_FIELD_LABELS[k], from: show(prev[k]), to: show(r[k])};
+  });
+  let notes = '';
+  try { const n = JSON.parse(last.review_notes || '{}'); notes = n.general || ''; } catch(_) { notes = last.review_notes || ''; }
+  return {at: last.at, rounds: h.length, notes, changes};
+}
+function regReviewPanelHTML(checks, diff){
+  const n = {ok:0, warn:0, bad:0}; checks.forEach(c => n[c.level]++);
+  const C = {ok:['#15803d','#f0fdf4','✓'], warn:['#b45309','#fffbeb','!'], bad:['#b91c1c','#fef2f2','✕']};
+  const order = {bad:0, warn:1, ok:2};
+  const rows = checks.slice().sort((a,b) => order[a.level] - order[b.level]).map(c => `
+    <div class="reg-chk reg-chk-${c.level}" style="display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;background:${C[c.level][1]}">
+      <span aria-hidden="true" style="flex:0 0 20px;height:20px;border-radius:50%;background:${C[c.level][0]};color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center">${C[c.level][2]}</span>
+      <div style="min-width:0"><div style="font-size:12.5px;font-weight:700;color:${C[c.level][0]}">${escapeHtml(c.label)}</div>
+      ${c.detail ? `<div style="font-size:11.5px;color:#475569;overflow-wrap:anywhere">${escapeHtml(c.detail)}</div>` : ''}</div>
+    </div>`).join('');
+  const verdict = n.bad ? `${n.bad} ${n.bad === 1 ? 'ملاحظة تمنع' : 'ملاحظات تمنع'} الاعتماد المباشر` : n.warn ? `جاهز للقرار — ${n.warn} ${n.warn === 1 ? 'تنبيه' : 'تنبيهات'} للمراجعة` : 'كل الفحوص سليمة — جاهز للاعتماد';
+  let diffHTML = '';
+  if (diff) {
+    const when = diff.at ? new Date(diff.at).toLocaleDateString('ar-SA') : '';
+    diffHTML = `<div id="reg-diff" style="margin-top:12px;border:1.5px solid #c7d2fe;background:#eef2ff;border-radius:10px;padding:12px 14px">
+      <div style="font-size:13px;font-weight:800;color:#3730a3;margin-bottom:6px">ما تغيّر منذ أُعيد للتعديل ${when ? '(' + when + ')' : ''} · الجولة ${diff.rounds}</div>
+      ${diff.notes ? `<div style="font-size:12px;color:#4338ca;margin-bottom:8px">طلبنا: ${escapeHtml(diff.notes)}</div>` : ''}
+      ${diff.changes.length ? `<div style="display:grid;gap:4px">${diff.changes.map(c => `
+        <div class="reg-diff-row" style="font-size:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:baseline">
+          <b style="color:#1e1b4b">${escapeHtml(c.label)}:</b>
+          ${c.from ? `<span style="color:#9f1239;text-decoration:line-through">${escapeHtml(c.from)}</span><span aria-hidden="true">←</span>` : ''}
+          <span style="color:#166534;font-weight:700">${escapeHtml(c.to)}</span>
+        </div>`).join('')}</div>`
+        : `<div style="font-size:12px;color:#b45309;font-weight:700">⚠ أُعيد التقديم بلا أي تغيير في البيانات أو الوثائق</div>`}
+    </div>`;
+  }
+  return `<div id="reg-review" style="margin-bottom:18px;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;background:#fff">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+      <div style="font-size:14px;font-weight:800;color:#0B1B36">فحص الطلب</div>
+      <div id="reg-review-verdict" style="font-size:12px;font-weight:700;color:${n.bad ? '#b91c1c' : n.warn ? '#b45309' : '#15803d'}">${verdict}</div>
+      <div style="margin-inline-start:auto;font-size:11.5px;color:#64748b">${n.ok} سليم · ${n.warn} تنبيه · ${n.bad} يمنع</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:6px">${rows}</div>
+    ${diffHTML}
+  </div>`;
+}
+
+/* ═══ تحديث بيانات المورّد المعتمد + الإعادة على مستوى الحقل (2026-12-12) ═══════════════
+   كان المورّد المعتمد لا يملك أي طريق لتحديث بياناته (آيبان جديد · سجل مُجدَّد · مسؤول تواصل
+   تغيّر)، فيُتابَع ذلك خارج النظام ويُكتب يدوياً بلا أثر. الآن: يطلب المراجِع التحديث
+   (بحقول بعينها إن شاء) ⇒ يعدّل المورّد بالرابط ⇒ يُحفَظ **معلَّقاً** ⇒ يقبل المراجِع حقلاً
+   حقلاً، فيُكتب المقبول في الطلب **وفي بطاقة المورّد** معاً، ويبقى ما قبله في السجلّ.
+   ⚠️ البيانات البنكية تُبرَز بتحذير: تغيير آيبان مورّد ناقل احتيال معروف. */
+const REG_BANK_KEYS = ['iban','bank_name','account_holder','account_number'];
+const REG_UPDATE_DOCS = ['cr','vat','gosi','chamber','natl_addr','iban_cert','municipal','local_content'];
+function regKeyPickerHTML(){
+  const opts = Object.entries(REG_FIELD_LABELS).filter(([k]) => k !== 'doc_paths' && k !== 'products_services')
+    .map(([k, l]) => `<option value="${k}">${escapeHtml(l)}</option>`).join('');
+  return `<div class="reg-key-picker" style="margin-bottom:12px">
+    <div style="font-size:12px;font-weight:600;color:#78350f;margin-bottom:6px">الحقول بعينها <span style="font-weight:400;color:#92400e">(تظهر للمورّد مُبرَزة في النموذج)</span>:</div>
+    <div class="reg-key-list" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px"></div>
+    <select class="reg-key-add" aria-label="إضافة حقل مطلوب" onchange="regKeyPickerAdd(this)" style="border:1px solid #fcd34d;border-radius:6px;padding:6px 8px;font-family:inherit;font-size:12px;background:#fff;max-width:100%">
+      <option value="">+ إضافة حقل…</option>${opts}</select>
+  </div>`;
+}
+function regKeyPickerFill(box, keys){
+  const list = box && box.querySelector('.reg-key-list');
+  if (!list) return;
+  (keys || []).forEach(k => {
+    if (!REG_FIELD_LABELS[k] || list.querySelector(`.rev-key-cb[value="${k}"]`)) return;
+    const lab = document.createElement('label');
+    lab.style.cssText = 'display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;background:#fff;padding:4px 10px;border-radius:6px;border:1px solid #fcd34d';
+    lab.innerHTML = `<input type="checkbox" class="rev-key-cb" value="${k}" checked> ${escapeHtml(REG_FIELD_LABELS[k])}`;
+    list.appendChild(lab);
+  });
+}
+function regKeyPickerAdd(sel){
+  if (sel.value) regKeyPickerFill(sel.closest('.reg-key-picker'), [sel.value]);
+  sel.value = '';
+}
+function regUpdateRequestPanelHTML(){
+  const docBox = REG_UPDATE_DOCS.map(id => `<label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;background:#fff;padding:4px 10px;border-radius:6px;border:1px solid #bfdbfe">
+      <input type="checkbox" class="upd-doc-cb" value="${id}"> ${escapeHtml(REG_DOC_LABELS[id] || id)}</label>`).join('');
+  return `<div id="update-panel" style="display:none;width:100%;margin-top:12px;background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:10px;padding:14px">
+    <div style="font-weight:700;color:#1e3a8a;font-size:13px;margin-bottom:4px">طلب تحديث بيانات المورّد</div>
+    <div style="font-size:12px;color:#1e40af;margin-bottom:10px">يصل المورّد رابط يعدّل به بياناته. تبقى بياناته المعتمدة سارية، ولا يُكتب أيّ تغيير قبل أن تقبله أنت هنا حقلاً حقلاً.</div>
+    <div style="font-size:12px;font-weight:600;color:#1e3a8a;margin-bottom:6px">وثائق مطلوب تجديدها:</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">${docBox}</div>
+    ${regKeyPickerHTML()}
+    <textarea id="upd-note" rows="2" placeholder="رسالة للمورّد — مثال: نرجو تحديث الآيبان بعد تغيير البنك وإرفاق الشهادة الجديدة" style="width:100%;border:1.5px solid #bfdbfe;border-radius:8px;padding:8px 12px;font-size:13px;font-family:inherit;resize:vertical"></textarea>
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+      <button id="upd-send" onclick="requestSupplierUpdate(_regDetailCurrent.id)" style="background:#1d4ed8;color:#fff;border:none;border-radius:8px;padding:9px 20px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;min-height:40px">إرسال طلب التحديث للمورّد</button>
+      <button onclick="document.getElementById('update-panel').style.display='none'" style="background:#f1f5f9;color:#64748b;border:1.5px solid #e2e8f0;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">إلغاء</button>
+    </div>
+  </div>`;
+}
+function regUpdateLink(id, token){
+  return `${location.origin}${location.pathname.replace(/\/[^\/]*$/, '/')}register.html?update=${encodeURIComponent(id)}&t=${encodeURIComponent(token)}`;
+}
+async function requestSupplierUpdate(regId){
+  if(!requirePermission('can_review_registrations', 'مراجعة طلبات التسجيل')) return;
+  if (!CLOUD || !CLOUD.enabled) return;
+  const panel = document.getElementById('update-panel');
+  const fields = [...panel.querySelectorAll('.upd-doc-cb:checked')].map(c => c.value);
+  const keys = [...panel.querySelectorAll('.rev-key-cb:checked')].map(c => c.value);
+  const general = (document.getElementById('upd-note')?.value || '').trim();
+  if (!general && !fields.length && !keys.length) { toast('warn', 'حدّد ما يحتاج تحديثاً أو اكتب رسالة للمورّد'); return; }
+  const btn = document.getElementById('upd-send'); if (btn) btn.disabled = true;
+  try {
+    const {data, error} = await CLOUD.client.rpc('request_registration_update', { p_id: regId, p_notes: {general, fields, keys} });
+    if (error) throw error;
+    notifyRegEmail(regId, 'update_requested');
+    try { logAudit('reg_update_request', 'supplier_registration', regId, {fields, keys}); } catch(e){ reportError('requestSupplierUpdate/audit', e); }
+    if (data && data.token) copyToClipboard(regUpdateLink(regId, data.token));
+    toast('success', 'أُرسل طلب التحديث للمورّد', 'ونُسخ الرابط لإرساله واتساب إن لزم');
+    openRegById(regId);
+  } catch(e) {
+    toast('error', 'تعذّر إرسال طلب التحديث', /request_registration_update|function/i.test(e.message || '') ? 'لم تُطبَّق هجرة التحديث على القاعدة بعد' : (e.message || ''));
+  } finally { if (btn) btn.disabled = false; }
+}
+// الفروق بين المعتمد والمعلَّق — صفّ لكل حقل تغيّر فعلاً، والوثائق وثيقةً وثيقة
+function regUpdateDiff(r){
+  const p = r && r.pending_update;
+  if (!p || typeof p !== 'object') return [];
+  const norm = v => v == null ? '' : (typeof v === 'object' ? JSON.stringify(v) : String(v).trim());
+  const show = v => Array.isArray(v) ? v.join('، ') : (v && typeof v === 'object' ? '(جدول)' : (v == null || v === '' ? '—' : String(v)));
+  const rows = [];
+  Object.keys(p).forEach(k => {
+    if (k === 'doc_paths') {
+      const a = r.doc_paths || {}, b = p.doc_paths || {};
+      const changed = [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(d => a[d] !== b[d]);
+      if (changed.length) rows.push({ key: 'doc_paths', label: 'الوثائق', from: '',
+        to: changed.map(d => (REG_DOC_LABELS[d] || d) + (b[d] ? (a[d] ? ' (نسخة جديدة)' : ' (جديدة)') : ' (أُزيلت)')).join('، '),
+        docs: changed.filter(d => b[d]), bank: changed.includes('iban_cert') });
+      return;
+    }
+    if (norm(r[k]) === norm(p[k])) return;
+    rows.push({ key: k, label: REG_FIELD_LABELS[k] || k, from: show(r[k]), to: show(p[k]), bank: REG_BANK_KEYS.includes(k) });
+  });
+  return rows;
+}
+function regPendingUpdatePanelHTML(r, rows){
+  const when = r.update_submitted_at ? new Date(r.update_submitted_at).toLocaleDateString('ar-SA') : '';
+  const body = rows.length ? rows.map(c => `
+    <label class="upd-row" style="display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;background:${c.bank ? '#fff7ed' : '#fff'};border:1px solid ${c.bank ? '#fdba74' : '#e2e8f0'};cursor:pointer">
+      <input type="checkbox" class="upd-accept-cb" value="${c.key}" checked style="margin-top:3px;width:18px;height:18px">
+      <span style="min-width:0;font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline">
+        <b style="color:#0B1B36">${escapeHtml(c.label)}${c.bank ? ' <span style="color:#c2410c">· بيانات بنكية — طابِقها بشهادة الآيبان قبل القبول</span>' : ''}${c.key === 'legal_name_ar' ? ' <span style="color:#64748b;font-weight:400">· يُحدَّث في الطلب، واسم البطاقة لا يتغيّر (مرتبط بأوامر الشراء)</span>' : ''}:</b>
+        ${c.from ? `<span style="color:#9f1239;text-decoration:line-through;overflow-wrap:anywhere">${escapeHtml(c.from)}</span><span aria-hidden="true">←</span>` : ''}
+        <span style="color:#166534;font-weight:700;overflow-wrap:anywhere">${escapeHtml(c.to)}</span>
+        ${c.docs && c.docs.length ? `<button type="button" onclick="event.preventDefault();regOpenPendingDocs()" style="background:#1a3a5c;color:#fff;border:none;border-radius:6px;padding:3px 10px;font-size:11.5px;cursor:pointer;font-family:inherit">عرض الوثائق الجديدة</button>` : ''}
+      </span>
+    </label>`).join('')
+    : '<div style="font-size:12.5px;color:#b45309;font-weight:700">⚠ أرسل المورّد التحديث بلا أي تغيير في البيانات أو الوثائق</div>';
+  return `<div id="reg-pending-update" style="margin-bottom:18px;border:1.5px solid #93c5fd;background:#eff6ff;border-radius:12px;padding:12px 14px">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+      <div style="font-size:14px;font-weight:800;color:#1e3a8a">تحديث بانتظار مراجعتك</div>
+      <div style="font-size:12px;color:#1e40af">${when ? 'أُرسل ' + when + ' · ' : ''}${rows.length} ${rows.length === 1 ? 'تغيير' : 'تغييرات'} — البيانات المعتمدة سارية حتى تقبل</div>
+    </div>
+    <div style="display:grid;gap:6px">${body}</div>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:flex-start">
+      ${rows.length ? `<button id="upd-apply" onclick="applySupplierUpdate(_regDetailCurrent.id)" style="background:#15803d;color:#fff;border:none;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;min-height:40px">قبول المحدَّد وتحديث بطاقة المورّد</button>` : ''}
+      <input id="upd-reject-reason" placeholder="سبب الرفض (يُحفظ في السجلّ)" aria-label="سبب رفض التحديث" style="flex:1;min-width:180px;border:1.5px solid #fecaca;border-radius:8px;padding:8px 12px;font-size:13px;font-family:inherit">
+      <button onclick="rejectSupplierUpdate(_regDetailCurrent.id)" style="background:#fef2f2;color:#dc2626;border:1.5px solid #fecaca;border-radius:8px;padding:8px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;min-height:40px">رفض التحديث</button>
+    </div>
+  </div>`;
+}
+function regOpenPendingDocs(){
+  const r = _regDetailCurrent; if (!r || !r.pending_update) return;
+  const view = Object.assign({}, r, { doc_paths: r.pending_update.doc_paths || {} });
+  const list = docvListFromReg(view).filter(d => (r.doc_paths || {})[d.id] !== (view.doc_paths || {})[d.id]);
+  docvOpen(list.length ? list : docvListFromReg(view), 0, docvWho(r), view);
+}
+// ما قُبل يُكتب على بطاقة المورّد **فوق** القائم (القرار بشريّ صريح) — والاسم لا يُمسّ أبداً
+function regUpdateCardPatch(values){
+  const v = values || {}, out = {};
+  const set = (col, val) => { if (val !== undefined) out[col] = (val == null || val === '') ? null : (Array.isArray(val) ? val.join('، ') : String(val).trim()); };
+  if ('contact_name' in v) set('contact', v.contact_name);
+  if ('phone' in v) set('phone', v.phone);
+  if ('contact_mobile' in v) set('mobile', v.contact_mobile);
+  if ('email' in v) set('email', v.email); else if ('contact_email' in v) set('email', v.contact_email);
+  ['address','city','commercial_reg','entity_type','business_description','bank_name','account_holder','account_number','iban','business_scope']
+    .forEach(k => { if (k in v) set(k, v[k]); });
+  if ('vat_number' in v) set('tax_id', v.vat_number);
+  if ('sectors' in v) set('specialty', v.sectors);
+  return out;
+}
+async function applySupplierUpdate(regId){
+  if(!requirePermission('can_review_registrations', 'مراجعة طلبات التسجيل')) return;
+  const r = _regDetailCurrent; if (!r || r.id !== regId) return;
+  const keys = [...document.querySelectorAll('#reg-pending-update .upd-accept-cb:checked')].map(c => c.value);
+  if (!keys.length) { toast('warn', 'حدّد ما تقبله، أو اكتب سبباً واضغط «رفض التحديث»'); return; }
+  const bank = keys.filter(k => REG_BANK_KEYS.includes(k) || k === 'doc_paths' && regUpdateDiff(r).some(c => c.key === 'doc_paths' && c.bank));
+  if (bank.length && !confirm('ستقبل تغييراً في البيانات البنكية للمورّد. تحقّقت من تطابقه مع شهادة الآيبان الجديدة؟')) return;
+  const btn = document.getElementById('upd-apply'); if (btn) btn.disabled = true;
+  try {
+    const before = Object.assign({}, r);
+    const {data, error} = await CLOUD.client.rpc('apply_registration_update', { p_id: regId, p_keys: keys });
+    if (error) throw error;
+    const applied = (data && data.applied) || keys;
+    const patch = regUpdateCardPatch((data && data.values) || {});
+    let cardId = null;
+    if (Object.keys(patch).length) {
+      const match = await regMatchExistingSupplier(before);
+      if (match) {
+        cardId = match.id;
+        patch.updated_by = STATE.currentUser?.username || null;
+        patch.updated_at = new Date().toISOString();
+        const {error: cErr} = await CLOUD.client.from('proc_suppliers').update(patch).eq('id', cardId);
+        if (cErr) toast('warn', 'قُبل التحديث في الطلب لكن تعذّر تحديث بطاقة المورّد', cErr.message || '');
+      } else {
+        toast('warn', 'قُبل التحديث في الطلب، ولم تُعثر على بطاقة المورّد لتحديثها');
+      }
+    }
+    try { logAudit('reg_update_apply', 'supplier_registration', regId, { applied, card: cardId, card_fields: Object.keys(patch) }); } catch(e){ reportError('applySupplierUpdate/audit', e); }
+    toast('success', `اعتُمد ${applied.length} ${applied.length === 1 ? 'تغيير' : 'تغييرات'}${cardId ? ' وحُدّثت بطاقة المورّد' : ''}`);
+    openRegById(regId);
+  } catch(e) {
+    toast('error', 'تعذّر قبول التحديث', e.message || '');
+  } finally { if (btn) btn.disabled = false; }
+}
+async function rejectSupplierUpdate(regId){
+  if(!requirePermission('can_review_registrations', 'مراجعة طلبات التسجيل')) return;
+  const reason = (document.getElementById('upd-reject-reason')?.value || '').trim();
+  if (reason.length < 3) { toast('warn', 'اكتب سبب الرفض — يُحفظ في سجلّ المورّد'); document.getElementById('upd-reject-reason')?.focus(); return; }
+  try {
+    const {error} = await CLOUD.client.rpc('reject_registration_update', { p_id: regId, p_reason: reason });
+    if (error) throw error;
+    try { logAudit('reg_update_reject', 'supplier_registration', regId, { reason }); } catch(e){ reportError('rejectSupplierUpdate/audit', e); }
+    toast('success', 'رُفض التحديث — البيانات المعتمدة كما هي');
+    openRegById(regId);
+  } catch(e) { toast('error', 'تعذّر رفض التحديث', e.message || ''); }
+}
+function regUpdateRequestedHTML(r){
+  let notes = {}; try { notes = JSON.parse(r.update_notes || '{}') || {}; } catch(_) {}
+  const what = [...(notes.fields || []).map(d => REG_DOC_LABELS[d] || d), ...(notes.keys || []).map(k => REG_FIELD_LABELS[k] || k)].join('، ');
+  const when = r.update_requested_at ? new Date(r.update_requested_at).toLocaleDateString('ar-SA') : '';
+  const link = r.update_token ? regUpdateLink(r.id, r.update_token) : '';
+  return `<div id="reg-update-requested" style="margin-bottom:16px;border:1.5px solid #bfdbfe;background:#eff6ff;border-radius:10px;padding:12px 14px">
+    <div style="font-weight:800;color:#1e3a8a;font-size:13px;margin-bottom:4px">↻ طلب تحديث بانتظار المورّد${when ? ' — أُرسل ' + when : ''}${r.update_requested_by ? ' بواسطة ' + escapeHtml(r.update_requested_by) : ''}</div>
+    ${notes.general ? `<div style="font-size:12.5px;color:#1e40af">${escapeHtml(notes.general)}</div>` : ''}
+    ${what ? `<div style="font-size:12px;color:#1e40af;margin-top:2px"><b>المطلوب:</b> ${escapeHtml(what)}</div>` : ''}
+    ${link ? `<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+      <button onclick="copyToClipboard('${escapeAttr(link)}');toast('success','تم نسخ رابط التحديث')" style="background:#1d4ed8;color:#fff;border:none;border-radius:7px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:inherit">نسخ رابط التحديث</button>
+      <button onclick="notifyRegEmail('${escapeAttr(r.id)}','update_requested');toast('success','أُعيد إرسال البريد')" style="background:#fff;color:#1d4ed8;border:1.5px solid #bfdbfe;border-radius:7px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:inherit">إعادة إرسال البريد</button>
+    </div>` : ''}
+  </div>`;
+}
+
 async function openRegDetail(jsonStr) {
   let r;
   try { r = JSON.parse(jsonStr); }
@@ -32425,8 +33352,9 @@ async function openRegDetail(jsonStr) {
   const statusBg    = {pending:'#fef3c7', approved:'#f0fdf4', rejected:'#fef2f2', needs_revision:'#fffbeb'};
   const st = r.status || 'pending';
 
+  // ⚠️ الصفّ الثالث `true` = حقل أساسي: يُعرَض فارغاً «غير مُدخَل» بدل أن يُحذَف — الصمت يُقرأ سلامةً.
   const sect = (label, rows) => {
-    const filled = rows.filter(([,v]) => v != null && v !== '');
+    const filled = rows.filter(([,v,req]) => (v != null && v !== '') || req);
     if (!filled.length) return '';
     return `<div style="margin-bottom:20px">
       <div style="font-size:12px;font-weight:700;color:var(--navy,#1a3a5c);background:#f0f4f8;padding:6px 10px;border-radius:6px;margin-bottom:8px;letter-spacing:.3px">${label}</div>
@@ -32434,7 +33362,7 @@ async function openRegDetail(jsonStr) {
         ${filled.map(([k, v]) =>
           `<div style="display:flex;flex-direction:column;font-size:12px;padding:7px 10px;border-bottom:1px solid #f1f5f9">
             <span style="color:#94a3b8;font-size:11px;margin-bottom:2px">${k}</span>
-            <span style="font-weight:600;color:#1a1f2e">${escapeHtml(String(v))}</span>
+            ${(v == null || v === '') ? '<span class="reg-missing" style="font-weight:700;color:#b91c1c">⚠ غير مُدخَل</span>' : `<span style="font-weight:600;color:#1a1f2e">${escapeHtml(String(v))}</span>`}
           </div>`
         ).join('')}
       </div>
@@ -32484,7 +33412,7 @@ async function openRegDetail(jsonStr) {
   let notifyChip = '';
   if (r.last_notify) {
     const ln = r.last_notify;
-    const evMap = {received:'الاستلام', approved:'القبول', rejected:'الرفض', needs_revision:'طلب تعديل'};
+    const evMap = {received:'الاستلام', approved:'القبول', rejected:'الرفض', needs_revision:'طلب تعديل', update_requested:'طلب تحديث'};
     const when = ln.at ? new Date(ln.at).toLocaleString('ar-SA') : '';
     notifyChip = `<div style="display:flex;align-items:center;gap:8px;padding:8px 14px;background:${ln.sent?'#f0fdf4':'#fef2f2'};border:1px solid ${ln.sent?'#bbf7d0':'#fecaca'};border-radius:8px;margin-bottom:16px;font-size:12px;flex-wrap:wrap">
       <span style="font-size:14px">📧</span>
@@ -32513,18 +33441,22 @@ async function openRegDetail(jsonStr) {
     </div>`;
   }
 
-  body.innerHTML = statusBanner + notifyChip + metricsChip + [
+  const _regChecks = regReviewChecks(r, STATE.suppliers);
+  _regDetailCurrent._checks = _regChecks;
+  const _updBlock = r.update_status === 'submitted' ? regPendingUpdatePanelHTML(r, regUpdateDiff(r))
+                  : r.update_status === 'requested' ? regUpdateRequestedHTML(r) : '';
+  body.innerHTML = statusBanner + _updBlock + regReviewPanelHTML(_regChecks, regResubmitDiff(r)) + notifyChip + metricsChip + [
     sect('المعلومات العامة', [
-      ['الاسم القانوني (عربي)', r.legal_name_ar],
+      ['الاسم القانوني (عربي)', r.legal_name_ar, true],
       ['الاسم القانوني (إنجليزي)', r.legal_name_en],
       ['الاسم التجاري', r.trade_name],
       ['نوع الكيان', r.entity_type],
       ['المدينة / الدولة', [r.city, r.country].filter(Boolean).join(' — ')],
       ['تاريخ التأسيس', r.established_date],
       ['تاريخ التأسيس (هجري)', r.established_hijri],
-      ['رقم السجل التجاري', r.commercial_reg],
+      ['رقم السجل التجاري', r.commercial_reg, true],
       ['تاريخ إصدار السجل', r.cr_issue_date],
-      ['تاريخ انتهاء السجل', r.cr_expiry_date],
+      ['تاريخ انتهاء السجل', r.cr_expiry_date, true],
       ['الرقم الضريبي (VAT)', r.vat_number],
       ['رقم الزكاة', r.zakat_number],
       ['رقم التأمينات (GOSI)', r.gosi_number],
@@ -32534,7 +33466,7 @@ async function openRegDetail(jsonStr) {
       ['العنوان', r.address],
       ['الرمز البريدي', r.postal_code],
       ['ص.ب', r.po_box],
-      ['هاتف المنشأة', r.phone],
+      ['هاتف المنشأة', r.phone, true],
       ['الفاكس', r.fax],
       ['البريد الإلكتروني', r.email],
       ['الموقع الإلكتروني', r.website],
@@ -32542,13 +33474,13 @@ async function openRegDetail(jsonStr) {
     sect('البيانات البنكية', [
       ['اسم البنك', r.bank_name],
       ['اسم صاحب الحساب', r.account_holder],
-      ['رقم الآيبان (IBAN)', r.iban],
+      ['رقم الآيبان (IBAN)', r.iban, true],
       ['رقم الحساب', r.account_number],
     ]),
     sect('التواصل', [
-      ['الشخص الرئيسي', r.contact_name],
+      ['الشخص الرئيسي', r.contact_name, true],
       ['منصبه', r.contact_title],
-      ['جواله', r.contact_mobile],
+      ['جواله', r.contact_mobile, true],
       ['بريده الإلكتروني', r.contact_email],
       ['مسؤول المبيعات', r.sales_name],
       ['جوال المبيعات', r.sales_mobile],
@@ -32556,17 +33488,17 @@ async function openRegDetail(jsonStr) {
       ['جوال المالية', r.finance_mobile],
     ]),
     sect('النشاط والخدمات', [
-      ['وصف النشاط', r.business_description],
+      ['وصف النشاط', r.business_description, true],
       ['سنة بدء النشاط', r.activity_start_year],
       ['رأس المال المدفوع', r.paid_capital ? r.paid_capital + ' ريال' : null],
       ['إجمالي الموظفين', r.employees_total],
       ['الموظفون السعوديون', r.employees_saudi],
       ['نطاق العمل', scopeLabel],
-      ['القطاعات', sectorsLabel],
+      ['القطاعات', sectorsLabel, true],
       ['تصنيف المقاولين', r.contractor_grade],
     ]),
     sect('ممثل المنشأة', [
-      ['الاسم', r.rep_name],
+      ['الاسم', r.rep_name, true],
       ['المنصب', r.rep_title],
       ['رقم الهوية / الإقامة', r.rep_id_number],
     ]),
@@ -32683,6 +33615,7 @@ async function openRegDetail(jsonStr) {
             }).join('')}
           </div>
         </div>
+        ${regKeyPickerHTML()}
         <div style="display:flex;gap:8px;margin-top:4px">
           <button onclick="returnForRevision(_regDetailCurrent.id)" style="background:#d97706;color:#fff;border:none;border-radius:8px;padding:9px 20px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">إرسال الطلب للتعديل</button>
           <button onclick="document.getElementById('revision-panel').style.display='none'" style="background:#f1f5f9;color:#64748b;border:1.5px solid #e2e8f0;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">إلغاء</button>
@@ -32701,11 +33634,14 @@ async function openRegDetail(jsonStr) {
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
         تعديل التصنيف
       </button>
+      ${(r.status === 'approved' && r.update_status !== 'submitted' && hasPermission('can_review_registrations')) ? `<button style="background:#eff6ff;color:#1d4ed8;border:1.5px solid #bfdbfe;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit"
+        onclick="const p=document.getElementById('update-panel');p.style.display=p.style.display==='none'?'':'none'">↻ ${r.update_status === 'requested' ? 'تعديل طلب التحديث وإعادة إرساله' : 'طلب تحديث بيانات من المورّد'}</button>` : ''}
       <span style="font-size:12px;color:#94a3b8;margin-inline-start:auto">${escapeHtml(processed)}</span>
       <button onclick="closeRegDetail()" style="background:#f1f5f9;color:#475569;border:1.5px solid #e2e8f0;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:6px">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         إغلاق
-      </button>`;
+      </button>
+      ${(r.status === 'approved' && r.update_status !== 'submitted' && hasPermission('can_review_registrations')) ? regUpdateRequestPanelHTML() : ''}`;
   }
 }
 
@@ -32868,6 +33804,11 @@ async function approveRegistration(reg) {
   if (!CLOUD || !CLOUD.enabled) return;
   // حماية من الموافقة المزدوجة (نقر مزدوج أو إعادة فتح طلب موافَق عليه)
   if (reg.status === 'approved') { toast('info', 'هذا الطلب موافَق عليه مسبقاً'); return; }
+  // ملاحظات «تمنع» من فحص الطلب: الاعتماد ممكن (القرار للمراجِع) لكن **بإقرار صريح** يسمّيها
+  const _blocking = (reg._checks || []).filter(c => c.level === 'bad');
+  if (_blocking.length && !confirm('فحص الطلب وجد ملاحظات تمنع الاعتماد المباشر:\n\n• '
+      + _blocking.map(c => c.label + (c.detail ? ' — ' + c.detail : '')).join('\n• ')
+      + '\n\nالأفضل «إعادة للتعديل». هل تعتمد الطلب رغم ذلك؟')) return;
   try {
     // بطاقة قائمة؟ لا نُنشئ نسخة مكرّرة — نُكمِل عليها (regMatchExistingSupplier)
     let suppId = null, alreadyExisted = false, filledCount = 0, filledKeys = [];
@@ -32979,6 +33920,22 @@ function openRevisionPanel(regId) {
   if (!panel) return;
   panel.style.display = panel.style.display === 'none' ? '' : 'none';
   if (regId) panel.dataset.regId = regId;
+  // تحديد مسبق من الفحوص الساقطة (وثيقة ناقصة/منتهية · قسم ناقص) — المراجِع يؤكّد أو يعدّل،
+  // ونصّ الملاحظات يُقترَح من الفحوص نفسها إن كان فارغاً.
+  if (panel.style.display !== 'none' && !panel.dataset.prefilled) {
+    panel.dataset.prefilled = '1';
+    const fails = ((_regDetailCurrent && _regDetailCurrent._checks) || []).filter(c => c.level !== 'ok');
+    const docs = new Set(), secs = new Set();
+    fails.forEach(c => { (c.docs || []).forEach(d => docs.add(d)); (c.secs || []).forEach(x => secs.add(x)); });
+    panel.querySelectorAll('.rev-doc-cb').forEach(cb => { if (docs.has(cb.value)) cb.checked = true; });
+    panel.querySelectorAll('.rev-sec-cb').forEach(cb => { if (secs.has(cb.value)) cb.checked = true; });
+    const keys = new Set(); fails.forEach(c => (c.keys || []).forEach(k => keys.add(k)));
+    regKeyPickerFill(panel.querySelector('.reg-key-picker'), [...keys]);
+    const note = document.getElementById('reg-reject-note');
+    const bad = fails.filter(c => c.docs || c.secs || c.level === 'bad');
+    if (note && !note.value.trim() && bad.length)
+      note.value = 'نرجو استكمال/تصحيح ما يلي: ' + bad.map(c => c.label + (c.detail ? ' (' + c.detail + ')' : '')).join('؛ ');
+  }
 }
 
 function copyToClipboard(text) {
@@ -33017,11 +33974,12 @@ async function returnForRevision(regId) {
   const note = document.getElementById('reg-reject-note')?.value?.trim() || '';
   const fields = [...document.querySelectorAll('.rev-doc-cb:checked')].map(c => c.value);
   const sections = [...document.querySelectorAll('.rev-sec-cb:checked')].map(c => c.value);
-  if (!note && !fields.length && !sections.length) {
+  const keys = [...document.querySelectorAll('#revision-panel .rev-key-cb:checked')].map(c => c.value);
+  if (!note && !fields.length && !sections.length && !keys.length) {
     toast('warn', 'يرجى تحديد سبب التعديل أو الحقول المطلوبة');
     return;
   }
-  const revisionData = {type: 'revision', general: note || '', fields, sections};
+  const revisionData = {type: 'revision', general: note || '', fields, sections, keys};
   let revisionToken;
   try {
     revisionToken = generateRevisionToken();

@@ -23,6 +23,8 @@
   Cache-Control: public, max-age=86400
 /*.woff2
   Cache-Control: public, max-age=604800
+/*.woff
+  Cache-Control: public, max-age=604800
 # مكتبة pdf.js المُضمَّنة (إصدار مثبَّت لا يتغيّر) — كاش أسبوع
 /vendor/*
   Cache-Control: public, max-age=604800

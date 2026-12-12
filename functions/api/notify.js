@@ -2,7 +2,7 @@
  * Cloudflare Pages Function — إشعارات البريد لطلبات تسجيل الموردين
  * ----------------------------------------------------------------
  * يرسل بريداً احترافياً (عربي + إنجليزي) عند كل حالة:
- *   received | approved | rejected | needs_revision
+ *   received | approved | rejected | needs_revision | update_requested (طلب تحديث بيانات مورّد معتمد)
  *
  * الإعداد (أسرار بيئة Cloudflare Pages):
  *   SUPABASE_URL                رابط مشروع Supabase
@@ -22,7 +22,7 @@
 
 import { loadPR as prLoadPR, loadApprovals as prLoadApprovals, notifyPending as prNotifyPending, notifyResult as prNotifyResult, notifyProcurement as prNotifyProcurement, notifyProcurementEvent as prNotifyProcEvent, fromAddress, replyTo, htmlToText, publicOrigin } from './_pr-shared.js';
 
-const EVENTS = new Set(['received', 'approved', 'rejected', 'needs_revision']);
+const EVENTS = new Set(['received', 'approved', 'rejected', 'needs_revision', 'update_requested']);
 
 function json(obj, status = 200) {
   return new Response(JSON.stringify(obj), {
@@ -229,7 +229,10 @@ export async function onRequestPost({ request, env }) {
   // اقرأ الحقول العامة فقط من سجل الطلب (لا وثائق)
   let row;
   try {
-    const cols = 'id,legal_name_ar,legal_name_en,email,contact_email,status,revision_token,review_notes,last_notify';
+    // أعمدة التحديث تُطلب لحدثها وحده: لو طُلبت دائماً لأسقطت قاعدةٌ لم تُطبَّق عليها الهجرة
+    // (400 على عمود مجهول) **كل** إشعارات التسجيل، بما فيها بريد الاستلام العامّ.
+    const cols = 'id,legal_name_ar,legal_name_en,email,contact_email,status,revision_token,review_notes,last_notify'
+      + (event === 'update_requested' ? ',update_status,update_token,update_notes' : '');
     const r = await fetch(
       `${base}/rest/v1/proc_supplier_registrations?id=eq.${encodeURIComponent(id)}&select=${cols}`,
       { headers });
@@ -242,7 +245,11 @@ export async function onRequestPost({ request, env }) {
   if (!row) return event === 'received' ? json({ ok: true }) : json({ error: 'الطلب غير موجود' }, 404);
 
   // تحقّق من تطابق الحالة (منع الانتحال)
-  const expectStatus = event === 'received' ? 'pending' : event;
+  // «طلب تحديث» لمورّد **معتمد**: الحالة تبقى approved، والطلب قائم فعلاً (update_status)
+  const expectStatus = event === 'received' ? 'pending' : event === 'update_requested' ? 'approved' : event;
+  if (event === 'update_requested' && (row.update_status !== 'requested' || !row.update_token)) {
+    return json({ skipped: true, reason: 'no_update_request' });
+  }
   if (String(row.status) !== expectStatus) {
     return event === 'received' ? json({ ok: true }) : json({ skipped: true, reason: 'status_mismatch', status: row.status });
   }
@@ -295,7 +302,9 @@ export async function onRequestPost({ request, env }) {
   origin = publicOrigin(env, origin);
   const resumeUrl = (event === 'needs_revision' && row.revision_token)
     ? `${origin}/register.html?resume=${encodeURIComponent(id)}&t=${encodeURIComponent(row.revision_token)}`
-    : '';
+    : (event === 'update_requested' && row.update_token)
+      ? `${origin}/register.html?update=${encodeURIComponent(id)}&t=${encodeURIComponent(row.update_token)}`
+      : '';
   const trackUrl = origin ? `${origin}/register.html?track=${encodeURIComponent(id)}` : '';
 
   // اقرأ القوالب المخصّصة من قاعدة البيانات (إن وُجدت) — وإلا تُستخدم الافتراضية المدمجة
@@ -312,10 +321,11 @@ export async function onRequestPost({ request, env }) {
 
   // عند «يحتاج تعديل»: استخرج البنود المطلوبة بالتحديد (وثائق/أقسام/ملاحظة) من ملاحظات المراجِع
   let revisionInfo = null;
-  if (event === 'needs_revision' && row.review_notes) {
+  const notesRaw = event === 'needs_revision' ? row.review_notes : event === 'update_requested' ? row.update_notes : null;
+  if (notesRaw) {
     try {
-      const rn = typeof row.review_notes === 'string' ? JSON.parse(row.review_notes) : row.review_notes;
-      if (rn && ((rn.fields && rn.fields.length) || (rn.sections && rn.sections.length) || rn.general)) revisionInfo = rn;
+      const rn = typeof notesRaw === 'string' ? JSON.parse(notesRaw) : notesRaw;
+      if (rn && ((rn.fields && rn.fields.length) || (rn.sections && rn.sections.length) || (rn.keys && rn.keys.length) || rn.general)) revisionInfo = rn;
     } catch (_) {}
   }
 
@@ -378,6 +388,12 @@ const DEFAULTS = {
     ar: `نشكر لكم اهتمامكم بالتسجيل كمورد لدى مجموعة الذيابي. بعد المراجعة، نأسف لإبلاغكم بعدم قبول الطلب في الوقت الحالي. للاستفسار أو إعادة التقديم مستقبلاً يسعدنا تواصلكم مع إدارة المشتريات.`,
     en: `Thank you for your interest in registering as a supplier with Al-Deyabi Group. After review, we regret to inform you that the application was not approved at this time. For inquiries or to re-apply in the future, please contact our procurement department.`,
   },
+  update_requested: {
+    badge: ['تحديث بيانات', 'Data Update', '#2563eb'],
+    subject: `نرجو تحديث بياناتكم لدى مجموعة الذيابي | Please update your supplier details`,
+    ar: `نشكركم على شراكتكم مع مجموعة الذيابي. نرجو تحديث بعض بياناتكم المسجّلة لدينا عبر الزر أدناه. بياناتكم المعتمدة الحالية تبقى سارية، وتُعتمد التعديلات بعد مراجعة فريق المشتريات.`,
+    en: `Thank you for your partnership with Al-Deyabi Group. Please update some of your registered details using the button below. Your current approved details remain valid; the changes take effect after review by our procurement team.`,
+  },
   needs_revision: {
     badge: ['يحتاج تعديل', 'Action Required', '#d97706'],
     subject: `طلبكم بحاجة إلى استكمال — مجموعة الذيابي | Action Required`,
@@ -393,11 +409,26 @@ const DOC_LABELS = {
   gosi: { ar: 'شهادة التأمينات الاجتماعية', en: 'GOSI Certificate' },
   chamber: { ar: 'شهادة الغرفة التجارية', en: 'Chamber of Commerce Certificate' },
   natl_addr: { ar: 'وثيقة العنوان الوطني', en: 'National Address Document' },
+  iban_cert: { ar: 'شهادة الآيبان', en: 'IBAN Certificate' },
+  local_content: { ar: 'شهادة المحتوى المحلي', en: 'Local Content Certificate' },
   municipal: { ar: 'رخصة البلدية / الترخيص الصناعي', en: 'Municipal / Industrial License' },
   quality: { ar: 'شهادات الجودة', en: 'Quality Certificates' },
   safety: { ar: 'شهادات السلامة والبيئة', en: 'Safety & Environment Certificates' },
   clients: { ar: 'قائمة العملاء والمشاريع', en: 'Clients & Projects List' },
   brochure: { ar: 'بروشور / ملف تعريفي', en: 'Company Profile' },
+};
+// تسميات الحقول (notes.keys) — الأكثر طلباً للتحديث؛ غيرها يُعرَض باسمه التقنيّ
+const KEY_LABELS = {
+  iban: { ar: 'رقم الآيبان', en: 'IBAN' }, bank_name: { ar: 'اسم البنك', en: 'Bank name' },
+  account_holder: { ar: 'اسم صاحب الحساب', en: 'Account holder' }, account_number: { ar: 'رقم الحساب', en: 'Account number' },
+  commercial_reg: { ar: 'رقم السجل التجاري', en: 'CR number' }, cr_expiry_date: { ar: 'تاريخ انتهاء السجل', en: 'CR expiry date' },
+  vat_number: { ar: 'الرقم الضريبي', en: 'VAT number' }, chamber_expiry: { ar: 'انتهاء عضوية الغرفة', en: 'Chamber expiry' },
+  address: { ar: 'العنوان', en: 'Address' }, city: { ar: 'المدينة', en: 'City' }, phone: { ar: 'هاتف المنشأة', en: 'Company phone' },
+  email: { ar: 'البريد الإلكتروني', en: 'Email' }, contact_name: { ar: 'الشخص الرئيسي', en: 'Main contact' },
+  contact_mobile: { ar: 'جوال الشخص الرئيسي', en: 'Contact mobile' }, contact_email: { ar: 'بريد الشخص الرئيسي', en: 'Contact email' },
+  business_description: { ar: 'وصف النشاط', en: 'Business description' }, sectors: { ar: 'القطاعات', en: 'Sectors' },
+  local_content_cert_no: { ar: 'رقم شهادة المحتوى المحلي', en: 'Local content cert. no.' },
+  local_content_expiry: { ar: 'انتهاء شهادة المحتوى المحلي', en: 'Local content expiry' },
 };
 const SEC_LABELS = {
   general_info: { ar: 'بيانات المنشأة', en: 'Company Information' },
@@ -410,9 +441,11 @@ function renderRevisionBox(rev) {
   const bi = (m) => (m ? `${m.ar} · ${m.en}` : '');
   const docs = (rev.fields || []).map((id) => bi(DOC_LABELS[id]) || id);
   const secs = (rev.sections || []).map((id) => bi(SEC_LABELS[id]) || id);
+  const keys = (rev.keys || []).map((k) => bi(KEY_LABELS[k]) || k);
   let items = '';
   if (docs.length) items += `<div style="margin-top:8px;font-weight:700;color:${B.navy};font-size:13px">وثائق مطلوب إعادة رفعها · Documents to re-upload</div><ul style="margin:4px 18px 0;padding:0;color:${B.ink};font-size:13px;line-height:1.9">${docs.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>`;
   if (secs.length) items += `<div style="margin-top:8px;font-weight:700;color:${B.navy};font-size:13px">أقسام تحتاج مراجعة · Sections to review</div><ul style="margin:4px 18px 0;padding:0;color:${B.ink};font-size:13px;line-height:1.9">${secs.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>`;
+  if (keys.length) items += `<div style="margin-top:8px;font-weight:700;color:${B.navy};font-size:13px">حقول مطلوب تحديثها · Fields to update</div><ul style="margin:4px 18px 0;padding:0;color:${B.ink};font-size:13px;line-height:1.9">${keys.map((k) => `<li>${esc(k)}</li>`).join('')}</ul>`;
   const gen = rev.general ? `<div style="margin-top:10px;font-size:13px;color:${B.ink}"><b>ملاحظة الفريق · Team note:</b> ${esc(rev.general)}</div>` : '';
   if (!items && !gen) return '';
   return `<div dir="rtl" style="text-align:right;background:#fff7ed;border:1px solid #fed7aa;border-right:4px solid #d97706;border-radius:12px;padding:14px 16px;margin:16px 0">
@@ -439,7 +472,7 @@ export function buildEmail(event, row, id, resumeUrl, custom, revisionInfo, trac
   const D = DEFAULTS[event] || DEFAULTS.received;
   const c = custom || {};
   const NAVY2 = '#16315c';
-  const HERO = { received:'⏳', approved:'✓', rejected:'✕', needs_revision:'✎' };
+  const HERO = { received:'⏳', approved:'✓', rejected:'✕', needs_revision:'✎', update_requested:'↻' };
   const heroIcon = HERO[event] || '•';
   const heroColor = D.badge[2];
   const heroBg = D.badge[2] + '14';
