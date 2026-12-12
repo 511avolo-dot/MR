@@ -200,6 +200,8 @@ T('الجوال: الوثائق صفوف مدمجة (≤110px)', ml.n >= 10 && m
 T('الجوال: «التالي» مثبّت أسفل الشاشة أثناء التمرير', Math.abs(ml.navBottom - ml.vh) <= 2, JSON.stringify(ml));
 T('الجوال: «التالي» بعرض الشريط وهدف لمس ≥44px', ml.btnW >= ml.vw * 0.7 && ml.btnH >= 44, JSON.stringify(ml));
 T('الجوال: الخطوة الأولى أقصر من 2,400px', ml.page < 2400, String(ml.page));
+const s2Now = await mp.evaluate(() => { goStep(2); const t = document.getElementById('step-now').textContent; goStep(1); return t; });
+T('الجوال: الاسم يتبع الانتقال بين الخطوات', s2Now === 'الخطوة 2 من 5 · بيانات المنشأة', s2Now);
 const enNow = await mp.evaluate(() => { applyLang('en'); const t = document.getElementById('step-now').textContent; applyLang('ar'); return t; });
 T('اسم الخطوة يتبع لغة الواجهة', /^Step 1 of 5/.test(enNow), enNow);
 await mp.setViewportSize({ width: 1280, height: 900 });
