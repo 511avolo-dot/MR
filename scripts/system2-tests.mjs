@@ -307,6 +307,7 @@ const NEEDED_FNS = [
   'rrCanManage', 'deepLinkAwaitPO',
   // فحص طلب تسجيل المورّد قبل القرار + ما تغيّر منذ الإعادة للتعديل
   'regIbanValid', 'regDaysUntil', 'regBlank', 'regReviewChecks', 'regResubmitDiff', 'regReviewPanelHTML',
+  'supRegId', 'supCityKey', 'supFacetMatch', 'supCityOptions', 'supRowHtml', 'supListHeadHtml',
   'regQueueAge', 'regUpdateDiff', 'regUpdateCardPatch', 'regPendingUpdatePanelHTML', 'regKeyPickerHTML', 'regUpdateLink', 'usernameToEmail', 'loginIdToUsername', 'resolveLoginProfile', 'normScopeSectors', 'myScopeSectors', 'isScopedUser',
 ];
 // متغيّرات وحدة قابلة للتغيّر تحتاجها الدوال (ذاكرة فهرس الأصناف + فهرس المشاريع)
@@ -6824,6 +6825,35 @@ G('٦٠ — طابور مراجعة التسجيلات: العمر · الوثا
   T('شارة القائمة = معلّق + تحديثات مُرسَلة', /const waiting = counts\.pending \+ counts\.update_submitted;/.test(CODE));
   T('الإشعار بعنوان وحده لا يطبع «undefined»', /const hasMsg = msg != null && String\(msg\)\.trim\(\) !== '';/.test(CODE) && /\$\{hasMsg \?/.test(CODE));
   T('مرشّح «تحديثات بانتظار المراجعة»', /<option value="update_submitted">/.test(HTML));
+})();
+
+G('٦١ — دليل الموردين: وضع القائمة · شريط التصفية · المرشّحات النشطة');
+(() => {
+  const { supRegId, supFacetMatch, supCityOptions, supRowHtml, supListHeadHtml } = api;
+  const A = { name:'شركة أ', city:'الرياض', offers_count: 12, notes:'مسجّل عبر بوابة التسجيل الإلكترونية. رقم الطلب: DG-AB12CD' };
+  const B = { name:'مؤسسة ب', city:'الرياض ', offers_count: 0 };
+  const C = { name:'مصنع ج', city:'جده', offers_count: 3 };
+  const D = { name:'د', city:'—' };
+  T('رقم طلب التسجيل يُقرأ من ملاحظات البطاقة', supRegId(A) === 'DG-AB12CD' && supRegId(B) === '');
+  T('المدينة: كتابتان لمدينة واحدة (مسافة لاحقة) = خيار واحد بعددها', (o => o.length === 2 && o[0].n === 2 && o[0].label === 'الرياض')(supCityOptions([A, B, C, D])));
+  T('و«—» ليست مدينة', !supCityOptions([D]).length);
+  const rk = supCityOptions([A])[0].k;
+  T('مرشّح المدينة', supFacetMatch(A, { city: rk }) && supFacetMatch(B, { city: rk }) && !supFacetMatch(C, { city: rk }));
+  T('مرشّح التعامل: له عروض / لم يقدّم', supFacetMatch(A, { activity:'active' }) && !supFacetMatch(B, { activity:'active' }) && supFacetMatch(B, { activity:'idle' }));
+  T('مرشّح التسجيل عبر البوابة', supFacetMatch(A, { reg:'yes' }) && !supFacetMatch(B, { reg:'yes' }) && supFacetMatch(B, { reg:'no' }));
+  T('بلا مرشّحات ⇒ يمرّ الكل', [A, B, C, D].every(x => supFacetMatch(x, {})));
+  const row = supRowHtml(Object.assign({ mobile:'0501234567', commercial_reg:'1010101010', tax_id:'310000000000003', email:'a@b.sa' }, A), 12);
+  T('صفّ القائمة: الاسم والتواصل والهويّة والعروض وشارة البوابة', /شركة أ/.test(row) && /tel:/.test(row) && /س\.ت 1010101010/.test(row)
+    && /ض 310000000000003/.test(row) && /class="sup-portal"/.test(row) && />12</.test(row));
+  T('الصفّ قابل للوصول بلوحة المفاتيح (tabindex + Enter)', /tabindex="0"/.test(row) && /event\.key==='Enter'/.test(row) && /openSupplierDetail\(/.test(row));
+  T('شريط العروض نسبيّ للأعلى، ولا شريط لمن لم يقدّم', /sup-off-bar" style="width:100%"/.test(row) && !/sup-off-bar/.test(supRowHtml(Object.assign({}, A, { offers_count: 0 }), 12)));
+  T('التصنيفات في الصفّ محدودة باثنين (+n للبقيّة) وبلا سطر «سعّر فعلاً»', !/sup-ev-line/.test(row));
+  T('رأس القائمة: أعمدة قابلة للفرز تعلن اتجاهها', /aria-sort="descending"/.test(supListHeadHtml('offers')) && /aria-sort="ascending"/.test(supListHeadHtml('name')));
+  T('الاسم مهرَّب في الصفّ', !/<img/.test(supRowHtml({ name:'<img src=x>' }, 0)));
+  T('القائمة افتراضيّة وتُحفظ لكل مستخدم', /localStorage\.getItem\('proc_sup_view'\) \|\| 'list'/.test(CODE) && /localStorage\.setItem\('proc_sup_view'/.test(CODE));
+  T('شريط التصفية وشرائح المرشّحات النشطة في الصفحة', /id="sup-filterbar"/.test(HTML) && /id="sup-active"/.test(HTML) && /id="sup-city"/.test(HTML) && /id="sup-reg"/.test(HTML));
+  T('الجوال: التصفية خلف زرّ والتصنيفات صفّ واحد يُمرَّر', /#page-suppliers:not\(\.sup-filters-open\) \.sup-filterbar>\.select\{display:none\}/.test(HTML) && /#sup-cats\{flex-wrap:nowrap;overflow-x:auto/.test(HTML));
+  T('خيارات المدينة تُبنى قبل مرشّحها (لا تختفي بقيّة المدن)', /supFacetMatch\(x, Object\.assign\(\{\}, facets, \{city:''\}\)\)/.test(CODE));
 })();
 
 {

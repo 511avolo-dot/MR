@@ -517,6 +517,64 @@ textarea.form-input{min-height:70px;resize:vertical;font-family:inherit}
 .preview-supplier strong{color:var(--ink);font-weight:500}
 
 /* ============ SUPPLIERS ============ */
+
+/* ── دليل الموردين: وضع القائمة + شريط التصفية (2026-12-12) ── */
+
+.sup-filter-toggle{display:none}
+.sup-filter-n:not(:empty){background:var(--accent,#b8923d);color:#fff;border-radius:999px;padding:0 7px;font-size:11px;margin-inline-start:4px}
+@media (max-width:900px){
+  .sup-filter-toggle{display:inline-flex}
+  #page-suppliers:not(.sup-filters-open) .sup-filterbar>.select{display:none}
+  /* مُحدِّد المعرّف لا الصنف: القاعدة العامّة للشريط تأتي لاحقاً في الملف فتغلب المُحدِّد المساوي */
+  #sup-cats{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  #sup-cats .sup-cat-chip{flex:0 0 auto}
+  #sup-cats .sup-cat-more{display:none}
+  #sup-count{font-size:11.5px}
+}
+.sup-filterbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-6px 0 10px}
+.sup-filterbar .select{min-height:36px;font-size:13px}
+.sup-view-toggle{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface)}
+.sup-view-toggle button{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;min-height:36px}
+.sup-view-toggle button[aria-pressed="true"]{background:var(--ink,#0B1B36);color:#fff}
+.sup-view-toggle button:focus-visible,.sup-row:focus-visible,.sup-th-sort:focus-visible{outline:2px solid var(--accent,#b8923d);outline-offset:2px}
+.sup-active{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.sup-active:empty{display:none}
+.sup-chip{display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--accent,#b8923d) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--accent,#b8923d) 35%,transparent);color:var(--ink);border-radius:999px;padding:4px 6px 4px 12px;font-size:12.5px;font-weight:600}
+.sup-chip button{border:0;background:rgba(0,0,0,.08);color:inherit;width:22px;height:22px;border-radius:50%;cursor:pointer;font-size:14px;line-height:1;display:grid;place-items:center}
+.sup-chip-clear{border:0;background:none;color:var(--muted);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:4px 8px}
+.supplier-grid.sup-list-mode{display:block;border:1px solid var(--border);border-radius:var(--radius,14px);background:var(--surface);overflow:hidden}
+.sup-row,.sup-head{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1.7fr) minmax(0,1.4fr) minmax(0,1.1fr) 96px minmax(0,1.1fr);gap:14px;align-items:center;padding:11px 16px}
+.sup-head{background:var(--ink,#0B1B36);color:#fff;font-size:12px;font-weight:700;position:sticky;top:0;z-index:1}
+.sup-th-sort{border:0;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer;padding:0;display:inline-flex;gap:4px;align-items:center}
+.sup-th-sort[aria-sort="descending"]::after{content:'▼';font-size:9px}
+.sup-th-sort[aria-sort="ascending"]::after{content:'▲';font-size:9px}
+.sup-row{border-top:1px solid var(--border);cursor:pointer;transition:background .12s}
+.sup-row:hover{background:color-mix(in srgb,var(--accent,#b8923d) 6%,transparent)}
+.sup-who{display:flex;gap:10px;align-items:center;min-width:0}
+.sup-av{flex:0 0 34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#0B1B36,#22457e);color:#fff;display:grid;place-items:center;font-weight:700}
+.sup-nm{font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sup-sub{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sup-cell{min-width:0;font-size:12.5px;color:var(--ink-2,#334155)}
+.sup-cell a{color:inherit;text-decoration:none;unicode-bidi:isolate}
+.sup-cell a:hover{text-decoration:underline}
+.sup-cell .sup-cats-line{margin:0;display:flex;flex-wrap:wrap;gap:4px}
+.sup-cell .sup-cat-tag{font-size:11px;padding:2px 8px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.sup-id{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--muted)}
+.sup-off{display:flex;flex-direction:column;gap:3px;font-variant-numeric:tabular-nums;font-weight:700}
+.sup-off-bar{height:4px;border-radius:2px;background:color-mix(in srgb,var(--accent,#b8923d) 70%,transparent)}
+.sup-st{display:flex;flex-wrap:wrap;gap:4px}
+.sup-ok{font-size:11.5px;font-weight:700;color:#15803d}
+.sup-portal{font-size:11px;font-weight:700;background:#dbeafe;color:#1d4ed8;border-radius:999px;padding:1px 8px}
+.sup-empty{padding:40px 16px;text-align:center;color:var(--muted)}
+.sup-empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+@media (max-width:900px){
+  .sup-head{display:none}
+  .sup-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"who off" "cats cats" "contact st";gap:6px 10px;padding:12px}
+  .sup-row>.c-who{grid-area:who}.sup-row>.c-off{grid-area:off}.sup-row>.c-cats{grid-area:cats}
+  .sup-row>.c-contact{grid-area:contact}.sup-row>.c-st{grid-area:st;justify-content:flex-end}.sup-row>.c-id{display:none}
+  .sup-off{align-items:flex-end}.sup-off-bar{display:none}
+  .sup-filterbar .select{flex:1 1 140px}
+}
 .supplier-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
 .supplier-card{
   background:var(--surface);border:1px solid var(--border);
@@ -4062,15 +4120,6 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
         </div>
         <div class="toolbar">
           <input type="text" class="input" id="sup-search" placeholder="ابحث: الاسم · ما يورّده (صنف أو تخصص) · الهاتف · البريد · السجل التجاري" style="flex:1;max-width:420px">
-          <select class="select" id="sup-gaps" onchange="renderSuppliers()" data-tooltip="تصفية حسب اكتمال البيانات">
-            <option value="">كل الموردين</option>
-            <option value="any">⚠ بيانات ناقصة</option>
-            <option value="contact">بلا وسيلة تواصل</option>
-            <option value="identity">بلا سجل تجاري/ضريبي</option>
-            <option value="specialty">بلا تخصص</option>
-            <option value="city">بلا مدينة</option>
-            <option value="ok">✓ بيانات مكتملة</option>
-          </select>
           <select class="select" id="sup-sort" onchange="renderSuppliers()">
             <option value="offers">الأكثر عروضاً</option>
             <option value="name">الاسم (أ–ي)</option>
@@ -4087,6 +4136,38 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
             </button>
           </div>
         </div>
+        <div class="sup-filterbar" id="sup-filterbar">
+          <button type="button" class="btn btn-ghost btn-sm sup-filter-toggle" id="sup-filter-toggle" aria-expanded="false" aria-controls="sup-filterbar"
+            onclick="const p=document.getElementById('page-suppliers');const o=p.classList.toggle('sup-filters-open');this.setAttribute('aria-expanded',String(o))">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54z"/></svg>تصفية<span class="sup-filter-n" id="sup-filter-n"></span></button>
+          <div class="sup-view-toggle" role="group" aria-label="طريقة العرض">
+            <button type="button" data-supview="list" onclick="supSetView('list')" aria-pressed="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>قائمة</button>
+            <button type="button" data-supview="cards" onclick="supSetView('cards')" aria-pressed="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>بطاقات</button>
+          </div>
+          <select class="select" id="sup-city" onchange="renderSuppliers()" aria-label="المدينة"><option value="">كل المدن</option></select>
+          <select class="select" id="sup-activity" onchange="renderSuppliers()" aria-label="التعامل">
+            <option value="">كل التعاملات</option>
+            <option value="active">له عروض أسعار</option>
+            <option value="idle">لم يقدّم عروضاً</option>
+          </select>
+          <select class="select" id="sup-gaps" onchange="renderSuppliers()" aria-label="اكتمال البيانات">
+            <option value="">كل حالات البيانات</option>
+            <option value="any">⚠ بيانات ناقصة</option>
+            <option value="contact">بلا وسيلة تواصل</option>
+            <option value="identity">بلا سجل تجاري/ضريبي</option>
+            <option value="specialty">بلا تخصص</option>
+            <option value="city">بلا مدينة</option>
+            <option value="ok">✓ بيانات مكتملة</option>
+          </select>
+          <select class="select" id="sup-reg" onchange="renderSuppliers()" aria-label="التسجيل الإلكتروني">
+            <option value="">مسجّل وغير مسجّل</option>
+            <option value="yes">مسجّل عبر البوابة</option>
+            <option value="no">لم يسجّل بعد</option>
+          </select>
+        </div>
+        <div class="sup-active" id="sup-active" aria-live="polite"></div>
         <div class="sup-cats" id="sup-cats" role="group" aria-label="التصفّح حسب التصنيف"></div>
         <div id="sup-count" style="font-size:12.5px;color:var(--muted,#64748b);margin:-4px 0 12px"></div>
         <div class="supplier-grid" id="supplier-grid"></div>
@@ -8828,7 +8909,8 @@ let _supCat = '', _supCatsOpen = false;
 const SUP_CATS_COLLAPSED = 8;  // تصنيفات تظهر قبل «المزيد» — الباقي بنقرة لا بتمرير
 const SUP_CATS_COLLAPSED_NARROW = 4;  // الجوال: أهداف اللمس 44px فتأخذ 8 تصنيفات خمسة أسطر
 function supCatsCollapsedN(){
-  try{ if(window.matchMedia && window.matchMedia('(max-width:600px)').matches) return SUP_CATS_COLLAPSED_NARROW; }catch(e){}
+  // الجوال: الشريط صفٌّ واحد يُمرَّر أفقياً (CSS) فيُعرض كلّه — الطيّ كان يكدّس صفوفاً تأكل الشاشة الأولى
+  try{ if(window.matchMedia && window.matchMedia('(max-width:900px)').matches) return Infinity; }catch(e){}
   return SUP_CATS_COLLAPSED;
 }
 function supSetCat(cat){
@@ -8869,6 +8951,86 @@ function supRenderCatRail(base){
         : '');
 }
 
+/* ═══ دليل الموردين: وضع القائمة · شريط التصفية · الفلاتر النشطة (2026-12-12) ═══════════
+   البطاقة الواحدة ~380px فلا يظهر في الشاشة إلا ثلاثة موردين، والصفحة 4,500px. القائمة
+   صفّ لكل مورد بالأعمدة التي يقارن بها المشتري فعلاً (التصنيف · التواصل · الهويّة · العروض ·
+   الحالة)، والبطاقات تبقى خياراً. والتصفية صارت مرئية: كل مرشّح نشِط شريحة تُزال بنقرة. */
+let _supView = (() => { try { return localStorage.getItem('proc_sup_view') || 'list'; } catch(e) { return 'list'; } })();
+function supSetView(v){
+  _supView = v === 'cards' ? 'cards' : 'list';
+  try { localStorage.setItem('proc_sup_view', _supView); } catch(e) {}
+  renderSuppliers();
+}
+function supRegId(s){ const m = String((s && s.notes) || '').match(/رقم الطلب:\s*(DG-[A-Z0-9]+)/); return m ? m[1] : ''; }
+function supCityKey(s){ return arNorm(supVal(s && s.city)); }
+// مرشّحات الشريط (مدينة · تعامل · تسجيل) — منطق خالص قابل للاختبار
+function supFacetMatch(s, f){
+  f = f || {};
+  if (f.city && supCityKey(s) !== f.city) return false;
+  if (f.activity === 'active' && !((s.offers_count || 0) > 0)) return false;
+  if (f.activity === 'idle' && (s.offers_count || 0) > 0) return false;
+  if (f.reg === 'yes' && !supRegId(s)) return false;
+  if (f.reg === 'no' && supRegId(s)) return false;
+  return true;
+}
+function supCityOptions(list){
+  const m = new Map();
+  (list || []).forEach(s => { const k = supCityKey(s); if (!k) return;
+    const e = m.get(k) || { k, label: supVal(s.city), n: 0 }; e.n++; m.set(k, e); });
+  return [...m.values()].sort((a, b) => b.n - a.n || a.label.localeCompare(b.label, 'ar'));
+}
+function supFacetState(){
+  return { city: document.getElementById('sup-city')?.value || '', activity: document.getElementById('sup-activity')?.value || '',
+           reg: document.getElementById('sup-reg')?.value || '' };
+}
+function supClearFilter(k){
+  const ids = { q:'sup-search', gap:'sup-gaps', city:'sup-city', activity:'sup-activity', reg:'sup-reg' };
+  if (k === 'cat') { _supCat = ''; }
+  else if (k === 'all') { Object.values(ids).forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; }); _supCat = ''; }
+  else { const el = document.getElementById(ids[k]); if (el) el.value = ''; }
+  renderSuppliers();
+}
+function supActiveChipsHtml(){
+  const chips = [];
+  const sel = id => { const el = document.getElementById(id); return el && el.value ? (el.options[el.selectedIndex] || {}).text : ''; };
+  const q = (document.getElementById('sup-search')?.value || '').trim();
+  if (q) chips.push(['q', 'بحث: ' + q]);
+  if (_supCat) chips.push(['cat', 'التصنيف: ' + (_supCat === SUP_CAT_NONE ? 'غير مصنّف' : _supCat)]);
+  [['gap','sup-gaps'],['city','sup-city'],['activity','sup-activity'],['reg','sup-reg']].forEach(([k, id]) => {
+    const t = sel(id); if (t) chips.push([k, t.replace(/\s*\(\d+\)\s*$/, '')]); });
+  if (!chips.length) return '';
+  return chips.map(([k, t]) => `<span class="sup-chip">${escapeHtml(t)}<button type="button" aria-label="إزالة: ${escapeAttr(t)}" onclick="supClearFilter('${k}')">×</button></span>`).join('')
+    + (chips.length > 1 ? `<button type="button" class="sup-chip-clear" onclick="supClearFilter('all')">مسح كل المرشّحات</button>` : '');
+}
+function supSortBy(col){
+  const el = document.getElementById('sup-sort'); if (!el) return;
+  el.value = col; renderSuppliers();
+}
+function supListHeadHtml(sort){
+  const th = (col, label) => `<button type="button" class="sup-th-sort" onclick="supSortBy('${col}')" aria-sort="${sort === col ? (col === 'name' ? 'ascending' : 'descending') : 'none'}">${label}</button>`;
+  return `<div class="sup-head" role="row"><div>${th('name','المورّد')}</div><div>التصنيفات</div><div>التواصل</div><div>السجل · الضريبي</div><div>${th('offers','العروض')}</div><div>${th('recent','الحالة')}</div></div>`;
+}
+function supRowHtml(s, maxOffers){
+  const safe = escapeAttr(s.name || '');
+  const ph = [s.mobile, s.phone].map(supVal).find(Boolean);
+  const em = supVal(s.email);
+  const gaps = supGapBadge(s);
+  const reg = supRegId(s);
+  const off = s.offers_count || 0;
+  const w = (off && maxOffers) ? Math.max(4, Math.round(off / maxOffers * 100)) : 0;   // صفر عروض ⇒ لا شريط (شريطٌ أدنى يوحي بعروض)
+  const sub = [supVal(s.city), supVal(s.contact)].filter(Boolean).join(' · ');
+  return `<div class="sup-row" role="row" tabindex="0" data-supplier="${safe}"
+      onclick="if(!event.target.closest('a'))openSupplierDetail('${safe.replace(/'/g, "\\'")}')"
+      onkeydown="if(event.key==='Enter'){event.preventDefault();openSupplierDetail('${safe.replace(/'/g, "\\'")}')}">
+    <div class="sup-cell c-who"><div class="sup-who"><div class="sup-av" aria-hidden="true">${escapeHtml((s.name || '—').trim().charAt(0))}</div>
+      <div style="min-width:0"><div class="sup-nm">${escapeHtml(s.name || '—')}</div>${sub ? `<div class="sup-sub">${escapeHtml(sub)}</div>` : ''}</div></div></div>
+    <div class="sup-cell c-cats">${supCardCatsHtml(s, 2).replace(/<div class="sup-ev-line"[\s\S]*$/, '') || '<span class="sup-sub">غير مصنّف</span>'}</div>
+    <div class="sup-cell c-contact">${ph ? `<div><a href="tel:${escapeAttr(normalizeSaudiPhone(ph))}" dir="ltr">${escapeHtml(normalizeSaudiPhone(ph))}</a></div>` : ''}${em ? `<div class="sup-sub"><a href="mailto:${escapeAttr(em)}">${escapeHtml(em)}</a></div>` : ''}${!ph && !em ? '<span class="sup-sub">—</span>' : ''}</div>
+    <div class="sup-cell c-id">${supVal(s.commercial_reg) ? `<div class="sup-id">س.ت ${escapeHtml(s.commercial_reg)}</div>` : ''}${supVal(s.tax_id) ? `<div class="sup-id">ض ${escapeHtml(s.tax_id)}</div>` : ''}${!supVal(s.commercial_reg) && !supVal(s.tax_id) ? '<span class="sup-sub">—</span>' : ''}</div>
+    <div class="sup-cell c-off"><div class="sup-off" title="${off} عرض سعر في السجل">${off}${w ? `<span class="sup-off-bar" style="width:${w}%"></span>` : ''}</div></div>
+    <div class="sup-cell c-st"><div class="sup-st">${gaps || '<span class="sup-ok">✓ مكتمل</span>'}${reg ? `<span class="sup-portal" title="سجّل عبر البوابة — ${escapeAttr(reg)}">البوابة</span>` : ''}</div></div>
+  </div>`;
+}
 function renderSuppliers(more){
   // Recompute fresh stats
   recomputeSupplierStats();
@@ -8876,7 +9038,8 @@ function renderSuppliers(more){
   const raw = (document.getElementById('sup-search')?.value||'').trim();
   const sort = document.getElementById('sup-sort')?.value || 'offers';
   const gapFilter = document.getElementById('sup-gaps')?.value || '';
-  const key = raw + '\u0000' + _supCat + '\u0000' + sort + '\u0000' + gapFilter;
+  const facets = supFacetState();
+  const key = raw + '\u0000' + _supCat + '\u0000' + sort + '\u0000' + gapFilter + '\u0000' + JSON.stringify(facets) + '\u0000' + _supView;
   if(!more || key !== _supLast) _supShown = SUP_PAGE;   // أي تغيير للمرشّح يعيد الدفعة الأولى
   _supLast = key;
 
@@ -8885,6 +9048,16 @@ function renderSuppliers(more){
   const digits = supQueryDigits(raw);
   if(terms.length || digits) list = list.filter(s => supMatches(s, terms, digits));
   if(gapFilter) list = list.filter(s=>supGapMatch(s, gapFilter));
+  // خيارات المدينة تُبنى على ما قبل مرشّح المدينة (فلا تختفي بقيّة المدن عند اختيار إحداها)
+  const citySel = document.getElementById('sup-city');
+  if (citySel) {
+    const cur = citySel.value;
+    const opts = supCityOptions(list.filter(x => supFacetMatch(x, Object.assign({}, facets, {city:''}))));
+    citySel.innerHTML = '<option value="">كل المدن</option>' + opts.map(o => `<option value="${escapeAttr(o.k)}">${escapeHtml(o.label)} (${o.n})</option>`).join('');
+    citySel.value = opts.some(o => o.k === cur) ? cur : '';
+    facets.city = citySel.value;
+  }
+  list = list.filter(x => supFacetMatch(x, facets));
   supRenderCatRail(list);                     // العدّاد على ما قبل مرشّح التصنيف
   if(_supCat) list = list.filter(s => supInCategory(supCatProfile(s), _supCat));
   if(sort === 'name') list.sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'ar'));
@@ -8898,13 +9071,25 @@ function renderSuppliers(more){
   else list.sort((a,b)=>(b.offers_count||0)-(a.offers_count||0));
 
   const shown = list.slice(0, _supShown);
-  document.getElementById('supplier-grid').innerHTML = shown.length
-    ? shown.map(s=>supplierCard(s)).join('')
-    : `<div class="empty" style="grid-column:1/-1"><div class="empty-title">لا توجد نتائج</div></div>`;
+  const grid = document.getElementById('supplier-grid');
+  grid.classList.toggle('sup-list-mode', _supView === 'list');
+  document.querySelectorAll('[data-supview]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.supview === _supView)));
+  const act = document.getElementById('sup-active'); if (act) act.innerHTML = supActiveChipsHtml();
+  const fN = ['sup-gaps','sup-city','sup-activity','sup-reg'].filter(id => document.getElementById(id)?.value).length;
+  const fEl = document.getElementById('sup-filter-n'); if (fEl) fEl.textContent = fN ? String(fN) : '';
+  const emptyHtml = `<div class="sup-empty" style="grid-column:1/-1"><b>لا موردين يطابقون</b>${supActiveChipsHtml() ? 'جرّب إزالة أحد المرشّحات أعلاه.' : 'أضف مورداً أو ادعُ موردين للتسجيل.'}</div>`;
+  if (_supView === 'list') {
+    const maxOff = list.reduce((m, x) => Math.max(m, x.offers_count || 0), 0);
+    grid.setAttribute('role', 'table');
+    grid.innerHTML = shown.length ? supListHeadHtml(sort) + shown.map(s => supRowHtml(s, maxOff)).join('') : emptyHtml;
+  } else {
+    grid.removeAttribute('role');
+    grid.innerHTML = shown.length ? shown.map(s=>supplierCard(s)).join('') : emptyHtml;
+  }
 
   const cnt = document.getElementById('sup-count');
   const specFilter = _supCat;
-  const filtered = !!(terms.length || digits || specFilter);
+  const filtered = !!(terms.length || digits || specFilter || gapFilter || facets.city || facets.activity || facets.reg);
   const bd = supSourceBreakdown();
   if(cnt) cnt.innerHTML = list.length
     ? `عرض <b>${shown.length}</b> من <b>${list.length}</b> مورد${filtered?` (من ${STATE.suppliers.length} إجمالاً)`:''}`
@@ -9039,7 +9224,8 @@ function supplierCard(s, criticalGapsOnly){
    المُثبَت بعروض أسعار يتقدّم ويُميَّز (✓)، والمُعلَن وحده بعده، ثمّ الوسوم الحرّة
    التي لم تُطابَق — لا يضيع منها شيء. وسطر «سعّر فعلاً» بفئات الأصناف الدقيقة. */
 const SUP_CARD_CATS = 3;
-function supCardCatsHtml(s){
+function supCardCatsHtml(s, limit){
+  const LIM = limit || SUP_CARD_CATS;
   const p = supCatProfile(s);
   if(!p.all.size && !p.extra.length) return '';
   const order = SUP_SECTORS;
@@ -9052,14 +9238,14 @@ function supCardCatsHtml(s){
   });
   const free = p.extra.map(t => `<span class="sup-cat-tag free" title="تخصص كُتب نصّاً ولم يُطابِق تصنيفاً معتمداً">${escapeHtml(t)}</span>`);
   const all = tags.concat(free);
-  const more = all.length - SUP_CARD_CATS;
+  const more = all.length - LIM;
   const evLine = p.evRaw.length
     ? `<div class="sup-ev-line" title="فئات الأصناف التي سعّرها في السجل السعري">سعّر فعلاً: ${
         p.evRaw.slice(0, 3).map(([c, n]) => `${escapeHtml(c)} <span class="n">${n}</span>`).join(' · ')}${
         p.evRaw.length > 3 ? ' …' : ''}</div>`
     : '';
-  return `<div class="sup-cats-line">${all.slice(0, SUP_CARD_CATS).join('')}${
-      more > 0 ? `<span class="sup-cat-tag more" title="${escapeAttr(cats.concat(p.extra).slice(SUP_CARD_CATS).join(' · '))}">+${more}</span>` : ''}</div>${evLine}`;
+  return `<div class="sup-cats-line">${all.slice(0, LIM).join('')}${
+      more > 0 ? `<span class="sup-cat-tag more" title="${escapeAttr(cats.concat(p.extra).slice(LIM).join(' · '))}">+${more}</span>` : ''}</div>${evLine}`;
 }
 
 /* ========== REFERENCE ========== */
