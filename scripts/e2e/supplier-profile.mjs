@@ -129,5 +129,27 @@ const vis = (page, sel) => page.evaluate(s => { const e = document.querySelector
   await page.close();
 }
 
+/* ── أرقام مشتركة بين موردين: الرابط في الدليل ونافذته ── */
+{
+  const { page, errs, csp } = await boot({ width: 1280, height: 860 });
+  await page.evaluate(() => {
+    STATE.suppliers.push({ id: 'S3', name: 'الراشد للإطارات', commercial_reg: '1010-101-010', mobile: '0503333333' });
+    navigate('suppliers');
+  });
+  await page.waitForSelector('#sup-count a', { state: 'attached' });
+  const link = page.locator('#sup-count a', { hasText: 'أرقام سجلّ/ضريبيّ مشتركة' });
+  T('الدليل: رابط «أرقام مشتركة» بعددها', await link.count() === 1 && /: 1$/.test((await link.textContent()).trim()));
+  await link.click();
+  await page.waitForSelector('#modal-sup-idc');
+  const rows = await page.locator('#modal-sup-idc .idc-row').count();
+  T('النافذة تسرد الموردَين اللذين يحملان السجلّ نفسه', rows === 2 && /1010101010/.test(await page.textContent('#modal-sup-idc .idc-head')));
+  T('ويُميَّز المسجّل عبر البوابة (رقمه من وثيقة رسمية)', await page.locator('#modal-sup-idc .sup-portal').count() === 1);
+  await page.locator('#modal-sup-idc .idc-row', { hasText: 'الراشد' }).locator('button').click();
+  await page.waitForSelector('#modal-supplier.active');
+  T('«فتح الملف» يغلق النافذة ويفتح ملف المورد', (await page.textContent('#sd-name')).trim() === 'الراشد للإطارات' && await page.locator('#modal-sup-idc').count() === 0);
+  T('صفر خطأ صفحة · صفر CSP (الأرقام المشتركة)', !errs.length && !csp.length, errs.concat(csp).join(' | ').slice(0, 200));
+  await page.close();
+}
+
 await browser.close();
 process.exit(report() ? 1 : 0);

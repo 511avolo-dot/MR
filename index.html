@@ -772,6 +772,14 @@ body.dark .sup-cat-tag.ev{background:rgba(74,222,128,.10);color:#86efac;border-c
 .detail-meta-label{font-size:11px;color:var(--muted);font-weight:500}
 .detail-meta-value{font-size:13.5px;font-weight:500;color:var(--ink);overflow:hidden;text-overflow:ellipsis}
 
+/* ============ SHARED IDENTIFIERS ============ */
+.idc-group{border:1px solid var(--border);border-radius:10px;margin-bottom:12px;overflow:hidden}
+.idc-head{padding:8px 14px;background:var(--surface-2);border-bottom:1px solid var(--border);font-size:12.5px;color:var(--ink-2)}
+.idc-head b{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--ink);unicode-bidi:isolate}
+.idc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid var(--border)}
+.idc-row:first-of-type{border-top:0}
+.idc-name{font-size:13.5px;font-weight:600;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.idc-meta{display:block;font-size:11.5px;font-weight:400;color:var(--muted)}
 /* ============ REGISTRATION TIMING ============ */
 .reg-eff{flex-basis:100%;display:flex;flex-direction:column;gap:8px;margin-top:4px}
 .reg-eff-head{font-size:11.5px;font-weight:700;color:var(--ink-2)}
@@ -9195,6 +9203,7 @@ function renderSuppliers(more){
       // تركيب العدد: يجيب «كيف صار العدد كذا؟» بلا تخمين — والبذرة غير المرفوعة تُميَّز
       + (!filtered && bd.seed ? ` · <b>${bd.cloud}</b> من السحابة · <b>${bd.seed}</b> من بذرة الإكسل <span style="opacity:.75">(لم تُرفع للسحابة بعد)</span>` : '')
       + (bd.dupGroups ? ` · <a href="#" onclick="event.preventDefault();supShowDupes()" style="color:#b45309">⚠ ${bd.dupGroups} اسماً مكرّراً</a>` : '')
+      + ((n => n ? ` · <a href="#" onclick="event.preventDefault();supShowIdCollisions()" style="color:#b91c1c">⚠ أرقام سجلّ/ضريبيّ مشتركة بين موردين: ${n}</a>` : '')(supIdentityCollisions(STATE.suppliers).length))
       // ملخّص النقص + روابط تُفعّل المرشّح مباشرةً (لا بحث يدويّ عمّن ينقصه ماذا)
       + (!gapFilter ? supGapSummaryHtml() : '')
     : '';
@@ -9296,6 +9305,52 @@ function supShowDupes(){
   document.body.appendChild(m); syncScrollLock();
   try{ a11yWire(m); mobileTableWrap(m); }catch(e){}
 }
+/* السجل التجاري والرقم الضريبي **يخصّان منشأة واحدة** — فإن حملهما موردان باسمين مختلفين
+   فإحدى البطاقتين تحمل رقماً خاطئاً (أو هما المنشأة نفسها بكتابتين). لا يُصحَّح آليّاً:
+   القرار يخصّ المالك (درس «سراكو»: السجل التجاري هو الفاصل، والتشابه ليس دليلاً).
+   البطاقات بالاسم نفسه مُستثناة هنا — تلك «أسماء مكرّرة» ولها نافذتها. */
+const SUP_ID_FIELDS = [['commercial_reg', 'السجل التجاري'], ['tax_id', 'الرقم الضريبي']];
+function supIdKey(v){ const d = String(v == null ? '' : v).replace(/\D/g, ''); return d.length >= 7 ? d : ''; }
+function supIdentityCollisions(list){
+  const groups = [];
+  for (const [field, label] of SUP_ID_FIELDS){
+    const m = new Map();
+    (list || []).forEach(s => { const k = supIdKey(s && s[field]); if (!k) return; if (!m.has(k)) m.set(k, []); m.get(k).push(s); });
+    m.forEach((arr, k) => { if (new Set(arr.map(s => supKey(s.name))).size > 1) groups.push({ field, label, value: k, suppliers: arr }); });
+  }
+  return groups;
+}
+function supShowIdCollisions(){
+  const groups = supIdentityCollisions(STATE.suppliers);
+  if (!groups.length) return;
+  const rows = groups.map(g => `<div class="idc-group">
+      <div class="idc-head">${escapeHtml(g.label)} <b dir="ltr">${escapeHtml(g.value)}</b> — يحمله ${g.suppliers.length} موردين</div>
+      ${g.suppliers.map(s => {
+        const nm = escapeAttr(s.name || '').replace(/'/g, "\\'");
+        const tel = normalizeSaudiPhone(supVal(s.mobile) || supVal(s.phone) || '');
+        return `<div class="idc-row">
+          <div class="idc-name">${escapeHtml(s.name || '—')}${supRegId(s) ? ' <span class="sup-portal">البوابة</span>' : ''}
+            <span class="idc-meta">${s.offers_count ? s.offers_count + ' عرض' : 'بلا عروض'}${tel ? ' · <span dir="ltr">' + escapeHtml(tel) + '</span>' : ''}</span></div>
+          <button class="btn btn-ghost btn-sm" onclick="supCloseIdCollisions();openSupplierDetail('${nm}')">فتح الملف</button>
+        </div>`; }).join('')}
+    </div>`).join('');
+  const m = document.createElement('div'); m.className = 'modal-overlay active'; m.id = 'modal-sup-idc'; m.dataset.ephemeral = '1';
+  m.innerHTML = `<div class="modal" style="max-width:680px;width:96vw" role="dialog" aria-modal="true" aria-labelledby="idc-title">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border,#eee)">
+      <h3 id="idc-title" style="margin:0;font-size:16px">أرقام مشتركة بين موردين</h3>
+      <button class="modal-close" onclick="supCloseIdCollisions()" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div style="padding:16px 20px;max-height:62vh;overflow:auto">
+      <p style="font-size:12.5px;color:var(--muted,#777);margin:0 0 12px;line-height:1.8">السجل التجاري والرقم الضريبي يخصّان منشأة واحدة، فإحدى البطاقات في كل مجموعة تحمل رقماً خاطئاً أو هما المنشأة نفسها بكتابتين. افتح كل ملف وقارن: البطاقة المسجّلة عبر البوابة رقمها من وثيقة رسمية. لا يُصحَّح شيء آليّاً.</p>
+      ${rows}
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;padding:14px 20px;border-top:1px solid var(--border,#eee)">
+      <button class="btn btn-ghost btn-sm" onclick="supCloseIdCollisions()">إغلاق</button>
+    </div></div>`;
+  document.body.appendChild(m); syncScrollLock();
+  try { a11yWire(m); } catch(e) {}
+}
+function supCloseIdCollisions(){ const m = document.getElementById('modal-sup-idc'); if (m) m.remove(); syncScrollLock(); }
 function supCloseDupes(){ const m=document.getElementById('modal-sup-dupes'); if(m) m.remove(); syncScrollLock(); }
 
 function supplierCard(s, criticalGapsOnly){

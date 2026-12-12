@@ -307,7 +307,7 @@ const NEEDED_FNS = [
   'rrCanManage', 'deepLinkAwaitPO',
   // فحص طلب تسجيل المورّد قبل القرار + ما تغيّر منذ الإعادة للتعديل
   'regIbanValid', 'regDaysUntil', 'regBlank', 'regReviewChecks', 'regResubmitDiff', 'regReviewPanelHTML',
-  'supRegId', 'regMedian', 'regTimingSummary', 'regTimingHtml', 'sdIbanFmt', 'sdEmptyHtml', 'sdRegEmptyHtml', 'supContactActionsHtml', 'supCityKey', 'supFacetMatch', 'supCityOptions', 'supRowHtml', 'supListHeadHtml',
+  'supRegId', 'supIdKey', 'supIdentityCollisions', 'regMedian', 'regTimingSummary', 'regTimingHtml', 'sdIbanFmt', 'sdEmptyHtml', 'sdRegEmptyHtml', 'supContactActionsHtml', 'supCityKey', 'supFacetMatch', 'supCityOptions', 'supRowHtml', 'supListHeadHtml',
   'regQueueAge', 'regUpdateDiff', 'regUpdateCardPatch', 'regPendingUpdatePanelHTML', 'regKeyPickerHTML', 'regUpdateLink', 'usernameToEmail', 'loginIdToUsername', 'resolveLoginProfile', 'normScopeSectors', 'myScopeSectors', 'isScopedUser',
 ];
 // متغيّرات وحدة قابلة للتغيّر تحتاجها الدوال (ذاكرة فهرس الأصناف + فهرس المشاريع)
@@ -318,7 +318,7 @@ function grabLet(name){
   if (i < 0) throw new Error('متغيّر غير موجود: ' + name);
   return lines[i];
 }
-const NEEDED_CONSTS = ['REG_STEP_NAMES', 'REG_LONG_OPEN_MIN', 'REG_BANK_KEYS', 'REG_UPDATE_DOCS', 'REG_REQUIRED_DOC_IDS', 'REG_DOC_LABELS', 'REG_FIELD_LABELS', 'AUTH_EMAIL_DOMAIN', 'AUTH_EMAIL_MAP', 'RR_AUTO_KEY', 'RR_EVERY_DAYS', 'RR_AFTER_REPLY_DAYS', 'RR_TERMINAL', 'RR_PR_DONE', 'RR_SLACK', 'RR_DAY', 'RR_WAIT_REASONS', 'RR_SETTINGS_PERMS', 'REGCAMP_STAGES', 'REGCAMP_AUTO_KEY', 'SI_NORM_CACHE', 'SI_NORM_CACHE_MAX', 'SI_SPEC_UNITS', 'SI_UNIT_TOL', 'SI_UNIT_TOL_DEFAULT', 'SI_QUAL_GROUPS', 'SI_MATCH_AUTO', 'SI_MATCH_SUGGEST', 'SI_UNIT_STOP', 'SI_TIE_EPSILON', 'SI_WORD_TYPO', 'priceRecWord', 'priceObsWord', 'priceGroupWord', 'siImportItemWord', 'PRICE_STALE_DAYS', 'PRICE_DEVIATION_WARN', 'SUP_REQUIRED_DOCS', 'SUP_EXPIRY_SOON_DAYS', 'REG_PLAN_LIMITS', 'DOCV_NAMES', 'SI_SYNONYM_MAP', 'SI_BILINGUAL_MAP', 'SI_PREBI_CACHE', 'SI_CAT_LEGACY_DEFAULT', 'SI_CAT_FLOOR', 'PO_PRICE_REF', 'PO_ENUMS', 'PO_STATUS_META', 'PO_BOARD_ORDER', 'PO_STEPPER', 'PO_TERMINAL', 'PO_STATUS_ALIAS', 'PO_SEGMENTS',
+const NEEDED_CONSTS = ['SUP_ID_FIELDS', 'REG_STEP_NAMES', 'REG_LONG_OPEN_MIN', 'REG_BANK_KEYS', 'REG_UPDATE_DOCS', 'REG_REQUIRED_DOC_IDS', 'REG_DOC_LABELS', 'REG_FIELD_LABELS', 'AUTH_EMAIL_DOMAIN', 'AUTH_EMAIL_MAP', 'RR_AUTO_KEY', 'RR_EVERY_DAYS', 'RR_AFTER_REPLY_DAYS', 'RR_TERMINAL', 'RR_PR_DONE', 'RR_SLACK', 'RR_DAY', 'RR_WAIT_REASONS', 'RR_SETTINGS_PERMS', 'REGCAMP_STAGES', 'REGCAMP_AUTO_KEY', 'SI_NORM_CACHE', 'SI_NORM_CACHE_MAX', 'SI_SPEC_UNITS', 'SI_UNIT_TOL', 'SI_UNIT_TOL_DEFAULT', 'SI_QUAL_GROUPS', 'SI_MATCH_AUTO', 'SI_MATCH_SUGGEST', 'SI_UNIT_STOP', 'SI_TIE_EPSILON', 'SI_WORD_TYPO', 'priceRecWord', 'priceObsWord', 'priceGroupWord', 'siImportItemWord', 'PRICE_STALE_DAYS', 'PRICE_DEVIATION_WARN', 'SUP_REQUIRED_DOCS', 'SUP_EXPIRY_SOON_DAYS', 'REG_PLAN_LIMITS', 'DOCV_NAMES', 'SI_SYNONYM_MAP', 'SI_BILINGUAL_MAP', 'SI_PREBI_CACHE', 'SI_CAT_LEGACY_DEFAULT', 'SI_CAT_FLOOR', 'PO_PRICE_REF', 'PO_ENUMS', 'PO_STATUS_META', 'PO_BOARD_ORDER', 'PO_STEPPER', 'PO_TERMINAL', 'PO_STATUS_ALIAS', 'PO_SEGMENTS',
   'PRJ_SETTINGS_KEY', 'PRJ_LOCAL_KEY', 'PRJ', 'PRJ_STOPWORDS', 'PRJ_SIM_STRONG', 'PRJ_SIM_WEAK',
   'RT_MAP',
   'SUP_SECTORS', 'SUP_CAT_NONE', 'SUP_CAT_PREFIX_MIN', 'SUP_CAT_SYNONYMS', '_supProfCache', 'SUP_CARD_CATS',
@@ -6880,6 +6880,28 @@ G('٦٢ — ملف المورد: أقسام · تواصل مباشر · الفا
   T('الأقسام المخفيّة لا تُعرَض (display على الصنف يغلب hidden)', /\.sd-pane\[hidden\]\{display:none\}/.test(CSS));
   T('أبناء جسم الملف لا تتقلّص (شريط التبويبات كان ينطوي إلى خطّ)', /\.sd-body > \*\{flex-shrink:0\}/.test(CSS));
   T('زرّ «إكمال» محكوم بصلاحية إدارة الموردين (بوّابة الزرّ = بوّابة الفعل)', /function sdGroupFix[\s\S]{0,200}hasPermission\('can_manage_suppliers'\)/.test(CODE));
+})();
+
+G('٦٤ — أرقام سجلّ/ضريبيّ مشتركة بين موردين مختلفين');
+(() => {
+  const { supIdKey, supIdentityCollisions } = api;
+  T('المفتاح أرقام فقط، ودون 7 أرقام لا مفتاح', supIdKey('1010-555 001') === '1010555001' && supIdKey('12345') === '' && supIdKey('—') === '' && supIdKey(null) === '');
+  const L = [
+    { name: 'قمة امال', commercial_reg: '7004942491' },
+    { name: 'الراشد للإطارات', commercial_reg: '7004 942 491' },
+    { name: 'شبكة دبي', tax_id: '310079237600003' },
+    { name: 'ارتباط التكنولوجيا', tax_id: '310079237600003' },
+    { name: 'مؤسسة النور', commercial_reg: '1010101010' },
+    { name: 'مؤسسه النور', commercial_reg: '1010101010' },     // الاسم نفسه بكتابة أخرى — «أسماء مكرّرة» لا هويّة مشتركة
+    { name: 'منفرد', commercial_reg: '2020202020', tax_id: '310000000000003' },
+    { name: 'قصير', commercial_reg: '123' }, { name: 'قصير ٢', commercial_reg: '123' },
+  ];
+  const g = supIdentityCollisions(L);
+  T('سجلٌّ يحمله موردان باسمين مختلفين ⇒ مجموعة (بعد تطبيع الكتابة)', g.some(x => x.field === 'commercial_reg' && x.value === '7004942491' && x.suppliers.length === 2));
+  T('والرقم الضريبي كذلك', g.some(x => x.field === 'tax_id' && x.value === '310079237600003'));
+  T('الاسم نفسه بكتابتين لا يُعَدّ هنا (له نافذة الأسماء المكرّرة)', !g.some(x => x.value === '1010101010'));
+  T('المنفرد والقصير لا يُعَدّان — مجموعتان لا غير', g.length === 2, String(g.length));
+  T('الدليل يعرض الرابط حين توجد مجموعات، ولا تصحيح آليّ', /supShowIdCollisions\(\)/.test(CODE) && /لا يُصحَّح شيء آليّاً/.test(CODE));
 })();
 
 G('٦٣ — زمن تسجيل الموردين: الوسيط وزمن العمل الفعليّ والخطوة الأبطأ');
