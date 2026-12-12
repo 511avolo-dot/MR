@@ -204,6 +204,8 @@ T('الجوال: الوثائق صفوف مدمجة (≤110px)', ml.n >= 10 && m
 T('الجوال: «التالي» مثبّت أسفل الشاشة أثناء التمرير', Math.abs(ml.navBottom - ml.vh) <= 2, JSON.stringify(ml));
 T('الجوال: «التالي» بعرض الشريط وهدف لمس ≥44px', ml.btnW >= ml.vw * 0.7 && ml.btnH >= 44, JSON.stringify(ml));
 T('الجوال: الخطوة الأولى أقصر من 2,400px', ml.page < 2400, String(ml.page));
+T('نافذة ضيّقة بالفأرة (بلا لمس): لا زرّ كاميرا ولا عبارة اللمس', await mp.evaluate(() =>
+  getComputedStyle(document.querySelector('#dc-cr .doc-cam')).display === 'none' && getComputedStyle(document.querySelector('#dcs-cr .up-touch')).display === 'none'));
 const s2Now = await mp.evaluate(() => { goStep(2); const t = document.getElementById('step-now').textContent; goStep(1); return t; });
 T('الجوال: الاسم يتبع الانتقال بين الخطوات', s2Now === 'الخطوة 2 من 5 · بيانات المنشأة', s2Now);
 const enNow = await mp.evaluate(() => { applyLang('en'); const t = document.getElementById('step-now').textContent; applyLang('ar'); return t; });
