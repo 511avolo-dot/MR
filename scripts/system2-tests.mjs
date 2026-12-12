@@ -307,7 +307,7 @@ const NEEDED_FNS = [
   'rrCanManage', 'deepLinkAwaitPO',
   // فحص طلب تسجيل المورّد قبل القرار + ما تغيّر منذ الإعادة للتعديل
   'regIbanValid', 'regDaysUntil', 'regBlank', 'regReviewChecks', 'regResubmitDiff', 'regReviewPanelHTML',
-  'supRegId', 'supCityKey', 'supFacetMatch', 'supCityOptions', 'supRowHtml', 'supListHeadHtml',
+  'supRegId', 'sdIbanFmt', 'sdEmptyHtml', 'sdRegEmptyHtml', 'supContactActionsHtml', 'supCityKey', 'supFacetMatch', 'supCityOptions', 'supRowHtml', 'supListHeadHtml',
   'regQueueAge', 'regUpdateDiff', 'regUpdateCardPatch', 'regPendingUpdatePanelHTML', 'regKeyPickerHTML', 'regUpdateLink', 'usernameToEmail', 'loginIdToUsername', 'resolveLoginProfile', 'normScopeSectors', 'myScopeSectors', 'isScopedUser',
 ];
 // متغيّرات وحدة قابلة للتغيّر تحتاجها الدوال (ذاكرة فهرس الأصناف + فهرس المشاريع)
@@ -6854,6 +6854,32 @@ G('٦١ — دليل الموردين: وضع القائمة · شريط الت�
   T('شريط التصفية وشرائح المرشّحات النشطة في الصفحة', /id="sup-filterbar"/.test(HTML) && /id="sup-active"/.test(HTML) && /id="sup-city"/.test(HTML) && /id="sup-reg"/.test(HTML));
   T('الجوال: التصفية خلف زرّ والتصنيفات صفّ واحد يُمرَّر', /#page-suppliers:not\(\.sup-filters-open\) \.sup-filterbar>\.select\{display:none\}/.test(HTML) && /#sup-cats\{flex-wrap:nowrap;overflow-x:auto/.test(HTML));
   T('خيارات المدينة تُبنى قبل مرشّحها (لا تختفي بقيّة المدن)', /supFacetMatch\(x, Object\.assign\(\{\}, facets, \{city:''\}\)\)/.test(CODE));
+})();
+
+G('٦٢ — ملف المورد: أقسام · تواصل مباشر · الفارغ معلَن');
+(() => {
+  const { sdIbanFmt, sdEmptyHtml, sdRegEmptyHtml, supContactActionsHtml } = api;
+  const CSS = HTML.replace(/\/\*[\s\S]*?\*\//g, '');
+  T('الآيبان يُعرَض مجمَّعاً أربعةً أربعة، وغير الآيبان كما هو', sdIbanFmt('sa0380000000608010167519') === 'SA03 8000 0000 6080 1016 7519' && sdIbanFmt('123-45') === '123-45');
+  const mob = supContactActionsHtml({ name:'أ', mobile:'0501234567', email:'x@y.sa' });
+  T('مورد بجوال وبريد ⇒ اتصال + واتساب + بريد', /href="tel:0501234567"/.test(mob) && /href="https:\/\/wa\.me\/966501234567"/.test(mob) && /href="mailto:x@y\.sa"/.test(mob));
+  const land = supContactActionsHtml({ name:'ب', phone:'0114066999' });
+  T('هاتف أرضيّ وحده ⇒ اتصال بلا واتساب', /href="tel:0114066999"/.test(land) && !/wa\.me/.test(land));
+  T('رقم دوليّ بصيغة +966 يُطبَّع قبل الاتصال', /href="tel:0501234567"/.test(supContactActionsHtml({ mobile:'+966 50 123 4567' })));
+  const none = supContactActionsHtml({ name:'ج', mobile:'—', email:'—' });
+  T('بلا وسيلة تواصل ⇒ دعوة لإضافتها لا أزرار ميتة', /sd-noact/.test(none) && !/href="tel:/.test(none) && /sdFix\(\)/.test(none));
+  T('البريد بلا @ لا يصير رابط mailto', !/mailto:/.test(supContactActionsHtml({ email:'غير متوفر' })));
+  T('الفارغ يُعلَن «غير مُدخَل» لا شرطة', /غير مُدخَل/.test(sdEmptyHtml()));
+  T('تعذّر قراءة التسجيل يُعلَن ولا يُقرأ «لم يسجّل»', /تعذّر/.test(sdRegEmptyHtml({}, 'error')) && !/لم يسجّل/.test(sdRegEmptyHtml({}, 'error')) && /لم يسجّل/.test(sdRegEmptyHtml({}, 'none')));
+  T('مسار الخطأ في جلب التسجيل لم يعُد صامتاً', /catch \(_\) \{[\s\S]{0,160}sdRegEmptyHtml\(sup, 'error'\)/.test(CODE));
+  const modal = HTML.slice(HTML.indexOf('id="modal-supplier"'), HTML.indexOf('id="modal-supplier-form"'));
+  T('ثلاثة أقسام بتبويبات قابلة للوصول (role=tab / tabpanel)', (modal.match(/role="tab"/g) || []).length === 3 && (modal.match(/role="tabpanel"/g) || []).length === 3);
+  T('«إجمالي القيمة» أُسقِط (مجموع أسعار وحدات بلا معنى) وحلّ محلّه «أول تعامل»', !/إجمالي القيمة/.test(modal) && /id="sd-first"/.test(modal));
+  T('السعر يمرّ بـsdPriceCell: لا «— ر.س» لمن لا يرى المبالغ', /function sdPriceCell[\s\S]{0,120}v === '—' \? '—'/.test(CODE) && (b => !!b && /sdPriceCell\(h\.price\)/.test(b) && !/ر\.س<\/span>/.test(b))(CODE.slice(CODE.indexOf('function sdRenderPrices'), CODE.indexOf('function openSupplierDetail'))));
+  T('بحث الأسعار يمرّ بـhistRowMatches (لا includes خامّ)', /function sdRenderPrices[\s\S]{0,200}histRowMatches\(h, q\)/.test(CODE));
+  T('الأقسام المخفيّة لا تُعرَض (display على الصنف يغلب hidden)', /\.sd-pane\[hidden\]\{display:none\}/.test(CSS));
+  T('أبناء جسم الملف لا تتقلّص (شريط التبويبات كان ينطوي إلى خطّ)', /\.sd-body > \*\{flex-shrink:0\}/.test(CSS));
+  T('زرّ «إكمال» محكوم بصلاحية إدارة الموردين (بوّابة الزرّ = بوّابة الفعل)', /function sdGroupFix[\s\S]{0,200}hasPermission\('can_manage_suppliers'\)/.test(CODE));
 })();
 
 {

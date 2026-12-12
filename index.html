@@ -772,6 +772,64 @@ body.dark .sup-cat-tag.ev{background:rgba(74,222,128,.10);color:#86efac;border-c
 .detail-meta-label{font-size:11px;color:var(--muted);font-weight:500}
 .detail-meta-value{font-size:13.5px;font-weight:500;color:var(--ink);overflow:hidden;text-overflow:ellipsis}
 
+/* ============ SUPPLIER PROFILE ============ */
+.sd-body{display:flex;flex-direction:column;gap:14px}
+/* ⚠️ عمود مرن داخل جسم نافذة محدود الارتفاع يُقلِّص أبناءه، وشريط التبويبات (overflow-x)
+   حدّه الأدنى صفر فينطوي إلى خطّ — فلا يتقلّص أيّ ابن. */
+.sd-body > *{flex-shrink:0}
+.sd-body .detail-stats{margin-bottom:0}
+.sd-badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sd-badges:empty{display:none}
+.sd-badges .sup-cats-line{display:contents}
+.sd-badges .sup-ev-line{flex-basis:100%;font-size:11.5px;color:var(--muted)}
+.sd-actions{display:flex;flex-wrap:wrap;gap:8px}
+.sd-actions:empty{display:none}
+.sd-act{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);font-size:13px;font-weight:600;text-decoration:none;transition:background .15s,border-color .15s}
+.sd-act svg{width:15px;height:15px;flex:none}
+.sd-act:hover{background:var(--surface-2);border-color:var(--primary)}
+.sd-act:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.sd-act.wa{color:#0f7a4a;border-color:#bfe3cf}
+.sd-noact{font-size:12.5px;color:var(--muted)}
+.sd-tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.sd-tab{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:0;background:none;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--muted);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.sd-tab:hover{color:var(--ink)}
+.sd-tab.on{color:var(--ink);border-bottom-color:var(--gold)}
+.sd-tab:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
+.sd-tab-n{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:var(--muted);background:var(--surface-2);border-radius:999px;padding:1px 7px}
+.sd-tab-n:empty{display:none}
+.sd-pane{display:flex;flex-direction:column;gap:12px}
+/* ⚠️ `display` على الصنف يغلب سمة hidden — فبدونه تظهر الأقسام الثلاثة معاً */
+.sd-pane[hidden]{display:none}
+.sd-group{border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.sd-group-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:var(--surface-2);border-bottom:1px solid var(--border);font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.sd-fix-btn{border:1px solid var(--border-strong);background:var(--surface);color:var(--primary);border-radius:6px;padding:3px 10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.sd-fix-btn:hover{border-color:var(--primary)}
+.sd-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;padding:12px 14px}
+.sd-field{display:flex;flex-direction:column;gap:3px;min-width:0}
+.sd-field.sd-wide{grid-column:1/-1}
+.sd-label{font-size:11px;color:var(--muted);font-weight:500}
+.sd-value{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:13.5px;font-weight:500;color:var(--ink);overflow-wrap:anywhere}
+.sd-value a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--border-strong)}
+.sd-value a:hover{color:var(--primary)}
+.sd-ltr{unicode-bidi:isolate;text-align:right;font-variant-numeric:tabular-nums}
+.sd-empty{color:var(--muted);font-weight:400;font-size:12.5px;font-style:normal}
+.sd-copy{flex:none;min-height:0;height:auto;line-height:1.6;border:1px solid var(--border);background:var(--surface);color:var(--muted);border-radius:5px;padding:1px 8px;font:inherit;font-size:11px;cursor:pointer}
+.sd-copy:hover{color:var(--ink);border-color:var(--border-strong)}
+.sd-price-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.sd-price-bar .form-input{flex:1 1 240px;min-width:0}
+.sd-price-count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sd-date{white-space:nowrap;font-variant-numeric:tabular-nums}
+.sd-reg-state{padding:18px 16px;border:1px dashed var(--border-strong);border-radius:10px;font-size:13px;line-height:1.8;color:var(--ink-2)}
+.sd-reg-state.warn{border-color:var(--warn);color:var(--warn)}
+@media(max-width:560px){
+  .sd-fields{grid-template-columns:minmax(0,1fr)}
+  .sd-tab{padding:0 10px;font-size:13px}
+  .sd-act{flex:1 1 0;justify-content:center;min-height:44px}
+  .sd-body .detail-stats{gap:8px}
+  .sd-body .detail-stat{padding:9px 12px}
+  .sd-body .detail-stat-value{font-size:15px}
+}
+
 /* ============ CHART (SVG) ============ */
 .chart-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;position:relative}
 .chart-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;gap:12px}
@@ -5238,39 +5296,63 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
     </div>
-    <div class="modal-body">
+    <div class="modal-body sd-body">
+      <div class="sd-badges" id="sd-badges"></div>
+      <div class="sd-actions" id="sd-actions"></div>
       <div class="detail-stats">
         <div class="detail-stat"><div class="detail-stat-label">عدد العروض</div><div class="detail-stat-value" id="sd-offers">—</div></div>
         <div class="detail-stat"><div class="detail-stat-label">عدد الأصناف</div><div class="detail-stat-value" id="sd-items">—</div></div>
-        <div class="detail-stat"><div class="detail-stat-label">إجمالي القيمة</div><div class="detail-stat-value" id="sd-total">—</div></div>
+        <div class="detail-stat"><div class="detail-stat-label">أول تعامل</div><div class="detail-stat-value" id="sd-first">—</div></div>
         <div class="detail-stat"><div class="detail-stat-label">آخر نشاط</div><div class="detail-stat-value" id="sd-last">—</div></div>
       </div>
-      <div class="detail-meta-grid">
-        <div class="detail-meta-row"><span class="detail-meta-label">جهة الاتصال</span><span class="detail-meta-value" id="sd-contact">—</span></div>
-        <div class="detail-meta-row"><span class="detail-meta-label">الهاتف</span><span class="detail-meta-value" id="sd-phone" dir="ltr" style="unicode-bidi:isolate;text-align:right">—</span></div>
-        <div class="detail-meta-row"><span class="detail-meta-label">الجوال</span><span class="detail-meta-value" id="sd-mobile" dir="ltr" style="unicode-bidi:isolate;text-align:right">—</span></div>
-        <div class="detail-meta-row"><span class="detail-meta-label">البريد</span><span class="detail-meta-value" id="sd-email">—</span></div>
-        <div class="detail-meta-row"><span class="detail-meta-label">السجل التجاري</span><span class="detail-meta-value" id="sd-cr">—</span></div>
-        <div class="detail-meta-row"><span class="detail-meta-label">الرقم الضريبي</span><span class="detail-meta-value" id="sd-tax">—</span></div>
-        <div class="detail-meta-row"><span class="detail-meta-label">اسم البنك</span><span class="detail-meta-value" id="sd-bank-name">—</span></div>
-        <div class="detail-meta-row"><span class="detail-meta-label">اسم صاحب الحساب</span><span class="detail-meta-value" id="sd-account-holder">—</span></div>
-        <div class="detail-meta-row"><span class="detail-meta-label">رقم الآيبان</span><span class="detail-meta-value" id="sd-iban" dir="ltr" style="unicode-bidi:isolate;text-align:right">—</span></div>
-        <div class="detail-meta-row"><span class="detail-meta-label">رقم الحساب</span><span class="detail-meta-value" id="sd-account-number" dir="ltr" style="unicode-bidi:isolate;text-align:right">—</span></div>
+      <div class="sd-tabs" role="tablist" aria-label="أقسام ملف المورد">
+        <button type="button" class="sd-tab on" role="tab" data-sdtab="overview" aria-selected="true" onclick="sdTab('overview')">البيانات</button>
+        <button type="button" class="sd-tab" role="tab" data-sdtab="prices" aria-selected="false" onclick="sdTab('prices')">الأسعار <span class="sd-tab-n" id="sd-tab-prices-n"></span></button>
+        <button type="button" class="sd-tab" role="tab" data-sdtab="reg" aria-selected="false" onclick="sdTab('reg')">التسجيل والوثائق <span class="sd-tab-n" id="sd-tab-reg-n"></span></button>
       </div>
-      <div id="sd-reg-extra"></div>
-      <div class="chart-header" style="margin-bottom:10px">
-        <div>
-          <div class="chart-title">جميع الأسعار من هذا المورد</div>
-          <div class="chart-subtitle" id="sd-records">—</div>
+      <div class="sd-pane" id="sd-pane-overview" role="tabpanel">
+        <div class="sd-group">
+          <div class="sd-group-head"><span>التواصل</span><span class="sd-group-fix" id="sd-fix-contact"></span></div>
+          <div class="sd-fields">
+            <div class="sd-field"><span class="sd-label">جهة الاتصال</span><span class="sd-value" id="sd-contact">—</span></div>
+            <div class="sd-field"><span class="sd-label">الجوال</span><span class="sd-value sd-ltr" id="sd-mobile" dir="ltr">—</span></div>
+            <div class="sd-field"><span class="sd-label">الهاتف</span><span class="sd-value sd-ltr" id="sd-phone" dir="ltr">—</span></div>
+            <div class="sd-field"><span class="sd-label">البريد</span><span class="sd-value sd-ltr" id="sd-email" dir="ltr">—</span></div>
+          </div>
+        </div>
+        <div class="sd-group">
+          <div class="sd-group-head"><span>الهوية النظامية</span><span class="sd-group-fix" id="sd-fix-identity"></span></div>
+          <div class="sd-fields">
+            <div class="sd-field"><span class="sd-label">السجل التجاري</span><span class="sd-value sd-ltr" id="sd-cr" dir="ltr">—</span></div>
+            <div class="sd-field"><span class="sd-label">الرقم الضريبي</span><span class="sd-value sd-ltr" id="sd-tax" dir="ltr">—</span></div>
+          </div>
+        </div>
+        <div class="sd-group">
+          <div class="sd-group-head"><span>البيانات البنكية</span><span class="sd-group-fix" id="sd-fix-bank"></span></div>
+          <div class="sd-fields">
+            <div class="sd-field"><span class="sd-label">اسم البنك</span><span class="sd-value" id="sd-bank-name">—</span></div>
+            <div class="sd-field"><span class="sd-label">اسم صاحب الحساب</span><span class="sd-value" id="sd-account-holder">—</span></div>
+            <div class="sd-field sd-wide"><span class="sd-label">رقم الآيبان</span><span class="sd-value sd-ltr" id="sd-iban" dir="ltr">—</span></div>
+            <div class="sd-field"><span class="sd-label">رقم الحساب</span><span class="sd-value sd-ltr" id="sd-account-number" dir="ltr">—</span></div>
+          </div>
         </div>
       </div>
-      <div class="table-wrap" style="border-radius:10px;border:1px solid var(--border)">
-        <div class="table-scroll" style="max-height:380px">
-          <table class="mini-table">
-            <thead><tr><th>التاريخ</th><th>الصنف</th><th>الفئة</th><th>السعر</th><th>المرجع</th></tr></thead>
-            <tbody id="sd-tbody"></tbody>
-          </table>
+      <div class="sd-pane" id="sd-pane-prices" role="tabpanel" hidden>
+        <div class="sd-price-bar">
+          <input type="search" class="form-input" id="sd-price-q" placeholder="ابحث بالصنف أو الكود أو المرجع" aria-label="بحث في أسعار المورد" oninput="sdRenderPrices()">
+          <span class="sd-price-count" id="sd-records">—</span>
         </div>
+        <div class="table-wrap" style="border-radius:10px;border:1px solid var(--border)">
+          <div class="table-scroll" style="max-height:380px">
+            <table class="mini-table">
+              <thead><tr><th>التاريخ</th><th>الصنف</th><th>الفئة</th><th>السعر</th><th>المرجع</th></tr></thead>
+              <tbody id="sd-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="sd-pane" id="sd-pane-reg" role="tabpanel" hidden>
+        <div id="sd-reg-extra"></div>
       </div>
     </div>
     <div class="modal-footer">
@@ -10769,41 +10851,129 @@ function openItemDetail(code){
 }
 
 let CURRENT_SUPPLIER = null;
+/* ملف المورد — ثلاثة أقسام بدل صفحة طويلة واحدة: البيانات · الأسعار · التسجيل والوثائق.
+   الفارغ يُعلَن «غير مُدخَل» لا «—» (الشرطة تُقرأ قيمةً)، ولكل مجموعة ناقصة زرّ إكمال
+   يفتح التعديل. و«إجمالي القيمة» أُسقِط: مجموع أسعار وحدات أصناف مختلفة رقمٌ بلا معنى. */
+let _sdRecords = [];
+function sdEmptyHtml(){ return '<span class="sd-empty">غير مُدخَل</span>'; }
+function sdIbanFmt(v){
+  const t = String(v || '').replace(/\s+/g, '').toUpperCase();
+  return /^[A-Z]{2}\d{2}[A-Z0-9]+$/.test(t) ? t.replace(/(.{4})/g, '$1 ').trim() : String(v || '');
+}
+function sdSetField(id, val, opts){
+  const el = document.getElementById(id);
+  if(!el) return false;
+  const v = supVal(val);
+  if(!v){ el.innerHTML = sdEmptyHtml(); return false; }
+  const shown = opts && opts.fmt ? opts.fmt(v) : v;
+  const href = opts && opts.href ? opts.href(v) : '';
+  const copy = opts && opts.copy
+    ? ` <button type="button" class="sd-copy" title="نسخ" aria-label="نسخ ${escapeAttr(opts.copy)}" onclick="sdCopy(this,'${escapeAttr(String(v).replace(/\s+/g,'')).replace(/'/g,"\\'")}')">نسخ</button>` : '';
+  el.innerHTML = (href ? `<a href="${escapeAttr(href)}">${escapeHtml(shown)}</a>` : escapeHtml(shown)) + copy;
+  return true;
+}
+function sdCopy(btn, text){
+  const done = () => { if(btn){ const o = btn.textContent; btn.textContent = 'نُسِخ ✓'; setTimeout(()=>{ btn.textContent = o; }, 1400); } };
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, ()=>{}); return; }
+  }catch(e){}
+  try{ const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); }catch(e){}
+}
+/* أزرار التواصل المباشر — ما يحتاجه من يفتح ملف مورد في الغالب: اتصال أو واتساب أو بريد.
+   الرقم يمرّ بـnormalizeSaudiPhone، وواتساب بـregCampWaPhone (جوال سعودي فقط). */
+function supContactActionsHtml(sup){
+  if(!sup) return '';
+  const out = [];
+  const mob = normalizeSaudiPhone(supVal(sup.mobile));
+  const tel = normalizeSaudiPhone(supVal(sup.phone));
+  const call = mob || tel;
+  if(call) out.push(`<a class="sd-act" href="tel:${escapeAttr(call)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>اتصال</a>`);
+  const wa = (typeof regCampWaPhone === 'function') ? regCampWaPhone(sup) : '';
+  if(wa) out.push(`<a class="sd-act wa" href="https://wa.me/${escapeAttr(wa)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>واتساب</a>`);
+  const em = supVal(sup.email);
+  if(em && /@/.test(em)) out.push(`<a class="sd-act" href="mailto:${escapeAttr(em)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>بريد</a>`);
+  if(!out.length) return `<div class="sd-noact">لا وسيلة تواصل مسجَّلة لهذا المورد. <a href="#" onclick="sdFix();return false">أضِف رقماً أو بريداً</a></div>`;
+  return out.join('');
+}
+function sdFix(){ const s = CURRENT_SUPPLIER; if(!s) return; closeAllModals(); setTimeout(()=>openEditSupplier(s), 150); }
+function sdGroupFix(id, missing){
+  const el = document.getElementById(id);
+  if(!el) return;
+  const can = (typeof hasPermission !== 'function') || hasPermission('can_manage_suppliers');
+  el.innerHTML = missing && can ? `<button type="button" class="sd-fix-btn" onclick="sdFix()">إكمال</button>` : '';
+}
+function sdTab(key){
+  ['overview','prices','reg'].forEach(k=>{
+    const pane = document.getElementById('sd-pane-' + k);
+    if(pane) pane.hidden = k !== key;
+  });
+  document.querySelectorAll('#modal-supplier .sd-tab').forEach(b=>{
+    const on = b.dataset.sdtab === key;
+    b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+}
+/* المبلغ يمرّ بـfmtPrice وحدها، ووحدة العملة لا تُلصَق بـ«—» (من لا يرى المبالغ كان يرى «— ر.س»). */
+function sdPriceCell(price){
+  const v = fmtPrice(price);
+  return v === '—' ? '—' : v + ' ر.س';
+}
+function sdRenderPrices(){
+  const q = (document.getElementById('sd-price-q') || {}).value || '';
+  const rows = _sdRecords.filter(h => histRowMatches(h, q));
+  const items = new Set(_sdRecords.map(h=>h.code));
+  const cnt = document.getElementById('sd-records');
+  if(cnt) cnt.textContent = q.trim()
+    ? `${rows.length} من ${_sdRecords.length} سجلّاً`
+    : `${_sdRecords.length} سجلّاً · ${items.size} صنفاً مختلفاً`;
+  const tb = document.getElementById('sd-tbody');
+  if(!tb) return;
+  tb.innerHTML = rows.length ? rows.map(h=>`
+    <tr>
+      <td class="sd-date">${fmtDate(h.date)}</td>
+      <td><a href="#" class="code-cell" onclick="closeAllModals();setTimeout(()=>openItemDetail('${escapeAttr(h.code)}'),150);return false">${escapeHtml(h.code||'')}</a><br><span style="font-size:11.5px;color:var(--muted)">${escapeHtml(h.name||'')}</span></td>
+      <td><span class="badge gold">${escapeHtml(h.category||'—')}</span></td>
+      <td><span class="mini-price">${sdPriceCell(h.price)}</span></td>
+      <td class="muted" style="font-family:'IBM Plex Mono',monospace;font-size:11.5px">${escapeHtml(h.reference||'—')}</td>
+    </tr>`).join('')
+    : `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px">${_sdRecords.length ? 'لا سجلّ يطابق البحث' : 'لا توجد أسعار مسجّلة لهذا المورد'}</td></tr>`;
+}
 function openSupplierDetail(name){
   const sup = STATE.suppliers.find(s=>s.name===name);
   CURRENT_SUPPLIER = sup;
   document.getElementById('sd-name').textContent = name;
-  document.getElementById('sd-specialty').textContent = sup?.specialty||'';
-  document.getElementById('sd-contact').textContent = sup?.contact||'—';
-  document.getElementById('sd-phone').textContent = normalizeSaudiPhone(sup?.phone)||'—';
-  document.getElementById('sd-mobile').textContent = normalizeSaudiPhone(sup?.mobile)||'—';
-  document.getElementById('sd-email').textContent = sup?.email||'—';
-  document.getElementById('sd-cr').textContent = sup?.commercial_reg||'—';
-  document.getElementById('sd-tax').textContent = sup?.tax_id||'—';
-  document.getElementById('sd-bank-name').textContent = sup?.bank_name||'—';
-  document.getElementById('sd-account-holder').textContent = sup?.account_holder||'—';
-  document.getElementById('sd-iban').textContent = sup?.iban||'—';
-  document.getElementById('sd-account-number').textContent = sup?.account_number||'—';
+  // التخصص الخامّ يُستبدَل بشرائح التصنيف (قد يصل 24 تخصصاً في سطر واحد)
+  document.getElementById('sd-specialty').textContent = sup && supRegId(sup) ? 'مسجَّل عبر بوابة الموردين · ' + supRegId(sup) : '';
+  const badges = document.getElementById('sd-badges');
+  if(badges) badges.innerHTML = sup ? (supCardCatsHtml(sup, 8) + supGapBadge(sup)) : '';
+  const acts = document.getElementById('sd-actions');
+  if(acts) acts.innerHTML = supContactActionsHtml(sup);
+  const tel = v => normalizeSaudiPhone(v);
+  const c1 = sdSetField('sd-contact', sup?.contact);
+  const c2 = sdSetField('sd-mobile', sup?.mobile, { fmt: tel, href: v => 'tel:' + tel(v) });
+  const c3 = sdSetField('sd-phone', sup?.phone, { fmt: tel, href: v => 'tel:' + tel(v) });
+  const c4 = sdSetField('sd-email', sup?.email, { href: v => /@/.test(v) ? 'mailto:' + v : '' });
+  sdGroupFix('sd-fix-contact', !(c2 || c3 || c4) || !c1);
+  const i1 = sdSetField('sd-cr', sup?.commercial_reg, { copy: 'السجل التجاري' });
+  const i2 = sdSetField('sd-tax', sup?.tax_id, { copy: 'الرقم الضريبي' });
+  sdGroupFix('sd-fix-identity', !(i1 && i2));
+  const b1 = sdSetField('sd-bank-name', sup?.bank_name);
+  const b2 = sdSetField('sd-account-holder', sup?.account_holder);
+  const b3 = sdSetField('sd-iban', sup?.iban, { fmt: sdIbanFmt, copy: 'الآيبان' });
+  const b4 = sdSetField('sd-account-number', sup?.account_number, { copy: 'رقم الحساب' });
+  sdGroupFix('sd-fix-bank', !(b1 && b2 && b3));
   // History records for this supplier
   const records = STATE.history.filter(h=>h.supplier===name);
-  const total = records.reduce((s,h)=>s+(Number(h.price)||0),0);
   const items = new Set(records.map(h=>h.code));
-  const lastDate = records.map(h=>h.date).filter(Boolean).sort().reverse()[0]||'—';
+  const dates = records.map(h=>h.date).filter(Boolean).sort();
   document.getElementById('sd-offers').textContent = records.length;
   document.getElementById('sd-items').textContent = items.size;
-  document.getElementById('sd-total').textContent = fmtPrice(total);
-  document.getElementById('sd-last').textContent = lastDate;
-  document.getElementById('sd-records').textContent = `${records.length} سجل · ${items.size} صنف مختلف`;
-  const rec = [...records].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
-  document.getElementById('sd-tbody').innerHTML = rec.length? rec.map(h=>`
-    <tr>
-      <td>${fmtDate(h.date)}</td>
-      <td><a href="#" class="code-cell" onclick="closeAllModals();setTimeout(()=>openItemDetail('${escapeAttr(h.code)}'),150);return false">${escapeHtml(h.code||'')}</a><br><span style="font-size:11.5px;color:var(--muted)">${escapeHtml((h.name||'').slice(0,50))}${(h.name||'').length>50?'…':''}</span></td>
-      <td><span class="badge gold">${escapeHtml(h.category||'—')}</span></td>
-      <td><span class="mini-price">${fmtPrice(h.price)} ر.س</span></td>
-      <td class="muted" style="font-family:'IBM Plex Mono',monospace;font-size:11.5px">${escapeHtml(h.reference||'—')}</td>
-    </tr>
-  `).join('') : `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px">لا توجد سجلات</td></tr>`;
+  document.getElementById('sd-first').textContent = dates[0] ? fmtDate(dates[0]) : '—';
+  document.getElementById('sd-last').textContent = dates.length ? fmtDate(dates[dates.length-1]) : '—';
+  _sdRecords = [...records].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  const pq = document.getElementById('sd-price-q'); if(pq) pq.value = '';
+  const pn = document.getElementById('sd-tab-prices-n'); if(pn) pn.textContent = records.length ? String(records.length) : '';
+  sdRenderPrices();
+  sdTab('overview');
   _loadSupplierRegLink(sup);   // أتِح بيانات التسجيل الكاملة المحفوظة (لا تُحذف بعد الموافقة)
   openModal('modal-supplier');
 }
@@ -10814,8 +10984,11 @@ let _supplierRegCache = null;
 async function _loadSupplierRegLink(sup) {
   const box = document.getElementById('sd-reg-extra');
   if (!box) return;
-  box.innerHTML = ''; _supplierRegCache = null;
-  if (!CLOUD || !CLOUD.enabled || !sup) return;
+  _supplierRegCache = null;
+  const tabN = document.getElementById('sd-tab-reg-n');
+  if (tabN) tabN.textContent = '';
+  if (!CLOUD || !CLOUD.enabled || !sup) { box.innerHTML = sdRegEmptyHtml(sup, 'offline'); return; }
+  box.innerHTML = '<div class="sd-reg-state">جارٍ البحث عن طلب تسجيل هذا المورد…</div>';
   try {
     let reg = null;
     /* الأقوى أولاً: طلب سُجِّل عبر رابط دعوة يحمل معرّف هذه البطاقة — يعمل حتى
@@ -10835,9 +11008,10 @@ async function _loadSupplierRegLink(sup) {
       const m = String(sup.notes).match(/DG-[A-Z0-9]+/ig);
       if (m && m.length) { const { data } = await CLOUD.client.from(REG_TABLE).select('*').eq('id', m[m.length-1]).maybeSingle(); reg = data || null; }
     }
-    if (!reg) return;
+    if (!reg) { box.innerHTML = sdRegEmptyHtml(sup, 'none'); return; }
     _supplierRegCache = reg;
     const docCount = reg.doc_paths ? Object.keys(reg.doc_paths).length : 0;
+    if (tabN) tabN.textContent = docCount ? String(docCount) : '✓';
     // تُعرض كل بيانات التسجيل (نصّية) مرتّبةً مباشرةً داخل بطاقة المورد — بياناته
     // ووثائقه تبقى محفوظة في النظام بعد الموافقة، وتُفتح داخله بعارض المستندات.
     const E = (v) => escapeHtml(String(v));
@@ -10905,7 +11079,16 @@ async function _loadSupplierRegLink(sup) {
       </div>
       ${sectionsHtml || '<div style="font-size:12px;color:#94a3b8">لا توجد بيانات تسجيل إضافية.</div>'}
     </div>`;
-  } catch (_) { /* صامت — المورد قد يكون مُضافاً يدوياً بلا طلب تسجيل */ }
+  } catch (_) {
+    // تعذّر القراءة يُعلَن — الصمت كان يُقرأ «لم يسجّل» فيُدعى من سجّل فعلاً
+    box.innerHTML = sdRegEmptyHtml(sup, 'error');
+  }
+}
+/* حالة «لا طلب تسجيل» تقول ماذا يعني ذلك وما الخطوة التالية، بدل قسمٍ فارغ. */
+function sdRegEmptyHtml(sup, why){
+  if (why === 'error') return '<div class="sd-reg-state warn">تعذّر الوصول لبيانات التسجيل الآن. أعِد فتح الملف بعد قليل.</div>';
+  if (why === 'offline') return '<div class="sd-reg-state">بيانات التسجيل تظهر عند الاتصال بالسحابة.</div>';
+  return '<div class="sd-reg-state"><b>لم يسجّل هذا المورد عبر بوابة الموردين.</b><br>بياناته أُدخلت يدويّاً أو من عروض الأسعار، فلا وثائق نظامية محفوظة له. ادعُه لإكمال تسجيله من <a href="#" onclick="closeAllModals();setTimeout(()=>navigate(\'registrations\'),150);return false">شاشة التسجيلات ← حملة الدعوة</a>.</div>';
 }
 /* متابعة المورد: صلاحية وثائقه النظامية. التواريخ موجودة في بيانات التسجيل
    (cr_expiry_date · chamber_expiry) ولم تكن تُعرض في أي مكان — فمورد بسجل
