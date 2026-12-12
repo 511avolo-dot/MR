@@ -3081,7 +3081,29 @@ document.addEventListener('input', (e) => {
   const el = e.target;
   if (el && el.classList && el.classList.contains('ai-filled')) el.classList.remove('ai-filled');
 }, true);
+/* زمن العمل الفعليّ لكل خطوة. `duration_ms` (من فتح الصفحة حتى الإرسال) يضمّ تبويباً
+   تُرِك مفتوحاً ساعات، فيرتفع «المتوسط» بلا أن يكون المورّد أبطأ. هنا لا يُحتسب إلا وقتٌ
+   والصفحة ظاهرة وفي آخر دقيقتين تفاعل — فالقراءة والانتظار القصير يُحسبان، والغياب لا. */
+const REG_IDLE_CAP_MS = 120000;
+const REG_STEP_MS = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+let REG_ACTIVE_MS = 0, _regLastTick = Date.now(), _regLastInteract = Date.now();
+['input', 'click', 'keydown', 'scroll', 'touchstart', 'change'].forEach(ev =>
+  document.addEventListener(ev, () => { _regLastInteract = Date.now(); }, { capture: true, passive: true }));
+function regTimeTick(now) {
+  now = now || Date.now();
+  const dt = now - _regLastTick; _regLastTick = now;
+  if (dt <= 0 || dt > 60000) return;                    // قفزة (سبات الجهاز) لا تُحتسب
+  if (document.visibilityState !== 'visible') return;
+  if (now - _regLastInteract > REG_IDLE_CAP_MS) return;
+  REG_ACTIVE_MS += dt;
+  const s = (typeof currentStep === 'number' && REG_STEP_MS[currentStep] != null) ? currentStep : 1;
+  REG_STEP_MS[s] += dt;
+}
+setInterval(() => regTimeTick(), 5000);
+document.addEventListener('visibilitychange', () => regTimeTick());
+let REG_DRAFT_RESTORED = false;
 function collectRegMetrics(){
+  regTimeTick();
   // حقول النموذج الأساسية (المعرّفات تبدأ بـ f-) — وهي ذاتها التي يعبّئها الذكاء
   const fields = [...document.querySelectorAll('[id^="f-"]')]
     .filter(el => ['INPUT','SELECT','TEXTAREA'].includes(el.tagName) && el.type !== 'file' && el.type !== 'hidden');
@@ -3108,6 +3130,11 @@ function collectRegMetrics(){
     ai_used: AI_USED,
     lang: (typeof LANG !== 'undefined' ? LANG : 'ar'),
     resumed: !!_resumeId,
+    metrics_v: 2,
+    active_ms: REG_ACTIVE_MS,
+    active_min: +(REG_ACTIVE_MS / 60000).toFixed(1),
+    step_min: Object.fromEntries(Object.entries(REG_STEP_MS).map(([k, v]) => [k, +(v / 60000).toFixed(2)])),
+    draft_restored: REG_DRAFT_RESTORED,
   };
 }
 let _existingDocPaths = {};  // doc_paths already in storage from previous submission
@@ -3237,6 +3264,7 @@ function regDraftClear() {
 }
 // الاستعادة **لا تكتب فوق حقل مملوء** (رابط الدعوة قد عبّأ بعضها للتوّ).
 function regDraftApply(d) {
+  REG_DRAFT_RESTORED = true;   // زمن جلسة سابقة لا يُعرَف — يُوسَم الطلب فلا يُقرأ «أسرع» بلا سبب
   let n = 0;
   Object.entries(d.fields || {}).forEach(([id, v]) => {
     const el = document.getElementById(id);
@@ -4341,6 +4369,7 @@ document.addEventListener('input', (e) => {
    STEP NAVIGATION
    ════════════════════════════════════ */
 function goStep(n) {
+  regTimeTick();   // يُنسب الوقت المنقضي للخطوة التي يغادرها
   document.getElementById('step-' + currentStep).classList.add('hidden');
   currentStep = n;
   document.getElementById('step-' + n).classList.remove('hidden');

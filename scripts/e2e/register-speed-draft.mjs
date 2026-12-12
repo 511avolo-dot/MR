@@ -153,12 +153,16 @@ const sub = await page.evaluate(async () => {
   const t = Date.now(); await submitForm(); return { ms: Date.now() - t,
     success: getComputedStyle(document.getElementById('success-screen')).display !== 'none',
     paths: Object.keys(window.__inserted?.doc_paths || {}).length,
-    draft: localStorage.getItem('reg_draft_v1') };
+    draft: localStorage.getItem('reg_draft_v1'), m: window.__inserted?.metrics || null };
 });
 T(`الرفع متوازٍ: ٣ معاً (${upMax})`, upMax === 3, `max=${upMax} posts=${upPosts}`);
 T('كل الوثائق رُفعت ومساراتها في الطلب', sub.paths === docIds.length, `paths=${sub.paths}`);
 T('الإرسال اكتمل وظهرت شاشة النجاح', sub.success, JSON.stringify(sub));
 T('والمسودّة مُسحت بعد الإرسال', sub.draft === null);
+const mt = sub.m || {};
+T('الطلب يحمل زمن العمل الفعليّ لكل خطوة (metrics_v 2)', mt.metrics_v === 2 && mt.step_min && ['1','2','3','4','5'].every(k => typeof mt.step_min[k] === 'number')
+  && mt.active_ms > 0 && mt.active_ms <= mt.duration_ms, JSON.stringify(mt).slice(0, 220));
+T('الوقت يُنسب لخطوته (الأولى والثانية فقط لهما زمن)', mt.step_min && (mt.step_min['1'] + mt.step_min['2']) > 0 && mt.step_min['4'] === 0, JSON.stringify(mt.step_min));
 await page.waitForTimeout(1000);
 T('ولا تُعاد كتابتها بعد النجاح', await page.evaluate(() => localStorage.getItem('reg_draft_v1') === null));
 
