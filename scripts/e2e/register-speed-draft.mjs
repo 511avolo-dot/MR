@@ -185,6 +185,30 @@ T('الجوال: زرّ الاستعادة هدف لمس ≥44px', mv.btn >= 44,
 T('صيغة الوقت عربية صحيحة («قبل 3 ساعات»)', /قبل 3 ساعات/.test(mv.ago), mv.ago);
 await mp.screenshot({ path: path.join(SHOTS, '3-mobile-draft.png') });
 
+/* ── الجوال: الخطوة الأولى كانت 3,600px (إحدى عشرة بلاطة 200px) و«التالي» في قاعها ── */
+const ml = await mp.evaluate(async () => {
+  const cards = [...document.querySelectorAll('#step-1 .doc-card')].map(c => Math.round(c.getBoundingClientRect().height));
+  window.scrollTo(0, 900); await new Promise(r => setTimeout(r, 250));
+  const nav = document.querySelector('#step-1 .step-nav').getBoundingClientRect();
+  const btn = document.querySelector('#step-1 .step-nav .btn-primary').getBoundingClientRect();
+  return { now: document.getElementById('step-now').textContent, maxCard: Math.max(...cards), n: cards.length,
+    navBottom: Math.round(nav.bottom), vh: innerHeight, btnW: Math.round(btn.width), vw: innerWidth, btnH: Math.round(btn.height),
+    page: document.documentElement.scrollHeight };
+});
+T('الجوال: اسم الخطوة الحالية ظاهر', ml.now === 'الخطوة 1 من 5 · الوثائق', ml.now);
+T('الجوال: الوثائق صفوف مدمجة (≤110px)', ml.n >= 10 && ml.maxCard <= 110, JSON.stringify(ml));
+T('الجوال: «التالي» مثبّت أسفل الشاشة أثناء التمرير', Math.abs(ml.navBottom - ml.vh) <= 2, JSON.stringify(ml));
+T('الجوال: «التالي» بعرض الشريط وهدف لمس ≥44px', ml.btnW >= ml.vw * 0.7 && ml.btnH >= 44, JSON.stringify(ml));
+T('الجوال: الخطوة الأولى أقصر من 2,400px', ml.page < 2400, String(ml.page));
+const enNow = await mp.evaluate(() => { applyLang('en'); const t = document.getElementById('step-now').textContent; applyLang('ar'); return t; });
+T('اسم الخطوة يتبع لغة الواجهة', /^Step 1 of 5/.test(enNow), enNow);
+await mp.setViewportSize({ width: 1280, height: 900 });
+await mp.waitForTimeout(400);   // تبديل استعلام الوسائط بعد تغيير المقاس ليس فوريّاً في كل محرّك
+const dk = await mp.evaluate(() => ({ now: getComputedStyle(document.getElementById('step-now')).display,
+  card: Math.round(document.querySelector('#step-1 .doc-card').getBoundingClientRect().height) }));
+T('سطح المكتب بلا تغيير (البلاطات كما هي والسطر مخفيّ)', dk.now === 'none' && dk.card >= 200, JSON.stringify(dk));
+await mp.setViewportSize({ width: 393, height: 852 });
+
 T('صفر خطأ صفحة', pageErrors.length === 0, pageErrors.join(' | ').slice(0, 300));
 T('صفر انتهاك CSP', csp.length === 0, csp.join(' | ').slice(0, 300));
 

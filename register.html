@@ -2166,6 +2166,42 @@ input[type="date"]:focus::-webkit-calendar-picker-indicator { opacity: 0.8; }
   #toast { right: var(--sp-4); left: var(--sp-4); max-width: none; }
   .tweaks-panel { width: calc(100vw - var(--sp-8)); inset-inline-start: var(--sp-4); }
 }
+.step-now { display: none; }
+@media (max-width: 640px) {
+  /* اسم الخطوة الحالية (الأسماء تحت الدوائر مخفيّة على الجوال) */
+  .step-now { display: block; margin-top: var(--sp-3); font-size: var(--text-xs); font-weight: 600; color: var(--ink); text-align: center; }
+  /* الوثائق صفوفٌ مدمجة بدل بلاطات 200px: إحدى عشرة بلاطة كانت تجعل الخطوة الأولى 3,600px.
+     الأيقونة في جانب والاسم والتلميح والحالة بجانبها؛ وشارة «إلزامي/اختياري» تُغني عنها
+     عناوين القسمين فوقها. */
+  .doc-grid { gap: var(--sp-3); }
+  .doc-card {
+    min-height: 0; padding: 14px 16px;
+    display: grid; grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 14px; row-gap: 2px; align-items: center;
+    text-align: start;
+  }
+  .doc-card::before { inset: 5px; }
+  .doc-card.required-badge::after, .doc-card.optional-badge::after { display: none; }
+  .doc-card-icon { grid-row: 1 / span 3; width: 44px; height: 44px; margin: 0; }
+  .doc-card-icon svg { width: 20px; height: 20px; }
+  .doc-card-name { margin: 0; }
+  .doc-card-hint { margin: 0; }
+  .doc-card-status { margin: 2px 0 0; padding: 0; border: 0; }
+  /* «التالي» مثبّت أسفل الشاشة — كان بعد تمرير الصفحة كلّها */
+  .step-nav {
+    position: sticky; bottom: 0; z-index: 20;
+    margin-top: var(--sp-6);
+    margin-inline: calc(-1 * var(--sp-4));
+    padding: 12px var(--sp-4) calc(12px + env(safe-area-inset-bottom, 0px));
+    background: var(--bg, var(--surface));
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -8px 20px -14px rgba(11,27,54,.35);
+  }
+  .step-nav > span:empty { display: none; }
+  .step-nav .btn { min-height: 48px; justify-content: center; }
+  .step-nav .btn-primary, .step-nav .btn-gold { flex: 1 1 0; }
+  #toast { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+}
 
 /* ── Top bar: language toggle + track button ── */
 .reg-topbar { position: absolute; top: 14px; inset-inline-end: 16px; display: flex; gap: 8px; z-index: 5; }
@@ -2340,6 +2376,7 @@ html[lang="en"] .doc-card.optional-badge::after { content: 'Optional'; }
       </div>
     </div>
     <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-bar" style="width:20%"></div></div>
+    <div class="step-now" id="step-now" aria-live="polite"></div>
   </div>
 
   <!-- ════ STEP 1: Upload Documents ════ -->
@@ -4323,6 +4360,16 @@ function updateStepBar() {
   }
   const pct = ((currentStep - 1) / 4) * 100;
   document.getElementById('prog-bar').style.width = pct + '%';
+  updateStepNow();
+}
+/* على الجوال تُخفى أسماء الخطوات تحت الدوائر (لا تتّسع) فيبقى المورّد يرى «3» بلا معنى.
+   سطرٌ واحد يقول أين هو وكم بقي — يُكتب بلغة الواجهة الحالية (النصّ مركّب فلا يلتقطه القاموس). */
+function updateStepNow() {
+  const el = document.getElementById('step-now');
+  if (!el) return;
+  const lab = document.querySelector('#si-' + currentStep + ' .step-label');
+  const name = lab ? lab.textContent.trim() : '';
+  el.textContent = (LANG === 'en' ? `Step ${currentStep} of 5` : `الخطوة ${currentStep} من 5`) + (name ? ' · ' + name : '');
 }
 
 let _step1Busy = false;
@@ -4957,6 +5004,7 @@ function applyLang(lang){
     const el=document.getElementById(id); if(el){ _trTextNodes(el,toEN); _trAttrs(el,toEN); }
   });
   const lb=document.getElementById('lang-toggle'); if(lb) lb.textContent = toEN ? 'العربية' : 'English';
+  try{ updateStepNow(); }catch(e){}
 }
 function toggleLang(){ applyLang(LANG==='en' ? 'ar' : 'en'); }
 // Auto-translate dynamically inserted content while in English mode
