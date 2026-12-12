@@ -1930,6 +1930,10 @@ input[type="date"]:focus::-webkit-calendar-picker-indicator { opacity: 0.8; }
 .reg-draft-actions .btn { min-height: 44px; }
 
 /* Resume banner (injected by JS — styled via class) */
+.field-flag { position: relative; border-radius: var(--r-sm, 8px); box-shadow: 0 0 0 2px #d97706; padding: 6px; }
+.field-flag input, .field-flag select, .field-flag textarea { border-color: #d97706 !important; }
+.field-flag-tag { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 700; color: #b45309; }
+.field-flag-legend { color: #b45309; font-weight: 600; }
 .resume-banner {
   background:
     linear-gradient(180deg, var(--accent-wash), transparent 70%),
@@ -2979,7 +2983,10 @@ async function sniffFileSignature(file){
 }
 let currentStep = 1;
 const _urlParams = new URLSearchParams(location.search);
-const _resumeId = _urlParams.get('resume') || null;
+// وضع «تحديث البيانات» للمورّد المعتمد (?update=…&t=…) يعيد استعمال آلية الاستئناف كلّها
+// (الوثائق القائمة · عدم المسودّة · رقم الطلب) ويختلف في القراءة والإرسال فقط.
+const _updateMode = !!_urlParams.get('update');
+const _resumeId = _urlParams.get('resume') || _urlParams.get('update') || null;
 const _resumeToken = _urlParams.get('t') || null;
 const _trackId = _urlParams.get('track') || null;   // رابط التتبّع من البريد
 /* ── وضع الدعوة: `?s=<رمز موقَّع>` ───────────────────────────────────────────
@@ -3387,7 +3394,9 @@ async function loadResumeData() {
   showProc('جارٍ تحميل بيانات طلبك...', '');
   try {
     // قراءة آمنة عبر RPC محقّقة بالـ token (تعمل حتى بعد إغلاق RLS).
-    const {data, error} = await SB.rpc('get_registration_for_resume', {p_id: _resumeId, p_token: _resumeToken});
+    const {data, error} = _updateMode
+      ? await SB.rpc('get_registration_for_update', {p_id: _resumeId, p_token: _resumeToken})
+      : await SB.rpc('get_registration_for_resume', {p_id: _resumeId, p_token: _resumeToken});
     if (error) throw error;
     if (!data) {
       hideProc();
@@ -3396,13 +3405,14 @@ async function loadResumeData() {
       return;
     }
     // Defense-in-depth: تأكيد مطابقة الـ token (الدالة تفرضه أصلاً)
-    if (!_resumeToken || data.revision_token !== _resumeToken) {
+    // (الرمز يُفرَض داخل الدالّة؛ ودالّة التحديث لا تُعيده أصلاً — لا يغادر الخادم)
+    if (!_resumeToken || (!_updateMode && data.revision_token !== _resumeToken)) {
       hideProc();
       toast('error', 'رابط التعديل غير صالح أو منتهي الصلاحية — تواصل مع المشتريات للحصول على رابط جديد');
       showMainForm();
       return;
     }
-    if (data.status !== 'needs_revision') {
+    if (!_updateMode && data.status !== 'needs_revision') {
       hideProc();
       const statusMsgs = {
         approved: 'تم قبول طلبك مسبقاً — لا يمكن إجراء تعديلات',
@@ -3416,7 +3426,7 @@ async function loadResumeData() {
     _resumeData = data;
     _existingDocPaths = data.doc_paths || {};
     let revisionInfo = {};
-    try { revisionInfo = JSON.parse(data.review_notes || '{}'); } catch(e) {}
+    try { revisionInfo = JSON.parse((_updateMode ? data.update_notes : data.review_notes) || '{}') || {}; } catch(e) {}
     _revisionInfo = revisionInfo;
     hideProc();
     showResumeBanner(revisionInfo);
@@ -3435,6 +3445,7 @@ function showResumeBanner(rv) {
   const SEC_NAMES_R = {general_info:'المعلومات العامة', contact_info:'بيانات التواصل', activity_info:'النشاط والخدمات'};
   const docsList = (rv.fields || []).map(f => DOC_NAMES_R[f] || f).join('، ');
   const secsList = (rv.sections || []).map(s => SEC_NAMES_R[s] || s).join('، ');
+  const keysList = regFlagLabels(rv.keys).join('، ');
   const banner = document.createElement('div');
   banner.id = 'resume-banner';
   banner.className = 'resume-banner';
@@ -3442,11 +3453,13 @@ function showResumeBanner(rv) {
   banner.innerHTML = `
     <div class="resume-title">
       <svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
-      تم إرجاع طلبك للمراجعة
+      ${_updateMode ? 'طلب تحديث بياناتكم المعتمدة' : 'تم إرجاع طلبك للمراجعة'}
     </div>
+    ${_updateMode ? '<div class="resume-detail">بياناتكم المعتمدة سارية كما هي. عدّلوا المطلوب ثم أرسلوا، وتُعتمد التعديلات بعد مراجعة فريق المشتريات.</div>' : ''}
     ${rv.general ? `<div class="resume-detail">${_esc(rv.general)}</div>` : ''}
     ${docsList ? `<div class="resume-detail"><b>الوثائق المطلوب إعادة رفعها:</b> ${_esc(docsList)}</div>` : ''}
     ${secsList ? `<div class="resume-detail"><b>الأقسام التي تحتاج مراجعة:</b> ${_esc(secsList)}</div>` : ''}
+    ${keysList ? `<div class="resume-detail"><b>الحقول المطلوبة:</b> ${_esc(keysList)} <span class="field-flag-legend">(مُبرَزة في النموذج)</span></div>` : ''}
     <div class="resume-id">رقم الطلب المحفوظ: <b style="color:var(--ink)">${_esc(_resumeId)}</b></div>`;
   const form = document.getElementById('main-form');
   if (form) form.insertBefore(banner, form.firstChild);
@@ -3545,6 +3558,34 @@ function prefillForm(data) {
   });
 }
 
+const REG_KEY_INPUT = {legal_name_ar:'f-legal-ar', legal_name_en:'f-legal-en', trade_name:'f-trade-name', country:'f-country', city:'f-city', established_date:'f-est-date', established_hijri:'f-est-hijri', commercial_reg:'f-cr', cr_issue_date:'f-cr-issue', cr_expiry_date:'f-cr-expiry', chamber:'f-chamber', chamber_membership:'f-chamber-num', chamber_expiry:'f-chamber-exp', vat_number:'f-vat', zakat_number:'f-zakat', gosi_number:'f-gosi', bank_name:'f-bank-name', account_holder:'f-account-holder', account_number:'f-account-number', iban:'f-iban', address:'f-address', po_box:'f-pobox', postal_code:'f-postal', phone:'f-phone', fax:'f-fax', email:'f-email', website:'f-website', contact_name:'f-con-name', contact_title:'f-con-title', contact_mobile:'f-con-mobile', contact_phone:'f-con-phone', contact_email:'f-con-email', sales_name:'f-sal-name', sales_mobile:'f-sal-mobile', sales_email:'f-sal-email', finance_name:'f-fin-name', finance_mobile:'f-fin-mobile', finance_email:'f-fin-email', business_description:'f-biz-desc', activity_start_year:'f-start-year', paid_capital:'f-capital', employees_total:'f-emp-total', employees_saudi:'f-emp-saudi', rep_name:'f-rep-name', rep_title:'f-rep-title', rep_id_number:'f-rep-id', contractor_grade:'f-contractor-grade', local_content_cert_no:'f-lc-no', local_content_percentage:'f-lc-pct', local_content_expiry:'f-lc-expiry', sectors:'sector', business_scope:'scope', products_services:'services-tbody'};
+// تسمية الحقل كما يراها المورّد: نصّ وسم الحقل في النموذج نفسه (لا قاموس ثانٍ يتقادم)
+function regFlagLabels(keys){
+  return (keys || []).map(k => {
+    const id = REG_KEY_INPUT[k]; if (!id) return null;
+    const el = document.getElementById(id) || document.querySelector(`input[name="${id}"]`);
+    const lab = el && (el.closest('.field, .form-group, .form-field') || el.parentElement)?.querySelector('label');
+    return lab ? lab.textContent.replace(/\*/g, '').trim() : k;
+  }).filter(Boolean);
+}
+function regFlagFields(keys){
+  (keys || []).forEach(k => {
+    const id = REG_KEY_INPUT[k]; if (!id) return;
+    const el = document.getElementById(id) || document.querySelector(`input[name="${id}"]`);
+    if (!el) return;
+    const box = el.closest('.field, .form-group, .form-field') || el.parentElement;
+    if (box && !box.classList.contains('field-flag')) {
+      box.classList.add('field-flag');
+      const tag = document.createElement('span'); tag.className = 'field-flag-tag'; tag.textContent = 'مطلوب تحديثه';
+      box.appendChild(tag);
+    }
+    const step = el.closest('[id^="step-"]');
+    const n = step && +step.id.replace('step-', '');
+    const ind = n && document.querySelector(`.step-item:nth-child(${n})`);
+    if (ind) ind.classList.add('revision-flag');
+  });
+}
+
 function highlightRevisionFields(rv) {
   const docFields = rv.fields || [];
   const flaggedSet = new Set(docFields);
@@ -3557,11 +3598,14 @@ function highlightRevisionFields(rv) {
     if (statusEl) statusEl.innerHTML = `<span>⚠ يحتاج إعادة رفع</span>`;
   });
   // Non-flagged existing docs: disable click to prevent accidental replacement
+  // في «تحديث البيانات» كل وثيقة قابلة للاستبدال (التحديث كلّه يمرّ بالمراجعة قبل اعتماده)
   Object.keys(_existingDocPaths).forEach(docId => {
-    if (flaggedSet.has(docId)) return;
+    if (_updateMode || flaggedSet.has(docId)) return;
     const card = document.getElementById('dc-' + docId);
     if (card) card.setAttribute('data-locked', '1');
   });
+  // الحقول المطلوبة بعينها (إعادة على مستوى الحقل): تُبرَز، وتُعلَّم خطوتها في الشريط
+  regFlagFields(rv.keys);
   // Section highlight via query — find relevant step indicators
   const sectionStepMap = {general_info: 2, contact_info: 3, activity_info: 4};
   sections.forEach(sec => {
@@ -4643,7 +4687,11 @@ async function submitForm() {
 
     showProc('جارٍ حفظ البيانات...', '');
     let dbErr;
-    if (_resumeId) {
+    if (_updateMode) {
+      // تحديث مورّد معتمد: يُحفَظ معلَّقاً للمراجعة — بياناته المعتمدة لا تتغيّر قبل القرار.
+      const {error} = await SB.rpc('submit_registration_update', { p_id: regId, p_token: _resumeToken, p_data: payload });
+      dbErr = error;
+    } else if (_resumeId) {
       // Resume mode: تحديث آمن عبر RPC محقّقة بالـ token (الدالة تفرض status/token).
       const {error} = await SB.rpc('resubmit_registration', {
         p_id: regId,
@@ -4678,7 +4726,7 @@ async function submitForm() {
     // إصلاح موثوقية (2026-08-06): كان «أطلِق وانسَ» بلا await، فيُلغى الطلب أحياناً إن أُغلق
     // التبويب/انتقلت الصفحة قبل اكتماله → يضيع الإيميل بصمت. الآن keepalive يضمن اكتمال
     // الطلب حتى بعد مغادرة الصفحة، مع انتظار قصير (≤4ث) كي يُرسَل قبل أي انتقال محتمل.
-    try {
+    if (!_updateMode) try {
       await Promise.race([
         fetch('/api/notify', {
           method:'POST', keepalive:true,
@@ -4697,7 +4745,9 @@ async function submitForm() {
     document.getElementById('success-reg-id').innerHTML = '<span>' + t('رقم الطلب:') + '</span> ' + escapeHtml(regId);
     if (_resumeId) {
       const subTitle = successEl.querySelector('.success-sub');
-      if (subTitle) subTitle.textContent = t('تم تحديث طلبك بنجاح وإعادة إرساله للمراجعة. سيتواصل معك فريق المشتريات قريباً.');
+      if (subTitle) subTitle.textContent = _updateMode
+        ? t('أُرسل تحديث بياناتكم للمراجعة. بياناتكم المعتمدة سارية حتى يُعتمد التحديث.')
+        : t('تم تحديث طلبك بنجاح وإعادة إرساله للمراجعة. سيتواصل معك فريق المشتريات قريباً.');
     }
     applyLang(LANG);   // ترجمة شاشة النجاح إن كانت اللغة إنجليزية
     window.scrollTo({top:0});
