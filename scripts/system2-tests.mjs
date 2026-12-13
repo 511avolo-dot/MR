@@ -7123,6 +7123,20 @@ G('٦٩ — حزمة استيراد الأصناف والأسعار: لا كتا
   T('الاستيراد بالـinsert للأسعار (لا upsert يبتلع تعارض الرقم بصمت)',
     /from\('proc_history'\)\.insert\(rows\)/.test(CODE) && /from\('proc_items'\)\.upsert\(rows, \{ onConflict: 'code', ignoreDuplicates: true \}\)/.test(CODE));
   T('أرقام السجلات من أعلى رقم في السحابة لحظة الكتابة', /from\('proc_history'\)\.select\('num'\)\.order\('num', \{ ascending: false \}\)\.limit\(1\)/.test(CODE));
+  // تصحيح أسماء الأصناف القائمة (كما ضُبطت في ملف الإكسل)
+  const rp = pkgPlan({ kind:'items-prices-package', items:[{ code:'N-5', name:'ملمع خشب' }], history:[], renames:[
+      { code:'A-2', old:'مكنسة يدوية', name:'مكنسة يدوية بعصا خشب' },        // يُطبَّق
+      { code:'A-1', old:'اسم قديم آخر', name:'صابون جديد' },                  // الاسم الحاليّ تغيّر منذ الإعداد
+      { code:'A-2', old:'مكنسة يدوية', name:'صابون سائل للأيدي 3 لتر' },      // يطابق صنفاً آخر
+      { code:'Z-9', old:'x', name:'y' },                                        // صنف غير موجود
+      { code:'A-1', old:'صابون سائل للأيدي 3 لتر', name:'ملمع خشب' } ] }, items, history); // يطابق صنفاً جديداً في الحزمة
+  T('تصحيح الاسم يُطبَّق حين يطابق الاسم الحاليّ ما في الحزمة', rp.renames.apply.length === 1 && rp.renames.apply[0].code === 'A-2');
+  T('ولا يُطبَّق إن عُدِّل الاسم منذ إعداد الحزمة', rp.renames.changed.length === 1);
+  T('ولا اسمٌ يطابق صنفاً آخر (قائماً أو جديداً في الحزمة)', rp.renames.collision.length === 2);
+  T('وصنفٌ غير موجود لا يُنشأ بالتصحيح', rp.renames.missing.length === 1);
+  T('التصحيح يكتب بـupdate لا upsert، والاسم القديم يُحفظ مرادفاً',
+    /from\('proc_items'\)\s*\.update\(\{ name: r\.name/.test(CODE) && /siSaveLearnedAlias\(r\.old, r\.code, r\.old, '', 'rename'\)/.test(CODE));
+  T('حزمة بأسماء ليست مصفوفة تُرفَض', !!pkgPlan({ kind:'items-prices-package', items:[], history:[], renames:'x' }, [], []).error);
   T('الزرّ مربوط والقسم محكوم بصلاحية الاستيراد',
     /getElementById\('pkg-import-file'\)\.addEventListener\('change'/.test(CODE) && /data-requires-perm="can_import">\s*<div class="settings-title">استيراد حزمة أصناف وأسعار/.test(HTML));
 }

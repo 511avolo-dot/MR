@@ -5692,7 +5692,7 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
       </div>
       <div class="settings-section" data-requires-perm="can_import">
         <div class="settings-title">استيراد حزمة أصناف وأسعار</div>
-        <div class="settings-desc">ملف حزمة مُعدّ مسبقاً (مثل أصناف ملف ERP مع أسعار أوامر الشراء وعروض الأسعار). تظهر معاينة قبل أي كتابة: <b>لا يُكتب فوق صنف قائم</b> (بكوده أو باسمه)، والسعر الموجود في السجل لا يُكرَّر، وإعادة الاستيراد بالملف نفسه تُكمل ما نقص فقط.</div>
+        <div class="settings-desc">ملف حزمة مُعدّ مسبقاً (مثل أصناف ملف ERP مع أسعار أوامر الشراء وعروض الأسعار، وتصحيح أسماء أصناف قائمة). تظهر معاينة قبل أي كتابة: <b>لا يُكتب فوق صنف قائم</b> (بكوده أو باسمه — عدا تصحيح اسمه المذكور صراحةً)، والسعر الموجود في السجل لا يُكرَّر، وإعادة الاستيراد بالملف نفسه تُكمل ما نقص فقط.</div>
         <div class="settings-actions">
           <label class="btn btn-accent btn-sm" for="pkg-import-file">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
@@ -12082,7 +12082,9 @@ function resetAll(){
 /* ============================================================ */
 /* ========== حزمة استيراد الأصناف والأسعار ==================
    ملف JSON مُعدّ مسبقاً (أصناف ERP + أسعار أوامر الشراء وعروض الأسعار):
-   {kind:'items-prices-package', version:1, tag, items:[…], history:[…]}
+   {kind:'items-prices-package', version:1, tag, items:[…], history:[…], renames:[{code,old,name}]}
+   ⚠️ تصحيح اسم صنف قائم يُطبَّق فقط إن كان اسمه الحاليّ هو «old» نفسه (لم يُعدَّل منذ إعداد
+      الحزمة) ولا يصطدم باسم صنف آخر، والاسم القديم يُحفظ مرادفاً كي تجده المطابقة الذكية.
    ⚠️ لا يُكتب فوق صنف قائم أبداً: الموجود بكوده يُتخطّى، والموجود باسمه بكود آخر
       يُتخطّى وتُنسب أسعار الحزمة للصنف القائم (لا بطاقة مكرّرة).
    ⚠️ السعر الموجود في السجل (نفس الصنف والمورد والسعر والتاريخ، أو نفس المرجع) لا
@@ -12097,8 +12099,10 @@ function pkgObsKey(h){
 function pkgPlan(pkg, items, history){
   const plan = { tag: String((pkg && pkg.tag) || '').slice(0, 60),
     items:{ add:[], existsCode:[], existsName:[], invalid:[] },
-    history:{ add:[], dup:[], noItem:[], invalid:[] } };
-  if(!pkg || pkg.kind !== PKG_KIND || !Array.isArray(pkg.items) || !Array.isArray(pkg.history)){
+    history:{ add:[], dup:[], noItem:[], invalid:[] },
+    renames:{ apply:[], changed:[], collision:[], missing:[] } };
+  if(!pkg || pkg.kind !== PKG_KIND || !Array.isArray(pkg.items) || !Array.isArray(pkg.history)
+     || (pkg.renames != null && !Array.isArray(pkg.renames))){
     plan.error = 'الملف ليس حزمة أصناف وأسعار صالحة'; return plan;
   }
   const txt = (v, n) => { const s = String(v == null ? '' : v).trim(); return s ? s.slice(0, n) : null; };
@@ -12129,6 +12133,18 @@ function pkgPlan(pkg, items, history){
     seen.add(key); if(h.reference) refs.add(h.reference);
     plan.history.add.push(h);
   });
+  const byCode = new Map((items || []).map(i => [String(i.code), i]));
+  const renamed = new Map();
+  (pkg.renames || []).forEach(raw => {
+    const r = { code: txt(raw && raw.code, 40), old: txt(raw && raw.old, 300), name: txt(raw && raw.name, 300) };
+    if(!r.code || !r.name || r.name === r.old) return;
+    const cur = byCode.get(r.code);
+    if(!cur){ plan.renames.missing.push(r); return; }
+    if(String(cur.name || '').trim() !== r.old){ plan.renames.changed.push(Object.assign({ current: cur.name }, r)); return; }
+    const k = siNormalize(r.name), owner = names.get(k), taken = renamed.get(k);
+    if((owner && owner !== r.code) || (taken && taken !== r.code)){ plan.renames.collision.push(r); return; }
+    renamed.set(k, r.code); plan.renames.apply.push(r);
+  });
   return plan;
 }
 function pkgPlanSummaryHtml(plan){
@@ -12142,12 +12158,17 @@ function pkgPlanSummaryHtml(plan){
     ${row('<b>أصناف جديدة تُضاف للكتالوج</b>', '<b>' + n(plan.items.add) + '</b>', catTxt ? 'أكثر الفئات: ' + catTxt : '')}
     ${row('منها أصناف لها سعر في هذه الحزمة', priced.toLocaleString('en-US'))}
     ${row('<b>سجلات أسعار جديدة</b>', '<b>' + n(plan.history.add) + '</b>', 'من أوامر الشراء وعروض الأسعار — بالمورد والتاريخ والمرجع')}
+    ${plan.renames.apply.length ? row('<b>أسماء أصناف قائمة تُصحَّح</b>', '<b>' + n(plan.renames.apply) + '</b>', 'الكود لا يتغيّر، والاسم القديم يبقى مرادفاً للبحث والمطابقة') : ''}
+    ${(plan.renames.changed.length + plan.renames.collision.length + plan.renames.missing.length)
+      ? row('تصحيحات أسماء لم تُطبَّق', (plan.renames.changed.length + plan.renames.collision.length + plan.renames.missing.length).toLocaleString('en-US'), 'الاسم عُدِّل منذ إعداد الحزمة، أو يطابق اسم صنف آخر') : ''}
     ${row('أصناف موجودة بكودها — تُتخطّى (لا كتابة فوقها)', n(plan.items.existsCode))}
     ${row('أصناف موجودة باسمها بكود آخر — تُتخطّى', n(plan.items.existsName), 'وأسعارها في الحزمة تُنسب للصنف القائم')}
     ${row('أسعار موجودة في السجل مسبقاً — لا تُكرَّر', n(plan.history.dup))}
     ${(plan.items.invalid.length + plan.history.invalid.length + plan.history.noItem.length)
       ? row('صفوف مرفوضة (ناقصة أو بلا صنف معروف)', (plan.items.invalid.length + plan.history.invalid.length + plan.history.noItem.length).toLocaleString('en-US')) : ''}
-  </tbody></table>`;
+  </tbody></table>${plan.renames.apply.length ? `<details style="margin-top:10px"><summary style="cursor:pointer;font-size:13px">الأسماء التي ستُصحَّح (${plan.renames.apply.length})</summary>
+    <table class="data-table" style="width:100%;margin-top:6px"><thead><tr class="thead-navy"><th>الكود</th><th>الاسم الحاليّ</th><th>الاسم المصحَّح</th></tr></thead><tbody>${
+      plan.renames.apply.map(r => `<tr><td dir="ltr">${escapeHtml(r.code)}</td><td>${escapeHtml(r.old || '')}</td><td>${escapeHtml(r.name)}</td></tr>`).join('')}</tbody></table></details>` : ''}`;
 }
 function pkgOpenFile(file){
   if(!requirePermission('can_import', 'استيراد حزمة الأصناف والأسعار')) return;
@@ -12167,7 +12188,7 @@ function pkgClose(){ const m = document.getElementById('modal-pkg-import'); if(m
 function pkgShowPreview(plan){
   pkgClose();
   const online = !!(window.CLOUD && CLOUD.enabled && CLOUD.client);
-  const nothing = !plan.items.add.length && !plan.history.add.length;
+  const nothing = !plan.items.add.length && !plan.history.add.length && !plan.renames.apply.length;
   const m = document.createElement('div'); m.className = 'modal-overlay active'; m.id = 'modal-pkg-import'; m.dataset.ephemeral = '1';
   m.innerHTML = `<div class="modal" style="max-width:640px;width:96vw">
     <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border,#eee)">
@@ -12183,7 +12204,7 @@ function pkgShowPreview(plan){
     <div style="display:flex;gap:8px;justify-content:flex-end;padding:14px 20px;border-top:1px solid var(--border,#eee)">
       <button class="btn btn-ghost btn-sm" onclick="pkgClose()">إلغاء</button>
       <button class="btn btn-accent btn-sm" id="pkg-run" onclick="pkgRun()" ${(!online || nothing) ? 'disabled' : ''}>${nothing ? 'لا جديد للاستيراد'
-        : `استيراد ${plan.items.add.length.toLocaleString('en-US')} صنف و${plan.history.add.length.toLocaleString('en-US')} سعر`}</button>
+        : `استيراد ${plan.items.add.length.toLocaleString('en-US')} صنف و${plan.history.add.length.toLocaleString('en-US')} سعر${plan.renames.apply.length ? ` وتصحيح ${plan.renames.apply.length} اسم` : ''}`}</button>
     </div></div>`;
   document.body.appendChild(m); syncScrollLock();
   try{ a11yWire(m); mobileTableWrap(m); }catch(e){}
@@ -12197,7 +12218,7 @@ async function pkgRun(){
   if(btn) btn.disabled = true;
   const who = (STATE.currentUser && STATE.currentUser.username) || '';
   const by = plan.tag ? (who ? who + ' · ' : '') + plan.tag : who;
-  let itemsDone = 0, histDone = 0, first = null, last = null;
+  let itemsDone = 0, histDone = 0, renDone = 0, first = null, last = null;
   try{
     for(let i = 0; i < plan.items.add.length; i += 200){
       const rows = plan.items.add.slice(i, i + 200).map(it => Object.assign({}, it, { created_by: by, updated_by: by }));
@@ -12217,12 +12238,23 @@ async function pkgRun(){
       if(error) throw error;
       histDone += rows.length; last = num - 1; say(`الأسعار: ${histDone} من ${plan.history.add.length}`);
     }
-    logAudit('import', 'package', plan.tag || 'package', { items: itemsDone, history: histDone, nums: first ? [first, last] : null });
-    toast('success', 'تمّ الاستيراد', `أُضيف ${itemsDone.toLocaleString('en-US')} صنف و${histDone.toLocaleString('en-US')} سعر`);
+    if(plan.renames.apply.length){
+      // update لا upsert: صنفٌ حُذف بين المعاينة والتنفيذ لا يُعاد بطاقةً عارية بالاسم وحده
+      for(const r of plan.renames.apply){
+        const { error } = await CLOUD.client.from('proc_items')
+          .update({ name: r.name, updated_by: by, updated_at: new Date().toISOString() }).eq('code', r.code);
+        if(error) throw error;
+        renDone++;
+        if(r.old && siNormalize(r.old) !== siNormalize(r.name)) await siSaveLearnedAlias(r.old, r.code, r.old, '', 'rename');
+      }
+      say(`تصحيح الأسماء: ${renDone}`);
+    }
+    logAudit('import', 'package', plan.tag || 'package', { items: itemsDone, history: histDone, renames: renDone, nums: first ? [first, last] : null });
+    toast('success', 'تمّ الاستيراد', `أُضيف ${itemsDone.toLocaleString('en-US')} صنف و${histDone.toLocaleString('en-US')} سعر${renDone ? ` وصُحِّح ${renDone} اسم` : ''}`);
     pkgClose(); window.__pkgPlan = null;
     try{ await refreshFromCloud(); }catch(e){ reportError('pkgRun.refresh', e); }
   }catch(e){
-    logAudit('import', 'package', plan.tag || 'package', { items: itemsDone, history: histDone, nums: first ? [first, last] : null, failed: String(e && e.message || e) });
+    logAudit('import', 'package', plan.tag || 'package', { items: itemsDone, history: histDone, renames: renDone, nums: first ? [first, last] : null, failed: String(e && e.message || e) });
     reportError('pkgRun', e, { itemsDone, histDone }, `توقّف الاستيراد بعد ${itemsDone} صنف و${histDone} سعر. ما أُضيف محفوظ، وإعادة الاستيراد بالملف نفسه تُكمل الباقي دون تكرار.`);
     if(btn) btn.disabled = false;
   }
