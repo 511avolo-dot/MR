@@ -32,7 +32,9 @@ const PKG = { kind:'items-prices-package', version:1, tag:'ERP-TEST', items:[
     { code:'TST-NEWNAME', name:'صابون', price:21, unit:'حبة', supplier:'مورد الاختبار', date:'2026-06-01', reference:'QUOTE:T#1' },
     { code:'TST-N1', name:'ملمع', price:12.5, unit:'علبة', supplier:'مورد ب', date:'2026-06-02', reference:'PO:P.O-T2#0' },
     { code:'TST-N2', name:'قفازات', price:95, unit:'كرتون', supplier:'مورد ب', date:'2026-06-03', reference:'PO:P.O-T2#1' },
-    { code:'TST-GHOST', name:'?', price:5, unit:'حبة', supplier:'مورد ب', date:'2026-06-03' } ] };
+    { code:'TST-GHOST', name:'?', price:5, unit:'حبة', supplier:'مورد ب', date:'2026-06-03' } ],
+  renames:[ { code:'TST-EXIST', old:'صابون الاختبار الأصلي', name:'صابون الاختبار المصحَّح 3 لتر' },
+            { code:'TST-OLDCODE', old:'اسم لم يعد هو الحاليّ', name:'لا يُطبَّق' } ] };
 const pkgFile = path.join(SHOTS, 'pkg.json');
 fs.writeFileSync(pkgFile, JSON.stringify(PKG));
 
@@ -56,8 +58,10 @@ await page.evaluate(() => {
   STATE.history.unshift({ num:999001, code:'TST-EXIST', name:'صابون', price:20, unit:'حبة', supplier:'مورد الاختبار', date:'2026-05-01', reference:'PO:P.O-T#0' });
   window.__writes = []; window.__refreshed = 0;
   const tbl = (name) => {
-    const q = { _sel:false, _ord:null,
+    const q = { _sel:false, _ord:null, _upd:null,
       select(){ q._sel = true; return q; }, order(){ return q; }, limit(){ return q; },
+      update(p){ q._upd = p; return q; },
+      eq(c, v){ if(q._upd){ window.__writes.push({ table:name, op:'update', row:q._upd, eq:[c, v] }); return Promise.resolve({ error:null }); } return q; },
       upsert(rows, opt){ window.__writes.push({ table:name, op:'upsert', rows, opt }); return Promise.resolve({ error:null }); },
       insert(rows){ window.__writes.push({ table:name, op:'insert', rows }); return Promise.resolve({ error:null }); },
       then(res){ return Promise.resolve({ error:null, data: name === 'proc_history' ? [{ num: 1584 }] : [] }).then(res); } };
@@ -85,23 +89,29 @@ T('القائم بكوده يُتخطّى', await cell('موجودة بكوده�
 T('القائم باسمه بكود آخر يُتخطّى', await cell('موجودة باسمها') === '1');
 T('السعر الموجود في السجل لا يُكرَّر', await cell('موجودة في السجل مسبقاً') === '1');
 T('الصفّ بلا صنف معروف مرفوض', await cell('صفوف مرفوضة') === '1');
+T('تصحيح اسم واحد يُطبَّق', await cell('أسماء أصناف قائمة تُصحَّح') === '1');
+T('والتصحيح الذي تغيّر اسمه منذ الإعداد لا يُطبَّق', await cell('تصحيحات أسماء لم تُطبَّق') === '1');
 T('لم يُكتب شيء قبل الضغط على «استيراد»', await page.evaluate(() => window.__writes.length) === 0);
 await page.screenshot({ path: path.join(SHOTS, 'preview.png') });
 
 const btn = page.locator('#pkg-run');
-T('زرّ الاستيراد يسمّي العدد', /استيراد 2 صنف و3 سعر/.test(await btn.innerText()));
+T('زرّ الاستيراد يسمّي العدد', /استيراد 2 صنف و3 سعر وتصحيح 1 اسم/.test(await btn.innerText()));
 await btn.click();
 await page.waitForFunction(() => window.__refreshed > 0, null, { timeout: 5000 }).catch(() => {});
 const W = await page.evaluate(() => window.__writes);
-const itemsW = W.filter(w => w.table === 'proc_items').flatMap(w => w.rows);
+const itemsW = W.filter(w => w.table === 'proc_items' && w.op !== 'update').flatMap(w => w.rows);
 const histW = W.filter(w => w.table === 'proc_history').flatMap(w => w.rows);
 T('كُتب صنفان جديدان فقط', itemsW.length === 2 && itemsW.every(r => /^TST-N[12]$/.test(r.code)), JSON.stringify(itemsW.map(r => r.code)));
 T('لا كتابة فوق صنف قائم (بكوده أو باسمه)', !itemsW.some(r => r.code === 'TST-EXIST' || r.code === 'TST-NEWNAME'));
-T('الأصناف بتجاهل التكرار لا بالكتابة فوقه', W.filter(w => w.table === 'proc_items').every(w => w.op === 'upsert' && w.opt && w.opt.ignoreDuplicates === true));
+T('الأصناف بتجاهل التكرار لا بالكتابة فوقه', W.filter(w => w.table === 'proc_items' && w.op !== 'update').every(w => w.op === 'upsert' && w.opt && w.opt.ignoreDuplicates === true));
 T('الأسعار insert لا upsert', W.filter(w => w.table === 'proc_history').every(w => w.op === 'insert'));
 T('سعر الصنف القائم باسمه نُسب لكوده القائم', histW.some(r => r.code === 'TST-OLDCODE' && r.price === 21));
 const nums = histW.map(r => r.num);
 T('أرقام السجلات تبدأ بعد أعلى رقم (السحابة أو الذاكرة)', nums.length === 3 && Math.min(...nums) === 999002 && new Set(nums).size === 3, JSON.stringify(nums));
+const upd = W.filter(w => w.table === 'proc_items' && w.op === 'update');
+T('تصحيح الاسم update بكوده وحده ولا يمسّ غير الاسم', upd.length === 1 && upd[0].eq[0] === 'code' && upd[0].eq[1] === 'TST-EXIST'
+  && upd[0].row.name === 'صابون الاختبار المصحَّح 3 لتر' && !('unit' in upd[0].row) && !('category' in upd[0].row) && !('notes' in upd[0].row));
+T('والاسم القديم يُحفظ مرادفاً', W.some(w => w.table === 'proc_item_aliases' && w.op === 'insert' && [].concat(w.rows)[0].item_code === 'TST-EXIST'));
 T('الكاتب موسوم بالحزمة', [...itemsW, ...histW].every(r => /ERP-TEST/.test(r.created_by)));
 T('المعاينة أُغلقت وأُعيد التحميل من السحابة', await page.locator('#modal-pkg-import').count() === 0 && await page.evaluate(() => window.__refreshed) === 1);
 
