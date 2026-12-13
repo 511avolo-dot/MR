@@ -262,7 +262,7 @@ const NEEDED_FNS = [
   'prQueueGroup', 'prQueueSeq', 'prQueueSort', 'prAuditLabel', 'prPersonName', 'prAuditGroups',
   'prStageKey', 'prStageStart', 'prStageInfo', 'prStageChip', 'prStageOverBy',
   // حملة تسجيل الموردين غير المسجَّلين + إكمال البطاقة القائمة عند الاعتماد
-  'regCampWaPhone', 'regCampMessage', 'regCampBuild', 'regCampSendsFromAudit', 'regCampNextStage', 'regCampEmailOf', 'regCampWaDue', 'regCampStatus', 'regSupplierFill', 'regMatchExistingSupplier', 'normalizeSaudiPhone',
+  'regCampWaPhone', 'regCampMessage', 'regCampBuild', 'regCampSendsFromAudit', 'regCampNextStage', 'regCampEmailOf', 'regCampWaDue', 'regCampStatus', 'regSupplierFill', 'regMatchExistingSupplier', 'regIdentityConflict', 'sdPickReg', 'sdRegUnapprovedHtml', 'normalizeSaudiPhone',
   'docvKind', 'docvExt', 'docvListFromReg', 'docvLabel', 'regSearchSafe',
   'poFollowDelivery', 'poFollowReceived', 'buildPOFollowupReport',
   'rtIndexOf', 'rtApply',
@@ -2421,6 +2421,16 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
     (await M({legal_name_ar:'مورد جديد تماماً'})) === null);
   T('رابط دعوة لبطاقة محذوفة يسقط للمراتب التالية',
     (await M({link_supplier_id:'sX', commercial_reg:'1010000001'}) || {}).id === 's1');
+  /* معرّف البطاقة يأتي من صفحة عامّة بلا تحقّق في القاعدة: سجلٌّ مخالف لسجلّ البطاقة
+     يُسقِط «القاطع» — وإلّا مَلأ طلبٌ مزوَّر آيبان بطاقة مورّد حقيقيّ بمعرّفها وحده. */
+  T('رابط دعوة بسجلّ يخالف سجلّ البطاقة لا يُقبل قاطعاً',
+    ((await M({link_supplier_id:'s1', commercial_reg:'2050111360'})) || {}).id !== 's1');
+  T('ورقم ضريبيّ مخالف كذلك',
+    ((await M({link_supplier_id:'s2', vat_number:'399999999999993'})) || {}).id !== 's2');
+  T('رابط دعوة بسجلّ مطابق (ولو بمسافات) يبقى قاطعاً',
+    ((await M({link_supplier_id:'s1', commercial_reg:' 1010 000001'})) || {})._matchedBy === 'invite_link');
+  T('رابط دعوة لبطاقة بلا سجلّ يبقى قاطعاً (أغلب المدعوّين)',
+    ((await M({link_supplier_id:'s3', commercial_reg:'1010777777'})) || {}).id === 's3');
   api.window.CLOUD = null;
   STATE.suppliers = [];
 
@@ -7025,6 +7035,25 @@ G('٦٧ — طلب مساعدة المورّد في الجرس: يُعَدّ إ�
   T('بطاقة الإشعار تحمل رقم الطلب', /data-reg="\$\{escapeHtml\(wfNotifRegId\(n\.body\)\|\|''\)\}"/.test(CODE + HTML));
   T('النقر يفتح ملفّ المورّد مباشرةً لا القائمة العامّة وحدها',
     /const rid = el\.getAttribute\('data-reg'\);\s*navigate\('registrations'\); loadRegistrations\(\);\s*if\(rid\) openRegById\(rid\);/.test(CODE + HTML));
+}
+
+G('٦٨ — بطاقة المورّد لا تعرض طلباً غير معتمد كأنّه بياناته · التصنيف يُحفَظ');
+{
+  const { sdPickReg, sdRegUnapprovedHtml } = api;
+  const rows = [ { id:'DG-NEW', status:'pending', iban:'SA_FAKE' }, { id:'DG-OLD', status:'approved', iban:'SA_REAL' } ];
+  T('المعتمد يتقدّم على طلبٍ معلّق أحدث منه', sdPickReg(rows).id === 'DG-OLD');
+  T('بلا معتمد: الأحدث (للمراجعة) — لا يختفي الطلب', sdPickReg([rows[0]]).id === 'DG-NEW');
+  T('بلا صفوف: لا شيء', sdPickReg([]) === null && sdPickReg(null) === null);
+  T('المعتمد بلا وسم', sdRegUnapprovedHtml({ status:'approved' }) === '');
+  const w = sdRegUnapprovedHtml({ status:'pending' });
+  T('غير المعتمد يُوسَم صراحةً ويحذّر من الآيبان', /غير معتمد/.test(w) && /الآيبان/.test(w) && /قيد المراجعة/.test(w));
+  T('والحالة المجهولة تُهرَّب لا تُحقَن', !/<img/.test(sdRegUnapprovedHtml({ status:'<img src=x>' })));
+  T('البطاقة تجلب عدّة طلبات وتختار بـsdPickReg (بالدعوة وبالسجل)',
+    (CODE.match(/reg = sdPickReg\(data\);/g) || []).length === 2 && /\$\{sdRegUnapprovedHtml\(reg\)\}/.test(CODE + HTML));
+  T('تعديل التصنيف لا يرسل عموداً غير موجود (updated_at)',
+    !/from\(REG_TABLE\)\.update\(\{\s*sectors: sectorsArr,\s*updated_at/.test(CODE));
+  const RUN = fs.readFileSync(path.join(ROOT, 'db/system2-tests/run.sh'), 'utf8');
+  T('هجرة حراسة الكتابة في حزمة RLS', /system1-registration-write-guard\.sql/.test(RUN) && /33_registration_write_guard\.sql/.test(RUN));
 }
 
 /* ── النتيجة ─────────────────────────────────────────────────── */

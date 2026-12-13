@@ -54,6 +54,7 @@ BEGIN
   END IF;
 END $$;
 
+DROP POLICY IF EXISTS "reg_review_update" ON proc_supplier_registrations;
 CREATE POLICY "reg_review_update" ON proc_supplier_registrations
   FOR UPDATE TO authenticated USING (reg_can_review()) WITH CHECK (reg_can_review());
 

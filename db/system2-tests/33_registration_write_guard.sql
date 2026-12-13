@@ -15,6 +15,16 @@ INSERT INTO proc_supplier_registrations (id, legal_name_ar, commercial_reg, iban
 VALUES ('DG-RW1', 'مورّد معتمد', '1010000301', 'SA0380000000608010167519', 'approved', '[]'),
        ('DG-RW2', 'طلب معلّق', '1010000302', NULL, 'pending', '[]');
 
+-- ⚠️ شكل سياسات الإنتاج حرفيّاً (pg_policies، 2026-12-13): auth_read · auth_update ·
+--    auth_delete · public_insert · public_insert_pending. الكعب العامّ يحمل `auth_write
+--    FOR ALL` بدلها، فاختبارٌ عليه لا يُثبت إسقاط سياستَي التعديل والحذف المنفصلتين.
+DROP POLICY IF EXISTS "auth_write"  ON proc_supplier_registrations;
+DROP POLICY IF EXISTS "auth_update" ON proc_supplier_registrations;
+DROP POLICY IF EXISTS "auth_delete" ON proc_supplier_registrations;
+CREATE POLICY "auth_update" ON proc_supplier_registrations FOR UPDATE TO authenticated USING (true) WITH CHECK (true);
+CREATE POLICY "auth_delete" ON proc_supplier_registrations FOR DELETE TO authenticated USING (true);
+GRANT SELECT, INSERT, UPDATE, DELETE ON proc_supplier_registrations TO anon, authenticated;
+
 CREATE OR REPLACE FUNCTION rw_as(p_email text) RETURNS void LANGUAGE sql AS $$
   SELECT set_config('request.jwt.claims', json_build_object('email', p_email, 'role', 'authenticated')::text, false);
 $$;
