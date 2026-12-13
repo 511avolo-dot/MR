@@ -221,6 +221,51 @@ s = await read();
 T('تعذّر قراءة الحالة ⇒ صفر تسوية والعدّاد يبقى قائماً (فشلٌ مغلق)',
   s.writes.length === 0 && s.badge === '1', JSON.stringify({ w:s.writes.length, b:s.badge }));
 
+/* ── (ز) طلب مساعدة مورّد معتمد: إنذارٌ في البادج، ونقرٌ حقيقيّ يفتح ملفّه ── */
+await install({ done: 0, info: 0, open: 0 });
+await page.evaluate(() => {
+  const rows = [{ id:'NH1', recipient:'Mahmoud', title:'مورّد معتمد يطلب المساعدة في تحديث بياناته',
+    body:'مؤسسة الريان (DG-HELP01) — لم يصله رابط التحديث أو تغيّر بريده: تواصل معه وتحقّق من البريد المسجّل',
+    link:'registrations', read:false, created_at:'2026-12-12T08:00:00Z' }];
+  window.__writes = []; window.__nav = []; window.__opened = [];
+  window.navigate = (pg) => { window.__nav.push(pg); };
+  window.loadRegistrations = () => {};
+  window.openRegById = (id) => { window.__opened.push(id); };
+  CLOUD = { enabled:true, client:{ from:(name)=>{
+    if (name === 'proc_supplier_registrations') {
+      const q = { select(){return q;}, eq(){return q;}, limit(){return q;},
+        then(res){ return Promise.resolve({ error:null, data:[] }).then(res); } };   // المعتمد ليس معلّقاً
+      return q;
+    }
+    const q = { _eq:{}, _upd:null, _in:null, _lim:null,
+      select(){return q;}, order(){return q;}, limit(n){ q._lim=n; return q; },
+      update(p){ q._upd=p; return q; }, eq(c,v){ q._eq[c]=v; return q; }, in(c,v){ q._in={c,v}; return q; },
+      then(res){
+        if (q._upd) { window.__writes.push({ ids:q._in?q._in.v.slice():null, eq:{...q._eq} });
+          for (const r of rows) if (!q._eq.id || r.id === q._eq.id) r.read = true;
+          return Promise.resolve({ error:null }).then(res); }
+        let d = rows.filter(r=>r.recipient===q._eq.recipient);
+        if (q._eq.read === false) d = d.filter(r=>r.read!==true);
+        if (q._lim != null) d = d.slice(0, q._lim);
+        return Promise.resolve({ data:d.map(r=>({...r})), error:null }).then(res);
+      } };
+    return q;
+  } } };
+  __wfOpenRegs = { at:0, ids:null };
+  document.getElementById('wf-notif-panel').style.display = 'block';
+});
+await page.evaluate(() => wfRefreshBell());
+s = await read();
+T('طلب مساعدة مورّد معتمد يُعَدّ في البادج (1) ولا يُسوّى تلقائيّاً',
+  s.badge === '1' && s.writes.length === 0, JSON.stringify({ b:s.badge, w:s.writes }));
+await page.click('#wf-notif-list .wf-notif[data-id="NH1"]');
+await page.waitForFunction(() => window.__opened.length > 0, null, { timeout: 3000 }).catch(() => {});
+const help = await page.evaluate(() => ({ nav: window.__nav, opened: window.__opened,
+  writes: window.__writes.map(w => w.eq.id || null) }));
+T('النقر الحقيقيّ يفتح ملفّ المورّد DG-HELP01 مباشرةً في شاشة التسجيلات',
+  help.nav[0] === 'registrations' && help.opened.length === 1 && help.opened[0] === 'DG-HELP01', JSON.stringify(help));
+T('والنقر يُعلِّم ذلك الإشعار وحده مقروءاً', help.writes.includes('NH1'), JSON.stringify(help.writes));
+
 /* ── (و) الجوال: الجرس والبادج داخل الشاشة بلا انزلاق ── */
 await page.setViewportSize({ width: 393, height: 852 });
 await install({ done: 2, info: 1 });
