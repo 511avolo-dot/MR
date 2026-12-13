@@ -2182,6 +2182,8 @@ input[type="date"]:focus::-webkit-calendar-picker-indicator { opacity: 0.8; }
 .su-out:empty { display: none; }
 .su-notice { margin: -6px 0 16px; background: #fff7ed; border: 1px solid #fdba74; border-radius: var(--r-md); padding: 10px 12px; color: #9a3412; font-size: 13px; }
 .su-out.ok { background: var(--accent-wash); border: 1px solid var(--line-gold); border-radius: var(--r-md); padding: 10px 12px; }
+.su-out.su-miss { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-md); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.su-out.su-miss .btn { width: 100%; justify-content: center; min-height: 44px; }
 .su-help { margin-top: 16px; border-top: 1px solid var(--border); padding-top: 12px; font-size: 12.5px; color: var(--muted); }
 .su-help summary { cursor: pointer; font-weight: 600; color: var(--accent-deep); min-height: 36px; display: flex; align-items: center; }
 .su-help ul { margin: 6px 0 10px; padding-inline-start: 18px; line-height: 1.8; }
@@ -4705,25 +4707,77 @@ function selfUpdateCr(forHelp) {
   if (f) { f.focus({ preventScroll: !!forHelp }); if (forHelp) f.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
   return '';
 }
+/* قبل الإرسال: هل السجل لمنشأة معتمدة لدينا؟ — reg_cr_status نفسها التي تُظهر تنبيه
+   «منشأتكم مسجّلة» في النموذج (عامّة أصلاً)، فقول «لا يوجد» هنا لا يكشف شيئاً جديداً.
+   تعذّر الاستعلام = null ⇒ نمضي في الإرسال كما كان (الخادم يردّ ردّاً موحّداً). */
+async function selfUpdateStatus(cr) {
+  if (!SB) return null;
+  try { const { data, error } = await SB.rpc('reg_cr_status', { p_cr: cr });
+        return !error && ['registered', 'in_review', 'none'].includes(data) ? data : null; } catch (_) { return null; }
+}
+function selfUpdateOtherOut(id) { const o = document.getElementById(id); if (o) { o.className = 'su-out'; o.textContent = ''; } }
+function selfUpdateNoRecord(out, st, cr) {
+  const en = LANG === 'en';
+  out.className = 'su-out su-miss';
+  out.textContent = '';
+  const p = document.createElement('div');
+  const b1 = document.createElement('button'); b1.type = 'button'; b1.className = 'btn btn-ghost';
+  if (st === 'in_review') {
+    p.textContent = en ? 'An application with this CR is still under review — there is nothing to update yet. Track it, or have its number emailed to you.'
+                       : 'يوجد طلب تسجيل بهذا السجل ما يزال قيد المراجعة — لا يوجد ما يُحدَّث بعد. تابعوه، أو اطلبوا إرسال رقمه إلى بريدكم.';
+    b1.textContent = en ? 'Track my application' : 'تتبّع طلبي';
+    b1.onclick = () => { closeSelfUpdate(); openTracker(); };
+    const b2 = document.createElement('button'); b2.type = 'button'; b2.className = 'btn btn-ghost';
+    b2.textContent = en ? 'Email me the application number' : 'أرسل رقم الطلب إلى بريدي';
+    b2.onclick = async () => { b2.disabled = true; const ok = await regRecoverPost('resend', cr);
+      p.textContent = regRecoverMsg('resend', ok); if (!ok) b2.disabled = false; };
+    out.append(p, b1, b2);
+  } else {
+    p.textContent = en ? 'There is no registered company with this CR number. Check the number, or submit a new registration.'
+                       : 'لا توجد بيانات لمنشأة مسجّلة لدينا بهذا السجل التجاري. تأكّدوا من الرقم، أو قدّموا طلب تسجيل جديداً.';
+    b1.textContent = en ? 'Submit a new registration' : 'تقديم طلب تسجيل جديد';
+    b1.onclick = () => selfUpdateToForm(cr);
+    out.append(p, b1);
+  }
+  selfUpdateShow(out);
+}
+function selfUpdateShow(out) { if (out) setTimeout(() => out.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 30); }
+function selfUpdateToForm(cr) {
+  closeSelfUpdate();
+  const f = document.getElementById('f-cr');
+  if (f) { if (!f.value) { f.value = cr; f.dispatchEvent(new Event('input', { bubbles: true })); }
+           f.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(() => f.focus({ preventScroll: true }), 300); }
+}
 async function selfUpdateSend() {
   const cr = selfUpdateCr(); if (!cr) return;
   const b = document.getElementById('su-btn'), out = document.getElementById('su-out');
   if (b) b.disabled = true;
+  selfUpdateOtherOut('su-help-out');
+  const st = await selfUpdateStatus(cr);
+  if (st === 'none' || st === 'in_review') { if (out) selfUpdateNoRecord(out, st, cr); if (b) b.disabled = false; return; }
   const ok = await regRecoverPost('selfupdate', cr);
-  if (out) { out.className = ok ? 'su-out ok' : 'su-out'; out.textContent = regRecoverMsg('selfupdate', ok); }
+  if (out) { out.className = ok ? 'su-out ok' : 'su-out'; out.textContent = regRecoverMsg('selfupdate', ok); selfUpdateShow(out); }
   if (b && !ok) b.disabled = false;
 }
 async function selfUpdateHelp() {
   const cr = selfUpdateCr(true); if (!cr) return;
   const b = document.getElementById('su-help-btn'), out = document.getElementById('su-help-out');
   if (b) b.disabled = true;
+  selfUpdateOtherOut('su-out');
+  const st = await selfUpdateStatus(cr);
+  if (st === 'none' || st === 'in_review') { if (out) selfUpdateNoRecord(out, st, cr); if (b) b.disabled = false; return; }
   const ok = await regRecoverPost('update', cr);
-  if (out) { out.className = ok ? 'su-out ok' : 'su-out'; out.textContent = regRecoverMsg('update', ok); }
+  if (out) { out.className = ok ? 'su-out ok' : 'su-out'; out.textContent = regRecoverMsg('update', ok); selfUpdateShow(out); }
   if (b && !ok) b.disabled = false;
 }
 document.getElementById('su-help')?.addEventListener('toggle', e => {
   if (!e.target.open) return;
   setTimeout(() => document.getElementById('su-help-btn')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 30);
+});
+// تغيير الرقم = طلبٌ جديد: يعود الزرّان ويُمسح ما قيل عن الرقم السابق (الخادم يخنق التكرار)
+document.getElementById('su-cr')?.addEventListener('input', () => {
+  ['su-btn', 'su-help-btn'].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = false; });
+  selfUpdateOtherOut('su-out'); selfUpdateOtherOut('su-help-out');
 });
 document.getElementById('su-cr')?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); selfUpdateSend(); } });
 async function step2Next() {

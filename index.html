@@ -11052,6 +11052,21 @@ function openSupplierDetail(name){
 // بيانات التسجيل التي عبّأها المورد تبقى محفوظة في جدول الطلبات بعد الموافقة (لا تُحذف).
 // نربط المورد بطلبه (بالسجل التجاري، أو رقم الطلب من الملاحظات احتياطاً) ونتيح فتحها كاملةً.
 let _supplierRegCache = null;
+/* أيّ طلب تسجيل يُعرَض في بطاقة مورّد: المعتمد يتقدّم، ثمّ الأحدث (الصفوف مرتّبة
+   بالأحدث). لا يُختار طلبٌ معلّق/مرفوض ما دام للمورّد طلبٌ معتمد. */
+function sdPickReg(rows) {
+  const list = Array.isArray(rows) ? rows : (rows ? [rows] : []);
+  return list.find(r => r && r.status === 'approved') || list[0] || null;
+}
+/* طلبٌ غير معتمد في بطاقة المورّد يُوسَم صراحةً — نموذج التسجيل عامّ، فقد يحمل
+   سجلّ هذا المورّد أو آيبانً لم يراجعه أحد. الصمت يُقرأ «بيانات المورّد المعتمدة». */
+function sdRegUnapprovedHtml(reg) {
+  if (!reg || reg.status === 'approved') return '';
+  const label = { pending: 'قيد المراجعة', needs_revision: 'يحتاج تعديلاً', rejected: 'مرفوض' }[reg.status] || (reg.status || 'غير معتمد');
+  return `<div class="sd-reg-unapproved" role="alert" style="margin:0 0 12px;padding:10px 12px;border-radius:8px;background:#fff7ed;border:1px solid #fdba74;color:#9a3412;font-size:12.5px;line-height:1.7">
+    ⚠️ هذا طلب تسجيل <b>غير معتمد</b> (${escapeHtml(label)}) — لم تراجعه المشتريات بعد. لا تعتمد بياناته (خصوصاً الآيبان والبنك) قبل مراجعته واعتماده.
+  </div>`;
+}
 async function _loadSupplierRegLink(sup) {
   const box = document.getElementById('sd-reg-extra');
   if (!box) return;
@@ -11064,15 +11079,18 @@ async function _loadSupplierRegLink(sup) {
     let reg = null;
     /* الأقوى أولاً: طلب سُجِّل عبر رابط دعوة يحمل معرّف هذه البطاقة — يعمل حتى
        لمن لا سجل تجاري له (وهم أغلب من أُدخِلوا يدويّاً أو من عروض الأسعار). */
+    /* المعتمد أوّلاً، ثمّ الأحدث: طلبٌ معلّق يحمل سجلّ هذا المورّد أو معرّف بطاقته
+       قد يرفعه أيّ أحد (نموذج التسجيل عامّ) — فلا يُعرَض آيبانه بدل بيانات المورّد
+       المعتمدة لمجرّد أنّه أحدث. وما ليس معتمداً يُوسَم صراحةً (sdRegUnapprovedHtml). */
     if (sup.id) {
       const { data } = await CLOUD.client.from(REG_TABLE).select('*')
-        .eq('link_supplier_id', sup.id).order('submitted_at', { ascending: false }).limit(1);
-      reg = (Array.isArray(data) && data[0]) || null;
+        .eq('link_supplier_id', sup.id).order('submitted_at', { ascending: false }).limit(10);
+      reg = sdPickReg(data);
     }
     if (!reg && sup.commercial_reg) {
       const { data } = await CLOUD.client.from(REG_TABLE).select('*')
-        .eq('commercial_reg', sup.commercial_reg).order('submitted_at', { ascending: false }).limit(1).maybeSingle();
-      reg = data || null;
+        .eq('commercial_reg', sup.commercial_reg).order('submitted_at', { ascending: false }).limit(10);
+      reg = sdPickReg(data);
     }
     if (!reg && sup.notes) {
       // الملاحظات قد تحمل أكثر من رقم طلب (يُلحَق عند كل اعتماد) — الأحدث آخِرها
@@ -11140,6 +11158,7 @@ async function _loadSupplierRegLink(sup) {
       ]),
     ].join('');
     box.innerHTML = `<div style="margin:8px 0 16px">
+      ${sdRegUnapprovedHtml(reg)}
       ${supExpiryStrip(reg)}
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
         <div style="font-size:13px;font-weight:800;color:#1a3a5c">📋 بيانات التسجيل الكاملة</div>
@@ -24336,7 +24355,7 @@ async function wfRefreshBell(){
   const panel = document.getElementById('wf-notif-list');
   if(panel){
     const row = n => `
-      <div class="wf-notif ${n.read?'':'unread'}" data-id="${escapeHtml(n.id)}" data-link="${escapeHtml(n.link||'')}">
+      <div class="wf-notif ${n.read?'':'unread'}" data-id="${escapeHtml(n.id)}" data-link="${escapeHtml(n.link||'')}" data-reg="${escapeHtml(wfNotifRegId(n.body)||'')}">
         <div class="wf-notif-title">${escapeHtml(n.title)}</div>
         <div class="wf-notif-body">${escapeHtml(n.body||'')}</div>
         <div class="wf-notif-time">${new Date(n.created_at).toLocaleString('ar-SA-u-nu-latn',{dateStyle:'short',timeStyle:'short'})}</div>
@@ -24354,7 +24373,13 @@ async function wfRefreshBell(){
         try{ await CLOUD.client.from('proc_notifications').update({read:true}).eq('id', nid); }catch(e){}
         const pop = document.getElementById('wf-notif-panel'); if(pop) pop.style.display='none';
         if(link === 'approvals') openApprovalsModal(wfIsApprover() ? 'inbox' : 'mine');
-        else if(link === 'registrations'){ navigate('registrations'); loadRegistrations(); }
+        else if(link === 'registrations'){
+          /* الإشعار يحمل رقم الطلب (طلب تسجيل · مورّد يطلب المساعدة) ⇒ يُفتَح ملفّه مباشرةً
+             لا قائمة عامّة يُبحَث فيها — والمعتمد لا يظهر في قائمة «المعلّقة» أصلاً. */
+          const rid = el.getAttribute('data-reg');
+          navigate('registrations'); loadRegistrations();
+          if(rid) openRegById(rid);
+        }
         wfRefreshBell();
       });
     });
@@ -33756,16 +33781,26 @@ async function notifyRegEmail(id, event) {
    وتُرفَض إن طابقت أكثر من بطاقة (الاسم ملتبس فلا نُخمّن). */
 const REG_SUP_COLS = 'id,name,specialty,contact,phone,mobile,email,address,city,commercial_reg,tax_id,entity_type,business_scope,business_description,bank_name,account_holder,account_number,iban,notes';
 
+/* تعارض الهويّة النظامية بين طلب تسجيل وبطاقة مورّد: سجلّان أو رقمان ضريبيّان
+   مختلفان (لا يُعَدّ الفراغ تعارضاً). مصدر واحد لمرتبتَي رابط الدعوة والاسم. */
+function regIdentityConflict(reg, sup){
+  const digits = (v) => String(supVal(v) || '').replace(/\D/g, '');
+  const regCr = digits(reg.commercial_reg), regTax = digits(reg.vat_number || reg.zakat_number);
+  const supCr = digits(sup && sup.commercial_reg), supTax = digits(sup && sup.tax_id);
+  return !!((regCr && supCr && regCr !== supCr) || (regTax && supTax && regTax !== supTax));
+}
 async function regMatchExistingSupplier(reg){
   const sel = () => CLOUD.client.from('proc_suppliers').select(REG_SUP_COLS);
   const first = (rows) => (Array.isArray(rows) && rows.length === 1) ? rows[0] : null;
   const tag = (row, how) => { if(row) row._matchedBy = how; return row; };
 
   // ١) رابط الدعوة — قاطع
+  /* معرّف البطاقة يصل من صفحة التسجيل العامّة ولا يُتحقَّق منه في القاعدة — فلا
+     يُقبل قاطعاً إن عارض هويّة البطاقة النظامية (سجلّ/ضريبيّ مختلفان) كمرتبة الاسم. */
   if (reg.link_supplier_id) {
     const {data} = await sel().eq('id', reg.link_supplier_id).limit(1);
     const hit = first(data);
-    if (hit) return tag(hit, 'invite_link');
+    if (hit && !regIdentityConflict(reg, hit)) return tag(hit, 'invite_link');
   }
   // ٢) و٣) الهويّة النظامية
   for (const [col, val] of [['commercial_reg', reg.commercial_reg], ['tax_id', reg.vat_number || reg.zakat_number]]) {
@@ -33779,9 +33814,7 @@ async function regMatchExistingSupplier(reg){
   if (!key) return null;
   const cands = (STATE.suppliers || []).filter(s => supKeyStrong(s.name || '') === key);
   if (cands.length !== 1) return null;
-  const regCr = supVal(reg.commercial_reg), regTax = supVal(reg.vat_number || reg.zakat_number);
-  const supCr = supVal(cands[0].commercial_reg), supTax = supVal(cands[0].tax_id);
-  if ((regCr && supCr && regCr !== supCr) || (regTax && supTax && regTax !== supTax)) return null;
+  if (regIdentityConflict(reg, cands[0])) return null;
   const {data} = await sel().eq('id', cands[0].id).limit(1);
   return tag(first(data), 'name_key');
 }
@@ -34188,9 +34221,9 @@ function openEditClassification(reg) {
   const sectorsArr = newSectors.split(/[،,]/).map(s => s.trim()).filter(Boolean);
 
   if (!CLOUD || !CLOUD.enabled) return;
+  // ⚠️ جدول التسجيلات بلا عمود updated_at — إرساله كان يُفشِل التعديل دائماً (PGRST204)
   CLOUD.client.from(REG_TABLE).update({
     sectors: sectorsArr,
-    updated_at: new Date().toISOString(),
   }).eq('id', reg.id).then(({error}) => {
     if (error) { toast('error', 'فشل التعديل', error.message); return; }
     toast('success', 'تم تعديل التصنيف');
