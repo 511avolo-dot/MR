@@ -7009,6 +7009,24 @@ G('٦٦ — التحديث الذاتيّ للمورّد · أجل رابط ال
   T('بريد التحديث: يطمئن أنّ البيانات المعتمدة سارية', /المعتمدة الحالية تبقى سارية/.test(html));
 }
 
+G('٦٧ — طلب مساعدة المورّد في الجرس: يُعَدّ إنذاراً ويفتح ملفّ المورّد');
+{
+  const W = new Function([grabConst('WF_NOTIF_INFO_TITLES'), grabConst('WF_NOTIF_REG_TITLE'), grab('wfNotifRegId'), grab('wfNotifState')].join('\n\n')
+    + '; return { wfNotifState, wfNotifRegId };')();
+  const RR = fs.readFileSync(path.join(ROOT, 'functions/api/reg-recover.js'), 'utf8');
+  const title = (RR.match(/title: '(مورّد معتمد يطلب المساعدة[^']*)'/) || [])[1];
+  const bodyTpl = /body: `\$\{name\} \(\$\{row\.id\}\)/.test(RR);
+  T('إشعار المساعدة في الخادم بعنوانه ورقم الطلب بين قوسين', !!title && bodyTpl, title);
+  const help = { title, body: 'مؤسسة الريان (DG-24DRZ9) — لم يصله رابط التحديث' };
+  T('طلب المساعدة يُعَدّ «يحتاج إجراءك» حتى لو كان الطلب معتمداً (ليس في المعلّقة)',
+    W.wfNotifState(help, new Set()) === 'action');
+  T('ولا يُسوّى تلقائيّاً بإنجاز تسجيلٍ معتمد', W.wfNotifState(help, new Set(['DG-OTHER'])) !== 'done');
+  T('رقم الطلب يُستخلَص من نصّ إشعار المساعدة', W.wfNotifRegId(help.body) === 'DG-24DRZ9');
+  T('بطاقة الإشعار تحمل رقم الطلب', /data-reg="\$\{escapeHtml\(wfNotifRegId\(n\.body\)\|\|''\)\}"/.test(CODE + HTML));
+  T('النقر يفتح ملفّ المورّد مباشرةً لا القائمة العامّة وحدها',
+    /const rid = el\.getAttribute\('data-reg'\);\s*navigate\('registrations'\); loadRegistrations\(\);\s*if\(rid\) openRegById\(rid\);/.test(CODE + HTML));
+}
+
 /* ── النتيجة ─────────────────────────────────────────────────── */
 console.log(`\n${'─'.repeat(52)}`);
 console.log(`النتيجة: ${pass} ناجح · ${fail} فاشل`);

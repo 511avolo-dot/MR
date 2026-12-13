@@ -24336,7 +24336,7 @@ async function wfRefreshBell(){
   const panel = document.getElementById('wf-notif-list');
   if(panel){
     const row = n => `
-      <div class="wf-notif ${n.read?'':'unread'}" data-id="${escapeHtml(n.id)}" data-link="${escapeHtml(n.link||'')}">
+      <div class="wf-notif ${n.read?'':'unread'}" data-id="${escapeHtml(n.id)}" data-link="${escapeHtml(n.link||'')}" data-reg="${escapeHtml(wfNotifRegId(n.body)||'')}">
         <div class="wf-notif-title">${escapeHtml(n.title)}</div>
         <div class="wf-notif-body">${escapeHtml(n.body||'')}</div>
         <div class="wf-notif-time">${new Date(n.created_at).toLocaleString('ar-SA-u-nu-latn',{dateStyle:'short',timeStyle:'short'})}</div>
@@ -24354,7 +24354,13 @@ async function wfRefreshBell(){
         try{ await CLOUD.client.from('proc_notifications').update({read:true}).eq('id', nid); }catch(e){}
         const pop = document.getElementById('wf-notif-panel'); if(pop) pop.style.display='none';
         if(link === 'approvals') openApprovalsModal(wfIsApprover() ? 'inbox' : 'mine');
-        else if(link === 'registrations'){ navigate('registrations'); loadRegistrations(); }
+        else if(link === 'registrations'){
+          /* الإشعار يحمل رقم الطلب (طلب تسجيل · مورّد يطلب المساعدة) ⇒ يُفتَح ملفّه مباشرةً
+             لا قائمة عامّة يُبحَث فيها — والمعتمد لا يظهر في قائمة «المعلّقة» أصلاً. */
+          const rid = el.getAttribute('data-reg');
+          navigate('registrations'); loadRegistrations();
+          if(rid) openRegById(rid);
+        }
         wfRefreshBell();
       });
     });
