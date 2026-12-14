@@ -273,7 +273,7 @@ const NEEDED_FNS = [
   'buildPOCycleReport', 'poPrintDashboard', 'poStateSnapshot', 'poHealthScore',
   'poStageStats', 'poFmtDuration', 'poCurrentStageAge', 'poProjectStats', 'printPO',
   'poPriceRef', 'poPriceRefPrefix', 'poItemIndex', 'poMatchItem', 'poPriceEligible',
-  'poSyncPriceHistory', 'recomputeItemStats', 'siNormalize', 'poMatchLine',
+  'poSyncPriceHistory', 'poPrevRawPrice', 'poPrevSameLine', 'pkgObsKey', 'pkgPlan', 'pkgPlanSummaryHtml', 'recomputeItemStats', 'siNormalize', 'poMatchLine',
   // سجل المشاريع المعتمد
   'prjNorm', 'prjClean', 'prjBigrams', 'prjDice', 'prjLev', 'prjDigits', 'prjRawSim', 'prjDistinctWords',
   'prjSim', 'prjActive', 'prjById', 'prjNames',
@@ -318,7 +318,7 @@ function grabLet(name){
   if (i < 0) throw new Error('متغيّر غير موجود: ' + name);
   return lines[i];
 }
-const NEEDED_CONSTS = ['REG_LINK_EMAIL_KEYS', 'REG_UPDATE_TTL_DAYS', 'SUP_ID_FIELDS', 'REG_STEP_NAMES', 'REG_LONG_OPEN_MIN', 'REG_BANK_KEYS', 'REG_UPDATE_DOCS', 'REG_REQUIRED_DOC_IDS', 'REG_DOC_LABELS', 'REG_FIELD_LABELS', 'AUTH_EMAIL_DOMAIN', 'AUTH_EMAIL_MAP', 'RR_AUTO_KEY', 'RR_EVERY_DAYS', 'RR_AFTER_REPLY_DAYS', 'RR_TERMINAL', 'RR_PR_DONE', 'RR_SLACK', 'RR_DAY', 'RR_WAIT_REASONS', 'RR_SETTINGS_PERMS', 'REGCAMP_STAGES', 'REGCAMP_AUTO_KEY', 'SI_NORM_CACHE', 'SI_NORM_CACHE_MAX', 'SI_SPEC_UNITS', 'SI_UNIT_TOL', 'SI_UNIT_TOL_DEFAULT', 'SI_QUAL_GROUPS', 'SI_MATCH_AUTO', 'SI_MATCH_SUGGEST', 'SI_UNIT_STOP', 'SI_TIE_EPSILON', 'SI_WORD_TYPO', 'priceRecWord', 'priceObsWord', 'priceGroupWord', 'siImportItemWord', 'PRICE_STALE_DAYS', 'PRICE_DEVIATION_WARN', 'SUP_REQUIRED_DOCS', 'SUP_EXPIRY_SOON_DAYS', 'REG_PLAN_LIMITS', 'DOCV_NAMES', 'SI_SYNONYM_MAP', 'SI_BILINGUAL_MAP', 'SI_PREBI_CACHE', 'SI_CAT_LEGACY_DEFAULT', 'SI_CAT_FLOOR', 'PO_PRICE_REF', 'PO_ENUMS', 'PO_STATUS_META', 'PO_BOARD_ORDER', 'PO_STEPPER', 'PO_TERMINAL', 'PO_STATUS_ALIAS', 'PO_SEGMENTS',
+const NEEDED_CONSTS = ['PKG_KIND', 'REG_LINK_EMAIL_KEYS', 'REG_UPDATE_TTL_DAYS', 'SUP_ID_FIELDS', 'REG_STEP_NAMES', 'REG_LONG_OPEN_MIN', 'REG_BANK_KEYS', 'REG_UPDATE_DOCS', 'REG_REQUIRED_DOC_IDS', 'REG_DOC_LABELS', 'REG_FIELD_LABELS', 'AUTH_EMAIL_DOMAIN', 'AUTH_EMAIL_MAP', 'RR_AUTO_KEY', 'RR_EVERY_DAYS', 'RR_AFTER_REPLY_DAYS', 'RR_TERMINAL', 'RR_PR_DONE', 'RR_SLACK', 'RR_DAY', 'RR_WAIT_REASONS', 'RR_SETTINGS_PERMS', 'REGCAMP_STAGES', 'REGCAMP_AUTO_KEY', 'SI_NORM_CACHE', 'SI_NORM_CACHE_MAX', 'SI_SPEC_UNITS', 'SI_UNIT_TOL', 'SI_UNIT_TOL_DEFAULT', 'SI_QUAL_GROUPS', 'SI_MATCH_AUTO', 'SI_MATCH_SUGGEST', 'SI_UNIT_STOP', 'SI_TIE_EPSILON', 'SI_WORD_TYPO', 'priceRecWord', 'priceObsWord', 'priceGroupWord', 'siImportItemWord', 'PRICE_STALE_DAYS', 'PRICE_DEVIATION_WARN', 'SUP_REQUIRED_DOCS', 'SUP_EXPIRY_SOON_DAYS', 'REG_PLAN_LIMITS', 'DOCV_NAMES', 'SI_SYNONYM_MAP', 'SI_BILINGUAL_MAP', 'SI_PREBI_CACHE', 'SI_CAT_LEGACY_DEFAULT', 'SI_CAT_FLOOR', 'PO_PRICE_REF', 'PO_ENUMS', 'PO_STATUS_META', 'PO_BOARD_ORDER', 'PO_STEPPER', 'PO_TERMINAL', 'PO_STATUS_ALIAS', 'PO_SEGMENTS',
   'PRJ_SETTINGS_KEY', 'PRJ_LOCAL_KEY', 'PRJ', 'PRJ_STOPWORDS', 'PRJ_SIM_STRONG', 'PRJ_SIM_WEAK',
   'RT_MAP',
   'SUP_SECTORS', 'SUP_CAT_NONE', 'SUP_CAT_PREFIX_MIN', 'SUP_CAT_SYNONYMS', '_supProfCache', 'SUP_CARD_CATS',
@@ -632,6 +632,30 @@ G('٨) حلقة السعر (أمر الشراء ← السجل السعري)');
   po.status = 'ملغى';
   api.poSyncPriceHistory(po);
   T('السحب لا يطال إلا سجلات هذا الأمر', STATE.history.length === 1 && STATE.history[0].reference === 'عرض سعر');
+
+  /* سجلات استيراد ERP: ربطٌ أدقّ من المطابِق الحرفيّ + أسعار محوَّلة إلى وحدة الصنف.
+     إعادة حفظ الأمر يجب ألّا تحذفها ولا تُرجع السعر المحوَّل خامّاً. */
+  T('السعر الخامّ لسجلّ محوَّل = السعر × المعامل',
+    api.poPrevRawPrice({ price:9.5, note:'من أمر شراء X — «جنتو» — حُوِّل من كرتون (×6) إلى جالون' }) === 57);
+  T('السعر الخامّ لسجلّ غير محوَّل = سعره', api.poPrevRawPrice({ price:120, note:'من أمر شراء X' }) === 120);
+  STATE.items.push({ code:'IT-9', name:'مطهر جنتو 3 لتر', category:'منظفات', unit:'جالون' });
+  STATE.history = [
+    { num:5, code:'IT-9', name:'مطهر جنتو 3 لتر', price:9.5, unit:'جالون', supplier:'مورد أ', date:'2026-08-10',
+      reference:'PO:P.O-DG26-9002#0', note:'من أمر شراء P.O-DG26-9002 — «جنتو مطهر» — حُوِّل من كرتون (×6) إلى جالون' },
+    { num:6, code:'IT-9', name:'مطهر جنتو 3 لتر', price:11, unit:'جالون', supplier:'مورد أ', date:'2026-08-10',
+      reference:'PO:P.O-DG26-9002#1', note:'من أمر شراء P.O-DG26-9002 — «مطهر جنتو جالون»' } ];
+  const po2 = mkPO({ po_number:'P.O-DG26-9002', status:'تسليم كامل', supplier:'مورد أ', issue_date:'2026-08-10',
+    items:[ {desc:'جنتو مطهر', unit:'كرتون', qty:2, price:57}, {desc:'مطهر جنتو جالون', unit:'جالون', qty:1, price:11} ] });
+  r = api.poSyncPriceHistory(po2);
+  T('بند لا يطابقه الاسم حرفيّاً يحتفظ بصنفه المسجَّل ولا يُحذف', r.removed === 0 && STATE.history.length === 2, JSON.stringify(r));
+  T('السعر المحوَّل لا يُعاد خامّاً بإعادة الحفظ', STATE.history[0].price === 9.5 && STATE.history[0].unit === 'جالون');
+  po2.items[0].price = 60;
+  r = api.poSyncPriceHistory(po2);
+  T('تغيّر سعر البند فعلاً يُحدِّث السجل ويُبقي صنفه', STATE.history[0].price === 60 && STATE.history[0].code === 'IT-9');
+  po2.status = 'ملغى';
+  r = api.poSyncPriceHistory(po2);
+  T('إلغاء الأمر يسحب السجلات المستوردة أيضاً', r.removed === 2 && STATE.history.length === 0);
+  STATE.items.pop();
 }
 
 /* ── سجل المشاريع المعتمد ────────────────────────────────────── */
@@ -7054,6 +7078,91 @@ G('٦٨ — بطاقة المورّد لا تعرض طلباً غير معتمد
     !/from\(REG_TABLE\)\.update\(\{\s*sectors: sectorsArr,\s*updated_at/.test(CODE));
   const RUN = fs.readFileSync(path.join(ROOT, 'db/system2-tests/run.sh'), 'utf8');
   T('هجرة حراسة الكتابة في حزمة RLS', /system1-registration-write-guard\.sql/.test(RUN) && /33_registration_write_guard\.sql/.test(RUN));
+}
+
+
+G('٦٩ — حزمة استيراد الأصناف والأسعار: لا كتابة فوق قائم · لا تكرار · لا سعر يتيم');
+{
+  const { pkgPlan, pkgObsKey, pkgPlanSummaryHtml } = api;
+  const items = [ { code:'A-1', name:'صابون سائل للأيدي 3 لتر' }, { code:'A-2', name:'مكنسة يدوية' } ];
+  const history = [ { num:1, code:'A-1', supplier:'شركة الروائع', price:20, date:'2026-05-01', reference:'PO:P.O-1#0' } ];
+  const pkg = { kind:'items-prices-package', version:1, tag:'ERP-T', items:[
+      { code:'A-1', name:'اسم مختلف تماماً' },                  // كوده قائم
+      { code:'N-9', name:'صابون سائل للايدي 3 لتر' },            // اسمه قائم بكود آخر (همزة مختلفة)
+      { code:'N-1', name:'ملمع زجاج', category:'منظفات', unit:'علبة' },
+      { code:'N-1', name:'ملمع زجاج مكرر' },                   // تكرار داخل الحزمة
+      { code:'', name:'بلا كود' } ],
+    history:[
+      { code:'A-1', supplier:'شركة الروائع', price:20, date:'2026-05-01', reference:'X' },     // مكرّر بالمفتاح
+      { code:'A-1', supplier:'مورد آخر', price:20, date:'2026-05-02', reference:'PO:P.O-1#0' }, // مكرّر بالمرجع
+      { code:'N-9', supplier:'شركة الروائع', price:22, date:'2026-06-01', reference:'Q1' },   // يُنسب للصنف القائم
+      { code:'N-1', supplier:'مورد ب', price:12.5, date:'2026-06-02', reference:'Q2' },
+      { code:'N-1', supplier:'مورد ب', price:12.5, date:'2026-06-02', reference:'Q3' },        // مكرّر داخل الحزمة
+      { code:'Z-0', supplier:'مورد ب', price:5, date:'2026-06-02' },                           // بلا صنف
+      { code:'N-1', supplier:'مورد ب', price:0, date:'2026-06-02' },                           // سعر صفر
+      { code:'N-1', supplier:'مورد ب', price:9, date:'2026-06' } ] };                          // تاريخ ناقص
+  const p = pkgPlan(pkg, items, history);
+  T('ملفّ ليس حزمة يُرفَض', !!pkgPlan({ items:[] }, items, history).error);
+  T('الصنف القائم بكوده لا يُكتب فوقه', p.items.existsCode.some(i => i.code === 'A-1') && !p.items.add.some(i => i.code === 'A-1'));
+  T('الصنف القائم باسمه (كتابة مختلفة) لا يُضاف بطاقةً ثانية', p.items.existsName.length === 1 && p.items.existsName[0].existing === 'A-1');
+  T('الجديد يُضاف مرّة واحدة ولو تكرّر في الحزمة', p.items.add.length === 1 && p.items.add[0].code === 'N-1' && p.items.existsCode.some(i => i.name === 'ملمع زجاج مكرر'));
+  T('صنف بلا كود مرفوض', p.items.invalid.length === 1);
+  T('سعر الصنف المكرّر باسمه يُنسب للصنف القائم', p.history.add.some(h => h.code === 'A-1' && h.price === 22));
+  T('السعر الموجود في السجل لا يُكرَّر (بالمفتاح وبالمرجع)', p.history.dup.filter(h => h.code === 'A-1').length === 2);
+  T('والمكرّر داخل الحزمة نفسها يُضاف مرّة', p.history.add.filter(h => h.code === 'N-1').length === 1);
+  T('لا سعر يتيم: صنف مجهول يُرفَض', p.history.noItem.length === 1 && p.history.noItem[0].code === 'Z-0');
+  T('سعر صفر وتاريخ ناقص مرفوضان', p.history.invalid.length === 2);
+  T('مفتاح التكرار لا يتأثّر بكتابة المورد ولا بالخانات العشرية',
+    pkgObsKey({ code:'A', supplier:'شركة الروائع', price:20, date:'2026-05-01T00:00' }) === pkgObsKey({ code:'A', supplier:'شركه الروائع', price:20.001, date:'2026-05-01' }));
+  // إعادة الاستيراد بعد التطبيق تُكمل ما نقص فقط
+  const items2 = items.concat(p.items.add), hist2 = history.concat(p.history.add);
+  const p2 = pkgPlan(pkg, items2, hist2);
+  T('إعادة الاستيراد بالملف نفسه لا تضيف شيئاً', p2.items.add.length === 0 && p2.history.add.length === 0);
+  const html = pkgPlanSummaryHtml(p);
+  T('المعاينة تعرض الأعداد ولا تحقن الأسماء', /أصناف جديدة/.test(html) && !/<img/.test(pkgPlanSummaryHtml(pkgPlan({ kind:'items-prices-package', items:[{ code:'Q', name:'x', category:'<img src=x>' }], history:[] }, [], []))));
+  T('الاستيراد بالـinsert للأسعار (لا upsert يبتلع تعارض الرقم بصمت)',
+    /from\('proc_history'\)\.insert\(rows\)/.test(CODE) && /from\('proc_items'\)\.upsert\(rows, \{ onConflict: 'code', ignoreDuplicates: true \}\)/.test(CODE));
+  T('أرقام السجلات من أعلى رقم في السحابة لحظة الكتابة', /from\('proc_history'\)\.select\('num'\)\.order\('num', \{ ascending: false \}\)\.limit\(1\)/.test(CODE));
+  // تصحيح أسماء الأصناف القائمة (كما ضُبطت في ملف الإكسل)
+  const rp = pkgPlan({ kind:'items-prices-package', items:[{ code:'N-5', name:'ملمع خشب' }], history:[], renames:[
+      { code:'A-2', old:'مكنسة يدوية', name:'مكنسة يدوية بعصا خشب' },        // يُطبَّق
+      { code:'A-1', old:'اسم قديم آخر', name:'صابون جديد' },                  // الاسم الحاليّ تغيّر منذ الإعداد
+      { code:'A-2', old:'مكنسة يدوية', name:'صابون سائل للأيدي 3 لتر' },      // يطابق صنفاً آخر
+      { code:'Z-9', old:'x', name:'y' },                                        // صنف غير موجود
+      { code:'A-1', old:'صابون سائل للأيدي 3 لتر', name:'ملمع خشب' } ] }, items, history); // يطابق صنفاً جديداً في الحزمة
+  T('تصحيح الاسم يُطبَّق حين يطابق الاسم الحاليّ ما في الحزمة', rp.renames.apply.length === 1 && rp.renames.apply[0].code === 'A-2');
+  T('ولا يُطبَّق إن عُدِّل الاسم منذ إعداد الحزمة', rp.renames.changed.length === 1);
+  T('ولا اسمٌ يطابق صنفاً آخر (قائماً أو جديداً في الحزمة)', rp.renames.collision.length === 2);
+  T('وصنفٌ غير موجود لا يُنشأ بالتصحيح', rp.renames.missing.length === 1);
+  T('التصحيح يكتب بـupdate لا upsert، والاسم القديم يُحفظ مرادفاً',
+    /from\('proc_items'\)\s*\.update\(\{ name: r\.name/.test(CODE) && /siSaveLearnedAlias\(r\.old, r\.code, r\.old, '', 'rename'\)/.test(CODE));
+  T('حزمة بأسماء ليست مصفوفة تُرفَض', !!pkgPlan({ kind:'items-prices-package', items:[], history:[], renames:'x' }, [], []).error);
+  T('الزرّ مربوط والقسم محكوم بصلاحية الاستيراد',
+    /getElementById\('pkg-import-file'\)\.addEventListener\('change'/.test(CODE) && /data-requires-perm="can_import">\s*<div class="settings-title">استيراد حزمة أصناف وأسعار/.test(HTML));
+}
+
+G('٧٠ — توائم الكتالوج المدموجة في ملف ERP: البذرة لا تُحييها');
+{
+  /* ملف أصناف ERP دمج أربعة أزواج (الباقي ← المدموج). الحذف من السحابة وحده لا
+     يكفي: refreshFromCloud يدمج كل صنف بذرة ليس له نظير سحابيّ، فبقاء الكود
+     المدموج في بذرة الملف يُعيده بطاقةً شبحاً في كل جهاز. */
+  const line = HTML.split('\n').find(l => l.startsWith('const DATA = '));
+  const seed = JSON.parse(line.replace(/^const DATA = /, '').replace(/;\s*$/, ''));
+  const MERGED = { 'ELE-024':'ELE-020', 'ELE-026':'ELE-021', 'ELE-025':'ELE-022', 'IT-Q0013':'IT-019' };
+  const codes = new Set(seed.items.map(i => i.code));
+  T('لا صنف مدموج في بذرة الملف', Object.keys(MERGED).every(c => !codes.has(c)));
+  T('والصنف الباقي موجود', Object.values(MERGED).every(c => codes.has(c)));
+  T('ولا سعر في البذرة يشير إلى كود مدموج', seed.history.every(h => !MERGED[h.code]));
+  T('وأسعار المدموج انتقلت للباقي (327→ELE-020 · 329→ELE-021 · 593→IT-019)',
+    ['327:ELE-020', '329:ELE-021', '593:IT-019'].every(s => { const [n, c] = s.split(':'); return seed.history.some(h => h.num === +n && h.code === c); }));
+  // سجلٌّ للمدموج من المستند نفسه وبالسعر نفسه = ملاحظة واحدة بعد الدمج ⇒ لا يبقى مرّتين
+  const sig = h => [h.code, h.supplier, h.price, h.date, h.reference || ''].join('|');
+  const keepCodes = new Set(Object.values(MERGED));
+  const ks = seed.history.filter(h => keepCodes.has(h.code)).map(sig);
+  T('ولا ملاحظة مكرّرة للباقي من المستند نفسه', new Set(ks).size === ks.length);
+  T('ودمج السحابة في ملفّ مستقلّ بنسخة احتياطية مُقفَلة',
+    (() => { const s = fs.readFileSync(path.join(ROOT, 'db/system2-catalog-twin-merge-2026-12.sql'), 'utf8');
+      return /revoke all on proc_catalog_merge_backup_20261213 from anon, authenticated/.test(s) && /بقي سعر على كود مدموج/.test(s); })());
 }
 
 /* ── النتيجة ─────────────────────────────────────────────────── */

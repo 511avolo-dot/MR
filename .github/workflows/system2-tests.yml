@@ -73,6 +73,7 @@ on:
       - 'scripts/e2e/smart-pricing.mjs'
       - 'scripts/e2e/catalog-views.mjs'
       - 'scripts/e2e/register-speed-draft.mjs'
+      - 'scripts/e2e/items-package-import.mjs'
       - 'scripts/e2e/register-update-mode.mjs'
       - 'scripts/e2e/reg-update-review.mjs'
       - 'scripts/e2e/supplier-directory-list.mjs'
@@ -152,6 +153,7 @@ on:
       - 'scripts/e2e/smart-pricing.mjs'
       - 'scripts/e2e/catalog-views.mjs'
       - 'scripts/e2e/register-speed-draft.mjs'
+      - 'scripts/e2e/items-package-import.mjs'
       - 'scripts/e2e/register-update-mode.mjs'
       - 'scripts/e2e/reg-update-review.mjs'
       - 'scripts/e2e/supplier-directory-list.mjs'
@@ -261,6 +263,7 @@ jobs:
           node scripts/e2e/smart-pricing.mjs
           node scripts/e2e/catalog-views.mjs
           node scripts/e2e/register-speed-draft.mjs
+          node scripts/e2e/items-package-import.mjs
           node scripts/e2e/register-update-mode.mjs
           node scripts/e2e/reg-update-review.mjs
           node scripts/e2e/supplier-directory-list.mjs
