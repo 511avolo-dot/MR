@@ -7141,6 +7141,30 @@ G('٦٩ — حزمة استيراد الأصناف والأسعار: لا كتا
     /getElementById\('pkg-import-file'\)\.addEventListener\('change'/.test(CODE) && /data-requires-perm="can_import">\s*<div class="settings-title">استيراد حزمة أصناف وأسعار/.test(HTML));
 }
 
+G('٧٠ — توائم الكتالوج المدموجة في ملف ERP: البذرة لا تُحييها');
+{
+  /* ملف أصناف ERP دمج أربعة أزواج (الباقي ← المدموج). الحذف من السحابة وحده لا
+     يكفي: refreshFromCloud يدمج كل صنف بذرة ليس له نظير سحابيّ، فبقاء الكود
+     المدموج في بذرة الملف يُعيده بطاقةً شبحاً في كل جهاز. */
+  const line = HTML.split('\n').find(l => l.startsWith('const DATA = '));
+  const seed = JSON.parse(line.replace(/^const DATA = /, '').replace(/;\s*$/, ''));
+  const MERGED = { 'ELE-024':'ELE-020', 'ELE-026':'ELE-021', 'ELE-025':'ELE-022', 'IT-Q0013':'IT-019' };
+  const codes = new Set(seed.items.map(i => i.code));
+  T('لا صنف مدموج في بذرة الملف', Object.keys(MERGED).every(c => !codes.has(c)));
+  T('والصنف الباقي موجود', Object.values(MERGED).every(c => codes.has(c)));
+  T('ولا سعر في البذرة يشير إلى كود مدموج', seed.history.every(h => !MERGED[h.code]));
+  T('وأسعار المدموج انتقلت للباقي (327→ELE-020 · 329→ELE-021 · 593→IT-019)',
+    ['327:ELE-020', '329:ELE-021', '593:IT-019'].every(s => { const [n, c] = s.split(':'); return seed.history.some(h => h.num === +n && h.code === c); }));
+  // سجلٌّ للمدموج من المستند نفسه وبالسعر نفسه = ملاحظة واحدة بعد الدمج ⇒ لا يبقى مرّتين
+  const sig = h => [h.code, h.supplier, h.price, h.date, h.reference || ''].join('|');
+  const keepCodes = new Set(Object.values(MERGED));
+  const ks = seed.history.filter(h => keepCodes.has(h.code)).map(sig);
+  T('ولا ملاحظة مكرّرة للباقي من المستند نفسه', new Set(ks).size === ks.length);
+  T('ودمج السحابة في ملفّ مستقلّ بنسخة احتياطية مُقفَلة',
+    (() => { const s = fs.readFileSync(path.join(ROOT, 'db/system2-catalog-twin-merge-2026-12.sql'), 'utf8');
+      return /revoke all on proc_catalog_merge_backup_20261213 from anon, authenticated/.test(s) && /بقي سعر على كود مدموج/.test(s); })());
+}
+
 /* ── النتيجة ─────────────────────────────────────────────────── */
 console.log(`\n${'─'.repeat(52)}`);
 console.log(`النتيجة: ${pass} ناجح · ${fail} فاشل`);
