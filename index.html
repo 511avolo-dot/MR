@@ -6450,6 +6450,11 @@ const PERMISSION_DEFS = [
   { key:'can_upload_docs',          label:'رفع المستندات والسندات',          short:'رفع مستند',    cat:'الميدان (الصيانة والتشغيل)', userDefault:true, field:true },
   { key:'can_comment',              label:'التعليق والردّ داخل النظام',       short:'تعليق',        cat:'الميدان (الصيانة والتشغيل)', userDefault:true, field:true },
   { key:'can_print_followup',       label:'طباعة تقرير المتابعة الميدانيّ',   short:'تقرير متابعة', cat:'الميدان (الصيانة والتشغيل)', userDefault:true, field:true },
+  // تصفّح الكتالوج والسجل السعري **قراءةً فقط** (قرار المالك 2026-12-15). لا يمنح إدخالاً:
+  // الإضافة والتعديل والحذف بمفاتيحها (can_manage_items · can_enter_prices · can_delete)، وكتابة
+  // المُنطَّق على الجداول الثلاثة مرفوضة على الخادم أصلاً. ونظيره على الخادم في
+  // `db/system2-field-catalog-view.sql` (`proc_has_perm('can_view_catalog')`).
+  { key:'can_view_catalog',         label:'تصفّح الأصناف والسجل السعري (قراءة فقط)', short:'كتالوج', cat:'الميدان (الصيانة والتشغيل)', userDefault:true, field:true },
   { key:'can_use_ai',               label:'استخدام مساعد الذكاء الاصطناعي', short:'ذكاء اصطناعي',  cat:'التحليلات',  userDefault:true  },
   { key:'can_view_audit',           label:'عرض سجل التدقيق',               short:'تدقيق',         cat:'التحليلات',  userDefault:true  },
   { key:'can_manage_cloud',         label:'إدارة الإعدادات السحابية',       short:'سحابة',         cat:'النظام',     userDefault:false },
@@ -6476,8 +6481,8 @@ const ROLE_PRESETS = [
     hint:'يرفع طلباته وسندها، ويسجّل الاستلام، ويعلّق، ويطبع تقرير المتابعة — بلا مبالغ.',
     on:['can_create_pr','can_upload_docs','can_comment','can_print_followup','can_receive_po'] },
   { key:'supervisor', label:'🧭 مشرف قطاع',
-    hint:'كل قدرات الميدان، ويرى مبالغ أوامر قطاعه.',
-    on:['can_create_pr','can_upload_docs','can_comment','can_print_followup','can_receive_po','can_view_amounts'] },
+    hint:'كل قدرات الميدان، ويرى مبالغ أوامر قطاعه، ويتصفّح الأصناف والسجل السعري.',
+    on:['can_create_pr','can_upload_docs','can_comment','can_print_followup','can_receive_po','can_view_amounts','can_view_catalog'] },
   { key:'viewer', label:'👁 متابعة فقط',
     hint:'يتابع أوامر قطاعه وطلباته — بلا رفع ولا استلام ولا مبالغ.',
     on:[] },
@@ -7550,7 +7555,16 @@ function mnavSync(){
 // داخل شاشة الأوامر نفسها، فالقدرة باقية بلا شاشة ثالثة.
 const SCOPED_PAGES = ['purchase-orders','pr'];
 const SCOPED_HOME  = 'purchase-orders';   // مهبطه بدل لوحة التحكم
-function pageAllowed(page){ return !isScopedUser() || SCOPED_PAGES.includes(page); }
+// الكتالوج والسجل السعري **قراءةً** لمن مُنح `can_view_catalog` — وشرطه رؤية المبالغ أيضاً:
+// السجل السعري أسعارٌ كلّه، والخادم لا يعطيه لمن لا يرى المبالغ (فتُفتح شاشة فارغة بلا معنى).
+const SCOPED_CATALOG_PAGES = ['items','history'];
+function scopedCatalogAccess(){
+  return isScopedUser() && hasPermission('can_view_catalog') && hasPermission('can_view_amounts');
+}
+function pageAllowed(page){
+  if(!isScopedUser()) return true;
+  return SCOPED_PAGES.includes(page) || (SCOPED_CATALOG_PAGES.includes(page) && scopedCatalogAccess());
+}
 
 function applyScopedNav(){
   const scoped = isScopedUser();
@@ -19454,7 +19468,15 @@ window.CLOUD = {
       // السعريّ — وأكثرها محجوب عنه على الخادم أصلاً (سياسات القسم 4-ج).
       // فلا نطلبها له: أسرع، وبلا طلبات تعود فارغة.
       const scoped = isScopedUser();
-      const [items, suppliers, history] = scoped ? [[],[],[]] : await Promise.all([
+      // ومن مُنح تصفّح الكتالوج (قراءة) يُجلَب له الكتالوج والسجل السعري — لا دليل الموردين.
+      const catalogView = scoped && scopedCatalogAccess();
+      const [items, suppliers, history] = scoped
+        ? (catalogView ? await Promise.all([
+            fetchAll('proc_items','updated_at',false),
+            Promise.resolve([]),
+            fetchAll('proc_history','date',false)
+          ]) : [[],[],[]])
+        : await Promise.all([
         fetchAll('proc_items','updated_at',false),
         fetchAll('proc_suppliers','updated_at',false),
         fetchAll('proc_history','date',false)
@@ -19920,7 +19942,9 @@ async function refreshFromCloud(){
   // الملف (529 صنفاً · 42 مورداً · 808 سجلات سعرية بأسعارها)، فلولا هذا
   // الاستثناء لوصلته الأسعار من الملف نفسه رغم إحكام القاعدة عليه —
   // وهو ما يُفرغ إخفاء المبالغ من معناه.
-  const SEED = (typeof DATA!=='undefined' && DATA && !isScopedUser()) ? DATA : {};
+  // ومن مُنح تصفّح الكتالوج يرى الأسعار أصلاً (شرطه رؤية المبالغ)، فالبذرة له كغيره —
+  // وإلّا رأى كتالوجاً ناقصاً عن زملائه في المكتب.
+  const SEED = (typeof DATA!=='undefined' && DATA && (!isScopedUser() || scopedCatalogAccess())) ? DATA : {};
   const cloudItemCodes = new Set(data.items.map(i=>i.code));
   const baseItems = (SEED.items||[]).filter(i=>!cloudItemCodes.has(i.code));
   STATE.items = [...data.items.map(x=>({...x,_cloud:true})), ...baseItems];

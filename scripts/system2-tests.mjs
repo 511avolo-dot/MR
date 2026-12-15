@@ -2542,11 +2542,17 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
   T('المُنطَّق يقرأ الأوامر من العرض لا من الجدول',
     /scoped\s*\?\s*'proc_po_visible'\s*:\s*'proc_purchase_orders'/.test(CODE));
 
-  T('المُنطَّق لا يطلب الكتالوج ولا الموردين ولا السجل',
-    /const\s+\[items,\s*suppliers,\s*history\]\s*=\s*scoped\s*\?\s*\[\[\],\[\],\[\]\]/.test(CODE));
-
-  T('لا دمج بذرة للمُنطَّق (وإلّا وصلته الأسعار من الملف نفسه)',
-    /const SEED\s*=\s*\(typeof DATA[^;]*!isScopedUser\(\)\)\s*\?\s*DATA/.test(CODE));
+  /* ⚠️ عُدِّل 2026-12-15 (قرار المالك: تصفّح الكتالوج والسجل قراءةً لمن يُمنَح `can_view_catalog`):
+     المُنطَّق **بلا المفتاح** لا يطلب شيئاً منها، **وبالمفتاح** يطلب الكتالوج والسجل — ولا دليل الموردين أبداً. */
+  const LOADBLK = (CODE.match(/const catalogView = [\s\S]{0,700}?:\s*\[\[\],\[\],\[\]\]\)/) || [''])[0];
+  T('المُنطَّق بلا مفتاح الكتالوج لا يطلب الكتالوج ولا الموردين ولا السجل',
+    /catalogView\s*=\s*scoped\s*&&\s*scopedCatalogAccess\(\)/.test(CODE) && /:\s*\[\[\],\[\],\[\]\]\)/.test(LOADBLK));
+  T('وبالمفتاح يطلب الكتالوج والسجل لا دليل الموردين',
+    /catalogView \? await Promise\.all\(\[\s*fetchAll\('proc_items'[^\]]*Promise\.resolve\(\[\]\)/.test(LOADBLK));
+  T('لا دمج بذرة للمُنطَّق إلا لمن يرى الكتالوج بأسعاره (وإلّا وصلته الأسعار من الملف نفسه)',
+    /const SEED\s*=\s*\(typeof DATA[^;]*\(!isScopedUser\(\)\s*\|\|\s*scopedCatalogAccess\(\)\)\)\s*\?\s*DATA/.test(CODE));
+  T('وتصفّح الكتالوج مشروط برؤية المبالغ أيضاً',
+    /function scopedCatalogAccess\(\)\{[\s\S]{0,160}hasPermission\('can_view_catalog'\)\s*&&\s*hasPermission\('can_view_amounts'\)/.test(CODE));
 
   T('المُنطَّق لا يُشغّل توحيد المشاريع (لا صلاحية كتابة له على الأوامر)',
     /if\(!isScopedUser\(\)\)\{[\s\S]{0,200}prjAutoUnify\(\)/.test(CODE));
@@ -2592,7 +2598,7 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
       grab('hasPermission'), grab('isAdmin'),
       grab('normScopeSectors'), grab('myScopeSectors'), grab('isScopedUser'), grab('canViewAmounts'),
       grab('effectivePerm'),
-      grabConst('SCOPED_PAGES'), grab('pageAllowed'),
+      grabConst('SCOPED_PAGES'), grabConst('SCOPED_CATALOG_PAGES'), grab('scopedCatalogAccess'), grab('pageAllowed'),
       grab('prPermStrict'), grabConst('PR_TEAM_KEYS'), grab('prCanSeeAll'), grab('prIsProcurement'),
       grabConst('fmtPriceRaw'), grabConst('fmtPrice'),
       grab('tafqitSAR'), grab('tafqitSARRaw'),
@@ -2625,6 +2631,21 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
     ['purchase-orders','pr'].every(p => P.pageAllowed(p))
     && !['dashboard','reports','items','suppliers','history','entry','pricing',
          'analytics','ai','registrations'].some(p => P.pageAllowed(p)));
+  /* قرار المالك 2026-12-15: الأصناف والسجل السعري **قراءةً** لمن يُمنَح `can_view_catalog`
+     — وشرطه رؤية المبالغ. منحٌ لا افتراض: المُنطَّق بلا المفتاح يبقى على الشاشتين. */
+  asUser({can_view_catalog:true, can_view_amounts:true}, ['الصيانة والتشغيل']);
+  T('بمفتاح الكتالوج: الأصناف والسجل السعري مفتوحان',
+    P.pageAllowed('items') && P.pageAllowed('history'));
+  T('ولا يفتح الإدخال ولا التسعير ولا الموردين ولا غيرها',
+    !['entry','pricing','suppliers','dashboard','reports','analytics','ai','registrations','reference']
+      .some(p => P.pageAllowed(p)));
+  T('ولا يمنح إضافة ولا تسعيراً ولا حذفاً',
+    !P.hasPermission('can_manage_items') && !P.hasPermission('can_enter_prices') && !P.hasPermission('can_delete'));
+  asUser({can_view_catalog:true, can_view_amounts:false}, ['الصيانة والتشغيل']);
+  T('بلا رؤية المبالغ لا يُفتح الكتالوج (السجل أسعارٌ كلّه)', !P.pageAllowed('history') && !P.pageAllowed('items'));
+  asUser({can_view_amounts:true}, ['الصيانة والتشغيل']);
+  T('المبالغ وحدها لا تفتح الكتالوج (المنح صريح)', !P.pageAllowed('items'));
+  asUser({}, ['الصيانة والتشغيل']);
   T('مهبط الموظّف شاشة أوامره لا لوحة التحكم',
     /const SCOPED_HOME\s*=\s*'purchase-orders'/.test(CODE)
     && /if\(isScopedUser\(\)\)\{[^}]*navigate\(SCOPED_HOME\)/.test(CODE));
