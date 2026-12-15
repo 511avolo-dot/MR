@@ -7165,6 +7165,41 @@ G('٧٠ — توائم الكتالوج المدموجة في ملف ERP: الب
       return /revoke all on proc_catalog_merge_backup_20261213 from anon, authenticated/.test(s) && /بقي سعر على كود مدموج/.test(s); })());
 }
 
+G('٧١ — دمج الأصناف المكرّرة: الكتالوج صنف واحد لكل منتج، والبذرة لا تُحييها');
+{
+  /* بطلب المالك (2026-12-15): «14 سجل سعري صح، بس 14 صنف من نفس الصنف مش صح».
+     الأزواج تُقرأ من ملفّ الدمج نفسه — مصدرٌ واحد، فلا تتفارق القائمة هنا عن هناك. */
+  const SQL = fs.readFileSync(path.join(ROOT, 'db/system2-catalog-duplicate-merge-2026-12.sql'), 'utf8');
+  const block = SQL.slice(SQL.indexOf('insert into _m values'), SQL.indexOf(';', SQL.indexOf('insert into _m values')));
+  const PAIRS = [...block.matchAll(/\('([^']+)','([^']+)'\)/g)].map(m => [m[1], m[2]]);
+  T('ملفّ الدمج يحمل الأزواج', PAIRS.length === 38, PAIRS.length);
+  const ABS = new Map(PAIRS.map(([k, a]) => [a, k]));
+  T('لا باقٍ مدموج في غيره (لا سلسلة)', PAIRS.every(([k]) => !ABS.has(k)));
+  const line = HTML.split('\n').find(l => l.startsWith('const DATA = '));
+  const seed = JSON.parse(line.replace(/^const DATA = /, '').replace(/;\s*$/, ''));
+  T('لا صنف مدموج في بذرة الملف (وإلّا عاد بطاقةً شبحاً)', seed.items.every(i => !ABS.has(i.code)),
+    seed.items.filter(i => ABS.has(i.code)).map(i => i.code).join());
+  T('ولا سعر في البذرة على كود مدموج', seed.history.every(h => !ABS.has(h.code)));
+  T('وأسعار المدموج في البذرة انتقلت للباقي لا حُذفت',
+    seed.history.filter(h => ['LGT-Q0004','IT-016','FAB-Q0024'].includes(h.code)).length >= 3);
+  T('الدمج لا يحذف أي سعر (ينقله فقط)', !/delete from proc_history/.test(SQL));
+  T('وينقل بنود طلبات الشراء ويحرسها', /update proc_pr_items p set item_code/.test(SQL) && /بقي بند طلب على كود مدموج/.test(SQL));
+  T('ونسخة احتياطية مُقفَلة في الخطوة نفسها',
+    /revoke all on proc_catalog_merge_backup_20261215 from anon, authenticated/.test(SQL));
+  T('ولا يُدمَج لونا حبر 953XL (منتجان مختلفان)', !PAIRS.some(p => p.includes('IT-007') || p.includes('IT-022')));
+
+  // ── التصنيفات: كل تصنيف صنف له قطاع مورّد، ولا «مستورد/استيراد» تصنيفاً
+  const { supCatToken } = api;
+  const CATS = ['أكياس النفايات','المناديل والورقيات','الموزعات والحوامل','المعطرات وزيوت التعطير',
+    'مستلزمات الوقاية الشخصية','مستلزمات الضيافة','معالجة المياه','الأمن والسلامة','قرطاسية ومكتبية',
+    'خدمات','زراعة وتشجير','الزي الموحد وملابس العمل','اكسسوارات ابواب','رياضة وترفيه','ميكانيكي'];
+  T('كل تصنيف صنف يطابق قطاع مورّد واحداً على الأقل', CATS.every(c => supCatToken(c).length > 0),
+    CATS.filter(c => !supCatToken(c).length).join('، '));
+  T('معالجة المياه ← قطاع «المياه ومعالجتها»', supCatToken('معالجة المياه')[0] === 'المياه ومعالجتها');
+  T('الوقاية الشخصية ← «السلامة والأمن»', supCatToken('مستلزمات الوقاية الشخصية')[0] === 'السلامة والأمن');
+  T('لا تصنيف «مستورد/استيراد» في بذرة الملف', seed.items.every(i => !/(مستورد|استيراد)/.test(i.category || '')));
+}
+
 /* ── النتيجة ─────────────────────────────────────────────────── */
 console.log(`\n${'─'.repeat(52)}`);
 console.log(`النتيجة: ${pass} ناجح · ${fail} فاشل`);
