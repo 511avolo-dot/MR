@@ -31,6 +31,7 @@ on:
       - 'db/system2-request-workspace-clarity.sql'
       - 'db/system2-notify-email.sql'
       - 'db/system2-item-lookup-and-units.sql'
+      - 'db/system2-field-catalog-view.sql'
       - 'db/system2-closure-on-link.sql'
       - 'db/system2-anon-execute-hardening.sql'
       - 'db/system1-resubmit-full-fields.sql'
@@ -72,6 +73,7 @@ on:
       - 'scripts/e2e/pr-print-one-page.mjs'
       - 'scripts/e2e/smart-pricing.mjs'
       - 'scripts/e2e/catalog-views.mjs'
+      - 'scripts/e2e/field-catalog-readonly.mjs'
       - 'scripts/e2e/register-speed-draft.mjs'
       - 'scripts/e2e/items-package-import.mjs'
       - 'scripts/e2e/register-update-mode.mjs'
@@ -111,6 +113,7 @@ on:
       - 'db/system2-request-workspace-clarity.sql'
       - 'db/system2-notify-email.sql'
       - 'db/system2-item-lookup-and-units.sql'
+      - 'db/system2-field-catalog-view.sql'
       - 'db/system2-closure-on-link.sql'
       - 'db/system2-anon-execute-hardening.sql'
       - 'db/system1-resubmit-full-fields.sql'
@@ -152,6 +155,7 @@ on:
       - 'scripts/e2e/pr-print-one-page.mjs'
       - 'scripts/e2e/smart-pricing.mjs'
       - 'scripts/e2e/catalog-views.mjs'
+      - 'scripts/e2e/field-catalog-readonly.mjs'
       - 'scripts/e2e/register-speed-draft.mjs'
       - 'scripts/e2e/items-package-import.mjs'
       - 'scripts/e2e/register-update-mode.mjs'
@@ -262,6 +266,7 @@ jobs:
           node scripts/e2e/pr-print-one-page.mjs
           node scripts/e2e/smart-pricing.mjs
           node scripts/e2e/catalog-views.mjs
+          node scripts/e2e/field-catalog-readonly.mjs
           node scripts/e2e/register-speed-draft.mjs
           node scripts/e2e/items-package-import.mjs
           node scripts/e2e/register-update-mode.mjs
