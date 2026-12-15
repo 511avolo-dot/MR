@@ -3843,7 +3843,7 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
             <option value="offers">الأكثر عروضاً</option>
           </select>
           <div style="margin-inline-start:auto;display:flex;gap:8px">
-            <button class="btn btn-ghost btn-sm" id="select-mode-btn" title="تفعيل وضع التحديد لاختيار بنود معينة">
+            <button class="btn btn-ghost btn-sm" id="select-mode-btn" data-requires-perm="can_enter_prices" title="تفعيل وضع التحديد لاختيار بنود معينة">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
               تحديد
             </button>
@@ -3855,11 +3855,11 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/></svg>
               طباعة الكل
             </button>
-            <button class="btn btn-ghost btn-sm" id="export-items" data-tooltip="تصدير Excel">
+            <button class="btn btn-ghost btn-sm" id="export-items" data-requires-perm="can_export" data-tooltip="تصدير Excel">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
               تصدير Excel
             </button>
-            <button class="btn btn-accent btn-sm" id="add-new-item-btn">
+            <button class="btn btn-accent btn-sm" id="add-new-item-btn" data-requires-perm="can_manage_items">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
               إضافة بند جديد
             </button>
@@ -4161,7 +4161,7 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/></svg>
               طباعة
             </button>
-            <button class="btn btn-ghost btn-sm" id="export-hist" data-tooltip="تصدير Excel">
+            <button class="btn btn-ghost btn-sm" id="export-hist" data-requires-perm="can_export" data-tooltip="تصدير Excel">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
               تصدير Excel
             </button>
@@ -5088,11 +5088,11 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
       </div>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-ghost" id="md-add-price">
+      <button class="btn btn-ghost" id="md-add-price" data-requires-perm="can_enter_prices">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
         إضافة سعر جديد
       </button>
-      <button class="btn btn-ghost" id="md-edit-item">
+      <button class="btn btn-ghost" id="md-edit-item" data-requires-perm="can_manage_items">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 113 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
         تعديل
       </button>
@@ -8503,6 +8503,8 @@ function histFlagInfo(){
 function renderHistFlagNote(fi, active){
   const box = document.getElementById('hist-flag-note');
   if(!box) return;
+  /* دعوةٌ لتنظيف البيانات — لا معنى لها لمن لا يملك إصلاحها (المتصفّح قراءةً). */
+  if(!hasPermission('can_enter_prices')){ box.style.display='none'; box.innerHTML=''; return; }
   const parts = [];
   if(fi.dupGroups) parts.push(`<a href="#" data-hist-flag="dup" class="${active==='dup'?'on':''}">${priceGroupWord(fi.dupGroups)} مكرّرة — ${priceRecWord(fi.dupExtra)} لم يُحتسَب في العروض</a>`);
   if(fi.orphanNums.size) parts.push(`<a href="#" data-hist-flag="orphan" class="${active==='orphan'?'on':''}">${priceRecWord(fi.orphanNums.size)} بلا صنف مرتبط</a>`);
@@ -8538,6 +8540,7 @@ function histIsOrphan(h){
 }
 
 function openLinkEntry(num){
+  if(!requirePermission('can_enter_prices', 'ربط السجلّ بصنف')) return;
   const h = (STATE.history || []).find(x => x.num === num);
   if(!h){ toast('error','تعذّر','لم يُعثر على السجلّ'); return }
   if(!h._user){ toast('error','غير مسموح','سجلّات البذرة غير قابلة للتعديل'); return }
@@ -8615,6 +8618,7 @@ function linkEntryRender(num, query){
 }
 
 async function linkEntryApply(num, code){
+  if(!requirePermission('can_enter_prices', 'ربط السجلّ بصنف')) return;
   const h = (STATE.history || []).find(x => x.num === num);
   const it = (STATE.items || []).find(i => i.code === code);
   if(!h || !it) return;
@@ -8705,6 +8709,11 @@ function renderHistory(){
   if(STATE.histPage>pages)STATE.histPage=1;
   const p = STATE.histPage;
   const pageList = list.slice((p-1)*per, p*per);
+  /* بوّابة الزرّ = بوّابة الفعل: openEditEntry/openLinkEntry تطلب can_enter_prices
+     وdeleteEntry تطلب can_delete — فموظّف الميدان الذي يتصفّح السجلّ قراءةً
+     لا يرى زرّاً فعلُه مرفوض (والخادم يرفض الكتابة أصلاً: cat_* = NOT proc_is_scoped). */
+  const histCanEdit = hasPermission('can_enter_prices');
+  const histCanDel  = hasPermission('can_delete');
 
   if(total===0){
     document.getElementById('hist-tbody').innerHTML = `<tr><td colspan="11"><div class="empty"><div class="empty-title">لا توجد نتائج</div></div></td></tr>`;
@@ -8725,9 +8734,9 @@ function renderHistory(){
         <td class="muted mono" style="font-size:12px">${escapeHtml(h.reference||'—')}</td>
         <td>
           <div style="display:flex;gap:4px;justify-content:flex-end">
-            ${h._user && fi.orphanNums.has(h.num)?`<button class="icon-btn" data-action="link-entry" data-num="${h.num}" title="ربط بصنف">🔗</button>`:''}
-            ${h._user?`<button class="icon-btn" data-action="edit-entry" data-num="${h.num}" title="تعديل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 113 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
-            <button class="icon-btn danger" data-action="delete-entry" data-num="${h.num}" title="حذف"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6"/></svg></button>`:''}
+            ${h._user && histCanEdit && fi.orphanNums.has(h.num)?`<button class="icon-btn" data-action="link-entry" data-num="${h.num}" title="ربط بصنف">🔗</button>`:''}
+            ${h._user && histCanEdit?`<button class="icon-btn" data-action="edit-entry" data-num="${h.num}" title="تعديل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 113 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+`:''}${h._user && histCanDel?`<button class="icon-btn danger" data-action="delete-entry" data-num="${h.num}" title="حذف"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6"/></svg></button>`:''}
           </div>
         </td>
       </tr>
@@ -11768,6 +11777,7 @@ function removeUserEntriesByCode(code){
 /* ========== EDIT ENTRY (HISTORY RECORD) ===================== */
 /* ============================================================ */
 function openEditEntry(num){
+  if(!requirePermission('can_enter_prices', 'تعديل الأسعار')) return;
   const entry = STATE.history.find(h=>h.num===num);
   if(!entry || !entry._user){ toast('error','غير مسموح','يمكن تعديل السجلات المضافة من قبل المستخدم فقط'); return }
   document.getElementById('ee-itemref').textContent = entry.code+' · '+(entry.name||'');
@@ -11781,6 +11791,7 @@ function openEditEntry(num){
   openModal('modal-edit-entry');
 }
 function saveEditEntry(){
+  if(!requirePermission('can_enter_prices', 'تعديل الأسعار')) return;
   const num = Number(document.getElementById('ee-save').dataset.num);
   const entry = STATE.history.find(h=>h.num===num); if(!entry) return;
   const price = parseFloat(document.getElementById('ee-price').value);
