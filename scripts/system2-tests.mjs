@@ -7186,6 +7186,11 @@ G('٧١ — دمج الأصناف المكرّرة: الكتالوج صنف وا
   T('وينقل بنود طلبات الشراء ويحرسها', /update proc_pr_items p set item_code/.test(SQL) && /بقي بند طلب على كود مدموج/.test(SQL));
   T('ونسخة احتياطية مُقفَلة في الخطوة نفسها',
     /revoke all on proc_catalog_merge_backup_20261215 from anon, authenticated/.test(SQL));
+  /* ⚠️ بطاقتان مدموجتان باسمٍ واحد تُنتجان مفتاح المرادف نفسه؛ `not exists` يُقيَّم قبل الإدراج
+     فيدخل المكرّر في العبارة نفسها ويكسر المفتاح الفريد ⇒ يُجهَض الدمج كلّه (أُمسِك قبل التشغيل الحيّ). */
+  const aliasVals = [...SQL.matchAll(/\('([^']+)', '([^']+)', '[^']*'\)/g)].map(m => m[1]);
+  T('مرادفات الدمج: إمّا مفاتيح فريدة أو إدراج بـdistinct on',
+    new Set(aliasVals).size === aliasVals.length || /select distinct on \(v\.norm\)/.test(SQL));
   T('ولا يُدمَج لونا حبر 953XL (منتجان مختلفان)', !PAIRS.some(p => p.includes('IT-007') || p.includes('IT-022')));
 
   // ── التصنيفات: كل تصنيف صنف له قطاع مورّد، ولا «مستورد/استيراد» تصنيفاً

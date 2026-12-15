@@ -140,7 +140,9 @@ where a.item_code = _m.absorb
 update proc_item_aliases a set item_code = _m.keep from _m where a.item_code = _m.absorb;
 
 insert into proc_item_aliases(normalized_alias, item_code, original_text, confirmed_by, confirmed_count, supplier_key, source)
-select v.norm, v.keep, v.orig, 'catalog-merge-2026-12', 1, '', 'merge'
+-- ⚠️ distinct on: بطاقتان مدموجتان باسمٍ واحد تُنتجان المفتاح نفسه، و`not exists` يُقيَّم قبل
+--    الإدراج فيدخل المكرّر في العبارة نفسها فيكسر المفتاح الفريد ويُجهِض الدمج كلّه.
+select distinct on (v.norm) v.norm, v.keep, v.orig, 'catalog-merge-2026-12', 1, '', 'merge'
 from (values
   ('تابلت samsung tab a9 plus 11 بوصه', 'IT-016', 'تابلت Samsung Tab A9 Plus، 11 بوصة'),
   ('تابلت samsung a9+ 11 بوصه', 'IT-016', 'تابلت Samsung، A9+، 11 بوصة'),
