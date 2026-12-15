@@ -6001,7 +6001,17 @@ G('٤٧) التسعير الذكيّ — بوّابة المواصفات وال�
   /* ── الربط: زرٌّ لكل صفّ منفصل، وبوّابته = بوّابة الفعل حرفيّاً ── */
   T('⚠️ زرّ الربط يظهر للصفّ المنفصل القابل للتعديل فقط (بوّابة الزرّ = بوّابة الفعل)',
     /data-action="link-entry"[^`]*?data-num=/.test(CODE)
-    && /h\._user && fi\.orphanNums\.has\(h\.num\)\?`<button[^`]*data-action="link-entry"/.test(CODE));
+    && /h\._user && histCanEdit && fi\.orphanNums\.has\(h\.num\)\?`<button[^`]*data-action="link-entry"/.test(CODE));
+  /* بوّابة الزرّ = بوّابة الفعل (2026-12-15): موظّف الميدان يتصفّح السجلّ قراءةً، فأزرار
+     التعديل/الربط/الحذف تُشترط بصلاحية فعلها نفسه، والدوالّ محروسة بالمفتاح ذاته. */
+  T('أزرار صفّ السجلّ بصلاحيّة فعلها: histCanEdit = can_enter_prices · histCanDel = can_delete',
+    /const histCanEdit = hasPermission\('can_enter_prices'\);/.test(CODE)
+    && /const histCanDel\s*= hasPermission\('can_delete'\);/.test(CODE)
+    && /h\._user && histCanEdit\?`<button class="icon-btn" data-action="edit-entry"/.test(CODE)
+    && /h\._user && histCanDel\?`<button class="icon-btn danger" data-action="delete-entry"/.test(CODE));
+  T('openLinkEntry · linkEntryApply · openEditEntry · saveEditEntry تطلب can_enter_prices',
+    ['function openLinkEntry\\(num\\)\\{','async function linkEntryApply\\(num, code\\)\\{','function openEditEntry\\(num\\)\\{','function saveEditEntry\\(\\)\\{']
+      .every(h => new RegExp(h + "\\s*if\\(!requirePermission\\('can_enter_prices'").test(CODE)));
   T('وهو مربوط بـopenLinkEntry', /\[data-action="link-entry"\][\s\S]{0,160}openLinkEntry\(Number/.test(CODE));
   T('وopenLinkEntry ترفض صفّ البذرة (غير قابل للكتابة)',
     /function openLinkEntry[\s\S]{0,400}if\(!h\._user\)\{\s*toast\('error'/.test(CODE));
