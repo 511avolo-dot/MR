@@ -5380,11 +5380,11 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
       </div>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-ghost" id="sd-edit">
+      <button class="btn btn-ghost" id="sd-edit" data-requires-perm="can_manage_suppliers">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 113 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
         تعديل
       </button>
-      <button class="btn btn-danger" id="sd-delete">
+      <button class="btn btn-danger" id="sd-delete" data-requires-perm="can_delete">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z"/></svg>
         حذف
       </button>
@@ -6455,6 +6455,10 @@ const PERMISSION_DEFS = [
   // المُنطَّق على الجداول الثلاثة مرفوضة على الخادم أصلاً. ونظيره على الخادم في
   // `db/system2-field-catalog-view.sql` (`proc_has_perm('can_view_catalog')`).
   { key:'can_view_catalog',         label:'تصفّح الأصناف والسجل السعري (قراءة فقط)', short:'كتالوج', cat:'الميدان (الصيانة والتشغيل)', userDefault:true, field:true },
+  // التسعير الذكي: يبني عرض تسعير من أسعار الكتالوج ويطبعه/يصدّره — لا يكتب صنفاً ولا سعراً.
+  // ليس الاستيراد الذكيّ (نافذة «الإدخال الذكي» تكتب أصنافاً وأسعاراً فتبقى خارج المنح).
+  // يتطلّب الكتالوج: أسعاره من `proc_items` التي لا يقرؤها المُنطَّق بلا `can_view_catalog`.
+  { key:'can_use_pricing',          label:'التسعير الذكي — عرض تسعير من الكتالوج (بلا استيراد)', short:'تسعير', cat:'الميدان (الصيانة والتشغيل)', userDefault:true, field:true },
   { key:'can_use_ai',               label:'استخدام مساعد الذكاء الاصطناعي', short:'ذكاء اصطناعي',  cat:'التحليلات',  userDefault:true  },
   { key:'can_view_audit',           label:'عرض سجل التدقيق',               short:'تدقيق',         cat:'التحليلات',  userDefault:true  },
   { key:'can_manage_cloud',         label:'إدارة الإعدادات السحابية',       short:'سحابة',         cat:'النظام',     userDefault:false },
@@ -7561,9 +7565,15 @@ const SCOPED_CATALOG_PAGES = ['items','history'];
 function scopedCatalogAccess(){
   return isScopedUser() && hasPermission('can_view_catalog') && hasPermission('can_view_amounts');
 }
+// التسعير الذكي فوق الكتالوج: مفتاح مستقلّ يُمنح لكل موظّف على حدة (2026-12-16).
+function scopedPricingAccess(){
+  return scopedCatalogAccess() && hasPermission('can_use_pricing');
+}
 function pageAllowed(page){
   if(!isScopedUser()) return true;
-  return SCOPED_PAGES.includes(page) || (SCOPED_CATALOG_PAGES.includes(page) && scopedCatalogAccess());
+  return SCOPED_PAGES.includes(page)
+    || (SCOPED_CATALOG_PAGES.includes(page) && scopedCatalogAccess())
+    || (page === 'pricing' && scopedPricingAccess());
 }
 
 function applyScopedNav(){
@@ -8714,6 +8724,8 @@ function renderHistory(){
      لا يرى زرّاً فعلُه مرفوض (والخادم يرفض الكتابة أصلاً: cat_* = NOT proc_is_scoped). */
   const histCanEdit = hasPermission('can_enter_prices');
   const histCanDel  = hasPermission('can_delete');
+  // دليل الموردين ليس ضمن منح الكتالوج لموظّف الميدان: اسم المورد نصٌّ لا رابطٌ لبطاقة لا يملكها
+  const histSupLink = pageAllowed('suppliers');
 
   if(total===0){
     document.getElementById('hist-tbody').innerHTML = `<tr><td colspan="11"><div class="empty"><div class="empty-title">لا توجد نتائج</div></div></td></tr>`;
@@ -8729,7 +8741,7 @@ function renderHistory(){
         <td><span class="badge gold">${escapeHtml(h.category||'—')}</span></td>
         <td style="text-align:end"><span class="price">${fmtPrice(h.price)}<span class="sar">ر.س</span></span></td>
         <td class="muted">${escapeHtml(h.unit||'—')}</td>
-        <td class="truncate muted" title="${escapeAttr(h.supplier||'')}" style="max-width:200px"><a href="#" data-supplier="${escapeAttr(h.supplier||'')}" data-action="open-supplier" style="color:inherit">${escapeHtml(h.supplier||'—')}</a></td>
+        <td class="truncate muted" title="${escapeAttr(h.supplier||'')}" style="max-width:200px">${histSupLink ? `<a href="#" data-supplier="${escapeAttr(h.supplier||'')}" data-action="open-supplier" style="color:inherit">${escapeHtml(h.supplier||'—')}</a>` : escapeHtml(h.supplier||'—')}</td>
         <td class="muted">${fmtDate(h.date)}</td>
         <td class="muted mono" style="font-size:12px">${escapeHtml(h.reference||'—')}</td>
         <td>
@@ -10696,7 +10708,12 @@ function scrollInlineStart(el){
     if (!rtl){ el.scrollLeft = 0; return; }
     /* المرساة: أوّل خليّة في الجداول، وإلّا أوّل عنصر ابن — فالحاويات غير الجدولية
        (مسار سير العمل `.prw-flow` مثلاً) تحتاج نفس الضبط ولا تحمل th/td. */
-    const first = el.querySelector('th,td') || el.firstElementChild;
+    /* ⚠️ المرساة أوّل خليّة **مرئيّة**: عمود التحديد المخفيّ (عرضه صفر) كان يُفشِل كل
+       محاولات المحاذاة فيقع الجدول على **نهايته** — جدول الأصناف على الجوال كان يفتح
+       بلا اسم ولا سعر (2026-12-16). */
+    const row = el.querySelector('tr');
+    const first = (row && [...row.children].find(c => c.getBoundingClientRect().width > 0))
+      || el.querySelector('th,td') || el.firstElementChild;
     if (!first) { el.scrollLeft = 0; return; }
     const atStart = () => Math.abs(first.getBoundingClientRect().right - el.getBoundingClientRect().right) < 3;
     el.scrollLeft = 0;                      // اصطلاح المعيار/كروميوم
@@ -11059,6 +11076,7 @@ function sdRenderPrices(){
     : `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px">${_sdRecords.length ? 'لا سجلّ يطابق البحث' : 'لا توجد أسعار مسجّلة لهذا المورد'}</td></tr>`;
 }
 function openSupplierDetail(name){
+  if(!pageAllowed('suppliers')) return;
   const sup = STATE.suppliers.find(s=>s.name===name);
   CURRENT_SUPPLIER = sup;
   document.getElementById('sd-name').textContent = name;
@@ -11399,6 +11417,7 @@ function openAddSupplier(){
 }
 
 function openEditSupplier(supplier){
+  if(!requirePermission('can_manage_suppliers', 'تعديل الموردين')) return;
   SUPPLIER_EDIT_MODE = supplier;
   document.getElementById('sf-eyebrow').textContent = 'تعديل مورد';
   document.getElementById('sf-title').textContent = supplier.name;

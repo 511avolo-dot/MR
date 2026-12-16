@@ -21,6 +21,8 @@ const USERS = {
             permissions:{ ...FIELD, can_view_amounts:true, can_view_catalog:true } },
   nokey:  { username:'mostafa.kishk', display_name:'مصطفى كشك', role:'user', scopeSectors:['الصيانة والتشغيل'],
             permissions:{ ...FIELD, can_view_amounts:true } },
+  pricing:{ username:'m.elsobky', display_name:'م.محمد السبكي', role:'user', scopeSectors:['الصيانة والتشغيل'],
+            permissions:{ ...FIELD, can_view_amounts:true, can_view_catalog:true, can_use_pricing:true } },
   office: { username:'abdullah', display_name:'عبدالله', role:'admin', permissions:{} },
 };
 
@@ -88,6 +90,12 @@ const WRITE = /إضافة بند جديد|إضافة سعر جديد|^تعديل
   ok('① سطر «يحتاج مراجعة» لا يظهر لمن لا يملك إصلاحه',
      await page.evaluate(() => { const b = document.getElementById('hist-flag-note'); return !b || b.style.display === 'none'; }));
   ok('① مقارنة الأسعار (قراءة) باقية', await page.locator('#hist-tbody .cmp-cb').count() === 3);
+  // دليل الموردين خارج المنح: اسم المورد نصٌّ لا رابط، ولا تُفتح بطاقته (كانت تعرض «تعديل» و«حذف»)
+  ok('① اسم المورد في السجل نصٌّ لا رابط', await page.locator('#hist-tbody [data-action="open-supplier"]').count() === 0
+     && /مورد أ/.test(await page.locator('#hist-tbody').innerText()));
+  const supOpen = await page.evaluate(() => { try { openSupplierDetail('مورد أ'); } catch (_) {}
+    return !!document.querySelector('#modal-supplier.active'); });
+  ok('① بطاقة المورد لا تُفتح لموظّف الميدان', supOpen === false);
 
   // الدوالّ نفسها محروسة: النداء المباشر لا يفتح نافذة كتابة
   const direct = await page.evaluate(() => {
@@ -128,7 +136,36 @@ const WRITE = /إضافة بند جديد|إضافة سعر جديد|^تعديل
   ok('③ المكتب: تعديل وحذف على صفوف السجل', await page.locator('#hist-tbody [data-action="edit-entry"]').count() === 3
      && await page.locator('#hist-tbody [data-action="delete-entry"]').count() === 3);
   ok('③ المكتب: «ربط بصنف» على الصفّ المنفصل', await page.locator('#hist-tbody [data-action="link-entry"]').count() === 1);
+  ok('③ المكتب: اسم المورد رابطٌ يفتح بطاقته بتعديل وحذف', await page.locator('#hist-tbody [data-action="open-supplier"]').count() === 3
+     && await page.evaluate(() => { openSupplierDetail('مورد أ'); const m = document.querySelector('#modal-supplier.active');
+          const vis = (id) => { const e = document.getElementById(id); return !!e && e.getBoundingClientRect().width > 0; };
+          const r = !!m && vis('sd-edit') && vis('sd-delete'); try { closeModal('modal-supplier'); } catch (_) {} return r; }));
   ok('③ صفر خطأ صفحة', errors.length === 0, errors.join(' | '));
+  await ctx.close();
+}
+
+// ═══ ⑤ التسعير الذكي بمفتاحه (قرار المالك 2026-12-16): يبني عرض تسعير ويطبعه — بلا استيراد ═══
+{
+  const { ctx, page, errors, csp } = await session(USERS.pricing);
+  const nav = await page.evaluate(() => [...document.querySelectorAll('.nav-item[data-page]')]
+    .filter((a) => a.getBoundingClientRect().width > 0).map((a) => a.dataset.page));
+  ok('⑤ الشريط: الأصناف + السجل + التسعير الذكي', ['items','history','pricing'].every((p) => nav.includes(p)), nav.join(','));
+  ok('⑤ ولا الإدخال ولا الموردين', !nav.some((p) => ['entry','suppliers','reference','ai'].includes(p)), nav.join(','));
+  await page.evaluate(() => navigate('pricing')); await page.waitForTimeout(400);
+  ok('⑤ تُفتح شاشة التسعير الذكي', (await page.evaluate(() => STATE.page)) === 'pricing');
+  // متسامح: إن لم تُفتح الشاشة يسقط فحص الإضافة باسمه بدل استثناءٍ خامّ
+  try {
+    await page.fill('#sp-search', 'عربة', { timeout: 3000 }); await page.waitForTimeout(450);
+    await page.locator('#sp-results [data-sp-add]').first().click({ timeout: 3000 }); await page.waitForTimeout(200);
+  } catch (_) {}
+  ok('⑤ البحث والإضافة إلى عرض التسعير يعملان', (await page.locator('#sp-count').innerText()).trim() === '1');
+  ok('⑤ السعر ظاهر في العرض', /50/.test(await page.locator('#sp-selected-list').innerText()));
+  const pt = await visibleTexts(page, '#page-pricing');
+  ok('⑤ الطباعة والتصدير (مزايا التسعير) ظاهرتان', pt.some((t) => /طباعة عرض التسعير/.test(t)) && pt.some((t) => /تصدير/.test(t)), pt.join(' | '));
+  await page.evaluate(() => navigate('entry')); await page.waitForTimeout(300);
+  ok('⑤ الإدخال/الاستيراد يُعاد', (await page.evaluate(() => STATE.page)) !== 'entry');
+  ok('⑤ صفر خطأ صفحة', errors.length === 0, errors.join(' | '));
+  ok('⑤ صفر انتهاك CSP', csp.length === 0, csp.join(' | '));
   await ctx.close();
 }
 
@@ -141,6 +178,13 @@ const WRITE = /إضافة بند جديد|إضافة سعر جديد|^تعديل
       const d = document.documentElement.scrollWidth - document.documentElement.clientWidth;
       document.documentElement.style.overflowX = ''; return d; });
     ok(`④ ${p} على 393px بلا انزلاق`, over <= 1, String(over));
+    if (p === 'items') {
+      // ⚠️ عمود التحديد المخفيّ (عرضه صفر) كان مرساة المحاذاة فيفتح الجدول على **نهايته** بلا اسم ولا سعر
+      const vis = await page.evaluate(() => { const vw = innerWidth;
+        return [...document.querySelectorAll('#page-items thead th')].filter((th) => { const r = th.getBoundingClientRect();
+          return r.width > 0 && r.right > 0 && r.left < vw; }).map((th) => th.textContent.trim()); });
+      ok('④ جدول الأصناف على الجوال يفتح على الكود والاسم', vis.some((t) => /الكود/.test(t)) && vis.some((t) => /الاسم/.test(t)), vis.join(','));
+    }
   }
   ok('④ صفر خطأ صفحة', errors.length === 0, errors.join(' | '));
   await ctx.close();

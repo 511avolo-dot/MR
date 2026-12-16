@@ -57,7 +57,7 @@ const LEGACY_PERMISSIONS = new Set([
   'can_manage_items', 'can_manage_suppliers', 'can_review_registrations', 'can_delete',
   'can_import', 'can_export', 'can_view_audit', 'can_use_ai',
   'can_manage_ai_settings', 'can_manage_cloud', 'can_manage_company', 'can_manage_users',
-  'can_create_pr', 'can_upload_docs', 'can_comment', 'can_print_followup', 'can_view_catalog',
+  'can_create_pr', 'can_upload_docs', 'can_comment', 'can_print_followup', 'can_view_catalog', 'can_use_pricing',
 ]);
 function cleanPermissionObject(value, allowed = MODULE_PERMISSIONS) {
   if (value == null) return {};
