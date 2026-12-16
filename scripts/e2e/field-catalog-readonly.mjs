@@ -153,8 +153,11 @@ const WRITE = /إضافة بند جديد|إضافة سعر جديد|^تعديل
   ok('⑤ ولا الإدخال ولا الموردين', !nav.some((p) => ['entry','suppliers','reference','ai'].includes(p)), nav.join(','));
   await page.evaluate(() => navigate('pricing')); await page.waitForTimeout(400);
   ok('⑤ تُفتح شاشة التسعير الذكي', (await page.evaluate(() => STATE.page)) === 'pricing');
-  await page.fill('#sp-search', 'عربة'); await page.waitForTimeout(450);
-  await page.locator('#sp-results [data-sp-add]').first().click(); await page.waitForTimeout(200);
+  // متسامح: إن لم تُفتح الشاشة يسقط فحص الإضافة باسمه بدل استثناءٍ خامّ
+  try {
+    await page.fill('#sp-search', 'عربة', { timeout: 3000 }); await page.waitForTimeout(450);
+    await page.locator('#sp-results [data-sp-add]').first().click({ timeout: 3000 }); await page.waitForTimeout(200);
+  } catch (_) {}
   ok('⑤ البحث والإضافة إلى عرض التسعير يعملان', (await page.locator('#sp-count').innerText()).trim() === '1');
   ok('⑤ السعر ظاهر في العرض', /50/.test(await page.locator('#sp-selected-list').innerText()));
   const pt = await visibleTexts(page, '#page-pricing');
