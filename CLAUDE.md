@@ -4968,7 +4968,7 @@ WhatsApp Business API مهيّأة، و`wa.me` يفتح محادثة في جها
   **عيبان كشفتهما اللقطات:** (أ) اسم المورد في السجل كان رابطاً يفتح بطاقة المورد بزرّي «تعديل/حذف» للميداني ⇒ `histSupLink =
   pageAllowed('suppliers')` + حارس في `openSupplierDetail` + `data-requires-perm` على `sd-edit`/`sd-delete` + حارس `openEditSupplier`؛
   (ب) جدول الأصناف يفتح على **نهايته** بالجوال لأنّ مرساة `scrollInlineStart` كانت عمود التحديد المخفيّ بعرض صفر ⇒ المرساة صارت
-  **أوّل خليّة مرئيّة**. الاختبار: 1666 وحدة · `field-catalog-readonly.mjs` 41/41. ⚠️ يُمنح `can_use_pricing` لـ`m.elsobky` بعد الدمج.
+  **أوّل خليّة مرئيّة**. الاختبار: 1666 وحدة · `field-catalog-readonly.mjs` 41/41. ✅ مدموج ومنشور (PR #144، `b0abba6`، الإنتاج مطابق تجزئةً على النطاقين) و`can_use_pricing:true` مُنح لـ`m.elsobky` حيّاً بأثر تدقيق. ⚠️ `mostafa.kishk` ما يزال يحمل `can_view_amounts:true` (مُنح مع الكتالوج) فيرى مبالغ أوامر الشراء — قرار المالك.
 
 ### قواعد التعديل على هذا الملف
 1. **لا سكربت بناء** — التعديل مباشر في `index.html`؛ تحقّق السلامة بـ`node --check` على كتلة السكربت المستخرَجة.
