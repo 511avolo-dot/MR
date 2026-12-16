@@ -21,6 +21,8 @@ const USERS = {
             permissions:{ ...FIELD, can_view_amounts:true, can_view_catalog:true } },
   nokey:  { username:'mostafa.kishk', display_name:'مصطفى كشك', role:'user', scopeSectors:['الصيانة والتشغيل'],
             permissions:{ ...FIELD, can_view_amounts:true } },
+  pricing:{ username:'m.elsobky', display_name:'م.محمد السبكي', role:'user', scopeSectors:['الصيانة والتشغيل'],
+            permissions:{ ...FIELD, can_view_amounts:true, can_view_catalog:true, can_use_pricing:true } },
   office: { username:'abdullah', display_name:'عبدالله', role:'admin', permissions:{} },
 };
 
@@ -142,6 +144,28 @@ const WRITE = /إضافة بند جديد|إضافة سعر جديد|^تعديل
   await ctx.close();
 }
 
+// ═══ ⑤ التسعير الذكي بمفتاحه (قرار المالك 2026-12-16): يبني عرض تسعير ويطبعه — بلا استيراد ═══
+{
+  const { ctx, page, errors, csp } = await session(USERS.pricing);
+  const nav = await page.evaluate(() => [...document.querySelectorAll('.nav-item[data-page]')]
+    .filter((a) => a.getBoundingClientRect().width > 0).map((a) => a.dataset.page));
+  ok('⑤ الشريط: الأصناف + السجل + التسعير الذكي', ['items','history','pricing'].every((p) => nav.includes(p)), nav.join(','));
+  ok('⑤ ولا الإدخال ولا الموردين', !nav.some((p) => ['entry','suppliers','reference','ai'].includes(p)), nav.join(','));
+  await page.evaluate(() => navigate('pricing')); await page.waitForTimeout(400);
+  ok('⑤ تُفتح شاشة التسعير الذكي', (await page.evaluate(() => STATE.page)) === 'pricing');
+  await page.fill('#sp-search', 'عربة'); await page.waitForTimeout(450);
+  await page.locator('#sp-results [data-sp-add]').first().click(); await page.waitForTimeout(200);
+  ok('⑤ البحث والإضافة إلى عرض التسعير يعملان', (await page.locator('#sp-count').innerText()).trim() === '1');
+  ok('⑤ السعر ظاهر في العرض', /50/.test(await page.locator('#sp-selected-list').innerText()));
+  const pt = await visibleTexts(page, '#page-pricing');
+  ok('⑤ الطباعة والتصدير (مزايا التسعير) ظاهرتان', pt.some((t) => /طباعة عرض التسعير/.test(t)) && pt.some((t) => /تصدير/.test(t)), pt.join(' | '));
+  await page.evaluate(() => navigate('entry')); await page.waitForTimeout(300);
+  ok('⑤ الإدخال/الاستيراد يُعاد', (await page.evaluate(() => STATE.page)) !== 'entry');
+  ok('⑤ صفر خطأ صفحة', errors.length === 0, errors.join(' | '));
+  ok('⑤ صفر انتهاك CSP', csp.length === 0, csp.join(' | '));
+  await ctx.close();
+}
+
 // ═══ ④ الجوال 393px: لا انزلاق أفقيّ على الشاشتين ═══
 {
   const { ctx, page, errors } = await session(USERS.both, { width: 393, height: 852 });
@@ -151,6 +175,13 @@ const WRITE = /إضافة بند جديد|إضافة سعر جديد|^تعديل
       const d = document.documentElement.scrollWidth - document.documentElement.clientWidth;
       document.documentElement.style.overflowX = ''; return d; });
     ok(`④ ${p} على 393px بلا انزلاق`, over <= 1, String(over));
+    if (p === 'items') {
+      // ⚠️ عمود التحديد المخفيّ (عرضه صفر) كان مرساة المحاذاة فيفتح الجدول على **نهايته** بلا اسم ولا سعر
+      const vis = await page.evaluate(() => { const vw = innerWidth;
+        return [...document.querySelectorAll('#page-items thead th')].filter((th) => { const r = th.getBoundingClientRect();
+          return r.width > 0 && r.right > 0 && r.left < vw; }).map((th) => th.textContent.trim()); });
+      ok('④ جدول الأصناف على الجوال يفتح على الكود والاسم', vis.some((t) => /الكود/.test(t)) && vis.some((t) => /الاسم/.test(t)), vis.join(','));
+    }
   }
   ok('④ صفر خطأ صفحة', errors.length === 0, errors.join(' | '));
   await ctx.close();

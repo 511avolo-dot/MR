@@ -6455,6 +6455,10 @@ const PERMISSION_DEFS = [
   // المُنطَّق على الجداول الثلاثة مرفوضة على الخادم أصلاً. ونظيره على الخادم في
   // `db/system2-field-catalog-view.sql` (`proc_has_perm('can_view_catalog')`).
   { key:'can_view_catalog',         label:'تصفّح الأصناف والسجل السعري (قراءة فقط)', short:'كتالوج', cat:'الميدان (الصيانة والتشغيل)', userDefault:true, field:true },
+  // التسعير الذكي: يبني عرض تسعير من أسعار الكتالوج ويطبعه/يصدّره — لا يكتب صنفاً ولا سعراً.
+  // ليس الاستيراد الذكيّ (نافذة «الإدخال الذكي» تكتب أصنافاً وأسعاراً فتبقى خارج المنح).
+  // يتطلّب الكتالوج: أسعاره من `proc_items` التي لا يقرؤها المُنطَّق بلا `can_view_catalog`.
+  { key:'can_use_pricing',          label:'التسعير الذكي — عرض تسعير من الكتالوج (بلا استيراد)', short:'تسعير', cat:'الميدان (الصيانة والتشغيل)', userDefault:true, field:true },
   { key:'can_use_ai',               label:'استخدام مساعد الذكاء الاصطناعي', short:'ذكاء اصطناعي',  cat:'التحليلات',  userDefault:true  },
   { key:'can_view_audit',           label:'عرض سجل التدقيق',               short:'تدقيق',         cat:'التحليلات',  userDefault:true  },
   { key:'can_manage_cloud',         label:'إدارة الإعدادات السحابية',       short:'سحابة',         cat:'النظام',     userDefault:false },
@@ -7561,9 +7565,15 @@ const SCOPED_CATALOG_PAGES = ['items','history'];
 function scopedCatalogAccess(){
   return isScopedUser() && hasPermission('can_view_catalog') && hasPermission('can_view_amounts');
 }
+// التسعير الذكي فوق الكتالوج: مفتاح مستقلّ يُمنح لكل موظّف على حدة (2026-12-16).
+function scopedPricingAccess(){
+  return scopedCatalogAccess() && hasPermission('can_use_pricing');
+}
 function pageAllowed(page){
   if(!isScopedUser()) return true;
-  return SCOPED_PAGES.includes(page) || (SCOPED_CATALOG_PAGES.includes(page) && scopedCatalogAccess());
+  return SCOPED_PAGES.includes(page)
+    || (SCOPED_CATALOG_PAGES.includes(page) && scopedCatalogAccess())
+    || (page === 'pricing' && scopedPricingAccess());
 }
 
 function applyScopedNav(){
@@ -10698,7 +10708,12 @@ function scrollInlineStart(el){
     if (!rtl){ el.scrollLeft = 0; return; }
     /* المرساة: أوّل خليّة في الجداول، وإلّا أوّل عنصر ابن — فالحاويات غير الجدولية
        (مسار سير العمل `.prw-flow` مثلاً) تحتاج نفس الضبط ولا تحمل th/td. */
-    const first = el.querySelector('th,td') || el.firstElementChild;
+    /* ⚠️ المرساة أوّل خليّة **مرئيّة**: عمود التحديد المخفيّ (عرضه صفر) كان يُفشِل كل
+       محاولات المحاذاة فيقع الجدول على **نهايته** — جدول الأصناف على الجوال كان يفتح
+       بلا اسم ولا سعر (2026-12-16). */
+    const row = el.querySelector('tr');
+    const first = (row && [...row.children].find(c => c.getBoundingClientRect().width > 0))
+      || el.querySelector('th,td') || el.firstElementChild;
     if (!first) { el.scrollLeft = 0; return; }
     const atStart = () => Math.abs(first.getBoundingClientRect().right - el.getBoundingClientRect().right) < 3;
     el.scrollLeft = 0;                      // اصطلاح المعيار/كروميوم

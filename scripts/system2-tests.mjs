@@ -2598,7 +2598,7 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
       grab('hasPermission'), grab('isAdmin'),
       grab('normScopeSectors'), grab('myScopeSectors'), grab('isScopedUser'), grab('canViewAmounts'),
       grab('effectivePerm'),
-      grabConst('SCOPED_PAGES'), grabConst('SCOPED_CATALOG_PAGES'), grab('scopedCatalogAccess'), grab('pageAllowed'),
+      grabConst('SCOPED_PAGES'), grabConst('SCOPED_CATALOG_PAGES'), grab('scopedCatalogAccess'), grab('scopedPricingAccess'), grab('pageAllowed'),
       grab('prPermStrict'), grabConst('PR_TEAM_KEYS'), grab('prCanSeeAll'), grab('prIsProcurement'),
       grabConst('fmtPriceRaw'), grabConst('fmtPrice'),
       grab('tafqitSAR'), grab('tafqitSARRaw'),
@@ -2645,6 +2645,20 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
   T('بلا رؤية المبالغ لا يُفتح الكتالوج (السجل أسعارٌ كلّه)', !P.pageAllowed('history') && !P.pageAllowed('items'));
   asUser({can_view_amounts:true}, ['الصيانة والتشغيل']);
   T('المبالغ وحدها لا تفتح الكتالوج (المنح صريح)', !P.pageAllowed('items'));
+  /* قرار المالك 2026-12-16: التسعير الذكي بمفتاح مستقلّ `can_use_pricing` فوق الكتالوج —
+     «بدون إمكانية استيراد»: لا الإدخال (entry) ولا الاستيراد يُفتحان معه. */
+  asUser({can_view_catalog:true, can_view_amounts:true, can_use_pricing:true}, ['الصيانة والتشغيل']);
+  T('بمفتاح التسعير: شاشة التسعير الذكي مفتوحة مع الكتالوج',
+    P.pageAllowed('pricing') && P.pageAllowed('items') && P.pageAllowed('history'));
+  T('والتسعير لا يفتح الإدخال/الاستيراد ولا الموردين',
+    !['entry','suppliers','reference','ai','analytics','dashboard','reports','registrations'].some(p => P.pageAllowed(p))
+    && !P.hasPermission('can_import') && !P.hasPermission('can_enter_prices') && !P.hasPermission('can_manage_items'));
+  asUser({can_use_pricing:true, can_view_amounts:true}, ['الصيانة والتشغيل']);
+  T('مفتاح التسعير بلا الكتالوج لا يفتح شيئاً (أسعاره من الكتالوج)', !P.pageAllowed('pricing') && !P.pageAllowed('items'));
+  asUser({can_view_catalog:true, can_view_amounts:true}, ['الصيانة والتشغيل']);
+  T('الكتالوج وحده لا يفتح التسعير (المنح صريح)', !P.pageAllowed('pricing'));
+  T('مفتاح التسعير في قائمة admin-users (وإلّا فشل حفظ كل مستخدم)',
+    /'can_use_pricing'/.test(fs.readFileSync(path.join(ROOT,'functions/api/admin-users.js'),'utf8')));
   asUser({}, ['الصيانة والتشغيل']);
   T('مهبط الموظّف شاشة أوامره لا لوحة التحكم',
     /const SCOPED_HOME\s*=\s*'purchase-orders'/.test(CODE)
@@ -6013,6 +6027,17 @@ G('٤٧) التسعير الذكيّ — بوّابة المواصفات وال�
     ['function openLinkEntry\\(num\\)\\{','async function linkEntryApply\\(num, code\\)\\{','function openEditEntry\\(num\\)\\{','function saveEditEntry\\(\\)\\{']
       .every(h => new RegExp(h + "\\s*if\\(!requirePermission\\('can_enter_prices'").test(CODE)));
   T('وهو مربوط بـopenLinkEntry', /\[data-action="link-entry"\][\s\S]{0,160}openLinkEntry\(Number/.test(CODE));
+  /* دليل الموردين خارج منح الكتالوج: اسم المورد في السجل نصٌّ لمن لا تُتاح له شاشة الموردين،
+     وبطاقته ترفض خارجها، وزرّا التعديل/الحذف فيها بوّابتهما = بوّابة فعلهما. */
+  T('اسم المورد في السجل رابطٌ فقط حين تُتاح شاشة الموردين',
+    /const histSupLink = pageAllowed\('suppliers'\);/.test(CODE)
+    && /\$\{histSupLink \? `<a href="#" data-supplier=/.test(CODE));
+  T('openSupplierDetail ترفض خارج شاشة الموردين',
+    /function openSupplierDetail\(name\)\{\s*if\(!pageAllowed\('suppliers'\)\) return;/.test(CODE));
+  T('زرّا بطاقة المورد: تعديل = can_manage_suppliers · حذف = can_delete، وopenEditSupplier محروسة',
+    /id="sd-edit" data-requires-perm="can_manage_suppliers"/.test(HTML)
+    && /id="sd-delete" data-requires-perm="can_delete"/.test(HTML)
+    && /function openEditSupplier\(supplier\)\{\s*if\(!requirePermission\('can_manage_suppliers'/.test(CODE));
   T('وopenLinkEntry ترفض صفّ البذرة (غير قابل للكتابة)',
     /function openLinkEntry[\s\S]{0,400}if\(!h\._user\)\{\s*toast\('error'/.test(CODE));
 
