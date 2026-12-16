@@ -88,6 +88,12 @@ const WRITE = /إضافة بند جديد|إضافة سعر جديد|^تعديل
   ok('① سطر «يحتاج مراجعة» لا يظهر لمن لا يملك إصلاحه',
      await page.evaluate(() => { const b = document.getElementById('hist-flag-note'); return !b || b.style.display === 'none'; }));
   ok('① مقارنة الأسعار (قراءة) باقية', await page.locator('#hist-tbody .cmp-cb').count() === 3);
+  // دليل الموردين خارج المنح: اسم المورد نصٌّ لا رابط، ولا تُفتح بطاقته (كانت تعرض «تعديل» و«حذف»)
+  ok('① اسم المورد في السجل نصٌّ لا رابط', await page.locator('#hist-tbody [data-action="open-supplier"]').count() === 0
+     && /مورد أ/.test(await page.locator('#hist-tbody').innerText()));
+  const supOpen = await page.evaluate(() => { try { openSupplierDetail('مورد أ'); } catch (_) {}
+    return !!document.querySelector('#modal-supplier.active'); });
+  ok('① بطاقة المورد لا تُفتح لموظّف الميدان', supOpen === false);
 
   // الدوالّ نفسها محروسة: النداء المباشر لا يفتح نافذة كتابة
   const direct = await page.evaluate(() => {
@@ -128,6 +134,10 @@ const WRITE = /إضافة بند جديد|إضافة سعر جديد|^تعديل
   ok('③ المكتب: تعديل وحذف على صفوف السجل', await page.locator('#hist-tbody [data-action="edit-entry"]').count() === 3
      && await page.locator('#hist-tbody [data-action="delete-entry"]').count() === 3);
   ok('③ المكتب: «ربط بصنف» على الصفّ المنفصل', await page.locator('#hist-tbody [data-action="link-entry"]').count() === 1);
+  ok('③ المكتب: اسم المورد رابطٌ يفتح بطاقته بتعديل وحذف', await page.locator('#hist-tbody [data-action="open-supplier"]').count() === 3
+     && await page.evaluate(() => { openSupplierDetail('مورد أ'); const m = document.querySelector('#modal-supplier.active');
+          const vis = (id) => { const e = document.getElementById(id); return !!e && e.getBoundingClientRect().width > 0; };
+          const r = !!m && vis('sd-edit') && vis('sd-delete'); try { closeModal('modal-supplier'); } catch (_) {} return r; }));
   ok('③ صفر خطأ صفحة', errors.length === 0, errors.join(' | '));
   await ctx.close();
 }

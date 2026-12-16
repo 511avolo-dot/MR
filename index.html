@@ -5380,11 +5380,11 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
       </div>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-ghost" id="sd-edit">
+      <button class="btn btn-ghost" id="sd-edit" data-requires-perm="can_manage_suppliers">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 113 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
         تعديل
       </button>
-      <button class="btn btn-danger" id="sd-delete">
+      <button class="btn btn-danger" id="sd-delete" data-requires-perm="can_delete">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z"/></svg>
         حذف
       </button>
@@ -8714,6 +8714,8 @@ function renderHistory(){
      لا يرى زرّاً فعلُه مرفوض (والخادم يرفض الكتابة أصلاً: cat_* = NOT proc_is_scoped). */
   const histCanEdit = hasPermission('can_enter_prices');
   const histCanDel  = hasPermission('can_delete');
+  // دليل الموردين ليس ضمن منح الكتالوج لموظّف الميدان: اسم المورد نصٌّ لا رابطٌ لبطاقة لا يملكها
+  const histSupLink = pageAllowed('suppliers');
 
   if(total===0){
     document.getElementById('hist-tbody').innerHTML = `<tr><td colspan="11"><div class="empty"><div class="empty-title">لا توجد نتائج</div></div></td></tr>`;
@@ -8729,7 +8731,7 @@ function renderHistory(){
         <td><span class="badge gold">${escapeHtml(h.category||'—')}</span></td>
         <td style="text-align:end"><span class="price">${fmtPrice(h.price)}<span class="sar">ر.س</span></span></td>
         <td class="muted">${escapeHtml(h.unit||'—')}</td>
-        <td class="truncate muted" title="${escapeAttr(h.supplier||'')}" style="max-width:200px"><a href="#" data-supplier="${escapeAttr(h.supplier||'')}" data-action="open-supplier" style="color:inherit">${escapeHtml(h.supplier||'—')}</a></td>
+        <td class="truncate muted" title="${escapeAttr(h.supplier||'')}" style="max-width:200px">${histSupLink ? `<a href="#" data-supplier="${escapeAttr(h.supplier||'')}" data-action="open-supplier" style="color:inherit">${escapeHtml(h.supplier||'—')}</a>` : escapeHtml(h.supplier||'—')}</td>
         <td class="muted">${fmtDate(h.date)}</td>
         <td class="muted mono" style="font-size:12px">${escapeHtml(h.reference||'—')}</td>
         <td>
@@ -11059,6 +11061,7 @@ function sdRenderPrices(){
     : `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px">${_sdRecords.length ? 'لا سجلّ يطابق البحث' : 'لا توجد أسعار مسجّلة لهذا المورد'}</td></tr>`;
 }
 function openSupplierDetail(name){
+  if(!pageAllowed('suppliers')) return;
   const sup = STATE.suppliers.find(s=>s.name===name);
   CURRENT_SUPPLIER = sup;
   document.getElementById('sd-name').textContent = name;
@@ -11399,6 +11402,7 @@ function openAddSupplier(){
 }
 
 function openEditSupplier(supplier){
+  if(!requirePermission('can_manage_suppliers', 'تعديل الموردين')) return;
   SUPPLIER_EDIT_MODE = supplier;
   document.getElementById('sf-eyebrow').textContent = 'تعديل مورد';
   document.getElementById('sf-title').textContent = supplier.name;
