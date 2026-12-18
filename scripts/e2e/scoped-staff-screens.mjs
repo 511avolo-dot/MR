@@ -530,9 +530,10 @@ async function session(viewport, tag) {
       labels: [...document.querySelectorAll('#po-kpi-strip .po-kpi-label')].map(e => e.textContent.trim()),
       seq: (document.getElementById('po-seq-bar') || {}).innerHTML || '' };
   });
-  ok('وبطاقاته السبع وشريط التسلسل كما كانا (صفر انحدار)',
-    offStrip.labels.length === 7 && offStrip.labels.includes('قيمة المشتريات')
-    && offStrip.labels.includes('مؤشر صحة النظام') && offStrip.seq.trim() !== '',
+  /* «مؤشّر صحة النظام» حُذف من الشريط للجميع (تدقيق الواجهة): ستّ بطاقات. */
+  ok('وبطاقاته الستّ وشريط التسلسل كما كانا (صفر انحدار)',
+    offStrip.labels.length === 6 && offStrip.labels.includes('قيمة المشتريات')
+    && !offStrip.labels.includes('مؤشر صحة النظام') && offStrip.seq.trim() !== '',
     `${offStrip.labels.length} بطاقة · شريط=${offStrip.seq.trim() ? 'ظاهر' : 'فارغ'}`);
 
   await page.evaluate(() => { navigate('reports'); });

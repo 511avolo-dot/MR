@@ -270,7 +270,7 @@ const NEEDED_FNS = [
   // متابعة المالية عبر الإيميل — دوال نقيّة تُختبَر سلوكيّاً (لا نصّاً)
   'poFinanceSince', 'poFinanceEmailData', 'poFinMoneyNum', 'poFinSetLabel', 'poFinOrders',
   'poFinanceEmailSubject', 'poFinanceEmailHtml', 'poFinanceEmailText',
-  'buildPOCycleReport', 'poPrintDashboard', 'poStateSnapshot', 'poHealthScore',
+  'buildPOCycleReport', 'poPrintDashboard', 'poStateSnapshot',
   'poStageStats', 'poFmtDuration', 'poCurrentStageAge', 'poProjectStats', 'printPO',
   'poPriceRef', 'poPriceRefPrefix', 'poItemIndex', 'poMatchItem', 'poPriceEligible',
   'poSyncPriceHistory', 'poPrevRawPrice', 'poPrevSameLine', 'pkgObsKey', 'pkgPlan', 'pkgPlanSummaryHtml', 'recomputeItemStats', 'siNormalize', 'poMatchLine',
@@ -299,7 +299,7 @@ const NEEDED_FNS = [
   'siSupplierKey', 'siAliasKey', 'siAliasLookup', 'siResolveItem', 'siSearchItems',
   'siItemMatches', 'histRowMatches', 'priceAgeInfo', 'priceDeviationHint',
   // دقّة السجل السعريّ: الملاحظة الواحدة · التمايز الفعليّ · ما يحتاج مراجعة
-  'priceObsKey', 'priceSpreadInfo', 'histFlagInfo', 'arCountWord', 'siImportResultToast', 'itemsVisibleList', 'histIsOrphan',
+  'priceObsKey', 'priceSpreadInfo', 'dashDistinctHistory', 'dashStats', 'dashPriceMoves', 'histFlagInfo', 'arCountWord', 'siImportResultToast', 'itemsVisibleList', 'histIsOrphan',
   // تصنيف الموردين: التصفّح بما يعمل فيه المورد (مُعلَن + مُثبَت بعروض أسعار)
   'supCatIndex', 'supCatToken', 'supSplitSpecialty', 'supEvidenceIndex', 'supCatProfile', 'supInCategory', 'supCardCatsHtml',
   // تذكير الاستلام لصاحب الطلب — مرآة `_receipt-reminder.js` + الرابط العميق
@@ -2166,14 +2166,12 @@ G('٢٦) تركيب قائمة الموردين');
     /function supFixSupplier\(name\)\{[\s\S]{0,200}openEditSupplier\(s\)/.test(CODE) &&
     /event\.stopPropagation\(\);supFixSupplier\(/.test(CODE));
   T('الشارة معروضة في بطاقة المورد وملخّص النقص في سطر العدّاد',
-    /\$\{supGapBadge\(s, criticalGapsOnly\)\}/.test(CODE) && /supGapSummaryHtml\(\)/.test(CODE));
-  /* لوحة التحكم تعرض «أعلى الموردين» بالبطاقة نفسها — النقص غير الحرِج ضجيج هناك. */
-  T('لوحة التحكم تُظهر النقص الحرِج فقط (لا وسيلة تواصل)',
-    /top-suppliers'\)\.innerHTML = topSup\.map\(s=>supplierCard\(s, true\)\)/.test(CODE) &&
-    /criticalOnly\) g = g\.filter\(f=>f\.key === 'contact'\)/.test(CODE));
-  T('وضع «الحرِج فقط» يُسكِت نقص المدينة ويُبقي نقص التواصل',
-    api.supGapBadge({ name:'x', phone:'1', commercial_reg:'1', specialty:'a' }, true) === '' &&
-    api.supGapBadge({ name:'x', commercial_reg:'1', specialty:'a', city:'b' }, true) !== '');
+    /\$\{supGapBadge\(s\)\}/.test(CODE) && /supGapSummaryHtml\(\)/.test(CODE));
+  /* لوحة التحكم لم تعُد تعرض بطاقات الموردين (كانت ثالث تكرار لـ«الأكثر نشاطاً»)،
+     فوضع «الحرِج فقط» صار بلا مستدعٍ وحُذف — الشارة تعرض كل النقص في الدليل. */
+  T('الشارة تعرض كل النقص (لا وضع «الحرِج فقط» بلا مستدعٍ)',
+    !/criticalOnly|criticalGapsOnly/.test(CODE) &&
+    api.supGapBadge({ name:'x', phone:'1', commercial_reg:'1', specialty:'a' }) !== '');
   T('الشارة هدف لمس صالح للجوال (≥28px)',
     /\.sup-gap-badge\{[^}]*min-height:28px/.test(HTML));
   T('بذرة موردي أوامر الشراء لم تُحيَ (لا ثابت ولا دمج)',
@@ -2310,8 +2308,9 @@ G('٢٨) قفل التمرير (بلاغ «السكرولينق يعلق»)');
   T('عناصر شبكة شاشة الإدخال تُسمَح بالانكماش على الجوال', /\.entry-layout\s*>\s*\*\{min-width:0\}/.test(mob));
   T('مبدّل الوضع يلتفّ على الجوال (مقاسه الأدنى كان يدفع الصفحة 429px)',
     /\.mode-toggle\{display:flex;flex-wrap:wrap;width:100%\}/.test(mob));
-  T('عناصر شبكة لوحة التحكم تُسمَح بالانكماش على الجوال', /\.dash-charts\s*>\s*\*\{min-width:0\}/.test(mob));
-  T('صفّ الرسم الدائريّ يلتفّ على الجوال', /#dash-cat-chart\s*>\s*div\{flex-wrap:wrap\}/.test(mob));
+  T('عناصر شبكتَي لوحة التحكم تُسمَح بالانكماش على الجوال',
+    /\.dash-charts\s*>\s*\*,\s*\.dash-twocol\s*>\s*\*\{min-width:0\}/.test(mob));
+  T('صفّ تغيّر السعر يلتفّ على الشاشة الضيّقة', /\.pm-row\{flex-wrap:wrap\}/.test(HTML));
   T('ما يفيض من بطاقة رسم يمرّر داخلها لا على الصفحة', /\.chart-card\{overflow-x:auto\}/.test(mob));
 }
 
@@ -2773,9 +2772,8 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
   T('لا إنذار فجوات تسلسل للموظّف المُنطَّق (قائمته مُصفّاة بالقطاع)',
     /function renderPOSeqBar\(\)\{[\s\S]{0,700}?if\(isScopedUser\(\)\)\{ el\.innerHTML=''; return; \}/.test(CODE));
   /* وبطاقةٌ قيمتها «—» دائماً ليست حجباً بل ضجيج. */
-  T('بطاقتا قيمة المشتريات وصحة النظام تسقطان عمّن لا يعنيانه',
-    /if\(k\.label === 'قيمة المشتريات'\)\s*return canViewAmounts\(\);/.test(CODE)
-    && /if\(k\.label === 'مؤشر صحة النظام'\)\s*return !isScopedUser\(\);/.test(CODE));
+  T('بطاقة قيمة المشتريات تسقط عمّن لا يرى المبالغ',
+    /if\(k\.label === 'قيمة المشتريات'\)\s*return canViewAmounts\(\);/.test(CODE));
 
   /* ⚠️ ثغرة قائمة أُغلقت: `proc_notifications` سياستها كانت
      `FOR ALL USING(true) WITH CHECK(true)` ⇒ أي مستخدم مسجَّل يقرأ إشعارات
@@ -7259,6 +7257,112 @@ G('٧١ — دمج الأصناف المكرّرة: الكتالوج صنف وا
   T('معالجة المياه ← قطاع «المياه ومعالجتها»', supCatToken('معالجة المياه')[0] === 'المياه ومعالجتها');
   T('الوقاية الشخصية ← «السلامة والأمن»', supCatToken('مستلزمات الوقاية الشخصية')[0] === 'السلامة والأمن');
   T('لا تصنيف «مستورد/استيراد» في بذرة الملف', seed.items.every(i => !/(مستورد|استيراد)/.test(i.category || '')));
+}
+
+G('٧٢ — تدقيق الواجهة (م1): أعطال يراها المستخدم + ادّعاء غير صحيح');
+{
+  const REGP = fs.readFileSync(path.join(ROOT, 'register.html'), 'utf8');
+  const cs = REGP.indexOf('async function connectSupabase(');
+  const connBody = REGP.slice(cs, REGP.indexOf('\nfunction showConnError', cs));
+  /* فشل الاتصال في الإنتاج مشكلة شبكة لدى المورّد: لا يُعرَض له نموذج «رابط Supabase / Anon Key». */
+  T('فشل الاتصال يُظهر شاشة إعادة المحاولة لا نموذج الإعداد',
+    /catch\(e\) \{\s*hideProc\(\);\s*showConnError\(e\);\s*\}/.test(connBody)
+    && !/setup-screen'\)\.classList\.remove\('hidden'\)/.test(connBody.slice(connBody.lastIndexOf('catch(e)'))));
+  const sce = REGP.slice(REGP.indexOf('function showConnError('), REGP.indexOf('function showConnError(') + 600);
+  T('شاشة الخطأ تُخفي نموذج الإعداد وتُظهر بطاقة الاتصال',
+    /setup-form-card'\)\.classList\.add\('hidden'\)/.test(sce) && /conn-card'\)\.classList\.remove\('hidden'\)/.test(sce));
+  T('والرسالة التقنية لا تصل الشاشة (توست «فشل الاتصال: …»)', !/toast\('error', t\('فشل الاتصال:'\) \+ ' ' \+ e\.message\)/.test(REGP));
+  T('بطاقة الاتصال بزرّ إعادة محاولة وبالعربية والإنجليزية',
+    /id="conn-card"[\s\S]{0,900}id="conn-retry"/.test(REGP) && /'إعادة المحاولة':'Try again'/.test(REGP));
+
+  /* جدول عريض داخل بطاقة لوحة الأوامر كان يوسّع الصفحة (1597px على شاشة 1440). */
+  T('بطاقة لوحة الأوامر تمرّر جدولها داخلها ولا توسّع الصفحة',
+    /\.po-card-box\{[^}]*min-width:0;overflow-x:auto\}/.test(HTML));
+  /* على الهاتف كان الزرّان العائمان يغطّيان التبويبات: المساعد صار بنداً في الدرج. */
+  const mob = HTML.slice(HTML.indexOf('.ai-fab,#wf-bell{bottom:calc(66px'), HTML.indexOf('.ai-fab,#wf-bell{bottom:calc(66px') + 400);
+  T('زرّ المساعد العائم مخفيّ على الهاتف', /\.ai-fab\{display:none !important\}/.test(mob));
+  T('والمساعد بندٌ في الدرج يفتحه ويُغلق الدرج',
+    /class="sa-btn sa-ai" onclick="navDrawer\(false\);document\.getElementById\('ai-fab'\)\?\.click\(\)"/.test(HTML));
+  T('ولا يظهر للموظّف المُنطَّق (كالزرّ العائم)', /body\.role-scoped \.sa-ai\{ display:none !important; \}/.test(HTML));
+  /* رقم مركّب بأوزان مخترعة لا يقول ما الذي يرفعه — وكان يسقط وحده في صفّ ثانٍ. */
+  const strip = CODE.slice(CODE.indexOf('const kpis=['), CODE.indexOf('el.innerHTML=kpis.map'));
+  T('لا «مؤشّر صحة النظام» في شريط مؤشّرات الأوامر', !/مؤشر صحة النظام/.test(strip) && !/poHealthScore/.test(strip));
+  /* النظام يستعمل Gemini عبر /api/ai؛ ادّعاء غيره أمام الفريق غير صحيح. */
+  T('لا ادّعاء «مدعوم بـ Claude» في الواجهة', !/مدعوم بـ Claude/.test(HTML) && /يعمل عبر Google Gemini/.test(HTML));
+}
+
+G('٧٣ — تدقيق الواجهة (م2): الأرقام المضلِّلة والتكرار');
+{
+  /* حركة السعر: آخر ملاحظة مقارنةً بأحدث ملاحظةٍ قبلها بسعرٍ مختلف — سلوكيّاً. */
+  const H = [
+    { code:'A1', name:'منظف أرضيات 4 لتر', supplier:'مورد أ', price:20, date:'2026-09-01' },
+    { code:'A1', name:'منظف أرضيات 4 لتر', supplier:'مورد ب', price:20, date:'2026-10-01' },
+    { code:'A1', name:'منظف أرضيات 4 لتر', supplier:'مورد ب', price:25, date:'2026-11-05' },
+    { code:'A1', name:'منظف أرضيات 4 لتر', supplier:'مورد ب', price:25, date:'2026-11-05' },   // نسخة مكرّرة
+    { code:'B2', name:'كيس نفايات', supplier:'مورد أ', price:40, date:'2026-08-01' },
+    { code:'B2', name:'كيس نفايات', supplier:'مورد أ', price:30, date:'2026-10-20' },
+    { code:'C3', name:'قفاز', supplier:'مورد أ', price:10, date:'2026-10-01', unit:'حبة' },
+    { code:'C3', name:'قفاز', supplier:'مورد أ', price:90, date:'2026-11-01', unit:'كرتون' },
+    { code:'NEW', name:'حبر سيان', supplier:'مورد ج', price:100, date:'2026-07-01' },
+    { code:'NEW', name:'حبر ماجنتا', supplier:'مورد ج', price:150, date:'2026-11-10' },
+    { code:'D4', name:'صنف ثابت', supplier:'مورد أ', price:5, date:'2026-06-01' },
+    { code:'D4', name:'صنف ثابت', supplier:'مورد ب', price:5, date:'2026-11-12' },
+  ];
+  const mv = api.dashPriceMoves(H, 10);
+  const a1 = mv.find(m => m.code === 'A1');
+  T('تغيّر السعر = آخر سعر مقابل السابق المختلف (20 ← 25 = +25%)',
+    a1 && a1.prev === 20 && a1.price === 25 && Math.round(a1.pct) === 25);
+  T('والانخفاض يُقرأ سالباً (40 ← 30)', (mv.find(m => m.code === 'B2') || {}).pct === -25);
+  T('ووحدتان مختلفتان لا تُعَدّان حركة سعر (حبة ← كرتون)', !mv.some(m => m.code === 'C3'));
+  T('والرمز النائب لا يدمج صنفين (سيان ⇄ ماجنتا ليسا «تغيّراً»)', !mv.some(m => m.code === 'NEW'));
+  T('وصنفٌ لم يتغيّر سعره لا يظهر', !mv.some(m => m.code === 'D4'));
+  T('والأحدث أوّلاً', mv[0].code === 'A1' && mv[1].code === 'B2');
+  T('والسجلّ المكرّر يُحتسَب مرّة', api.dashDistinctHistory(H).length === H.length - 1);
+
+  const items = [
+    { code:'A1', last_price:25, last_date:'2026-11-05', offers:2, min_price:20, max_price:25 },
+    { code:'B2', last_price:30, last_date:'2024-01-01', offers:2, min_price:30, max_price:30 },
+    { code:'C3', last_price:90, last_date:'2026-11-01', offers:1, min_price:90, max_price:90 },
+    { code:'E5' },
+  ];
+  const st = api.dashStats(items, H, [{ name:'مورد أ' }, { name:'مورد ب' }, { name:'مورد د' }]);
+  T('بطاقات لوحة التحكم: مُسعَّر/بلا سعر', st.items === 4 && st.priced === 3 && st.unpriced === 1);
+  T('والقديم بعتبة شاشة الأصناف نفسها (أقدم من سنة)', st.stale === 1 && st.fresh === 2);
+  T('و«سعر مُقارَن» = فرقٌ سعريّ فعليّ (بوّابة مرشّح الأصناف نفسها)', st.compared === 1 && st.single === 2);
+  T('والموردون الذين لهم أسعار من السجل (بلا تكرار)', st.suppliers === 3 && st.pricedSuppliers === 3);
+
+  const dash = HTML.slice(HTML.indexOf('id="page-dashboard"'), HTML.indexOf('id="page-items"'));
+  const rd = CODE.slice(CODE.indexOf('function renderDashboard(){'), CODE.indexOf('function filterByCategory('));
+  T('لا «متوسط السعر» على لوحة التحكم', !/متوسط السعر/.test(rd) && !/avgPrice/.test(rd));
+  T('ولا كتلة مؤشّرات مكرّرة ولا «تذبذب» ولا «إنفاق» على لوحة التحكم',
+    !/kpi-section/.test(dash) && !/function renderKPIs/.test(CODE) && !/تذبذب|الإنفاق/.test(dash));
+  T('ولا «أعلى الأصناف قيمة» ولا بطاقات «أبرز الموردين» المكرّرة',
+    !/rank-items|top-suppliers|activity-list|dash-cat-chart/.test(dash + CODE));
+  T('وبطاقات الأرقام تنقل للشاشة المُصفّاة بما تَعِد به',
+    /dashGoItems\('stale'\)/.test(rd) && /dashGoItems\('single'\)/.test(rd) &&
+    /function dashGoItems\(flag\)\{[\s\S]{0,200}items-flag[\s\S]{0,80}navigate\('items'\)/.test(CODE));
+  T('ولوحة التحكم تعرض حركة الأسعار', /id="dash-price-moves"/.test(dash) && /dashPriceMovesHtml\(dashPriceMoves\(/.test(rd));
+
+  /* صفحة التحليلات: لا مجاميع عبر أصناف لا يجمعها شيء، ولا درجة تُعطي الجميع 100. */
+  const raA = CODE.indexOf('function renderAnalytics(){');
+  const ra = CODE.slice(raA, CODE.indexOf('(function setupAI(){', raA));
+  T('لا «إجمالي قيمة الأسعار» ولا «فرصة التوفير المحتملة» المجمَّعة',
+    !/إجمالي قيمة الأسعار|فرصة التوفير المحتملة|savingsPot|totalSpend/.test(ra));
+  T('ولا «درجة أداء» للمورد مسقوفة بـ100', !/Math\.min\(100/.test(ra) && !/\.score/.test(ra));
+  T('والدائرة تعدّ الأصناف لا تجمع الأسعار (ولا «الإنفاق» في عنوانها)',
+    /catSpend\[i\.category\|\|'أخرى'\]\|\|0\)\+1/.test(ra) && !/panel-title">توزيع الإنفاق/.test(HTML));
+  T('ولا «توفير» يُدَّعى من أدنى سعر تاريخيّ', !/توفير \$\{i\.savePct/.test(ra) && !/فرص التوفير المقترحة/.test(HTML));
+
+  /* لوحة أوامر الشراء: لا تكرار لشريط المؤشّرات، ولا مؤشّر صحة، ولا بطاقة فارغة. */
+  const rpd = CODE.slice(CODE.indexOf('function renderPODashboard(){'), CODE.indexOf('function poPrintDashboard('));
+  T('لوحة الأوامر لا تكرّر شريط المؤشّرات (لا صفّ أبطال ولا صفّ أرقام)', !/po-hero-row/.test(rpd));
+  T('ولا «مؤشر صحة» في أي مكان', !/poHealthScore|مؤشر الصحة|مؤشر صحة النظام/.test(CODE));
+  T('وزمن الدورة لا يُعرَض «—» حين لا أوامر مكتملة', /\$\{ss\.avgCycle!=null\?`<div class="po-kpi">/.test(rpd));
+
+  /* شارات «جديد» الدائمة في القائمة الجانبية ضجيج لا خبر. */
+  const nav = HTML.slice(HTML.indexOf('<nav'), HTML.indexOf('</nav>'));
+  T('لا شارة «جديد» دائمة في القائمة الجانبية', !/>جديد</.test(nav));
+  T('ولا شارة «جديد» على أدوات المساعد', !/ai-tool-badge new">جديد/.test(HTML));
 }
 
 /* ── النتيجة ─────────────────────────────────────────────────── */
