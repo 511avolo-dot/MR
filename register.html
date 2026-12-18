@@ -2317,7 +2317,17 @@ html[lang="en"] .doc-card.optional-badge::after { content: 'Optional'; }
 
 <!-- ══ SETUP SCREEN ══ -->
 <div id="setup-screen" class="hidden">
-  <div class="setup-card">
+  <!-- يظهر للمورّد عند تعذّر الاتصال: رسالة وإعادة محاولة — لا نموذج إعداد قاعدة البيانات -->
+  <div class="setup-card hidden" id="conn-card" role="alert">
+    <div class="setup-logo">
+      <svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0114.08 0"></path><path d="M1.42 9a16 16 0 0121.16 0"></path><path d="M8.53 16.11a6 6 0 016.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>
+    </div>
+    <div class="setup-title">تعذّر الاتصال بالخادم</div>
+    <div class="setup-sub">قد يكون اتصال الإنترنت ضعيفاً أو متقطعاً. تحقّقوا من الاتصال ثم أعيدوا المحاولة.</div>
+    <button class="btn btn-primary" id="conn-retry" style="width:100%;justify-content:center;margin-top:8px" onclick="location.reload()">إعادة المحاولة</button>
+    <div class="setup-hint" style="margin-top:14px;text-align:center">إن استمرت المشكلة تواصلوا مع المشتريات: <span dir="ltr">supply@aldeyabi.com</span></div>
+  </div>
+  <div class="setup-card" id="setup-form-card">
     <div class="setup-logo">
       <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
     </div>
@@ -3488,9 +3498,18 @@ async function connectSupabase(url, key) {
     }
   } catch(e) {
     hideProc();
-    toast('error', t('فشل الاتصال:') + ' ' + e.message);
-    document.getElementById('setup-screen').classList.remove('hidden');
+    showConnError(e);
   }
+}
+
+/* فشل الاتصال في الإنتاج = مشكلة شبكة لدى المورّد، لا إعداداً ناقصاً.
+   نموذج «رابط Supabase / Anon Key» للمطوّر وحده (حين تكون القيم المضمَّنة نائبة)،
+   فلا يُعرَض للعموم أبداً؛ والرسالة التقنية تذهب إلى الطرفية لا إلى الشاشة. */
+function showConnError(err) {
+  try { console.error('[register] connection failed', err); } catch (_) {}
+  document.getElementById('setup-form-card').classList.add('hidden');
+  document.getElementById('conn-card').classList.remove('hidden');
+  document.getElementById('setup-screen').classList.remove('hidden');
 }
 
 /* ── تحميل بيانات الدعوة وتعبئتها ──────────────────────────────────────────
@@ -5265,7 +5284,7 @@ const DICT = {
   'من Supabase → Settings → API → anon public key':'From Supabase → Settings → API → anon public key',
   'يرجى إدخال بيانات الاتصال بقاعدة البيانات (هذه الخطوة للمسؤول فقط)':'Please enter the database connection details (administrator only)',
   'جارٍ التهيئة...':'Initializing...','يرجى الانتظار لحظات':'Please wait a moment','اختبار الاتصال...':'Testing connection...',
-  'فشل الاتصال:':'Connection failed:','فشل تحميل بيانات الطلب:':'Failed to load application data:',
+  'فشل الاتصال:':'Connection failed:','تعذّر الاتصال بالخادم':'Could not reach the server','قد يكون اتصال الإنترنت ضعيفاً أو متقطعاً. تحقّقوا من الاتصال ثم أعيدوا المحاولة.':'Your internet connection may be weak or interrupted. Check it and try again.','إعادة المحاولة':'Try again','إن استمرت المشكلة تواصلوا مع المشتريات:':'If the problem continues, contact Procurement:','فشل تحميل بيانات الطلب:':'Failed to load application data:',
   'رابط التعديل غير صالح':'Invalid edit link','هذا الطلب لا يحتاج إلى تعديل':'This application does not require revision',
   'رابط التعديل غير صالح أو منتهي الصلاحية — تواصل مع المشتريات للحصول على رابط جديد':'The edit link is invalid or expired — please contact procurement for a new link.',
   'السجل التجاري':'Commercial Registration','PDF أو صورة واضحة':'PDF or a clear image',

@@ -2741,6 +2741,7 @@ body.role-scoped .mnav-item[data-scoped-only]{ display:flex; }
    يغطّيان أزرار «القائمة/اللوحة/الإنذارات» على شاشة 393px — مقيسٌ لا مُقدَّر. */
 body.role-scoped .ai-fab,
 body.role-scoped #wf-bell{ display:none !important; }
+body.role-scoped .sa-ai{ display:none !important; }
 
 /* ============ ANIMATIONS & MICRO-INTERACTIONS ============ */
 @keyframes slideInRight { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:translateX(0)} }
@@ -3170,7 +3171,7 @@ body.data-loading .chart-card{opacity:.4;filter:blur(2.5px);pointer-events:none;
 .po-lifecycle-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0 12px}
 .po-lifecycle-head>span:first-child{font-size:13px;font-weight:700;color:var(--ink)}
 .po-lifecycle-hint{font-size:11.5px;color:var(--muted);font-weight:500}
-.po-card-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px}
+.po-card-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;min-width:0;overflow-x:auto}
 /* تذكير الاستلام لأصحاب الطلبات (لوحة الإنذارات) + نافذة «لم تصل بعد» */
 .rr-box{margin-bottom:16px}
 .rr-box h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -3280,6 +3281,9 @@ html{overflow-x:clip}
 
   /* الأزرار العائمة ترتفع فوق شريط التبويبات (وإلّا غطّت «الرئيسية») */
   .ai-fab,#wf-bell{bottom:calc(66px + env(safe-area-inset-bottom))}
+  /* على الهاتف كان الزرّان العائمان يغطّيان التبويبات والبطاقات؛ المساعد صار بنداً في الدرج،
+     ويبقى الجرس وحده عائماً (عدّاده إنذار حيّ) */
+  .ai-fab{display:none !important}
 
   /* كتلة الحساب داخل الدرج — بديل ما أُخفي من الشريط العلويّ */
   .sidebar-account{display:block}
@@ -3639,6 +3643,7 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
         <div class="sa-role" id="sa-role"></div>
       </div>
       <div class="sa-actions">
+        <button type="button" class="sa-btn sa-ai" onclick="navDrawer(false);document.getElementById('ai-fab')?.click()">المساعد الذكي</button>
         <button type="button" class="sa-btn" onclick="document.getElementById('btn-settings')?.click()">⚙ الإعدادات</button>
         <button type="button" class="sa-btn" onclick="document.getElementById('btn-cloud-reconnect')?.click()">⟳ مزامنة</button>
         <button type="button" class="sa-btn" onclick="document.getElementById('btn-goto-portal')?.click()">↗ بوابة الطلبات</button>
@@ -4637,7 +4642,7 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
 
         <!-- Hero banner -->
         <div class="ai-page-hero">
-          <div class="ai-hero-badge">⚡ مدعوم بـ Claude AI</div>
+          <div class="ai-hero-badge">يعمل عبر Google Gemini</div>
           <div class="ai-hero-title">ذكاء اصطناعي يفهم بياناتك</div>
           <div class="ai-hero-sub">يحلل النظام كامل سجلات الأسعار والموردين في الوقت الفعلي، ويقدم توصيات مدروسة لتحسين قرارات الشراء وتقليل التكاليف.</div>
         </div>
@@ -6273,8 +6278,8 @@ CREATE POLICY "allow_all"    ON proc_users FOR ALL   USING (true) WITH CHECK (tr
   </button>
 </nav>
 
-<button class="ai-fab" id="ai-fab" title="المساعد الذكي">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2a10 10 0 0110 10c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>
+<button class="ai-fab" id="ai-fab" title="المساعد الذكي" aria-label="فتح المساعد الذكي">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.6 7.14L4 20.5l1.36-4.4A8 8 0 1121 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>
 </button>
 
 <div class="ai-panel hidden" id="ai-panel">
@@ -21604,7 +21609,6 @@ function renderPOKPIs(){
   const finance=all.filter(o=>o.status==='تسليم للإدارة المالية'||o.status==='تم التحويل').length;
   const supplying=all.filter(o=>o.status==='قيد التوريد').length;
   const delRate=active.length?Math.round(delivered/active.length*100):0;
-  const health=Math.round(poHealthScore()*100);
   const kpis=[
     {label:'إجمالي الأوامر',value:all.length.toLocaleString('en-US'),meta:`${active.length} نشط · ${all.length-active.length} ملغى`,seg:'all'},
     {label:'قيمة المشتريات',value:fmtPrice(totalVal),meta:'ر.س شامل الضريبة (دون الملغاة)',seg:'all',gold:true},
@@ -21612,13 +21616,11 @@ function renderPOKPIs(){
     {label:'لدى المالية',value:finance,meta:'بانتظار/تم التحويل',seg:'finance',gold:finance>0},
     {label:'قيد التوريد',value:supplying,meta:'جارية',statusFilter:'قيد التوريد'},
     {label:'نسبة التسليم',value:delRate+'%',meta:`${delivered} مُسلَّم من ${active.length}`},
-    {label:'مؤشر صحة النظام',value:health+'%',meta:health>=70?'ممتاز':health>=50?'يحتاج تحسين':'حرج',view:'alerts',gold:true},
   ].filter(k => {
     /* ⚠️ بطاقةٌ قيمتها «—» دائماً ليست حجباً بل ضجيج: من لا يرى المبالغ لا
-       تعنيه «قيمة المشتريات»، ومؤشّر صحة النظام مقياس إداريّ لا ميدانيّ.
-       حذفهما يرفع أوّل أمر شراء إلى أعلى شاشة الهاتف بدل سبع بطاقات. */
+       تعنيه «قيمة المشتريات». (و«مؤشّر صحة النظام» حُذف من الشريط للجميع:
+       رقم مركّب بأوزان مخترعة لا يقول ما الذي يرفعه أو يخفضه.) */
     if(k.label === 'قيمة المشتريات')   return canViewAmounts();
-    if(k.label === 'مؤشر صحة النظام')  return !isScopedUser();
     return true;
   });
   el.innerHTML=kpis.map((k,i)=>`
@@ -30480,7 +30482,7 @@ function spExportCSV(){
 
 
 /* ================================================================
-   AI INSIGHTS — Claude API Integration
+   AI INSIGHTS — Gemini (عبر الوسيط /api/ai)
    ================================================================ */
 
 async function getAIInsights(prompt) {

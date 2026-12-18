@@ -2773,9 +2773,8 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
   T('لا إنذار فجوات تسلسل للموظّف المُنطَّق (قائمته مُصفّاة بالقطاع)',
     /function renderPOSeqBar\(\)\{[\s\S]{0,700}?if\(isScopedUser\(\)\)\{ el\.innerHTML=''; return; \}/.test(CODE));
   /* وبطاقةٌ قيمتها «—» دائماً ليست حجباً بل ضجيج. */
-  T('بطاقتا قيمة المشتريات وصحة النظام تسقطان عمّن لا يعنيانه',
-    /if\(k\.label === 'قيمة المشتريات'\)\s*return canViewAmounts\(\);/.test(CODE)
-    && /if\(k\.label === 'مؤشر صحة النظام'\)\s*return !isScopedUser\(\);/.test(CODE));
+  T('بطاقة قيمة المشتريات تسقط عمّن لا يرى المبالغ',
+    /if\(k\.label === 'قيمة المشتريات'\)\s*return canViewAmounts\(\);/.test(CODE));
 
   /* ⚠️ ثغرة قائمة أُغلقت: `proc_notifications` سياستها كانت
      `FOR ALL USING(true) WITH CHECK(true)` ⇒ أي مستخدم مسجَّل يقرأ إشعارات
@@ -7259,6 +7258,38 @@ G('٧١ — دمج الأصناف المكرّرة: الكتالوج صنف وا
   T('معالجة المياه ← قطاع «المياه ومعالجتها»', supCatToken('معالجة المياه')[0] === 'المياه ومعالجتها');
   T('الوقاية الشخصية ← «السلامة والأمن»', supCatToken('مستلزمات الوقاية الشخصية')[0] === 'السلامة والأمن');
   T('لا تصنيف «مستورد/استيراد» في بذرة الملف', seed.items.every(i => !/(مستورد|استيراد)/.test(i.category || '')));
+}
+
+G('٧٢ — تدقيق الواجهة (م1): أعطال يراها المستخدم + ادّعاء غير صحيح');
+{
+  const REGP = fs.readFileSync(path.join(ROOT, 'register.html'), 'utf8');
+  const cs = REGP.indexOf('async function connectSupabase(');
+  const connBody = REGP.slice(cs, REGP.indexOf('\nfunction showConnError', cs));
+  /* فشل الاتصال في الإنتاج مشكلة شبكة لدى المورّد: لا يُعرَض له نموذج «رابط Supabase / Anon Key». */
+  T('فشل الاتصال يُظهر شاشة إعادة المحاولة لا نموذج الإعداد',
+    /catch\(e\) \{\s*hideProc\(\);\s*showConnError\(e\);\s*\}/.test(connBody)
+    && !/setup-screen'\)\.classList\.remove\('hidden'\)/.test(connBody.slice(connBody.lastIndexOf('catch(e)'))));
+  const sce = REGP.slice(REGP.indexOf('function showConnError('), REGP.indexOf('function showConnError(') + 600);
+  T('شاشة الخطأ تُخفي نموذج الإعداد وتُظهر بطاقة الاتصال',
+    /setup-form-card'\)\.classList\.add\('hidden'\)/.test(sce) && /conn-card'\)\.classList\.remove\('hidden'\)/.test(sce));
+  T('والرسالة التقنية لا تصل الشاشة (توست «فشل الاتصال: …»)', !/toast\('error', t\('فشل الاتصال:'\) \+ ' ' \+ e\.message\)/.test(REGP));
+  T('بطاقة الاتصال بزرّ إعادة محاولة وبالعربية والإنجليزية',
+    /id="conn-card"[\s\S]{0,900}id="conn-retry"/.test(REGP) && /'إعادة المحاولة':'Try again'/.test(REGP));
+
+  /* جدول عريض داخل بطاقة لوحة الأوامر كان يوسّع الصفحة (1597px على شاشة 1440). */
+  T('بطاقة لوحة الأوامر تمرّر جدولها داخلها ولا توسّع الصفحة',
+    /\.po-card-box\{[^}]*min-width:0;overflow-x:auto\}/.test(HTML));
+  /* على الهاتف كان الزرّان العائمان يغطّيان التبويبات: المساعد صار بنداً في الدرج. */
+  const mob = HTML.slice(HTML.indexOf('.ai-fab,#wf-bell{bottom:calc(66px'), HTML.indexOf('.ai-fab,#wf-bell{bottom:calc(66px') + 400);
+  T('زرّ المساعد العائم مخفيّ على الهاتف', /\.ai-fab\{display:none !important\}/.test(mob));
+  T('والمساعد بندٌ في الدرج يفتحه ويُغلق الدرج',
+    /class="sa-btn sa-ai" onclick="navDrawer\(false\);document\.getElementById\('ai-fab'\)\?\.click\(\)"/.test(HTML));
+  T('ولا يظهر للموظّف المُنطَّق (كالزرّ العائم)', /body\.role-scoped \.sa-ai\{ display:none !important; \}/.test(HTML));
+  /* رقم مركّب بأوزان مخترعة لا يقول ما الذي يرفعه — وكان يسقط وحده في صفّ ثانٍ. */
+  const strip = CODE.slice(CODE.indexOf('const kpis=['), CODE.indexOf('el.innerHTML=kpis.map'));
+  T('لا «مؤشّر صحة النظام» في شريط مؤشّرات الأوامر', !/مؤشر صحة النظام/.test(strip) && !/poHealthScore/.test(strip));
+  /* النظام يستعمل Gemini عبر /api/ai؛ ادّعاء غيره أمام الفريق غير صحيح. */
+  T('لا ادّعاء «مدعوم بـ Claude» في الواجهة', !/مدعوم بـ Claude/.test(HTML) && /يعمل عبر Google Gemini/.test(HTML));
 }
 
 /* ── النتيجة ─────────────────────────────────────────────────── */
