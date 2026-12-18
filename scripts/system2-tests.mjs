@@ -7390,6 +7390,31 @@ G('٧٤ — تدقيق الواجهة (م3): أيقونات خطّية بدل ا
     !/مجاني تماماً|رؤى مدعومة بالذكاء|رؤى ذكية/.test(HTML));
 }
 
+G('٧٥ — تدقيق الواجهة (م3-ب): سلّم خطوط واحد + ألوان الحالة من المتغيّرات');
+{
+  /* سلّم الخطوط: لا أحجام نصفية (11.5 · 12.5 …) في الواجهة — كانت 37 قيمة. رسائل البريد
+     ومحتوى الحافظة مستثناة (تُلصَق خارج النظام فلا تقرأ متغيّراته). */
+  const EXCL = /^(async\s+)?function\s+(poFinanceEmailHtml|prItemsClipboardHtml|etBuildEmailHtml)\(/;
+  let skip = false; const halves = [];
+  HTML.split('\n').forEach((l, i) => {
+    if (l.length > 20000) return;
+    if (/^(async\s+)?function\s+/.test(l)) skip = EXCL.test(l);
+    if (skip) return;
+    for (const m of l.matchAll(/font-size:\s*([0-9]+\.5)px/g)) halves.push(`${i + 1}:${m[1]}`);
+  });
+  T('لا حجم خطّ نصفيّ في الواجهة', halves.length === 0, halves.slice(0, 6).join(' '));
+  /* ألوان الحالة والرماديات الدخيلة (slate) في أنماط الشاشة تمرّ بالمتغيّرات. */
+  /* الكتلة الكبرى (الثانية) — الأولى أنماط شاشة الإقلاع فقط. */
+  const s2 = HTML.indexOf('<style>', HTML.indexOf('</style>'));
+  const css = HTML.slice(s2, HTML.indexOf('</style>', s2));
+  const screenCss = css.split('\n').filter(l => !/body\.dark/.test(l)).join('\n')
+    .replace(/\/\* =+ PRINT STYLES[\s\S]*?\/\* =+ REPORTS CENTER/, '');
+  const bad = [...screenCss.matchAll(/(?:color|background|border(?:-[a-z-]+)?)\s*:\s*(#b91c1c|#a93226|#b13434|#c0392b|#15803d|#1f7a55|#b45309|#d97706|#64748b|#334155|#e2e8f0)\b/gi)].map(m => m[1]);
+  T('أنماط الشاشة بلا ألوان حالة/رماديات مكتوبة حرفيّاً', bad.length === 0, bad.slice(0, 6).join(' '));
+  T('ومتغيّرات الحالة لا يعيد الوضع الداكن تعريفها (آمنة في الطباعة)',
+    !/body\.dark\{[^}]*--(danger|success|warn|accent):/.test(HTML));
+}
+
 /* ── النتيجة ─────────────────────────────────────────────────── */
 console.log(`\n${'─'.repeat(52)}`);
 console.log(`النتيجة: ${pass} ناجح · ${fail} فاشل`);
