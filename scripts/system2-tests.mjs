@@ -299,7 +299,7 @@ const NEEDED_FNS = [
   'siSupplierKey', 'siAliasKey', 'siAliasLookup', 'siResolveItem', 'siSearchItems',
   'siItemMatches', 'histRowMatches', 'priceAgeInfo', 'priceDeviationHint',
   // دقّة السجل السعريّ: الملاحظة الواحدة · التمايز الفعليّ · ما يحتاج مراجعة
-  'priceObsKey', 'priceSpreadInfo', 'dashDistinctHistory', 'dashStats', 'dashPriceMoves', 'histFlagInfo', 'arCountWord', 'siImportResultToast', 'itemsVisibleList', 'histIsOrphan',
+  'priceObsKey', 'priceSpreadInfo', 'dashDistinctHistory', 'dashStats', 'dashPriceMoves', 'uiIcon', 'histFlagInfo', 'arCountWord', 'siImportResultToast', 'itemsVisibleList', 'histIsOrphan',
   // تصنيف الموردين: التصفّح بما يعمل فيه المورد (مُعلَن + مُثبَت بعروض أسعار)
   'supCatIndex', 'supCatToken', 'supSplitSpecialty', 'supEvidenceIndex', 'supCatProfile', 'supInCategory', 'supCardCatsHtml',
   // تذكير الاستلام لصاحب الطلب — مرآة `_receipt-reminder.js` + الرابط العميق
@@ -318,7 +318,7 @@ function grabLet(name){
   if (i < 0) throw new Error('متغيّر غير موجود: ' + name);
   return lines[i];
 }
-const NEEDED_CONSTS = ['PKG_KIND', 'REG_LINK_EMAIL_KEYS', 'REG_UPDATE_TTL_DAYS', 'SUP_ID_FIELDS', 'REG_STEP_NAMES', 'REG_LONG_OPEN_MIN', 'REG_BANK_KEYS', 'REG_UPDATE_DOCS', 'REG_REQUIRED_DOC_IDS', 'REG_DOC_LABELS', 'REG_FIELD_LABELS', 'AUTH_EMAIL_DOMAIN', 'AUTH_EMAIL_MAP', 'RR_AUTO_KEY', 'RR_EVERY_DAYS', 'RR_AFTER_REPLY_DAYS', 'RR_TERMINAL', 'RR_PR_DONE', 'RR_SLACK', 'RR_DAY', 'RR_WAIT_REASONS', 'RR_SETTINGS_PERMS', 'REGCAMP_STAGES', 'REGCAMP_AUTO_KEY', 'SI_NORM_CACHE', 'SI_NORM_CACHE_MAX', 'SI_SPEC_UNITS', 'SI_UNIT_TOL', 'SI_UNIT_TOL_DEFAULT', 'SI_QUAL_GROUPS', 'SI_MATCH_AUTO', 'SI_MATCH_SUGGEST', 'SI_UNIT_STOP', 'SI_TIE_EPSILON', 'SI_WORD_TYPO', 'priceRecWord', 'priceObsWord', 'priceGroupWord', 'siImportItemWord', 'PRICE_STALE_DAYS', 'PRICE_DEVIATION_WARN', 'SUP_REQUIRED_DOCS', 'SUP_EXPIRY_SOON_DAYS', 'REG_PLAN_LIMITS', 'DOCV_NAMES', 'SI_SYNONYM_MAP', 'SI_BILINGUAL_MAP', 'SI_PREBI_CACHE', 'SI_CAT_LEGACY_DEFAULT', 'SI_CAT_FLOOR', 'PO_PRICE_REF', 'PO_ENUMS', 'PO_STATUS_META', 'PO_BOARD_ORDER', 'PO_STEPPER', 'PO_TERMINAL', 'PO_STATUS_ALIAS', 'PO_SEGMENTS',
+const NEEDED_CONSTS = ['UI_ICONS', 'PKG_KIND', 'REG_LINK_EMAIL_KEYS', 'REG_UPDATE_TTL_DAYS', 'SUP_ID_FIELDS', 'REG_STEP_NAMES', 'REG_LONG_OPEN_MIN', 'REG_BANK_KEYS', 'REG_UPDATE_DOCS', 'REG_REQUIRED_DOC_IDS', 'REG_DOC_LABELS', 'REG_FIELD_LABELS', 'AUTH_EMAIL_DOMAIN', 'AUTH_EMAIL_MAP', 'RR_AUTO_KEY', 'RR_EVERY_DAYS', 'RR_AFTER_REPLY_DAYS', 'RR_TERMINAL', 'RR_PR_DONE', 'RR_SLACK', 'RR_DAY', 'RR_WAIT_REASONS', 'RR_SETTINGS_PERMS', 'REGCAMP_STAGES', 'REGCAMP_AUTO_KEY', 'SI_NORM_CACHE', 'SI_NORM_CACHE_MAX', 'SI_SPEC_UNITS', 'SI_UNIT_TOL', 'SI_UNIT_TOL_DEFAULT', 'SI_QUAL_GROUPS', 'SI_MATCH_AUTO', 'SI_MATCH_SUGGEST', 'SI_UNIT_STOP', 'SI_TIE_EPSILON', 'SI_WORD_TYPO', 'priceRecWord', 'priceObsWord', 'priceGroupWord', 'siImportItemWord', 'PRICE_STALE_DAYS', 'PRICE_DEVIATION_WARN', 'SUP_REQUIRED_DOCS', 'SUP_EXPIRY_SOON_DAYS', 'REG_PLAN_LIMITS', 'DOCV_NAMES', 'SI_SYNONYM_MAP', 'SI_BILINGUAL_MAP', 'SI_PREBI_CACHE', 'SI_CAT_LEGACY_DEFAULT', 'SI_CAT_FLOOR', 'PO_PRICE_REF', 'PO_ENUMS', 'PO_STATUS_META', 'PO_BOARD_ORDER', 'PO_STEPPER', 'PO_TERMINAL', 'PO_STATUS_ALIAS', 'PO_SEGMENTS',
   'PRJ_SETTINGS_KEY', 'PRJ_LOCAL_KEY', 'PRJ', 'PRJ_STOPWORDS', 'PRJ_SIM_STRONG', 'PRJ_SIM_WEAK',
   'RT_MAP',
   'SUP_SECTORS', 'SUP_CAT_NONE', 'SUP_CAT_PREFIX_MIN', 'SUP_CAT_SYNONYMS', '_supProfCache', 'SUP_CARD_CATS',
@@ -3850,6 +3850,7 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
       `let __prDraftDocs = [];`,
       grab('prPickDoc'), grab('prRemoveDraftDoc'), grab('prRenderDocChip'), grab('prFmtBytes'),
       grab('prIsFinal'), grab('prCanAddAttachment'), grab('prCanRemoveAttachment'),
+      grabConst('UI_ICONS'), grab('uiIcon'),
       grab('prDocKindLabel'), grab('prDocvList'), grab('prWorkspaceAttachmentsHTML'),
       `let __chipHtml = ''; const document = { getElementById: () => ({ set innerHTML(v){ __chipHtml = v; }, get innerHTML(){ return __chipHtml; } }) };`,
       `async function prUploadDoc(prId, file){ if (file.name.startsWith('bad')) throw new Error('مرفوض'); return 'k/'+file.name; }`,
@@ -4723,16 +4724,16 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
       Q.prReceivingCardHTML(unclaimed) === '');
   }
   T('وأوضاع التنقّل الجديدة معروضة بعدّاداتها وبعناوينها',
-    /prWorkspaceNavButton\(mode,'execution','⚙️','تحت التنفيذ',inExec\)/.test(CODE)
-    && /prWorkspaceNavButton\(mode,'receiving','📦','الاستلام والإقفال',inRecv\)/.test(CODE)
+    /prWorkspaceNavButton\(mode,'execution','gear','تحت التنفيذ',inExec\)/.test(CODE)
+    && /prWorkspaceNavButton\(mode,'receiving','box','الاستلام والإقفال',inRecv\)/.test(CODE)
     && /execution:'مستلمة — تحت التنفيذ'/.test(CODE) && /receiving:'بانتظار الاستلام والإقفال'/.test(CODE));
   /* ⚠️ عدّادٌ لا يطابق قائمته هو «اللخبطة» نفسها: كان عدّاد «الطلبات» يَعُدّ
      **كل** المرئيّ (بالمؤرشَف) بينما القائمة مُصفّاة. */
   T('وعدّاد «قيد العمل» يَعُدّ ما تعرضه قائمته لا كل المرئيّ',
-    /prWorkspaceNavButton\(mode,'requests','📋','قيد العمل',working\)/.test(CODE)
+    /prWorkspaceNavButton\(mode,'requests','list','قيد العمل',working\)/.test(CODE)
     && /const working=live\.filter\(prInWorkQueue\)\.length/.test(CODE));
   T('وخانة «جميع الطلبات» معروضة بعدّاد الطلبات الحيّة',
-    /prWorkspaceNavButton\(mode,'all','🗂','جميع الطلبات',live\.length\)/.test(CODE)
+    /prWorkspaceNavButton\(mode,'all','folder','جميع الطلبات',live\.length\)/.test(CODE)
     && /all:'جميع الطلبات'/.test(CODE));
   /* كل خانة تُعرِّف نفسها بسطر — الخانة الصامتة تُقرأ «كل الطلبات». */
   T('ولكل خانة سطرٌ يقول ما تحمله بالضبط',
@@ -4779,7 +4780,7 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
      موعد فقط»، فإلحاق شارة إعادة به كسر القياس — صنفٌ مُحمَّل بمعنيين يُبطل
      كل حارسٍ عليه. */
   T('وشارتا المناقشة والإعادة بصنفهما المستقلّ لا بصنف شارة الموعد',
-    /<span class="pr-work-tag \$\{f\[1\]\}">💬/.test(CODE)
+    /<span class="pr-work-tag \$\{f\[1\]\}">\$\{escapeHtml\(f\[0\]\)\}/.test(CODE)
     && /<span class="pr-work-tag info">↩/.test(CODE)
     && !/class="pr-work-due[^"]*">💬/.test(CODE) && !/class="pr-work-due[^"]*">↩/.test(CODE)
     && /\.pr-work-tag\.info\{/.test(HTML));
@@ -7363,6 +7364,30 @@ G('٧٣ — تدقيق الواجهة (م2): الأرقام المضلِّلة �
   const nav = HTML.slice(HTML.indexOf('<nav'), HTML.indexOf('</nav>'));
   T('لا شارة «جديد» دائمة في القائمة الجانبية', !/>جديد</.test(nav));
   T('ولا شارة «جديد» على أدوات المساعد', !/ai-tool-badge new">جديد/.test(HTML));
+}
+
+G('٧٤ — تدقيق الواجهة (م3): أيقونات خطّية بدل الرموز التعبيرية + لغة بلا تسويق');
+{
+  /* الرموز التعبيرية الزخرفية في نصّ الواجهة (لا في التعليقات ولا في سياق موجّه
+     الذكاء غير المعروض). ✓ ✕ ⚠ ★ علامات حالة لا زينة فتبقى. */
+  const KEEP = new Set([...'✓✕✗⚠★☆✎✱']);
+  const EMO = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{2B50}\u{2B06}\u{2B07}\u{23F0}-\u{23FA}]/gu;
+  const stray = [];
+  HTML.split('\n').forEach((l, i) => {
+    if (l.length > 20000 || /^\s*(\*|\/\*|\/\/)/.test(l)) return;
+    if (/const HERO =|extraContext|سياق النظام|الفئات الرئيسية \(مع|أعلى 10 أصناف|أنشط 10 موردين|أعلى 5 أصناف|آخر 10 إدخالات/.test(l)) return;
+    for (const m of l.matchAll(EMO)) if (!KEEP.has(m[0])) stray.push(`${i + 1}:${m[0]}`);
+  });
+  T('لا رمز تعبيريّ زخرفيّ في نصّ الواجهة', stray.length === 0, stray.slice(0, 8).join(' '));
+  T('uiIcon يرسم أيقونة خطّية بلون النصّ', /^<svg class="ui-i"[^>]*stroke="currentColor"[^>]*aria-hidden="true"><path/.test(api.uiIcon('list')));
+  T('والاسم المجهول لا يرسم شيئاً (لا رمز بديل)', api.uiIcon('nope') === '');
+  T('أزرار تبويب مساحة الطلبات تحمل أسماء أيقونات لا رموزاً',
+    /prWorkspaceNavButton\(mode,'requests','list',/.test(CODE) && /<span class="ico">\$\{uiIcon\(icon\)\}<\/span>/.test(CODE));
+  T('وكل اسم أيقونة مُستعمَل معرَّف',
+    [...CODE.matchAll(/prWorkspaceNavButton\(mode,'[a-z]+','([a-z]+)'/g)].every(m => api.uiIcon(m[1]) !== ''));
+  T('والأزرار ذات الأيقونة وحدها تحمل اسماً مقروءاً', /title="ربط بصنف" aria-label="ربط بصنف"><svg/.test(CODE) && /aria-label="حذف القالب"><svg/.test(CODE));
+  T('لا نصّ تسويقيّ على لوحة التحكم («مجاني تماماً» · «رؤى مدعومة بالذكاء»)',
+    !/مجاني تماماً|رؤى مدعومة بالذكاء|رؤى ذكية/.test(HTML));
 }
 
 /* ── النتيجة ─────────────────────────────────────────────────── */
