@@ -1001,6 +1001,8 @@ tbody tr.sel-mode:hover{background:rgba(184,146,74,0.08)}
 /* بطاقة رقم قابلة للنقر: تنقل إلى الشاشة المُصفّاة بما يَعِد به رقمها */
 button.stat-card.stat-link{font:inherit;color:inherit;text-align:start;width:100%;cursor:pointer;display:block}
 button.stat-card.stat-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ui-i{display:inline-block;vertical-align:-.15em;flex-shrink:0}
+.empty-icon .ui-i,.report-empty-icon .ui-i{width:40px;height:40px;color:var(--muted)}
 .dash-empty{color:var(--muted);font-size:13px;padding:14px 4px;line-height:1.7}
 /* أحدث تغيّرات الأسعار */
 .price-moves{display:flex;flex-direction:column}
@@ -3232,7 +3234,7 @@ body.data-loading .chart-card{opacity:.4;filter:blur(2.5px);pointer-events:none;
 /* ══════════════════════════════════════════════════════════════════════════
    الجوال — قشرة تطبيق (بلاغ المالك 2026-09-07: «في الجوال سيء جدًا»)
    ══════════════════════════════════════════════════════════════════════════
-   🐛 الجذر المقيس على 393×852 (لا تخمين): **الصفحة تنزلق أفقياً 220px في كل
+   الجذر المقيس على 393×852 (لا تخمين): **الصفحة تنزلق أفقياً 220px في كل
    شاشة**. المتّهم ليس الشريط الجانبي — بل `#po-drawer`: درج مُغلق يُخفى
    بـ`transform:translateX(100%)` **وحده بلا `visibility`**، فيبقى صندوقه خارج
    الشاشة **يُوسّع عرض المستند القابل للتمرير** بعرضه كاملاً. (طبقة التعتيم
@@ -3657,7 +3659,7 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
       </div>
       <div class="sa-actions">
         <button type="button" class="sa-btn sa-ai" onclick="navDrawer(false);document.getElementById('ai-fab')?.click()">المساعد الذكي</button>
-        <button type="button" class="sa-btn" onclick="document.getElementById('btn-settings')?.click()">⚙ الإعدادات</button>
+        <button type="button" class="sa-btn" onclick="document.getElementById('btn-settings')?.click()">الإعدادات</button>
         <button type="button" class="sa-btn" onclick="document.getElementById('btn-cloud-reconnect')?.click()">⟳ مزامنة</button>
         <button type="button" class="sa-btn" onclick="document.getElementById('btn-goto-portal')?.click()">↗ بوابة الطلبات</button>
         <button type="button" class="sa-btn danger" onclick="document.getElementById('btn-logout')?.click()">⏻ تسجيل الخروج</button>
@@ -3723,7 +3725,7 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
               <h1 class="page-title" style="margin-bottom:0">لوحة التحكم</h1>
             </div>
           </div>
-          <p class="page-subtitle">نظرة شاملة على أسعار المشتريات، الأصناف المُسعّرة، والسجل التاريخي الحديث عبر جميع الفئات والموردين المعتمدين.</p>
+          <p class="page-subtitle">ما ينتظر متابعتك اليوم، وكيف تتحرّك أسعار الأصناف في السجل.</p>
         </div>
 
         <!-- لوحة المهام والتنبيهات: ما يحتاج متابعة المستخدم فور الدخول -->
@@ -3780,10 +3782,10 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
         <div id="ai-insights-panel" style="margin-bottom:28px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden">
           <div style="padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
             <div style="display:flex;align-items:center;gap:10px">
-              <span style="font-size:22px">✨</span>
+              
               <div>
-                <div style="font-size:15px;font-weight:700;color:var(--ink)">تحليل ذكي</div>
-                <div style="font-size:12px;color:var(--muted)">رؤى مدعومة بالذكاء الاصطناعي من بيانات المشتريات</div>
+                <div style="font-size:15px;font-weight:700;color:var(--ink)">ملخّص المساعد</div>
+                <div style="font-size:12px;color:var(--muted)">يقرأ أرقام المشتريات الحالية ويلخّص ما يستحقّ الانتباه</div>
               </div>
             </div>
             <button id="btn-ai-analyze" data-requires-perm="can_use_ai" onclick="triggerAIInsights()" style="display:flex;align-items:center;gap:8px;padding:9px 20px;background:#C4A265;color:#231F20;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:opacity 0.2s" onmouseover="this.style.opacity=0.85" onmouseout="this.style.opacity=1">
@@ -3793,10 +3795,10 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
           </div>
           <div id="ai-insights-body" style="padding:16px 22px">
             <div id="ai-no-key" style="display:none;text-align:center;padding:20px 0">
-              <div style="font-size:32px;margin-bottom:8px">✨</div>
-              <div style="font-size:14px;color:var(--ink-2);margin-bottom:4px;font-weight:600">يلزم مفتاح Gemini API لتفعيل التحليل الذكي</div>
-              <div style="font-size:12px;color:#C4A265;margin-bottom:14px">مجاني تماماً — 1500 تحليل يومياً بدون بطاقة ائتمان</div>
-              <button onclick="openModal('modal-ai-settings')" style="padding:9px 22px;background:#C4A265;color:#231F20;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit">⚙️ إعداد مفتاح Gemini</button>
+              
+              <div style="font-size:14px;color:var(--ink-2);margin-bottom:4px;font-weight:600">الملخّص غير مُفعَّل — يحتاج ضبط مفتاح Gemini من الإعدادات</div>
+              
+              <button onclick="openModal('modal-ai-settings')" style="padding:9px 22px;background:#C4A265;color:#231F20;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit">إعداد مفتاح Gemini</button>
               <div style="font-size:11px;color:var(--muted);margin-top:10px">احصل على مفتاحك المجاني من <a href="https://aistudio.google.com/apikey" target="_blank" style="color:#C4A265">aistudio.google.com</a></div>
             </div>
             <div id="ai-loading" style="display:none;text-align:center;padding:24px 0">
@@ -3804,7 +3806,7 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
               <div style="font-size:13px;color:var(--muted)">جاري التحليل...</div>
             </div>
             <div id="ai-result" style="display:none;white-space:pre-wrap;font-size:13.5px;line-height:1.75;color:var(--ink-2);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:16px 18px;max-height:380px;overflow-y:auto;direction:rtl;text-align:right"></div>
-            <div id="ai-idle-msg" style="text-align:center;padding:18px 0;color:var(--muted);font-size:13px">اضغط <strong>تحليل الآن</strong> للحصول على رؤى ذكية من بيانات المشتريات</div>
+            <div id="ai-idle-msg" style="text-align:center;padding:18px 0;color:var(--muted);font-size:13px">اضغط <strong>تحليل الآن</strong> لقراءة ملخّص من بيانات المشتريات</div>
           </div>
         </div>
         <div style="text-align:end;font-size:11px;color:var(--muted);margin-top:4px" id="dashboard-last-update"></div>
@@ -3824,7 +3826,7 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
           </select>
           <select class="select" id="items-flag" title="تصفية بما يحتاج عملاً: إعادة تسعير · سعر غير مُقارَن · بلا سعر">
             <option value="">كل الحالات</option>
-            <option value="stale">⏳ أسعار قديمة (أكثر من سنة)</option>
+            <option value="stale">أسعار قديمة (أكثر من سنة)</option>
             <option value="single">سعر غير مُقارَن (بلا فرق سعريّ)</option>
             <option value="noprice">بلا سعر</option>
           </select>
@@ -3905,11 +3907,11 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
                 </button>
                 <button type="button" class="mode-btn smart-import-btn" id="mode-import" title="رفع عرض سعر من مورد (PDF/Excel/صورة) واستخراج البنود تلقائياً">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-                  استيراد ذكي ✨
+                  استيراد ذكي
                 </button>
                 <button type="button" class="mode-btn smart-import-btn" id="mode-lookup" title="رفع طلب تسعير من قسم داخلي/مناقصة (PDF/Excel/صورة) ومطابقة بنوده بما هو مسعّر في النظام">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-                  تسعير طلب 🔎
+                  تسعير طلب
                 </button>
               </div>
 
@@ -4463,25 +4465,25 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
         <!-- Agent selector tabs -->
         <div id="agent-tabs" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px">
           <button class="agent-tab-btn active" data-agent="pricing" onclick="selectAgent('pricing')">
-            📊 محلل التسعير
+            محلل التسعير
           </button>
           <button class="agent-tab-btn" data-agent="supplier" onclick="selectAgent('supplier')">
-            🏢 مقيّم الموردين
+            مقيّم الموردين
           </button>
           <button class="agent-tab-btn" data-agent="budget" onclick="selectAgent('budget')">
-            💰 مستشار الميزانية
+            مستشار الميزانية
           </button>
           <button class="agent-tab-btn" data-agent="risk" onclick="selectAgent('risk')">
             ⚠️ محلل المخاطر
           </button>
           <button class="agent-tab-btn" data-agent="report" onclick="selectAgent('report')">
-            📄 مولّد التقارير
+            مولّد التقارير
           </button>
         </div>
 
         <!-- Active agent info -->
         <div id="agent-info-bar" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;gap:12px;font-size:13px">
-          <div id="agent-info-icon" style="font-size:24px">📊</div>
+          <div id="agent-info-icon" style="font-size:24px"></div>
           <div style="flex:1">
             <div id="agent-info-name" style="font-weight:700;color:var(--ink)">محلل التسعير</div>
             <div id="agent-info-desc" style="color:var(--muted);font-size:12px;margin-top:2px">متخصص في تحليل الأسعار واكتشاف فرص التوفير وتحديد التذبذب السعري</div>
@@ -4505,9 +4507,9 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
           </div>
           <!-- No-key warning -->
           <div id="agent-no-key" style="display:none;padding:16px;background:rgba(196,162,101,0.08);border-top:1px solid var(--border);text-align:center">
-            <div style="font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:4px">✨ يلزم مفتاح Gemini API لتفعيل الوكلاء</div>
-            <div style="font-size:12px;color:#C4A265;margin-bottom:10px">مجاني تماماً — بدون بطاقة ائتمان</div>
-            <button onclick="openModal('modal-ai-settings')" style="padding:8px 20px;background:#C4A265;color:#231F20;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit">⚙️ إعداد مفتاح Gemini</button>
+            <div style="font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:4px">يلزم مفتاح Gemini API لتفعيل الوكلاء</div>
+            
+            <button onclick="openModal('modal-ai-settings')" style="padding:8px 20px;background:#C4A265;color:#231F20;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit">إعداد مفتاح Gemini</button>
             <div style="font-size:11px;color:var(--muted);margin-top:8px">احصل على مفتاحك من <a href="https://aistudio.google.com/apikey" target="_blank" style="color:#C4A265">aistudio.google.com</a></div>
           </div>
           <div id="agent-input-row" style="padding:12px;border-top:1px solid var(--border);display:flex;gap:8px;align-items:flex-end">
@@ -4572,7 +4574,7 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
             جارٍ التحميل...
           </div>
           <div id="reg-empty" style="display:none;text-align:center;padding:60px;color:var(--text-muted,#64748b)">
-            <div style="font-size:48px;margin-bottom:12px">📭</div>
+            <div style="font-size:44px;margin-bottom:12px;color:var(--muted)"><svg class="ui-i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5l1.5-3h5M5 5h14l2 8v6H3v-6z"/></svg></div>
             <div style="font-size:16px;font-weight:600;margin-bottom:6px">لا توجد طلبات</div>
             <div style="font-size:13px">ستظهر طلبات تسجيل الموردين هنا عند ورودها من بوابة التسجيل.</div>
           </div>
@@ -4767,7 +4769,7 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
           </div>
           <div class="report-output" id="report-output">
             <div class="report-empty">
-              <div class="report-empty-icon">📊</div>
+              <div class="report-empty-icon"><svg class="ui-i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
               <div class="report-empty-text">اختر نوع التقرير واضغط "توليد" لإنشاء تقرير ذكي بالعربية</div>
             </div>
           </div>
@@ -4839,7 +4841,7 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
         <div class="po-items-head">
           <label class="form-label" style="margin:0">بنود الأمر <span style="font-weight:400;color:var(--muted)">(اختياري — تُجمع تلقائياً)</span></label>
           <div class="po-items-tools">
-            <button type="button" class="btn btn-ghost btn-sm" id="po-paste-items" data-tooltip="انسخ صفوف البنود من إكسل ثمّ الصقها هنا">📋 لصق من إكسل</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="po-paste-items" data-tooltip="انسخ صفوف البنود من إكسل ثمّ الصقها هنا">لصق من إكسل</button>
             <button type="button" class="btn btn-ghost btn-sm" id="po-add-item">+ بند</button>
           </div>
         </div>
@@ -5289,9 +5291,9 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
       <button onclick="docvStep(-1)" id="docv-prev" style="background:#fff;border:1.5px solid #e2e8f0;border-radius:8px;padding:7px 14px;font-size:12px;cursor:pointer;font-family:inherit;color:#334155">◀ السابق</button>
       <button onclick="docvStep(1)" id="docv-next" style="background:#fff;border:1.5px solid #e2e8f0;border-radius:8px;padding:7px 14px;font-size:12px;cursor:pointer;font-family:inherit;color:#334155">التالي ▶</button>
       <span style="flex:1"></span>
-      <button onclick="docvPrint()" style="background:#fff;border:1.5px solid #e2e8f0;border-radius:8px;padding:7px 14px;font-size:12px;cursor:pointer;font-family:inherit;color:#334155">🖨 طباعة</button>
-      <button onclick="docvDownload()" style="background:#fff;border:1.5px solid #e2e8f0;border-radius:8px;padding:7px 14px;font-size:12px;cursor:pointer;font-family:inherit;color:#334155">⬇ تنزيل هذا المستند</button>
-      <button onclick="docvDownloadAll()" id="docv-zip" style="background:#1a3a5c;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">⬇ تنزيل الكل ZIP</button>
+      <button onclick="docvPrint()" style="background:#fff;border:1.5px solid #e2e8f0;border-radius:8px;padding:7px 14px;font-size:12px;cursor:pointer;font-family:inherit;color:#334155">طباعة</button>
+      <button onclick="docvDownload()" style="background:#fff;border:1.5px solid #e2e8f0;border-radius:8px;padding:7px 14px;font-size:12px;cursor:pointer;font-family:inherit;color:#334155">تنزيل هذا المستند</button>
+      <button onclick="docvDownloadAll()" id="docv-zip" style="background:#1a3a5c;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">تنزيل الكل ZIP</button>
     </div>
   </div>
 </div>
@@ -5842,7 +5844,7 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
     </div>
     <div class="audit-tabs admin-only" id="audit-tabs" style="display:flex;gap:0;border-bottom:1px solid var(--border);padding:0 20px;background:var(--surface-2)">
       <button class="audit-tab-btn active" data-audit-tab="local" style="padding:12px 18px;background:none;border:none;border-bottom:2px solid var(--accent);color:var(--ink);font-weight:600;cursor:pointer;font-family:inherit;font-size:13px">سجل محلي (هذا الجهاز فقط)</button>
-      <button class="audit-tab-btn" data-audit-tab="cloud" style="padding:12px 18px;background:none;border:none;border-bottom:2px solid transparent;color:var(--muted);font-weight:600;cursor:pointer;font-family:inherit;font-size:13px">السجل الشامل السحابي 🌐</button>
+      <button class="audit-tab-btn" data-audit-tab="cloud" style="padding:12px 18px;background:none;border:none;border-bottom:2px solid transparent;color:var(--muted);font-weight:600;cursor:pointer;font-family:inherit;font-size:13px">السجل الشامل السحابي</button>
     </div>
     <div class="modal-body" style="padding:0">
       <div class="audit-list" id="audit-list"></div>
@@ -5871,7 +5873,7 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
         <div style="font-size:13px;color:var(--muted)">يمكن للمدير إضافة وتعديل وحذف المستخدمين، ومنح أو سحب الصلاحيات التفصيلية.</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn btn-ghost btn-sm" id="btn-staff-invite" title="رابط تسجيل ذاتيّ لموظفي قطاع">
-          🔗 رابط دعوة الموظفين
+          رابط دعوة الموظفين
         </button>
         <button class="btn btn-accent btn-sm" id="btn-user-add">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg>
@@ -6047,7 +6049,7 @@ CREATE POLICY "allow_all"    ON proc_users FOR ALL   USING (true) WITH CHECK (tr
         <label class="form-field" style="grid-column:1/-1">
           <span class="form-label">رابط الشعار (URL لصورة Logo) - اختياري</span>
           <input type="text" id="ci-logo-url" dir="ltr" placeholder="https://example.com/logo.png">
-          <span class="form-help" style="font-size:11px;color:var(--muted);margin-top:4px">⚡ <strong>اللوقو الرسمي مدمج بالفعل!</strong> اترك هذا الحقل فارغاً لاستخدام لوقو "الذيابي للمقاولات" المضمَّن. أو ارفع لوقواً مختلفاً إن أردت.</span>
+          <span class="form-help" style="font-size:11px;color:var(--muted);margin-top:4px"><strong>اللوقو الرسمي مدمج بالفعل!</strong> اترك هذا الحقل فارغاً لاستخدام لوقو "الذيابي للمقاولات" المضمَّن. أو ارفع لوقواً مختلفاً إن أردت.</span>
         </label>
       </div>
 
@@ -6115,11 +6117,11 @@ CREATE POLICY "allow_all"    ON proc_users FOR ALL   USING (true) WITH CHECK (tr
             الصيغ المدعومة: PDF, Excel (.xlsx, .xls), CSV, صور (PNG, JPG, WebP)
           </div>
           <div style="font-size:12px;color:var(--muted)">
-            💡 سيقوم الذكاء الاصطناعي بقراءة الملف واستخراج: اسم المورد، البنود، الأسعار، الكميات
+            سيقوم الذكاء الاصطناعي بقراءة الملف واستخراج: اسم المورد، البنود، الأسعار، الكميات
           </div>
         </div>
         <div style="margin-top:18px;padding:14px;background:var(--surface);border-radius:8px;border:1px solid var(--border);font-size:13px;line-height:1.7">
-          <strong style="color:var(--gold)">🎯 كيف يعمل؟</strong>
+          <strong style="color:var(--gold)">كيف يعمل؟</strong>
           <ol style="margin:8px 0;padding-inline-start:24px">
             <li>ارفع ملف عرض سعر (مثلاً عرض من مشكاتي أو أي مورد آخر)</li>
             <li>الذكاء الاصطناعي يقرأ الملف ويستخرج البنود تلقائياً</li>
@@ -6180,7 +6182,7 @@ CREATE POLICY "allow_all"    ON proc_users FOR ALL   USING (true) WITH CHECK (tr
       <div id="ai-settings-error" class="login-error" style="display:none;margin-bottom:12px"></div>
 
       <div style="background:rgba(45,106,79,0.06);border:1px solid rgba(45,106,79,0.2);border-radius:8px;padding:12px 14px;margin-bottom:16px;font-size:13px;line-height:1.7">
-        <strong style="color:#2d6a4f">📌 خطوات الحصول على المفتاح المجاني:</strong>
+        <strong style="color:#2d6a4f">خطوات الحصول على المفتاح المجاني:</strong>
         <ol style="margin:8px 0 0 0;padding-inline-start:20px">
           <li>اذهب إلى <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--primary);font-weight:600">aistudio.google.com/apikey</a></li>
           <li>سجل دخول بحساب Google</li>
@@ -6199,7 +6201,7 @@ CREATE POLICY "allow_all"    ON proc_users FOR ALL   USING (true) WITH CHECK (tr
       <label class="form-field" style="margin-top:14px">
         <span class="form-label">النموذج</span>
         <select id="ai-model">
-          <option value="gemini-2.5-flash">Gemini 2.5 Flash (موصى به — متوازن وسريع، مجاني) ⭐</option>
+          <option value="gemini-2.5-flash">Gemini 2.5 Flash (موصى به — متوازن وسريع، مجاني)</option>
           <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash Lite (الأسرع والأرخص، مجاني)</option>
           <option value="gemini-2.5-pro">Gemini 2.5 Pro (يتطلب تفعيل الفوترة — غير متاح مجاناً)</option>
           <option value="gemini-pro-latest">Gemini Pro Latest (يتطلب تفعيل الفوترة — غير متاح مجاناً)</option>
@@ -6208,7 +6210,7 @@ CREATE POLICY "allow_all"    ON proc_users FOR ALL   USING (true) WITH CHECK (tr
       </label>
 
       <div style="margin-top:18px;padding:14px;background:var(--surface-2);border-radius:8px;border:1px solid var(--border)">
-        <div style="font-size:13px;font-weight:600;margin-bottom:10px;color:var(--ink)">📊 الاستخدام اليوم</div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:10px;color:var(--ink)">الاستخدام اليوم</div>
         <div id="ai-usage-stats" style="font-size:13px;color:var(--ink-2);line-height:1.8">— يحمّل...</div>
       </div>
 
@@ -6472,13 +6474,13 @@ const DEFAULT_PERMISSIONS = {
 // يملكها أصلاً على الخادم، فإظهارها ممنوحة يوهم بقدرة غير قائمة.
 const FIELD_PERMISSION_KEYS = PERMISSION_DEFS.filter(d => d.field).map(d => d.key);
 const ROLE_PRESETS = [
-  { key:'field', label:'👷 موظّف ميدانيّ',
+  { key:'field', label:'موظّف ميدانيّ',
     hint:'يرفع طلباته وسندها، ويسجّل الاستلام، ويعلّق، ويطبع تقرير المتابعة — بلا مبالغ.',
     on:['can_create_pr','can_upload_docs','can_comment','can_print_followup','can_receive_po'] },
-  { key:'supervisor', label:'🧭 مشرف قطاع',
+  { key:'supervisor', label:'مشرف قطاع',
     hint:'كل قدرات الميدان، ويرى مبالغ أوامر قطاعه، ويتصفّح الأصناف والسجل السعري.',
     on:['can_create_pr','can_upload_docs','can_comment','can_print_followup','can_receive_po','can_view_amounts','can_view_catalog'] },
-  { key:'viewer', label:'👁 متابعة فقط',
+  { key:'viewer', label:'متابعة فقط',
     hint:'يتابع أوامر قطاعه وطلباته — بلا رفع ولا استلام ولا مبالغ.',
     on:[] },
 ];
@@ -8011,7 +8013,7 @@ function renderItems(){
             : `<span class="badge" title="سعر من مصدر واحد — لم يُقارَن بعرض آخر${escapeAttr(dupNote)}">1 · غير مُقارَن</span>`;
       const age = priceAgeInfo(i.last_date);
       const staleChip = age.stale
-        ? ` <span class="badge warn" title="آخر سعر مسجَّل عمره ${age.days} يوماً — يستحقّ إعادة تسعير">⏳ ${escapeHtml(age.label)}</span>`
+        ? ` <span class="badge warn" title="آخر سعر مسجَّل عمره ${age.days} يوماً — يستحقّ إعادة تسعير">${escapeHtml(age.label)}</span>`
         : '';
       return `
       <tr class="clickable${selMode?' sel-mode':''}${age.stale?' row-stale-price':''}" data-code="${escapeAttr(i.code)}">
@@ -8190,7 +8192,7 @@ function showPreview(item){
   document.getElementById('pv-max').innerHTML = `${fmtPrice(item.max_price)}<span class="sar"> ر.س</span>`;
   const age = priceAgeInfo(item.last_date);
   const staleNote = age.stale
-    ? ` <span class="badge warn" title="آخر سعر عمره ${age.days} يوماً">⏳ ${escapeHtml(age.label)}</span>`
+    ? ` <span class="badge warn" title="آخر سعر عمره ${age.days} يوماً">${escapeHtml(age.label)}</span>`
     : '';
   document.getElementById('pv-supplier').innerHTML = item.last_supplier? `آخر مورد: <strong>${escapeHtml(item.last_supplier)}</strong> · ${fmtDate(item.last_date)}${staleNote}` : 'لم يُسجل مورد سابق';
   renderRecentPrices(item);
@@ -8637,7 +8639,7 @@ function openLinkEntry(num){
       <div id="le-results"></div>
     </div>
     <div style="display:flex;gap:8px;justify-content:space-between;padding:14px 20px;border-top:1px solid var(--border,#eee);flex-wrap:wrap">
-      <button class="btn btn-ghost btn-sm" onclick="linkEntryCreateItem(${num})">➕ إنشاء صنف جديد من هذا السجلّ</button>
+      <button class="btn btn-ghost btn-sm" onclick="linkEntryCreateItem(${num})">إنشاء صنف جديد من هذا السجلّ</button>
       <button class="btn btn-ghost btn-sm" onclick="closeLinkEntry()">إغلاق</button>
     </div></div>`;
   document.body.appendChild(m); syncScrollLock();
@@ -8664,10 +8666,10 @@ function linkEntryRender(num, query){
     const res = (typeof siResolveItem === 'function') ? siResolveItem(h.name, {supplier:h.supplier}) : {state:'none'};
     if(res.state === 'ok' && res.item){
       list = [{item:res.item, why:'مطابقة قاطعة — ' + (res.reason || '')}];
-      head = '✅ مطابقة قاطعة';
+      head = 'مطابقة قاطعة';
     }else if(res.state === 'suggest' && (res.candidates || []).length){
       list = res.candidates.slice(0, 8).map(c => ({item:c.item || c, why:c.veto ? ('⚠ تعارض: ' + c.veto) : (c.score ? 'تشابه ' + Math.round(c.score*100) + '%' : '')}));
-      head = '🔎 مرشّحون — القرار لك';
+      head = 'مرشّحون — القرار لك';
     }else{
       list = []; head = 'لا مرشّح مقنع — ابحث يدويّاً أو أنشئ صنفاً جديداً';
     }
@@ -8730,7 +8732,7 @@ function linkEntryCreateItem(num){
       set('f-supplier', h.supplier || '');
       set('f-date', h.date || '');
       set('f-reference', h.reference || '');
-      toast('info','أكمل بيانات الصنف','بعد حفظ الصنف، ارجع للسجل واربط السجلّ به من زرّ 🔗');
+      toast('info','أكمل بيانات الصنف','بعد حفظ الصنف، ارجع للسجل واربط السجلّ به من زرّ «ربط بصنف»');
     }catch(e){ reportError('linkEntryCreateItem', e, {num}, 'تعذّر فتح نموذج الصنف الجديد'); }
   }, 60);
 }
@@ -8805,7 +8807,7 @@ function renderHistory(){
         <td class="muted mono" style="font-size:12px">${escapeHtml(h.reference||'—')}</td>
         <td>
           <div style="display:flex;gap:4px;justify-content:flex-end">
-            ${h._user && histCanEdit && fi.orphanNums.has(h.num)?`<button class="icon-btn" data-action="link-entry" data-num="${h.num}" title="ربط بصنف">🔗</button>`:''}
+            ${h._user && histCanEdit && fi.orphanNums.has(h.num)?`<button class="icon-btn" data-action="link-entry" data-num="${h.num}" title="ربط بصنف" aria-label="ربط بصنف"><svg class="ui-i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg></button>`:''}
             ${h._user && histCanEdit?`<button class="icon-btn" data-action="edit-entry" data-num="${h.num}" title="تعديل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 113 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
 `:''}${h._user && histCanDel?`<button class="icon-btn danger" data-action="delete-entry" data-num="${h.num}" title="حذف"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6"/></svg></button>`:''}
           </div>
@@ -11285,9 +11287,9 @@ async function _loadSupplierRegLink(sup) {
       ${sdRegUnapprovedHtml(reg)}
       ${supExpiryStrip(reg)}
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-        <div style="font-size:13px;font-weight:800;color:#1a3a5c">📋 بيانات التسجيل الكاملة</div>
+        <div style="font-size:13px;font-weight:800;color:#1a3a5c">بيانات التسجيل الكاملة</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          ${docCount ? `<button onclick="docvFromSupplier()" style="background:#1a3a5c;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap">🗂 فتح المستندات (${docCount}) في النظام</button>` : ''}
+          ${docCount ? `<button onclick="docvFromSupplier()" style="background:#1a3a5c;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap">فتح المستندات (${docCount}) في النظام</button>` : ''}
           <button onclick="_openSupplierReg()" style="background:#fff;color:#334155;border:1.5px solid #e2e8f0;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap">عرض الطلب كاملاً</button>
         </div>
       </div>
@@ -11339,7 +11341,7 @@ function supExpiryStrip(reg){
       ${escapeHtml(x.label)}: ${escapeHtml(st.t)}<span style="opacity:.7;font-weight:500">(${escapeHtml(String(x.d).slice(0,10))})</span></span>`;
   };
   const worst = Math.min(...items.map(x => x.n));
-  const head = worst < 0 ? '⚠️ وثيقة نظامية منتهية' : worst <= 30 ? '⏳ وثيقة تقارب الانتهاء' : '✓ الوثائق النظامية سارية';
+  const head = worst < 0 ? '⚠️ وثيقة نظامية منتهية' : worst <= 30 ? 'وثيقة تقارب الانتهاء' : '✓ الوثائق النظامية سارية';
   return `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;padding:9px 12px;border:1px solid ${worst<0?'#fecaca':worst<=30?'#fde68a':'#e2e8f0'};background:${worst<0?'#fff5f5':worst<=30?'#fffbeb':'#f8fafc'};border-radius:10px">
     <span style="font-size:12px;font-weight:800;color:#1a3a5c">${head}</span>${items.map(chip).join('')}${lcChip}</div>`;
 }
@@ -11753,8 +11755,8 @@ async function deleteItem(code){
 
   // Build comprehensive warning message
   let msg = `هل أنت متأكد من حذف الصنف "${item.code}"?\n\n`;
-  msg += `📦 الاسم: ${item.name}\n`;
-  msg += `📁 الفئة: ${item.category}\n`;
+  msg += `الاسم: ${item.name}\n`;
+  msg += `الفئة: ${item.category}\n`;
   if(histCount > 0){
     msg += `\n⚠️ سيتم حذف ${histCount} سجل سعر مرتبط بهذا الصنف`;
     if(!item._user && histCount > userHistCount){
@@ -12031,7 +12033,7 @@ function renderCmdResults(q){
   ];
   const items = STATE.items.map(i=>({type:'item', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-14L4 7m8 4v10"/></svg>', title:i.name||i.code, sub:`${i.code} · ${i.category||''} · ${fmtPrice(i.last_price)} ر.س`, do:()=>{closeCmdPalette();openItemDetail(i.code)}, _hay:(i.code+' '+i.name+' '+i.category+' '+(SI_ALIASES_BY_CODE[i.code]||[]).join(' ')).toLowerCase()}));
   // أوامر الشراء — بحث برقم الأمر أو المورد أو المشروع/الجهة أو القطاع
-  const pos = (STATE.purchaseOrders||[]).map(o=>({type:'po', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>', title:o.po_number, sub:`${o.supplier||'—'} · 🏗 ${poProjectText(o)} · ${fmtPrice(o.total)} ر.س · ${o.status||'—'}`, do:()=>{closeCmdPalette();navigate('purchase-orders');openPODrawer(o.po_number)}, _hay:((o.po_number||'')+' '+(o.supplier||'')+' '+(o.project||'')+' '+(o.sector||'')+' '+(o.status||'')).toLowerCase()}));
+  const pos = (STATE.purchaseOrders||[]).map(o=>({type:'po', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>', title:o.po_number, sub:`${o.supplier||'—'} · ${poProjectText(o)} · ${fmtPrice(o.total)} ر.س · ${o.status||'—'}`, do:()=>{closeCmdPalette();navigate('purchase-orders');openPODrawer(o.po_number)}, _hay:((o.po_number||'')+' '+(o.supplier||'')+' '+(o.project||'')+' '+(o.sector||'')+' '+(o.status||'')).toLowerCase()}));
   const sups = STATE.suppliers.map(s=>({type:'supplier', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/></svg>', title:s.name, sub:`${s.specialty||'—'} · ${s.offers_count||0} عرض`, do:()=>{closeCmdPalette();openSupplierDetail(s.name)}, _hay:(s.name+' '+s.specialty+' '+s.contact).toLowerCase()}));
   let all;
   if(!q){
@@ -12635,7 +12637,7 @@ async function testAIConnection(){
   resultEl.style.background = 'rgba(184,146,74,0.08)';
   resultEl.style.color = 'var(--ink)';
   resultEl.style.border = '1px solid var(--border)';
-  resultEl.innerHTML = '⏳ جاري اختبار الاتصال...';
+  resultEl.innerHTML = 'جاري اختبار الاتصال...';
 
   try{
     let testKey = newKey;
@@ -12648,12 +12650,12 @@ async function testAIConnection(){
     if(useProxyTest && !(await aiProbeProxy())){
       resultEl.style.background = 'rgba(155,44,44,0.08)';
       resultEl.style.color = 'var(--danger)';
-      resultEl.innerHTML = '❌ لا يوجد مفتاح محلي، ولم يُضبط الوسيط على الخادم (GEMINI_API_KEY). راجع دليل النشر.';
+      resultEl.innerHTML = 'لا يوجد مفتاح محلي، ولم يُضبط الوسيط على الخادم (GEMINI_API_KEY). راجع دليل النشر.';
       return;
     }
 
     // Step 1: List available models (via proxy or directly with the entered key)
-    resultEl.innerHTML = '⏳ جاري فحص النماذج المتاحة...';
+    resultEl.innerHTML = 'جاري فحص النماذج المتاحة...';
     let availableModels = [];
     try{
       const listResp = useProxyTest
@@ -12684,7 +12686,7 @@ async function testAIConnection(){
     }
 
     // Step 2: Try the selected model
-    resultEl.innerHTML = `⏳ تم العثور على ${availableModels.length} نموذج. جاري اختبار التوليد...`;
+    resultEl.innerHTML = `تم العثور على ${availableModels.length} نموذج. جاري اختبار التوليد...`;
     const selectedModel = document.getElementById('ai-model').value || AI_DEFAULT_MODEL;
 
     // Find best model to use: selected if available, else first viable from fallback list
@@ -12728,16 +12730,16 @@ async function testAIConnection(){
     resultEl.style.color = '#1f4e3a';
     resultEl.style.border = '1px solid rgba(45,106,79,0.3)';
     resultEl.innerHTML = `
-      <div style="font-weight:600;margin-bottom:8px">✅ الاتصال يعمل بنجاح!</div>
+      <div style="font-weight:600;margin-bottom:8px">الاتصال يعمل بنجاح!</div>
       <div style="font-size:12px;line-height:1.7">
         <div><strong>النموذج المختبر:</strong> <code style="background:rgba(45,106,79,0.1);padding:2px 6px;border-radius:4px">${escapeHtml(modelToUse)}</code></div>
         <div><strong>رد النموذج:</strong> "${escapeHtml(reply.slice(0,80))}"</div>
         <div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(45,106,79,0.2)">
           <strong>${availableModels.length} نموذج متاح لمفتاحك</strong>
-          ${flashModels.length ? `<div style="margin-top:4px">⚡ Flash: ${flashModels.map(m=>`<code style="background:rgba(45,106,79,0.08);padding:1px 5px;border-radius:3px;font-size:10px">${m}</code>`).join(' ')}</div>` : ''}
-          ${proModels.length ? `<div style="margin-top:4px">🧠 Pro: ${proModels.map(m=>`<code style="background:rgba(45,106,79,0.08);padding:1px 5px;border-radius:3px;font-size:10px">${m}</code>`).join(' ')}</div>` : ''}
+          ${flashModels.length ? `<div style="margin-top:4px">Flash: ${flashModels.map(m=>`<code style="background:rgba(45,106,79,0.08);padding:1px 5px;border-radius:3px;font-size:10px">${m}</code>`).join(' ')}</div>` : ''}
+          ${proModels.length ? `<div style="margin-top:4px">Pro: ${proModels.map(m=>`<code style="background:rgba(45,106,79,0.08);padding:1px 5px;border-radius:3px;font-size:10px">${m}</code>`).join(' ')}</div>` : ''}
         </div>
-        ${modelToUse !== selectedModel ? `<div style="margin-top:8px;color:#8a6a30">💡 النموذج المختار (<code>${escapeHtml(selectedModel)}</code>) غير متاح، تم استخدام <code>${escapeHtml(modelToUse)}</code> بدلاً منه. اضغط حفظ لاعتماد هذا النموذج.</div>` : ''}
+        ${modelToUse !== selectedModel ? `<div style="margin-top:8px;color:#8a6a30">النموذج المختار (<code>${escapeHtml(selectedModel)}</code>) غير متاح، تم استخدام <code>${escapeHtml(modelToUse)}</code> بدلاً منه. اضغط حفظ لاعتماد هذا النموذج.</div>` : ''}
       </div>
     `;
 
@@ -12753,7 +12755,7 @@ async function testAIConnection(){
     if(msg.includes('API key') || msg.includes('API_KEY')){
       msg = 'المفتاح غير صالح. تحقق من صحة المفتاح.';
     }
-    resultEl.innerHTML = `<strong>❌ فشل الاختبار:</strong><br>${escapeHtml(msg)}`;
+    resultEl.innerHTML = `<strong>فشل الاختبار:</strong><br>${escapeHtml(msg)}`;
   }
 }
 
@@ -12987,8 +12989,8 @@ function buildPrintHeader(company, options){
   if(company.membership) metaLines.push(`<strong>عضوية:</strong> <span dir="ltr">${escapeHtml(company.membership)}</span>`);
 
   const contactLines = [];
-  if(company.phone) contactLines.push(`📞 <span dir="ltr">${escapeHtml(company.phone)}</span>`);
-  if(company.email) contactLines.push(`✉ <span dir="ltr">${escapeHtml(company.email)}</span>`);
+  if(company.phone) contactLines.push(`<span dir="ltr">${escapeHtml(company.phone)}</span>`);
+  if(company.email) contactLines.push(`<span dir="ltr">${escapeHtml(company.email)}</span>`);
 
   return `
     <div class="print-header">
@@ -14746,7 +14748,7 @@ function prDeptsHTML(){
         <div class="rep-field"><label>مركز التكلفة</label><input class="input" id="prd-cc" placeholder="اختياري"></div>
         <div class="rep-field"><label>المدير (المعتمِد)</label><select class="select" id="prd-mgr">${userOpts('')}</select></div>
       </div>
-      <button class="btn btn-primary btn-sm" onclick="prDeptAdd()">➕ إضافة القسم</button>
+      <button class="btn btn-primary btn-sm" onclick="prDeptAdd()">إضافة القسم</button>
     </div>`;
 }
 async function prDeptAdd(){
@@ -14780,7 +14782,7 @@ async function renderPRPortal(){
     host.innerHTML = `<div class="empty"><div class="empty-title">يتطلب الاتصال بالسحابة</div><div class="empty-text">بوابة طلبات الشراء تعمل عبر السحابة. اتصل أولاً من الإعدادات.</div></div>`;
     return;
   }
-  host.innerHTML = `<div class="empty">⏳ يحمّل طلبات الشراء...</div>`;
+  host.innerHTML = `<div class="empty">يحمّل طلبات الشراء...</div>`;
   await prLoadAll();
   let view = STATE.prView || 'list';
   const canCreatePR = hasPermission('can_create_pr');
@@ -15050,8 +15052,16 @@ function prWorkspaceNext(pr){
   if(state==='ordered'||pr.status==='converted_to_po') return ['فريق المشتريات والصيانة','متابعة التوريد والاستلام حتى إغلاق الاحتياج'];
   return ['مالك الطلب الحالي','متابعة الإجراء المسجل في مسار الطلب'];
 }
+const UI_ICONS = {"list": "<path d=\"M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01\"/>", "check": "<path d=\"M20 6L9 17l-5-5\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z\"/>", "box": "<path d=\"M21 8l-9-5-9 5v8l9 5 9-5V8z\"/><path d=\"M3 8l9 5 9-5M12 13v8\"/>", "folder": "<path d=\"M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z\"/>", "chat": "<path d=\"M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z\"/>", "printer": "<path d=\"M6 9V3h12v6M6 18H4a1 1 0 01-1-1v-6a2 2 0 012-2h14a2 2 0 012 2v6a1 1 0 01-1 1h-2M6 14h12v7H6z\"/>", "archive": "<path d=\"M3 4h18v4H3zM5 8v12h14V8M10 12h4\"/>", "link": "<path d=\"M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1\"/>", "trash": "<path d=\"M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3\"/>", "clip": "<path d=\"M21 11l-8.5 8.5a5 5 0 01-7-7L14 4a3.5 3.5 0 015 5l-8.5 8.5a2 2 0 01-3-3L15 7\"/>", "download": "<path d=\"M12 3v12M7 10l5 5 5-5M5 21h14\"/>", "lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 018 0v4\"/>", "star": "<path d=\"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z\"/>", "inbox": "<path d=\"M3 13h5l1.5 3h5l1.5-3h5M5 5h14l2 8v6H3v-6z\"/>", "chart": "<path d=\"M4 20V10M10 20V4M16 20v-8M22 20H2\"/>", "file": "<path d=\"M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z\"/><path d=\"M14 3v6h6\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 3\"/>", "x": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15 9l-6 6M9 9l6 6\"/>", "spark": "<path d=\"M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8\"/>"};
+/* أيقونة خطّية بقلم واحد بدل الرموز التعبيرية (تدقيق الواجهة م3). الاسم المجهول = لا شيء. */
+function uiIcon(name, size){
+  const d = UI_ICONS[name];
+  if(!d) return "";
+  const z = size || "1em";
+  return `<svg class="ui-i" width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+}
 function prWorkspaceNavButton(mode,key,icon,label,count){
-  return `<button class="pr-work-navbtn${mode===key?' active':''}" onclick="prSetWorkspaceMode('${key}')"><span class="ico">${icon}</span><span>${label}</span>${count?`<span class="pr-work-navcount">${count}</span>`:''}</button>`;
+  return `<button class="pr-work-navbtn${mode===key?' active':''}" onclick="prSetWorkspaceMode('${key}')"><span class="ico">${uiIcon(icon)}</span><span>${label}</span>${count?`<span class="pr-work-navcount">${count}</span>`:''}</button>`;
 }
 function prWorkspaceHTML({view,mode,requests,selected,canCreatePR}){
   const all=prWorkspaceVisible(), approvals=prApprovalInbox().length;
@@ -15092,12 +15102,12 @@ function prWorkspaceHTML({view,mode,requests,selected,canCreatePR}){
     return head+`<button class="pr-work-request${selected?.id===pr.id&&!['create','templates'].includes(view)?' active':''}" data-prq-search="${escapeAttr([pr.id,pr.title,pr.project,pr.requester_name,pr.requester].join(' ').toLowerCase())}" onclick="prSelectWorkspaceRequest('${escapeAttr(pr.id)}')">
       <span class="pr-work-request-top"><span class="pr-work-request-id">${escapeHtml(pr.id)}</span>${prStatusBadge(pr.status)}</span>
       <span class="pr-work-request-title">${escapeHtml(pr.title||'طلب شراء')}</span>
-      <span class="pr-work-request-proj" title="المشروع / الجهة">📍 ${escapeHtml(poProjectText(pr))}</span>
+      <span class="pr-work-request-proj" title="المشروع / الجهة">${escapeHtml(poProjectText(pr))}</span>
       <span class="pr-work-request-meta"><span><i class="pr-work-dot ${stage[1]}"></i>${escapeHtml(stage[0])}</span><span>${escapeHtml(next[0])}</span></span>
       ${/* بطاقة الطابور تحمل **الإنذار** (عمر المرحلة المتجاوز) لا الموعد:
             الموعد معلومةٌ تبقى في تفاصيل الطلب حيث تُقرأ في سياقها. */''}
-      ${(()=>{const c=prStageChip(pr);return c?`<span class="pr-work-due ${c[1]}">⏳ ${escapeHtml(c[0])}</span>`:'';})()}
-      ${(()=>{const f=prDiscussionFlag(pr);return f?`<span class="pr-work-tag ${f[1]}">💬 ${escapeHtml(f[0])}</span>`:'';})()}
+      ${(()=>{const c=prStageChip(pr);return c?`<span class="pr-work-due ${c[1]}">${escapeHtml(c[0])}</span>`:'';})()}
+      ${(()=>{const f=prDiscussionFlag(pr);return f?`<span class="pr-work-tag ${f[1]}">${escapeHtml(f[0])}</span>`:'';})()}
       ${pr.status==='returned'&&prCanEditRequest(pr)?`<span class="pr-work-tag info">↩ اضغط للتعديل وإعادة الإرسال</span>`:''}
     </button>`;
   }).join(''):`<div class="pr-work-empty">لا توجد طلبات ضمن قائمة العمل الحالية.</div>`;
@@ -15109,15 +15119,15 @@ function prWorkspaceHTML({view,mode,requests,selected,canCreatePR}){
     </header>
     <div class="pr-work-grid">
       <nav class="pr-work-rail" aria-label="تنقل مساحة الطلبات">
-        ${prWorkspaceNavButton(mode,'requests','📋','قيد العمل',working)}
-        ${prWorkspaceNavButton(mode,'approvals','✅','موافقاتي',approvals)}
-        ${prWorkspaceNavButton(mode,'execution','⚙️','تحت التنفيذ',inExec)}
-        ${prWorkspaceNavButton(mode,'receiving','📦','الاستلام والإقفال',inRecv)}
-        ${prWorkspaceNavButton(mode,'all','🗂','جميع الطلبات',live.length)}
-        ${prWorkspaceNavButton(mode,'discussion','💬','المناقشات',discussed)}
-        ${prWorkspaceNavButton(mode,'reports','🖨','المحاضر',0)}
-        ${prWorkspaceNavButton(mode,'archive','🗄','الأرشيف',prArchiveCount())}
-        ${hasPermission('can_manage_users')?prWorkspaceNavButton(mode,'settings','⚙️','الإعدادات',0):''}
+        ${prWorkspaceNavButton(mode,'requests','list','قيد العمل',working)}
+        ${prWorkspaceNavButton(mode,'approvals','check','موافقاتي',approvals)}
+        ${prWorkspaceNavButton(mode,'execution','gear','تحت التنفيذ',inExec)}
+        ${prWorkspaceNavButton(mode,'receiving','box','الاستلام والإقفال',inRecv)}
+        ${prWorkspaceNavButton(mode,'all','folder','جميع الطلبات',live.length)}
+        ${prWorkspaceNavButton(mode,'discussion','chat','المناقشات',discussed)}
+        ${prWorkspaceNavButton(mode,'reports','printer','المحاضر',0)}
+        ${prWorkspaceNavButton(mode,'archive','archive','الأرشيف',prArchiveCount())}
+        ${hasPermission('can_manage_users')?prWorkspaceNavButton(mode,'settings','gear','الإعدادات',0):''}
       </nav>
       <aside class="pr-work-queue" aria-label="قائمة عمل الطلبات">
         <div class="pr-work-queuehead"><div class="pr-work-queue-title"><h2>${headings[mode]||'الطلبات'}</h2><span class="pr-work-total">${requests.length}</span></div>${modeHint?`<p class="pr-work-modehint">${escapeHtml(modeHint)}</p>`:''}
@@ -15269,7 +15279,7 @@ function prWorkspaceAttachmentsHTML(pr){
         const del=prCanRemoveAttachment(pr,doc)
           ? `<button class="btn btn-ghost btn-sm" style="color:var(--danger)" onclick="prRemoveAttachment(${Number(doc.id)},'${escapeAttr(pr.id)}')">إزالة</button>` : '';
         return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 0;${i<list.length-1?'border-bottom:1px solid var(--prw-line-2)':''}">
-          <span style="font-size:12px">📎 ${escapeHtml(name)}<small class="pr-work-itemnote">${escapeHtml(kindTxt)}</small>${who}</span>
+          <span style="font-size:12px">${uiIcon('clip')} ${escapeHtml(name)}<small class="pr-work-itemnote">${escapeHtml(kindTxt)}</small>${who}</span>
           <span style="display:flex;gap:6px;flex-wrap:wrap">
             <button class="btn btn-ghost btn-sm" onclick="prViewAttachment('${escapeAttr(pr.id)}','${escapeAttr(key)}','${escapeAttr(name)}')">فتح داخل النظام</button>${del}
           </span></div>`;
@@ -15332,8 +15342,8 @@ function prWorkspaceItemsHTML(pr){
   const cols=showMoney?8:6;
   const id=escapeAttr(pr.id), open=prItemsForPO(pr).length;
   const tools=(pr.items||[]).length?`<div class="pr-work-itemtools">
-    ${hasPermission('can_create_po')?`<button class="btn btn-accent btn-sm" onclick="prCreatePOFromRequest('${id}')" data-tooltip="يفتح نموذج أمر الشراء معبّأً ببنود هذا الطلب وكمياتها">➕ أمر شراء من هذه البنود</button>`:''}
-    <button class="btn btn-ghost btn-sm" onclick="prCopyItemsForPO('${id}')" data-tooltip="انسخ البنود ثمّ الصقها في «بنود الأمر» داخل نموذج أمر الشراء">📋 نسخ البنود</button>
+    ${hasPermission('can_create_po')?`<button class="btn btn-accent btn-sm" onclick="prCreatePOFromRequest('${id}')" data-tooltip="يفتح نموذج أمر الشراء معبّأً ببنود هذا الطلب وكمياتها">أمر شراء من هذه البنود</button>`:''}
+    <button class="btn btn-ghost btn-sm" onclick="prCopyItemsForPO('${id}')" data-tooltip="انسخ البنود ثمّ الصقها في «بنود الأمر» داخل نموذج أمر الشراء">نسخ البنود</button>
     ${hasPermission('can_export')?`<button class="btn btn-ghost btn-sm" onclick="prExportItemsExcel('${id}')">⤓ إكسل</button>`:''}
   </div>`:'';
   const note=open?`تُنقَل <b>${open}</b> بنداً بكميّاتها <b>غير المغطّاة</b> — لا المطلوب — فلا يُعاد شراء ما غُطّي بأمرٍ سابق.`
@@ -15407,7 +15417,7 @@ async function prCopyItemsForPO(prId){
   }catch(_){
     // الحافظة قد تُرفض (سياق غير موثوق أو صلاحية) — التحديد اليدويّ آخر ملاذ
     if(poFinanceEmailCopyRichFallback(html)) done();
-    else toast('error','تعذّر النسخ','استعمل «➕ أمر شراء من هذه البنود» أو «⤓ إكسل»');
+    else toast('error','تعذّر النسخ','استعمل «أمر شراء من هذه البنود» أو «⤓ إكسل»');
   }
 }
 function prExportItemsExcel(prId){
@@ -15527,7 +15537,7 @@ function prFillProjectSelect(cur){
   sel.innerHTML='<option value="">— اختر المشروع / الجهة —</option>'
     + names.map(v=>`<option value="${escapeAttr(v)}">${escapeHtml(v)}</option>`).join('')
     + (extra?`<option value="${escapeAttr(extra)}">${escapeHtml(extra)} (غير معتمد)</option>`:'')
-    + '<option value="__new__">➕ مشروع جديد…</option>';
+    + '<option value="__new__">مشروع جديد…</option>';
   sel.value=val;
   const nw=document.getElementById('pr-project-new');
   if(nw){ nw.style.display='none'; nw.value=''; }
@@ -15605,7 +15615,7 @@ function prReturnedCardHTML(pr){
   const why=pr.return_reason||prLastReturnComment(pr)||'';
   const who=(()=>{ const rows=(pr.approvals||[]); for(let i=rows.length-1;i>=0;i--){ if(rows[i].decision==='returned') return rows[i].approver_name||rows[i].approver||''; } return ''; })();
   const btn=prCanEditRequest(pr)
-    ? `<button class="btn btn-primary" onclick="prEditDraft('${escapeAttr(pr.id)}')">✏️ تعديل الطلب وإعادة إرساله</button>`
+    ? `<button class="btn btn-primary" onclick="prEditDraft('${escapeAttr(pr.id)}')">تعديل الطلب وإعادة إرساله</button>`
     : `<div class="pr-work-sub" style="margin-top:10px">التعديل لمقدّم الطلب <b>${escapeHtml(pr.requester_name||pr.requester||'—')}</b> أو مدير مساحة الطلبات.</div>`;
   return `<div class="pr-work-surface pr-work-returned"><h3>↩ أُعيد إليك للاستكمال</h3>
     ${why?`<div class="pr-work-sub" style="font-size:13px"><b>سبب الإعادة${who?` (${escapeHtml(who)})`:''}:</b> ${escapeHtml(why)}</div>`:`<div class="pr-work-sub">أُعيد الطلب${who?` من ${escapeHtml(who)}`:''} دون تسجيل سبب مكتوب.</div>`}
@@ -15621,7 +15631,7 @@ function prReceivingCardHTML(pr){
   if(!prAwaitingReceipt(pr)) return '';
   const links=prPoLinksOf(pr);
   const btns=links.map(l=>`<button class="btn btn-primary btn-sm" onclick="prOpenLinkedPO('${escapeAttr(l.po_number)}')">فتح الأمر <span dir="ltr">${escapeHtml(l.po_number)}</span></button>`).join('');
-  return `<div class="pr-work-surface pr-work-receiving"><h3>📦 بانتظار استلام البضاعة والإقفال</h3>
+  return `<div class="pr-work-surface pr-work-receiving"><h3>بانتظار استلام البضاعة والإقفال</h3>
     <div class="pr-work-sub">صدر لهذا الطلب ${links.length===1?'أمر شراء واحد':links.length===2?'أمرا شراء':`${links.length} أوامر شراء`}. سجّل الاستلام على أمر الشراء نفسه — ومتى اكتمل استلام كل الأوامر أُقفل الطلب وأُرشف تلقائياً.</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${btns}</div></div>`;
 }
@@ -15632,7 +15642,7 @@ function prReplyCardHTML(pr){
   const f=prDiscussionFlag(pr);
   if(!f || f[2]!=='reply') return '';
   const q=prOpenQuestion(pr);
-  return `<div class="pr-work-surface pr-work-reply"><h3>💬 بانتظار ردّك</h3>
+  return `<div class="pr-work-surface pr-work-reply"><h3>بانتظار ردّك</h3>
     <div class="pr-work-sub">سألك <b>${escapeHtml(q.author_name||q.author||'فريق المشتريات')}</b>${q.created_at?` · <span dir="ltr">${escapeHtml(String(q.created_at).slice(0,16).replace('T',' '))}</span>`:''}</div>
     <blockquote class="pr-work-quote">${escapeHtml(q.body||'(سؤال بلا نصّ — انظر مرفقه)')}</blockquote>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-primary" onclick="prSetDetailTab('discussion')">↪ اكتب ردّك الآن</button></div></div>`;
@@ -15669,7 +15679,7 @@ function prWorkspaceDetailHTML(pr,view,mode){
   const approvals=pr.approvals||[], approved=approvals.filter(a=>a.decision==='approved').length;
   const tabDefs=[['overview','نظرة عامة',''],['items','البنود',(pr.items||[]).length],['discussion','المناقشات',(pr.messages||[]).length],['approvals','الموافقات',approvals.length?`${approved}/${approvals.length}`:''],['links','الارتباطات',prPoLinksOf(pr).length],['report','محضر الطلب','']];
   const body={overview:prWorkspaceOverviewHTML,items:prWorkspaceItemsHTML,discussion:prWorkspaceDiscussionHTML,approvals:prWorkspaceApprovalsHTML,links:prWorkspaceLinksHTML,report:prWorkspaceReportHTML}[tab]||prWorkspaceOverviewHTML;
-  return `<div class="pr-work-detailhead"><div class="pr-work-breadcrumb">المشتريات ‹ طلبات الشراء ‹ <span dir="ltr">${escapeHtml(pr.id)}</span></div><div class="pr-work-titlebar"><div><h2>${escapeHtml(pr.title||'طلب شراء')}<span class="pr-work-version">الإصدار ${escapeHtml(String(pr.revision||1))}</span></h2><div class="pr-work-sub">${escapeHtml(pr.department||pr.department_id||'—')} · ${escapeHtml(pr.project||'—')} · ${escapeHtml(pr.requester_name||pr.requester||'—')}</div></div><div class="pr-work-headbuttons">${prIsArchived(pr)?`<span class="pr-work-archived" title="أُرشِف في ${escapeAttr(String(pr.archived_at||'—').slice(0,10))}">🗄 مؤرشف</span>`:''}<button class="btn btn-ghost" onclick="prSetDetailTab('report')">التقرير</button>${prIsProcurement()?`<button class="btn btn-ghost" onclick="prPrintSupplier('${escapeAttr(pr.id)}')" title="ملف PDF يُرسَل للمورّد — بنود وكميات بلا أسعار ولا أرصدة">نسخة المورّد</button>`:''}${prIsProcurement()&&pr.status==='in_review'&&prPendingOwnerName(pr)?`<button class="btn btn-ghost" onclick="prRemindApprover('${escapeAttr(pr.id)}')" title="إعادة إرسال بريد «بانتظار اعتمادك» للمعتمِد الحالي — يلزم بعد تغيير المعتمِد أو التفويض">✉ تنبيه المعتمِد</button>`:''}${hasPermission('can_create_pr')?`<button class="btn btn-ghost" onclick="prGoView('templates')">القوالب</button>`:''}${prCanCancel(pr)?`<button class="btn btn-ghost" style="color:var(--danger)" onclick="prCancelRequest('${escapeAttr(pr.id)}')">إلغاء الطلب</button>`:''}${(prPermStrict('can_manage_rfq')||STATE.currentUser?.role==='admin')&&['closed','cancelled','rejected'].includes(pr.status)?`<button class="btn btn-ghost" onclick="prToggleArchive('${escapeAttr(pr.id)}',${prIsArchived(pr)?'false':'true'})">${prIsArchived(pr)?'إعادة من الأرشيف':'أرشفة'}</button>`:''}<button class="btn btn-primary" onclick="prSetDetailTab('${prPendingApproval(pr)?'approvals':stage[2]>=3?'links':'overview'}')">متابعة الطلب</button></div></div></div><div class="pr-work-summary"><div class="pr-work-stat"><small>رقم الطلب</small><b dir="ltr">${escapeHtml(pr.id)}</b></div><div class="pr-work-stat"><small>المشروع / الجهة</small><b class="proj" title="${escapeAttr(poProjectText(pr))}">${escapeHtml(poProjectText(pr))}</b></div><div class="pr-work-stat"><small>الحالة الحالية</small><b>${escapeHtml(stage[0])}</b></div><div class="pr-work-stat"><small>المالك الحالي</small><b>${escapeHtml(next[0])}</b></div><div class="pr-work-stat"><small>العمر التشغيلي</small><b>${escapeHtml(prSinceText(pr.submitted_at||pr.created_at)||'—')}</b></div><div class="pr-work-stat"><small>القيمة التقديرية</small><b class="money">${fmtPrice(pr.est_total)}${canViewAmounts()?' ر.س':''}</b></div></div><nav class="pr-work-tabs" aria-label="تفاصيل الطلب">${tabDefs.map(([key,label,count])=>`<button class="pr-work-tab${tab===key?' active':''}" onclick="prSetDetailTab('${key}')">${label}${count!==''?`<em>${count}</em>`:''}</button>`).join('')}</nav><section class="pr-work-canvas">${body(pr)}</section>`;
+  return `<div class="pr-work-detailhead"><div class="pr-work-breadcrumb">المشتريات ‹ طلبات الشراء ‹ <span dir="ltr">${escapeHtml(pr.id)}</span></div><div class="pr-work-titlebar"><div><h2>${escapeHtml(pr.title||'طلب شراء')}<span class="pr-work-version">الإصدار ${escapeHtml(String(pr.revision||1))}</span></h2><div class="pr-work-sub">${escapeHtml(pr.department||pr.department_id||'—')} · ${escapeHtml(pr.project||'—')} · ${escapeHtml(pr.requester_name||pr.requester||'—')}</div></div><div class="pr-work-headbuttons">${prIsArchived(pr)?`<span class="pr-work-archived" title="أُرشِف في ${escapeAttr(String(pr.archived_at||'—').slice(0,10))}">مؤرشف</span>`:''}<button class="btn btn-ghost" onclick="prSetDetailTab('report')">التقرير</button>${prIsProcurement()?`<button class="btn btn-ghost" onclick="prPrintSupplier('${escapeAttr(pr.id)}')" title="ملف PDF يُرسَل للمورّد — بنود وكميات بلا أسعار ولا أرصدة">نسخة المورّد</button>`:''}${prIsProcurement()&&pr.status==='in_review'&&prPendingOwnerName(pr)?`<button class="btn btn-ghost" onclick="prRemindApprover('${escapeAttr(pr.id)}')" title="إعادة إرسال بريد «بانتظار اعتمادك» للمعتمِد الحالي — يلزم بعد تغيير المعتمِد أو التفويض">تنبيه المعتمِد</button>`:''}${hasPermission('can_create_pr')?`<button class="btn btn-ghost" onclick="prGoView('templates')">القوالب</button>`:''}${prCanCancel(pr)?`<button class="btn btn-ghost" style="color:var(--danger)" onclick="prCancelRequest('${escapeAttr(pr.id)}')">إلغاء الطلب</button>`:''}${(prPermStrict('can_manage_rfq')||STATE.currentUser?.role==='admin')&&['closed','cancelled','rejected'].includes(pr.status)?`<button class="btn btn-ghost" onclick="prToggleArchive('${escapeAttr(pr.id)}',${prIsArchived(pr)?'false':'true'})">${prIsArchived(pr)?'إعادة من الأرشيف':'أرشفة'}</button>`:''}<button class="btn btn-primary" onclick="prSetDetailTab('${prPendingApproval(pr)?'approvals':stage[2]>=3?'links':'overview'}')">متابعة الطلب</button></div></div></div><div class="pr-work-summary"><div class="pr-work-stat"><small>رقم الطلب</small><b dir="ltr">${escapeHtml(pr.id)}</b></div><div class="pr-work-stat"><small>المشروع / الجهة</small><b class="proj" title="${escapeAttr(poProjectText(pr))}">${escapeHtml(poProjectText(pr))}</b></div><div class="pr-work-stat"><small>الحالة الحالية</small><b>${escapeHtml(stage[0])}</b></div><div class="pr-work-stat"><small>المالك الحالي</small><b>${escapeHtml(next[0])}</b></div><div class="pr-work-stat"><small>العمر التشغيلي</small><b>${escapeHtml(prSinceText(pr.submitted_at||pr.created_at)||'—')}</b></div><div class="pr-work-stat"><small>القيمة التقديرية</small><b class="money">${fmtPrice(pr.est_total)}${canViewAmounts()?' ر.س':''}</b></div></div><nav class="pr-work-tabs" aria-label="تفاصيل الطلب">${tabDefs.map(([key,label,count])=>`<button class="pr-work-tab${tab===key?' active':''}" onclick="prSetDetailTab('${key}')">${label}${count!==''?`<em>${count}</em>`:''}</button>`).join('')}</nav><section class="pr-work-canvas">${body(pr)}</section>`;
 }
 async function prActInline(prId,action){
   const note=(document.getElementById('pr-work-decision-note')?.value||'').trim();
@@ -15762,13 +15772,13 @@ function prListHTML(){
   const all = STATE.purchaseRequests||[];
   const list = prCanSeeAll() ? all : all.filter(p=>p.requester===me);
   if(!list.length){
-    return `<div class="empty"><div class="empty-icon">📋</div><div class="empty-title">لا توجد طلبات</div><div class="empty-text">اضغط «طلب جديد» لإنشاء أول طلب شراء.</div></div>`;
+    return `<div class="empty"><div class="empty-icon"><svg class="ui-i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></div><div class="empty-title">لا توجد طلبات</div><div class="empty-text">اضغط «طلب جديد» لإنشاء أول طلب شراء.</div></div>`;
   }
   const rows = list.map(p=>{
     // المرحلة الحالية تشمل قرار الاعتماد ثم التسعير والتنفيذ.
     // والمسودّة تُفتح للإكمال مباشرةً — كانت صفّاً ميّتاً لا يصير طلباً أبداً.
     const stageTxt = ['draft','returned'].includes(p.status) && prCanEditRequest(p)
-      ? `<button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();prEditDraft('${escapeAttr(p.id)}')">${p.status==='returned'?'↩ تعديل وإعادة الإرسال':'✏️ إكمال المسودّة وإرسالها'}</button>`
+      ? `<button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();prEditDraft('${escapeAttr(p.id)}')">${p.status==='returned'?'↩ تعديل وإعادة الإرسال':'إكمال المسودّة وإرسالها'}</button>`
       : (p.po_number ? `أمر الشراء ${escapeHtml(p.po_number)}`
                      : (prIsLive(p) ? procStatusBadge(p) : '—'));
     return `<tr onclick="prGoView('track','${escapeAttr(p.id)}')" style="cursor:pointer">
@@ -15812,9 +15822,9 @@ function procStatusBadge(pr){
   return `<span class="pr-badge ${m[1]}">${m[0]}</span>`;
 }
 function prIncomingHTML(){
-  if(!prIsProcurement()){ return `<div class="empty"><div class="empty-icon">🔒</div><div class="empty-title">خاص بفريق المشتريات</div><div class="empty-text">تحتاج صلاحية «إدارة عروض الأسعار» لعرض الوارد.</div></div>`; }
+  if(!prIsProcurement()){ return `<div class="empty"><div class="empty-icon"><svg class="ui-i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div><div class="empty-title">خاص بفريق المشتريات</div><div class="empty-text">تحتاج صلاحية «إدارة عروض الأسعار» لعرض الوارد.</div></div>`; }
   const list = prIncoming().sort((a,b)=>String(b.updated_at||b.created_at||'').localeCompare(String(a.updated_at||a.created_at||'')));
-  if(!list.length){ return `<div class="empty"><div class="empty-icon">📦</div><div class="empty-title">لا طلبات واردة</div><div class="empty-text">الطلبات المُرسَلة تظهر هنا للعمل عليها وربطها بأمر الشراء.</div></div>`; }
+  if(!list.length){ return `<div class="empty"><div class="empty-icon"><svg class="ui-i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div><div class="empty-title">لا طلبات واردة</div><div class="empty-text">الطلبات المُرسَلة تظهر هنا للعمل عليها وربطها بأمر الشراء.</div></div>`; }
   const rows = list.map(p=>{
     const who = p.proc_started_by ? `${escapeHtml(p.proc_started_by)} · ${(p.proc_started_at||'').toString().slice(0,10)}` : '—';
     return `<tr onclick="prGoView('track','${escapeAttr(p.id)}')" style="cursor:pointer">
@@ -15829,7 +15839,7 @@ function prIncomingHTML(){
   }).join('');
   return `
     <div class="pr-card">
-      <div class="pr-section-title">📦 الطلبات المعتمدة الواردة (${list.length})</div>
+      <div class="pr-section-title">الطلبات المعتمدة الواردة (${list.length})</div>
       <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px">افتح أي طلب للطباعة وبدء العمل عليه وتسجيل جمع العروض.</div>
       <table class="data-table pr-table">
         <thead><tr><th>رقم الطلب</th><th>النوع</th><th>الإدارة</th><th class="num">الإجمالي</th><th class="center">حالة المعالجة</th><th>بدأ العمل</th><th class="center">آخر تحديث</th></tr></thead>
@@ -16210,7 +16220,7 @@ async function prParseForm(){
    طلب جديد يمرّ بالمسار كاملاً (سندٌ موقَّع إلزاميّ ثمّ إرسال) — لا اختصار. */
 function prTemplatesHTML(){
   if(window.__prTplOK === false){
-    return `<div class="empty"><div class="empty-icon">⭐</div>
+    return `<div class="empty"><div class="empty-icon"><svg class="ui-i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></div>
       <div class="empty-title">القوالب غير مفعّلة على القاعدة بعد</div>
       <div class="empty-text">تُفعَّل بتشغيل ترقية <code>db/system2-request-flow.sql</code> على قاعدة النظام.</div></div>`;
   }
@@ -16218,10 +16228,10 @@ function prTemplatesHTML(){
   const list = (STATE.prTemplates||[]).slice().sort((a,b)=>(b.use_count||0)-(a.use_count||0)
                   || String(b.created_at||'').localeCompare(String(a.created_at||'')));
   if(!list.length){
-    return `<div class="empty"><div class="empty-icon">⭐</div>
+    return `<div class="empty"><div class="empty-icon"><svg class="ui-i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></div>
       <div class="empty-title">لا قوالب بعد</div>
-      <div class="empty-text">افتح «➕ طلب جديد»، اكتب بنودك المتكررة، ثم اضغط «⭐ حفظ كقالب متكرّر» أسفل النموذج — فلا تُكتب مرّة أخرى.</div>
-      <button class="btn btn-primary btn-sm" style="margin-top:10px" onclick="prGoView('create')">➕ طلب جديد</button></div>`;
+      <div class="empty-text">افتح «طلب جديد»، اكتب بنودك المتكررة، ثم اضغط «حفظ كقالب متكرّر» أسفل النموذج — فلا تُكتب مرّة أخرى.</div>
+      <button class="btn btn-primary btn-sm" style="margin-top:10px" onclick="prGoView('create')">طلب جديد</button></div>`;
   }
   const rows = list.map(t=>{
     const n = Array.isArray(t.items) ? t.items.length : 0;
@@ -16234,12 +16244,12 @@ function prTemplatesHTML(){
       <td class="center">${n}</td>
       <td style="font-size:11.5px;color:var(--muted)">${escapeHtml(used)}${last}</td>
       <td class="center" style="white-space:nowrap">
-        <button class="btn btn-primary btn-sm" onclick="prUseTemplate('${escapeAttr(t.id)}')">➕ إنشاء طلب</button>
-        ${mine?`<button class="btn btn-ghost btn-sm" onclick="prDeleteTemplate('${escapeAttr(t.id)}')" title="حذف القالب">🗑</button>`:''}
+        <button class="btn btn-primary btn-sm" onclick="prUseTemplate('${escapeAttr(t.id)}')">إنشاء طلب</button>
+        ${mine?`<button class="btn btn-ghost btn-sm" onclick="prDeleteTemplate('${escapeAttr(t.id)}')" title="حذف القالب" aria-label="حذف القالب"><svg class="ui-i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>`:''}
       </td></tr>`;
   }).join('');
   return `<div class="pr-card">
-    <div class="pr-section-title">⭐ القوالب المتكررة (${list.length})</div>
+    <div class="pr-section-title">القوالب المتكررة (${list.length})</div>
     <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px">
       القالب يحفظ مسمّيات البنود وكمّياتها. «إنشاء طلب» يفتح نموذجاً مُعبّأً — راجعه وعدّل الكميّات ثم أرسله للاعتماد.
     </div>
@@ -16310,7 +16320,7 @@ async function prSaveTemplate(){
     try{ logAudit('pr_template_save','pr_template',row.id,{name, items:row.items.length}); }catch(e){}
     if(nameEl) nameEl.value='';
     __prLoaded=false; await prLoadAll(); renderPRPortal();
-    toast('success','حُفِظ القالب', `«${name}» — ${row.items.length} بنداً. استدعِه من تبويب «⭐ القوالب» بضغطة.`);
+    toast('success','حُفِظ القالب', `«${name}» — ${row.items.length} بنداً. استدعِه من تبويب «القوالب» بضغطة.`);
   }catch(e){
     const miss = /does not exist|PGRST205|schema cache/i.test(String(e.message||''));
     reportError('prSaveTemplate', e, {name}, {title:'تعذّر حفظ القالب',
@@ -16352,7 +16362,7 @@ function prBuilderHTML(){
   // تلك المرحلة بلا معتمِد، وهو فشل **صامت** يبتلع الطلب. نقولها صراحةً.
   const _tpls = (STATE.prTemplates||[]);
   const _tplBar = _tpls.length ? `<div class="pr-card" style="margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-      <span style="font-weight:600;font-size:13px">⭐ ابدأ من قالب:</span>
+      <span style="font-weight:600;font-size:13px">ابدأ من قالب:</span>
       ${_tpls.slice(0,8).map(t=>`<button class="btn btn-ghost btn-sm" onclick="prUseTemplate('${escapeAttr(t.id)}')">${escapeHtml(t.name||'—')}</button>`).join('')}
       ${_tpls.length>8?`<button class="btn btn-ghost btn-sm" onclick="prGoView('templates')">…الكل (${_tpls.length})</button>`:''}
     </div>` : '';
@@ -16371,10 +16381,10 @@ function prBuilderHTML(){
       ? `<div class="pr-card pr-edit-banner returned" style="margin-bottom:12px">
            <div style="font-weight:700;margin-bottom:4px">↩ تعديل طلب أُعيد إليك للاستكمال — <b dir="ltr">${escapeHtml(__prEditId)}</b></div>
            ${_retWhy?`<div style="font-size:12.5px;line-height:1.8"><b>سبب الإعادة:</b> ${escapeHtml(_retWhy)}</div>`:''}
-           <div style="font-size:12px;color:var(--muted);margin-top:6px">عدّل ما يلزم ثم اضغط «📤 إرسال للمشتريات» — يُحفَظ على نفس الرقم بإصدارٍ جديد ويعود لمسار الاعتماد من أوّله.</div>
+           <div style="font-size:12px;color:var(--muted);margin-top:6px">عدّل ما يلزم ثم اضغط «إرسال للمشتريات» — يُحفَظ على نفس الرقم بإصدارٍ جديد ويعود لمسار الاعتماد من أوّله.</div>
          </div>`
       : `<div class="pr-card pr-edit-banner" style="margin-bottom:12px">
-           ✏️ تُكمل الآن المسودّة <b dir="ltr">${escapeHtml(__prEditId)}</b> — الحفظ يُحدّثها ولا يُنشئ طلباً جديداً.
+           تُكمل الآن المسودّة <b dir="ltr">${escapeHtml(__prEditId)}</b> — الحفظ يُحدّثها ولا يُنشئ طلباً جديداً.
          </div>`)
     : '';
   return `
@@ -16421,7 +16431,7 @@ function prBuilderHTML(){
           ${canViewAmounts()?`<tfoot><tr><td colspan="7" style="text-align:end;font-weight:700">الإجمالي التقديري</td><td class="num" id="pr-total" style="font-weight:700">0</td><td></td></tr></tfoot>`:''}
         </table>
       </div>
-      <button class="btn btn-ghost btn-sm" onclick="prAddItemRow()" style="margin-top:8px">➕ إضافة بند</button>
+      <button class="btn btn-ghost btn-sm" onclick="prAddItemRow()" style="margin-top:8px">إضافة بند</button>
       <div id="pr-words" style="margin-top:8px;font-size:12px;color:var(--muted)"></div>
 
       <div class="pr-section-title" style="margin-top:18px">المرفقات الداعمة <span style="font-size:11px;color:var(--muted)">(اختيارية — يمكن اختيار عدّة ملفات)</span></div>
@@ -16439,7 +16449,7 @@ function prBuilderHTML(){
                   border-top:1px solid var(--line,#e6e2d8);padding-top:12px">
         <input class="input" id="pr-tpl-name" maxlength="80" style="flex:1;min-width:220px"
                placeholder="اسم القالب (مثال: مستلزمات برج الشمال الشهرية)">
-        <button class="btn btn-ghost btn-sm" onclick="prSaveTemplate()">⭐ حفظ كقالب متكرّر</button>
+        <button class="btn btn-ghost btn-sm" onclick="prSaveTemplate()">حفظ كقالب متكرّر</button>
         <span style="font-size:11.5px;color:var(--muted);flex-basis:100%">
           يحفظ مسمّيات البنود وكمّياتها فلا تُكتب في كل مرّة. القالب لا يختصر أي اعتماد.</span>
       </div>
@@ -16447,8 +16457,8 @@ function prBuilderHTML(){
       <div class="pr-form-bar" id="pr-form-bar">
         <div class="pr-form-ready" id="pr-form-ready"></div>
         <div class="pr-form-acts">
-          <button class="btn btn-primary" onclick="prSubmitNew(false)">📤 ${_isReturned?'إعادة الإرسال بعد التعديل':'إرسال للمشتريات'}</button>
-          <button class="btn btn-ghost" onclick="prSubmitNew(true)">💾 ${__prEditId?'حفظ التعديل كمسودة':'حفظ كمسودة'}</button>
+          <button class="btn btn-primary" onclick="prSubmitNew(false)">${_isReturned?'إعادة الإرسال بعد التعديل':'إرسال للمشتريات'}</button>
+          <button class="btn btn-ghost" onclick="prSubmitNew(true)">${__prEditId?'حفظ التعديل كمسودة':'حفظ كمسودة'}</button>
           <button class="btn btn-ghost" onclick="prGoView('list')">إلغاء</button>
         </div>
       </div>
@@ -16776,7 +16786,7 @@ function prJourneyHTML(pr){
   const ageSrc = pr.submitted_at || pr.created_at;
   const age = prDaysSince(ageSrc);
   const ageLine = (age !== null)
-    ? `<div style="font-size:12.5px;color:var(--muted);margin-top:10px">⏱ ${
+    ? `<div style="font-size:12.5px;color:var(--muted);margin-top:10px">${
          'منذ إرسال الطلب'}: <b>${escapeHtml(poDays(age))}</b></div>`
     : '';
   // ⚠️ «صدر أمر الشراء رقم …» هو خلاصة المتابعة كلّها: بارز وقابل للنقر يفتح
@@ -16785,7 +16795,7 @@ function prJourneyHTML(pr){
   const poLine = firstPo ? `
     <div style="margin-top:12px;padding:10px 12px;border-radius:8px;background:#eef7ee;
                 border:1px solid #cfe3cf;font-size:13px">
-      ✅ صدر لهذا الطلب <b>أمر الشراء رقم
+      صدر لهذا الطلب <b>أمر الشراء رقم
       <a style="cursor:pointer;color:var(--accent-2)"
          onclick="prOpenLinkedPO('${escapeAttr(firstPo)}')">${escapeHtml(firstPo)}</a></b>
     </div>` : '';
@@ -16823,7 +16833,7 @@ function prThreadHTML(pr){
     const chips = (m.attachment_ids||[]).map(id=>byId[id]).filter(Boolean).map(a=>
       `<button class="btn btn-ghost btn-sm" style="margin-top:6px;margin-inline-end:6px"
         onclick="prViewAttachment('${escapeAttr(pr.id)}','${escapeAttr(a.object_key)}','${escapeAttr(a.file_name||'مرفق')}')"
-        >📎 ${escapeHtml(a.file_name||'مرفق')}</button>`).join('');
+        >${uiIcon('clip')} ${escapeHtml(a.file_name||'مرفق')}</button>`).join('');
     return `<div class="po-timeline-item" style="border-inline-start:3px solid ${q?'var(--warn,#d97706)':'var(--accent-2)'};padding-inline-start:10px">
       <div class="po-tl-main">${q?'؟ ':'↪ '}${escapeHtml(m.body||'')}</div>
       ${chips}
@@ -16934,7 +16944,7 @@ function prPoLinkPanel(pr){
       <select class="select" id="pr-po-pick" style="min-width:240px;flex:1">
         <option value="">— اختر رقم أمر الشراء —</option>${opts}
       </select>
-      <button class="btn btn-primary btn-sm" onclick="prLinkPO('${escapeAttr(pr.id)}')">🔗 ربط وتوزيع</button>
+      <button class="btn btn-primary btn-sm" onclick="prLinkPO('${escapeAttr(pr.id)}')">ربط وتوزيع</button>
     </div>
     <div style="display:grid;gap:6px;margin-top:10px">${allocRows}</div>
     <div style="font-size:11.5px;color:var(--muted);margin-top:6px">
@@ -16984,7 +16994,7 @@ function prTrackingHTML(id){
            ${pr.status==='returned'
              ? escapeHtml(pr.return_reason||prLastReturnComment(pr)||'عدّل ما يلزم ثم أعد إرساله — يبقى على رقمه نفسه بإصدارٍ جديد.')
              : 'لن تدخل مسار الاعتماد حتى ترسلها. يمكنك إضافة المرفقات الداعمة الآن أو لاحقاً.'}</div>
-         <button class="btn btn-primary" onclick="prEditDraft('${escapeAttr(pr.id)}')">${pr.status==='returned'?'↩ تعديل الطلب وإعادة إرساله':'✏️ إكمال المسودّة وإرسالها'}</button>
+         <button class="btn btn-primary" onclick="prEditDraft('${escapeAttr(pr.id)}')">${pr.status==='returned'?'↩ تعديل الطلب وإعادة إرساله':'إكمال المسودّة وإرسالها'}</button>
        </div>`
     : '';
   return `
@@ -17013,7 +17023,7 @@ function prTrackingHTML(id){
       ${pr.proc_started_by ? `<div style="font-size:12.5px;color:var(--muted);margin-bottom:6px">▶ بدأ العمل: <b>${escapeHtml(pr.proc_started_by)}</b> · ${(pr.proc_started_at||'').toString().slice(0,10)}</div>`:''}
       ${pr.quotes_collected_by ? `<div style="font-size:12.5px;color:var(--muted);margin-bottom:6px">✓ تم جمع العروض: <b>${escapeHtml(pr.quotes_collected_by)}</b> · ${(pr.quotes_collected_at||'').toString().slice(0,10)}</div>`:''}
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
-        <button class="btn btn-ghost" onclick="prPrint('${escapeAttr(pr.id)}')">🖨️ طباعة الطلب</button>
+        <button class="btn btn-ghost" onclick="prPrint('${escapeAttr(pr.id)}')">طباعة الطلب</button>
         ${(pr.proc_status||'received')==='received' ? `<button class="btn btn-primary" onclick="prStart('${escapeAttr(pr.id)}')">▶ بدأت العمل عليه</button>`:''}
         ${(pr.proc_status==='in_progress') ? `<button class="btn btn-accent" onclick="prQuotesDone('${escapeAttr(pr.id)}')">✓ تم جمع العروض</button>`:''}
       </div>
@@ -17029,7 +17039,7 @@ function prTrackingHTML(id){
       <div class="pr-section-title">المرفقات الداعمة</div>
       ${pr.doc_key
         ? `<div style="font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-             <span>📎 ${escapeHtml(pr.doc_name||'مرفق الطلب')}</span>
+             <span>${uiIcon('clip')} ${escapeHtml(pr.doc_name||'مرفق الطلب')}</span>
              <button class="btn btn-ghost btn-sm" onclick="prViewDoc('${escapeAttr(pr.id)}')">فتح داخل النظام</button>
            </div>`
         : `<div style="font-size:12.5px;color:var(--muted)">لا توجد مرفقات؛ الاعتماد الإلكتروني مسجّل في المسار أعلاه.</div>`}
@@ -17314,7 +17324,7 @@ function buildPOOverdueReport(opts){
     <td class="center">${escapeHtml(poDays(poCurrentStageAge(o)))}</td>
     <td>${escapeHtml(o.delay_reason||'غير محدد')}</td>
     <td class="num price">${fmtPrice(o.total)}</td>
-  </tr>`).join('') || '<tr><td colspan="8" class="center" style="padding:16px;color:#1f7a55">لا توجد أوامر متأخرة 👍</td></tr>';
+  </tr>`).join('') || '<tr><td colspan="8" class="center" style="padding:16px;color:#1f7a55">لا توجد أوامر متأخرة</td></tr>';
   const body=`
     <div class="print-grid-stats" style="grid-template-columns:repeat(3,1fr)">
       <div class="print-stat-card accent"><span class="label">أوامر متأخرة</span><span class="value">${list.length}</span></div>
@@ -17653,11 +17663,11 @@ function poFinanceEmailOpen(opts){
     </div>
     <div class="fin-mail-body" id="fin-mail-preview">${poFinanceEmailHtml(__FIN_EMAIL)}</div>
     <div class="fin-mail-foot">
-      <button class="btn btn-accent btn-sm" onclick="poFinanceEmailCopyRich()">📋 نسخ للإيميل (منسّق)</button>
-      <button class="btn btn-ghost btn-sm" onclick="poFinanceEmailCopyText()">📝 نسخ نصّاً بسيطاً</button>
-      <button class="btn btn-ghost btn-sm" onclick="poFinanceEmailExport('xlsx')">⬇️ Excel</button>
-      <button class="btn btn-ghost btn-sm" onclick="poFinanceEmailExport('csv')">⬇️ CSV</button>
-      <button class="btn btn-ghost btn-sm" onclick="poFinanceEmailMailto()">✉️ فتح في برنامج البريد</button>
+      <button class="btn btn-accent btn-sm" onclick="poFinanceEmailCopyRich()">نسخ للإيميل (منسّق)</button>
+      <button class="btn btn-ghost btn-sm" onclick="poFinanceEmailCopyText()">نسخ نصّاً بسيطاً</button>
+      <button class="btn btn-ghost btn-sm" onclick="poFinanceEmailExport('xlsx')">Excel</button>
+      <button class="btn btn-ghost btn-sm" onclick="poFinanceEmailExport('csv')">CSV</button>
+      <button class="btn btn-ghost btn-sm" onclick="poFinanceEmailMailto()">فتح في برنامج البريد</button>
       <span style="flex:1"></span>
       <button class="btn btn-ghost btn-sm" onclick="poFinanceEmailClose()">إغلاق</button>
     </div>
@@ -17873,7 +17883,7 @@ function buildSavingsReport(){
     <td class="num">${fmtPrice(i.min_price)}</td>
     <td class="num price">${fmtPrice(i.save)}</td>
     <td class="center"><span class="print-badge ${i.savePct>=20?'danger':i.savePct>=10?'warn':'ok'}">${i.savePct.toFixed(0)}%</span></td>
-  </tr>`).join('') || '<tr><td colspan="7" class="center" style="padding:16px;color:#1f7a55">لا توجد فجوات سعرية — كل الأصناف عند أدنى سعر مسجّل 👍</td></tr>';
+  </tr>`).join('') || '<tr><td colspan="7" class="center" style="padding:16px;color:#1f7a55">لا توجد فجوات سعرية — كل الأصناف عند أدنى سعر مسجّل</td></tr>';
   const avgPct = a.savItems.length? (a.savItems.reduce((s,i)=>s+i.savePct,0)/a.savItems.length):0;
   const body=`
     <div class="print-grid-stats" style="grid-template-columns:repeat(3,1fr)">
@@ -17932,7 +17942,7 @@ function buildCoverageReport(){
   const catRows=Object.entries(byCat).map(([c,v])=>({c,p:v.p,u:v.u,t:v.p+v.u,cov:(v.p+v.u)?v.p/(v.p+v.u)*100:0})).sort((a,b)=>b.t-a.t)
     .map(x=>`<tr><td>${escapeHtml(x.c)}</td><td class="num">${x.t}</td><td class="num">${x.p}</td><td class="num">${x.u}</td><td class="center"><span class="print-badge ${x.cov>=80?'ok':x.cov>=50?'warn':'danger'}">${x.cov.toFixed(0)}%</span></td></tr>`).join('');
   const unpriced=items.filter(i=>i.last_price==null).slice(0,50);
-  const unpRows=unpriced.map((i,idx)=>`<tr><td class="center">${idx+1}</td><td dir="ltr" style="text-align:start">${escapeHtml(i.code)}</td><td>${escapeHtml(i.name)}</td><td>${escapeHtml(i.category||'—')}</td></tr>`).join('') || '<tr><td colspan="4" class="center" style="padding:14px;color:#1f7a55">كل الأصناف مُسعّرة 👍</td></tr>';
+  const unpRows=unpriced.map((i,idx)=>`<tr><td class="center">${idx+1}</td><td dir="ltr" style="text-align:start">${escapeHtml(i.code)}</td><td>${escapeHtml(i.name)}</td><td>${escapeHtml(i.category||'—')}</td></tr>`).join('') || '<tr><td colspan="4" class="center" style="padding:14px;color:#1f7a55">كل الأصناف مُسعّرة</td></tr>';
   const body=`
     <div class="print-grid-stats">
       <div class="print-stat-card accent"><span class="label">إجمالي الأصناف</span><span class="value">${total}</span></div>
@@ -18422,7 +18432,7 @@ function renderReportsCenter(){
           ${fieldsHtml?`<div class="rep-card-fields${twoCol}">${fieldsHtml}</div>`:''}
           <div class="rep-card-foot">
             ${locked
-              ? `<button class="btn btn-ghost btn-sm" disabled>🔒 صلاحية مطلوبة</button>`
+              ? `<button class="btn btn-ghost btn-sm" disabled>صلاحية مطلوبة</button>`
               : `<button class="btn btn-accent btn-sm" onclick="reportRun(${i})">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/></svg>
                   معاينة وتصدير
@@ -18455,7 +18465,7 @@ async function reportRun(idx){
   });
   const btn = card ? card.querySelector('.rep-card-foot .btn') : null;
   const orig = btn ? btn.innerHTML : '';
-  if(btn){ btn.disabled = true; btn.innerHTML = '⏳ جارٍ التحضير...'; }
+  if(btn){ btn.disabled = true; btn.innerHTML = 'جارٍ التحضير...'; }
   try{ await def.run(vals); }
   catch(e){ console.error('[reportRun]', e); toast('error','تعذّر إنشاء التقرير', e.message||'خطأ غير متوقع'); }
   finally{ if(btn){ btn.disabled = false; btn.innerHTML = orig; } }
@@ -18483,12 +18493,12 @@ async function openUserManagement(){
 async function renderUsersList(){
   const list = document.getElementById('users-list');
   const countEl = document.getElementById('users-count');
-  list.innerHTML = '<div class="cmd-empty" style="padding:30px">⏳ يحمّل القائمة...</div>';
+  list.innerHTML = '<div class="cmd-empty" style="padding:30px">يحمّل القائمة...</div>';
   countEl.textContent = '— يحمّل...';
 
   const users = await fetchCloudUsers(true);
   if(!users){
-    list.innerHTML = '<div class="cmd-empty" style="padding:30px;color:var(--danger)">❌ تعذر جلب المستخدمين من السحابة. تحقق من الاتصال.</div>';
+    list.innerHTML = '<div class="cmd-empty" style="padding:30px;color:var(--danger)">تعذر جلب المستخدمين من السحابة. تحقق من الاتصال.</div>';
     countEl.textContent = '— خطأ';
     return;
   }
@@ -18589,7 +18599,7 @@ async function staffInviteOpen(){
   const el = document.createElement('div');
   el.className='modal-overlay active'; el.id='modal-staff-invite'; el.dataset.ephemeral='1';
   el.innerHTML = `<div class="modal" style="max-width:560px">
-    <div class="modal-header"><div class="modal-title">✉️ دعوة موظّف</div>
+    <div class="modal-header"><div class="modal-title">دعوة موظّف</div>
       <button class="modal-close" onclick="closeModal('modal-staff-invite')">✕</button></div>
     <div class="modal-body">
       <div style="font-size:12.5px;color:var(--muted);line-height:1.8;margin-bottom:14px">
@@ -18613,7 +18623,7 @@ async function staffInviteOpen(){
       <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
         <button class="btn btn-primary btn-sm" onclick="staffInviteSend()">إرسال الدعوة</button>
         <button class="btn btn-ghost btn-sm" style="color:var(--danger)" onclick="staffInviteRevoke()"
-                title="يُسقِط كل الدعوات التي لم تُفعَّل بعد">🚫 إبطال الدعوات المعلّقة</button>
+                title="يُسقِط كل الدعوات التي لم تُفعَّل بعد">إبطال الدعوات المعلّقة</button>
       </div>
       <div id="si-out" style="margin-top:14px;font-size:13px"></div>
     </div></div>`;
@@ -18641,7 +18651,7 @@ async function staffInviteSend(){
     /* ⚠️ الرابط يُعرَض حتى عند نجاح الإرسال: بريدٌ يقع في المهملات يترك
        الموظّف بلا طريق، فالنسخ اليدويّ هو المخرج. */
     const head = j.sent
-      ? `✅ أُرسلت الدعوة إلى <b dir="ltr">${escapeHtml(email)}</b>`
+      ? `أُرسلت الدعوة إلى <b dir="ltr">${escapeHtml(email)}</b>`
       : `⚠️ تعذّر إرسال البريد — <b>انسخ الرابط وأرسله له</b>`;
     out.innerHTML = `<div style="background:${j.sent?'#eef7ee':'#fdf3e7'};border:1px solid ${j.sent?'#cfe3cf':'#f0d9b5'};padding:10px;border-radius:8px">
         <div style="margin-bottom:8px">${head} — صالحة حتى <b>${escapeHtml(String(j.expires_at).slice(0,10))}</b></div>
@@ -18666,7 +18676,7 @@ async function staffInviteRevoke(){
       body: JSON.stringify({ action:'revoke' }) });
     const j = await r.json();
     if(!r.ok || !j.ok) throw new Error(j.error||'تعذّر الإبطال');
-    out.innerHTML = '<div style="color:var(--danger)">🚫 أُبطلت كل الروابط الصادرة.</div>';
+    out.innerHTML = '<div style="color:var(--danger)">أُبطلت كل الروابط الصادرة.</div>';
   }catch(e){ out.innerHTML = `<div style="color:var(--danger)">${escapeHtml(e.message||'')}</div>`; }
 }
 
@@ -19004,11 +19014,11 @@ function renderLocalAudit(){
 async function renderCloudAudit(){
   const listEl = document.getElementById('audit-list');
   document.getElementById('audit-count').textContent = 'جاري تحميل السجل السحابي...';
-  listEl.innerHTML = '<div class="cmd-empty" style="padding:40px">⏳ جاري التحميل من السحابة...</div>';
+  listEl.innerHTML = '<div class="cmd-empty" style="padding:40px">جاري التحميل من السحابة...</div>';
 
   if(!window.CLOUD || !CLOUD.enabled){
     document.getElementById('audit-count').textContent = '— غير متصل بالسحابة';
-    listEl.innerHTML = '<div class="cmd-empty" style="padding:40px">❌ غير متصل بالسحابة. اتصل أولاً لرؤية السجل الشامل.</div>';
+    listEl.innerHTML = '<div class="cmd-empty" style="padding:40px">غير متصل بالسحابة. اتصل أولاً لرؤية السجل الشامل.</div>';
     return;
   }
 
@@ -19028,11 +19038,11 @@ async function renderCloudAudit(){
     document.getElementById('audit-count').textContent = `${data.length} حدث · السجل الشامل (كل المستخدمين)`;
 
     const actionMap = {
-      add:    {text:'إضافة',     cls:'add',    color:'#2d6a4f', icon:'➕'},
-      edit:   {text:'تعديل',     cls:'edit',   color:'#a86d20', icon:'✏️'},
-      delete: {text:'حذف',       cls:'delete', color:'#9b2c2c', icon:'🗑️'},
-      login:  {text:'تسجيل دخول', cls:'add',    color:'#2b5173', icon:'🔓'},
-      logout: {text:'تسجيل خروج', cls:'edit',   color:'#6b7269', icon:'🔒'},
+      add:    {text:'إضافة',     cls:'add',    color:'#2d6a4f', icon:'+'},
+      edit:   {text:'تعديل',     cls:'edit',   color:'#a86d20', icon:'✎'},
+      delete: {text:'حذف',       cls:'delete', color:'#9b2c2c', icon:'−'},
+      login:  {text:'تسجيل دخول', cls:'add',    color:'#2b5173', icon:'↗'},
+      logout: {text:'تسجيل خروج', cls:'edit',   color:'#6b7269', icon:'↙'},
       login_failed: {text:'محاولة فاشلة', cls:'delete', color:'#9b2c2c', icon:'⚠️'}
     };
     const typeMap = {item:'صنف', supplier:'مورد', entry:'سجل سعر', auth:'مصادقة', cloud:'سحابة'};
@@ -19084,7 +19094,7 @@ async function renderCloudAudit(){
     }).join('');
   }catch(e){
     document.getElementById('audit-count').textContent = '— خطأ';
-    listEl.innerHTML = `<div class="cmd-empty" style="padding:40px;color:var(--danger)">❌ فشل تحميل السجل السحابي: ${escapeHtml(e.message||'خطأ غير معروف')}</div>`;
+    listEl.innerHTML = `<div class="cmd-empty" style="padding:40px;color:var(--danger)">فشل تحميل السجل السحابي: ${escapeHtml(e.message||'خطأ غير معروف')}</div>`;
   }
 }
 
@@ -20920,7 +20930,7 @@ function poFillProjectSelect(cur){
   sel.innerHTML='<option value="">— اختر المشروع / الجهة —</option>'
     + names.map(v=>`<option value="${escapeAttr(v)}">${escapeHtml(v)}</option>`).join('')
     + (extra?`<option value="${escapeAttr(extra)}">${escapeHtml(extra)} (غير معتمد)</option>`:'')
-    + '<option value="__new__">➕ مشروع جديد…</option>';
+    + '<option value="__new__">مشروع جديد…</option>';
   sel.value=val;
   const nw=document.getElementById('po-f-project-new');
   if(nw){ nw.style.display='none'; nw.value=''; }
@@ -21585,7 +21595,7 @@ function ppFill(cur){
   sel.innerHTML='<option value="">— بلا جهة محدّدة —</option>'
     + names.map(v=>`<option value="${escapeAttr(v)}">${escapeHtml(v)}</option>`).join('')
     + (extra?`<option value="${escapeAttr(extra)}">${escapeHtml(extra)} (غير معتمد)</option>`:'')
-    + '<option value="__new__">➕ مشروع جديد…</option>';
+    + '<option value="__new__">مشروع جديد…</option>';
   sel.value=val;
   const nw=document.getElementById('pp-new'); if(nw){ nw.style.display='none'; nw.value=''; }
   const h=document.getElementById('pp-hint'); if(h) h.textContent='';
@@ -21884,7 +21894,7 @@ function renderPOBoard(){
       ${items.map(po=>`<div class="po-card" draggable="true" ondragstart="poBoardDrag(event,'${escapeAttr(po.po_number)}')" onclick="openPODrawer('${escapeAttr(po.po_number)}')">
         <div class="po-card-num">${poNumCell(po.po_number)}</div>
         <div class="po-card-sup">${escapeHtml(po.supplier||'—')}</div>
-        <div class="po-card-proj">🏗 ${escapeHtml(poProjectText(po))}</div>
+        <div class="po-card-proj">${escapeHtml(poProjectText(po))}</div>
         <div class="po-card-foot"><span>${poDelayCell(po)}</span><span class="po-card-total">${fmtPrice(po.total)}</span></div>
       </div>`).join('')||'<div style="font-size:11px;color:var(--muted);text-align:center;padding:14px">—</div>'}
     </div>`;
@@ -22012,7 +22022,7 @@ function poReceiveOpen(num){
   const m=document.createElement('div'); m.className='modal-overlay active'; m.id='modal-po-receive'; m.dataset.ephemeral='1';
   m.innerHTML=`<div class="modal" style="max-width:660px;width:96vw">
     <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border,#eee)">
-      <h3 style="margin:0;font-size:16px">📦 استلام البضاعة — ${escapeHtml(po.po_number)}</h3>
+      <h3 style="margin:0;font-size:16px">استلام البضاعة — ${escapeHtml(po.po_number)}</h3>
       <button class="modal-close" onclick="poReceiveClose()" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
     </div>
     <div style="padding:16px 20px;max-height:70vh;overflow:auto">
@@ -22168,13 +22178,13 @@ function openPODrawer(num){
   }).join('');
   const _stageAge=poCurrentStageAge(po);
   const _ageBanner0 = !PO_TERMINAL.includes(po.status)
-    ? `<div class="po-stage-age ${_stageAge>7?'warn':''}">⏱ في مرحلة «${escapeHtml(po.status)}» منذ <b>${_stageAge}</b> يوم${_stageAge>7?' — تتطلب متابعة':''}</div>` : '';
+    ? `<div class="po-stage-age ${_stageAge>7?'warn':''}">في مرحلة «${escapeHtml(po.status)}» منذ <b>${_stageAge}</b> يوم${_stageAge>7?' — تتطلب متابعة':''}</div>` : '';
   const _nextStage = (poStatusStep(po.status)>=0) ? PO_STEPPER[poStatusStep(po.status)+1] : null;
   /* ⚠️ الربط العكسيّ: «صادر عن الطلب رقم …». بدونه يرى الطالب أمرَه ولا ترى
      المشتريات من أين جاء — والمتابعة تُقطع من طرف. */
   const _srcPr = (STATE.purchaseRequests||[]).find(r => r && r.po_number === po.po_number);
   const _srcPrHtml = _srcPr ? `<div class="po-stage-age" style="background:#eef7ee;border-color:#cfe3cf">
-      📋 صادر عن طلب الشراء <b><a style="cursor:pointer;color:var(--accent-2)"
+      صادر عن طلب الشراء <b><a style="cursor:pointer;color:var(--accent-2)"
       onclick="navigate('pr');setTimeout(()=>prGoView('track','${escapeAttr(_srcPr.id)}'),150)">${escapeHtml(_srcPr.id)}</a></b>
       ${_srcPr.requester_name||_srcPr.requester ? ' · مُقدّمه: '+escapeHtml(_srcPr.requester_name||_srcPr.requester) : ''}
     </div>` : '';
@@ -22208,11 +22218,11 @@ function openPODrawer(num){
       : [];
     const ambig=unmatched.filter(u=>u.reason==='ambiguous').length;
     if(!poPriceEligible(po)){
-      return `<div class="po-price-note pending">📈 لم تُسجَّل أسعار هذا الأمر بعد — تُضاف إلى السجل السعري عند بلوغه «اعتماد مدير الشراء».</div>`;
+      return `<div class="po-price-note pending">لم تُسجَّل أسعار هذا الأمر بعد — تُضاف إلى السجل السعري عند بلوغه «اعتماد مدير الشراء».</div>`;
     }
     if(!fed.length && !unmatched.length) return '';
     return `<div class="po-price-note">
-      ${fed.length?`📈 غذّى السجل السعري بـ<b>${fed.length}</b> ${fed.length===1?'سعر':'أسعار'} — تُحدِّث سعر الصنف وتقارير التوفير.`:''}
+      ${fed.length?`غذّى السجل السعري بـ<b>${fed.length}</b> ${fed.length===1?'سعر':'أسعار'} — تُحدِّث سعر الصنف وتقارير التوفير.`:''}
       ${unmatched.length?`<div style="margin-top:6px">⚠ <b>${unmatched.length}</b> ${unmatched.length===1?'بند لم يُسجَّل سعره':'بنود لم تُسجَّل أسعارها'}:
         <div style="font-weight:400;margin-top:3px">${unmatched.slice(0,4).map(u=>'• '+escapeHtml(String(u.desc||'').slice(0,56))+(u.reason==='ambiguous'?' <span style="opacity:.8">(اسم يخصّ أكثر من صنف)</span>':'')).join('<br>')}
         ${unmatched.length>4?`<br>و${unmatched.length-4} غيرها`:''}</div>
@@ -22226,7 +22236,7 @@ function openPODrawer(num){
         <div>
           <div class="po-num" style="font-size:16px">${escapeHtml(po.po_number)}</div>
           <div style="font-size:13px;color:var(--ink-2);margin-top:4px">${escapeHtml(po.supplier||'—')}</div>
-          <div class="po-drawer-proj">🏗 ${escapeHtml(poProjectText(po))}${
+          <div class="po-drawer-proj">${escapeHtml(poProjectText(po))}${
             canEdit?`<button class="po-linkbtn" onclick="poSetProject('${n}')">${String(po.project||'').trim()?'تغيير':'تحديد الجهة'}</button>`:''
           }</div>
         </div>
@@ -22240,7 +22250,7 @@ function openPODrawer(num){
              + `${ci&&ci.reason?`<br>السبب: ${escapeHtml(ci.reason)}`:''}<br>لا يدخل في قيمة المشتريات ولا في مؤشرات المتابعة.</div>`;
       })():''}
       ${poIsPartial(po)?(()=>{ const pi=poPartialInfo(po);
-        return `<div class="po-partial-note">📦 تسليم جزئي: استُلم <b>${pi.received}</b> من <b>${pi.ordered}</b> (متبقٍّ <b>${pi.remaining}</b>)${pi.daysSince!=null?` · منذ آخر استلام <b>${escapeHtml(poDays(pi.daysSince))}</b>`:''}.<br>تابع المورد بالكميات المتبقّية، وبإكمال الاستلام يُقفَل الأمر تلقائياً.</div>`;
+        return `<div class="po-partial-note">تسليم جزئي: استُلم <b>${pi.received}</b> من <b>${pi.ordered}</b> (متبقٍّ <b>${pi.remaining}</b>)${pi.daysSince!=null?` · منذ آخر استلام <b>${escapeHtml(poDays(pi.daysSince))}</b>`:''}.<br>تابع المورد بالكميات المتبقّية، وبإكمال الاستلام يُقفَل الأمر تلقائياً.</div>`;
       })():''}
     </div>
     ${canViewAmounts()?`
@@ -22277,7 +22287,7 @@ function openPODrawer(num){
     <div class="po-drawer-sec"><h4>الخط الزمني</h4><div class="po-timeline">${timeline}</div></div>
     <div class="po-drawer-actions">
       ${(canEdit && _nextStage)?`<button class="btn btn-accent btn-sm" onclick="poNextStage('${n}')" title="نقل لِـ ${escapeAttr(_nextStage)}">▶ ${escapeHtml(_nextStage)}</button>`:''}
-      ${(canRecv && !PO_TERMINAL.includes(po.status) && Array.isArray(po.items) && po.items.length)?`<button class="btn btn-accent btn-sm" onclick="poReceiveOpen('${n}')" title="تسجيل استلام البضاعة">📦 استلام</button>`:''}
+      ${(canRecv && !PO_TERMINAL.includes(po.status) && Array.isArray(po.items) && po.items.length)?`<button class="btn btn-accent btn-sm" onclick="poReceiveOpen('${n}')" title="تسجيل استلام البضاعة">استلام</button>`:''}
       ${(canEdit && !PO_TERMINAL.includes(po.status) && po.status!=='تسليم كامل')?`<button class="btn btn-ghost btn-sm" onclick="markPODelivered('${n}')">تسليم كامل ✓</button>`:''}
       ${(canEdit && !PO_TERMINAL.includes(po.status))?`<button class="btn btn-ghost btn-sm" style="color:#a93226" onclick="changePOStatus('${n}','ملغى')">إلغاء</button>`:''}
       ${canEdit?`<button class="btn btn-ghost btn-sm" onclick="openPOModal('${n}')">تعديل</button>`:''}
@@ -22531,12 +22541,12 @@ function renderPODashboard(){
             lateVal:lateL.reduce((a,o)=>a+num(o.total),0),onTime:poPct(l.length-lateL.length,l.length)};
   }).filter(Boolean).sort((a,b)=>b.tot-a.tot||b.late-a.late);
   // 4) تقادم
-  const buckets=[['🟢 0 — 7 أيام',0],['🟡 8 — 14 يوم',0],['🟠 15 — 30 يوم',0],['🔴 أكثر من 30 يوم',0]];
+  const buckets=[['0 — 7 أيام',0],['8 — 14 يوم',0],['15 — 30 يوم',0],['أكثر من 30 يوم',0]];
   lateNow.forEach(o=>{const d=num(o.days_delayed); if(d<=7)buckets[0][1]++; else if(d<=14)buckets[1][1]++; else if(d<=30)buckets[2][1]++; else buckets[3][1]++;});
   // 5) موردون حسب القيمة
   const supMap={};
   active.forEach(o=>{const k=o.supplier||'—'; (supMap[k]=supMap[k]||{c:0,v:0}); supMap[k].c++; supMap[k].v+=num(o.total);});
-  const medals=['🥇','🥈','🥉','4','5'];
+  const medals=['1','2','3','4','5'];
   const topSup=Object.entries(supMap).sort((a,b)=>b[1].v-a[1].v).slice(0,5);
   // 6) مسؤولو المشتريات
   const offMap={};
@@ -22554,9 +22564,9 @@ function renderPODashboard(){
       <!-- ⚠️ لا صفّ أرقام هنا: شريط المؤشّرات أعلى الشاشة يحمل الأرقام نفسها في كل العروض
            (كانت تتكرّر مرّتين ثم ثالثةً هنا). ما بقي مخصوصاً بهذه اللوحة في جداولها. -->
       <div class="po-analytics-grid">
-        <div class="po-card-box"><h3>📦 تفصيل الأوامر حسب الحالة</h3>${poDashTable(['الحالة','عدد','النسبة'],statusRows)}</div>
-        <div class="po-card-box"><h3>🏗 قيمة المشتريات حسب القطاع</h3>${sectorRows.length?poDashTable(['القطاع','عدد','القيمة (ر.س)','النسبة'],sectorRows.map(r=>[r[0],r[1],fmtPrice(r[2]),poPct(r[2],sectorTotal).toFixed(1)+'%'])):'<div class="muted">لا بيانات</div>'}</div>
-        <div class="po-card-box"><h3>🏗 المشتريات حسب الجهة / المشروع</h3>${projRows.length?poDashTable(
+        <div class="po-card-box"><h3>تفصيل الأوامر حسب الحالة</h3>${poDashTable(['الحالة','عدد','النسبة'],statusRows)}</div>
+        <div class="po-card-box"><h3>قيمة المشتريات حسب القطاع</h3>${sectorRows.length?poDashTable(['القطاع','عدد','القيمة (ر.س)','النسبة'],sectorRows.map(r=>[r[0],r[1],fmtPrice(r[2]),poPct(r[2],sectorTotal).toFixed(1)+'%'])):'<div class="muted">لا بيانات</div>'}</div>
+        <div class="po-card-box"><h3>المشتريات حسب الجهة / المشروع</h3>${projRows.length?poDashTable(
           ['الجهة / المشروع','عدد','القيمة (ر.س)','النسبة','متأخر'],
           projRows.map(([k,x])=>[escapeHtml(k),x.c,fmtPrice(x.v),poPct(x.v,projTotal).toFixed(1)+'%',x.late])
         ):'<div class="muted">لا بيانات</div>'}</div>
@@ -22566,15 +22576,15 @@ function renderPODashboard(){
           ['قيمة الأوامر المتأخرة',fmtPrice(lateValue),poPct(lateValue,totalAll).toFixed(1)+'% من الإجمالي'],
           ['التسليم بدون تأخير',poPct(onTimeDelivered,delivered.length).toFixed(1)+'%',onTimeDelivered+' من '+delivered.length+' مُسلَّم في موعده'],
         ])}</div>
-        <div class="po-card-box"><h3>📊 تقادم الأوامر المتأخرة</h3>${poDashTable(['الفئة','عدد الأوامر'],buckets.map(b=>[b[0],b[1]]))}</div>
-        <div class="po-card-box"><h3>🏗⏱ التأخير حسب القطاع</h3>${sectorDelayRows.length?poDashTable(
+        <div class="po-card-box"><h3>تقادم الأوامر المتأخرة</h3>${poDashTable(['الفئة','عدد الأوامر'],buckets.map(b=>[b[0],b[1]]))}</div>
+        <div class="po-card-box"><h3>التأخير حسب القطاع</h3>${sectorDelayRows.length?poDashTable(
           ['القطاع','أوامر','متأخر','إجمالي أيام','متوسط التأخير','قيمة المتأخر','الالتزام'],
           sectorDelayRows.map(r=>[escapeHtml(r.sector),r.count,r.late,r.tot,r.avg.toFixed(1)+' يوم',fmtPrice(r.lateVal),r.onTime.toFixed(0)+'%'])
         ):'<div class="muted">لا بيانات</div>'}</div>
-        <div class="po-card-box"><h3>🏆 أعلى الموردين حسب القيمة</h3>${topSup.length?poDashTable(['#','المورد','عدد','القيمة (ر.س)'],topSup.map((s,i)=>[medals[i],escapeHtml(s[0]),s[1].c,fmtPrice(s[1].v)])):'<div class="muted">لا بيانات</div>'}</div>
-        <div class="po-card-box"><h3>👤 أداء مسؤولي المشتريات</h3>${offRows.length?poDashTable(['المسؤول','عدد','القيمة (ر.س)'],offRows.map(r=>[escapeHtml(r[0]),r[1],r[2]])):'<div class="muted">لا بيانات</div>'}</div>
-        <div class="po-card-box"><h3>📅 التحليل الشهري — حركة المشتريات</h3>${monRows.length?poDashTable(['الشهر','عدد','القيمة (ر.س)'],monRows):'<div class="muted">لا بيانات</div>'}</div>
-        <div class="po-card-box"><h3>⏱ زمن المراحل ومرحلة الاختناق</h3>${
+        <div class="po-card-box"><h3>أعلى الموردين حسب القيمة</h3>${topSup.length?poDashTable(['#','المورد','عدد','القيمة (ر.س)'],topSup.map((s,i)=>[medals[i],escapeHtml(s[0]),s[1].c,fmtPrice(s[1].v)])):'<div class="muted">لا بيانات</div>'}</div>
+        <div class="po-card-box"><h3>أداء مسؤولي المشتريات</h3>${offRows.length?poDashTable(['المسؤول','عدد','القيمة (ر.س)'],offRows.map(r=>[escapeHtml(r[0]),r[1],r[2]])):'<div class="muted">لا بيانات</div>'}</div>
+        <div class="po-card-box"><h3>التحليل الشهري — حركة المشتريات</h3>${monRows.length?poDashTable(['الشهر','عدد','القيمة (ر.س)'],monRows):'<div class="muted">لا بيانات</div>'}</div>
+        <div class="po-card-box"><h3>زمن المراحل ومرحلة الاختناق</h3>${
           ss.avgByStage.length
           ? `<div class="po-kpi-row" style="margin:0 0 12px">
                <div class="po-kpi"><span class="t">مرحلة الاختناق (الأبطأ)</span><span class="v" style="font-size:14px">${escapeHtml(ss.bottleneck.stage)}</span><span class="t">متوسط ${poFmtDuration(ss.bottleneck.avg)}</span></div>
@@ -22582,10 +22592,10 @@ function renderPODashboard(){
              </div>`+poDashTable(['المرحلة','متوسط المدة','عدد'],ss.avgByStage.map(r=>[escapeHtml(r.stage),poFmtDuration(r.avg),r.count]))
           : '<div class="muted">يُحتسب زمن المراحل من تحديثات الحالة. ابدأ بتحديث الأوامر عبر مراحلها لتظهر هنا.</div>'
         }</div>
-        <div class="po-card-box"><h3>🖨 تقارير مباشرة</h3>
+        <div class="po-card-box"><h3>تقارير مباشرة</h3>
           <p class="po-rep-note">تقارير جاهزة للطباعة والمشاركة مع الإدارة، تُحدَّث فور إدخال أي أمر.</p>
           <button class="btn btn-ghost btn-sm" onclick="printUrgentMemo()">مذكرة الطلبات العاجلة</button>
-          <button class="btn btn-ghost btn-sm" style="margin-top:8px" data-requires-perm="can_view_amounts" onclick="poFinanceEmailOpen({set:'awaiting'})">✉️ متابعة المالية (نصّ للإيميل)</button>
+          <button class="btn btn-ghost btn-sm" style="margin-top:8px" data-requires-perm="can_view_amounts" onclick="poFinanceEmailOpen({set:'awaiting'})">متابعة المالية (نصّ للإيميل)</button>
           <button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="poPrintDashboard()">طباعة لوحة التحكم</button>
           <button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="poLoadAISummary()" data-requires-perm="can_use_ai">ملخص ذكي</button>
           <button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="poGenerateAIReport()" data-requires-perm="can_use_ai">تقرير إداري ذكي</button>
@@ -22652,7 +22662,7 @@ function poPrintDashboard(){
       <td>${escapeHtml(poProjectText(o))}</td>
       <td class="center"><span class="print-badge ${(o.days_delayed||0)>30?'danger':'warn'}">${o.days_delayed} يوم</span></td>
       <td>${escapeHtml(o.delay_reason||'غير محدد')}</td>
-    </tr>`).join('') || '<tr><td colspan="5" class="center" style="color:#1f7a55;padding:14px">لا توجد أوامر متأخرة 👍</td></tr>';
+    </tr>`).join('') || '<tr><td colspan="5" class="center" style="color:#1f7a55;padding:14px">لا توجد أوامر متأخرة</td></tr>';
 
   const body=`
     <div class="print-grid-stats" style="grid-template-columns:repeat(3,1fr)">
@@ -22736,15 +22746,15 @@ function renderPOAlerts(){
   const card=(cls,count,label,seg,statusFilter)=>`<div class="po-alert-card ${cls}" onclick="poAlertJump('${seg||''}','${statusFilter||''}')"><div class="ac-count" style="color:${cls==='red'?'#c0392b':(cls==='amber'||cls==='gold')?'#9A7A45':'var(--ink)'}">${count}</div><div class="ac-label">${escapeHtml(label)}</div></div>`;
   el.innerHTML=`
     <div class="po-alert-grid">
-      ${card('red',esc.length,'🔴 تصعيد فوري (> 30 يوم)','late')}
-      ${card('amber',near.length,'🟡 قاربت على التأخير (≤ 3 أيام)','undelivered')}
-      ${card('gold',partial.length,'📦 تسليم جزئي — بانتظار الإقفال','partial')}
-      ${card('',noReason.length,'⚪ متأخر بدون سبب محدد','late')}
-      ${card('',weak.length,'⭐ موردون بتقييم ضعيف (≤ 2)','all')}
+      ${card('red',esc.length,'تصعيد فوري (> 30 يوم)','late')}
+      ${card('amber',near.length,'قاربت على التأخير (≤ 3 أيام)','undelivered')}
+      ${card('gold',partial.length,'تسليم جزئي — بانتظار الإقفال','partial')}
+      ${card('',noReason.length,'متأخر بدون سبب محدد','late')}
+      ${card('',weak.length,'موردون بتقييم ضعيف (≤ 2)','all')}
     </div>
     ${partial.length?`
     <div class="po-card-box">
-      <h3>📦 أوامر بتسليم جزئي — متابعة وإقفال</h3>
+      <h3>أوامر بتسليم جزئي — متابعة وإقفال</h3>
       <p class="po-rep-note">استُلم جزء من البنود ولم يُقفَل الأمر بعد. أكمل الاستلام ليُقفَل تلقائياً، أو تابع المورد بالكميات المتبقّية. الصفوف مرتّبة بالأطول انتظاراً منذ آخر استلام.</p>
       <table class="po-dash-table">
         <thead><tr><th>رقم الأمر</th><th class="num">المورد</th><th class="num">المشروع / الجهة</th><th class="num">المستلَم</th><th class="num">المتبقّي</th><th class="num">منذ آخر استلام</th><th class="num">إجراء</th></tr></thead>
@@ -22898,7 +22908,7 @@ async function rrLoadPreview(){
 async function rrRenderBox(){
   const el=document.getElementById('rr-box'); if(!el) return;
   if(!rrCanManage() || !(window.CLOUD && CLOUD.enabled && CLOUD.client)){ el.innerHTML=''; return; }
-  el.innerHTML='<div class="po-card-box rr-box"><h3>📬 تذكير الاستلام لأصحاب الطلبات</h3><p class="po-rep-note">جارٍ الحساب…</p></div>';
+  el.innerHTML='<div class="po-card-box rr-box"><h3>تذكير الاستلام لأصحاب الطلبات</h3><p class="po-rep-note">جارٍ الحساب…</p></div>';
   try{
     const [auto, digests]=await Promise.all([rrReadAuto(), rrLoadPreview()]);
     RR_STATE={auto, digests, err:''};
@@ -22910,7 +22920,7 @@ async function rrRenderBox(){
   const stateLine = auto===null ? '<span class="rr-state rr-bad">تعذّرت قراءة الإعداد</span>'
     : auto ? '<span class="rr-state rr-on">مُفعَّل</span>' : '<span class="rr-state rr-off">مُطفأ</span>';
   el.innerHTML=`<div class="po-card-box rr-box">
-    <h3>📬 تذكير الاستلام لأصحاب الطلبات ${stateLine}</h3>
+    <h3>تذكير الاستلام لأصحاب الطلبات ${stateLine}</h3>
     <p class="po-rep-note">يصل صاحبَ الطلب بريدٌ واحد يوميّاً بأوامره التي تجاوزت موعد التسليم ولم يُسجَّل استلامها، فيه لكل أمر زرّان: «وصلت — سجّل الاستلام» و«لم تصل بعد» (يختار السبب فيصل للمشتريات). يتكرّر لكل أمر كل ${RR_EVERY_DAYS} أيام، ويتوقّف ${RR_AFTER_REPLY_DAYS} أيام بعد أي ردّ أو استلام جزئي. لا مبالغ في البريد.</p>
     ${err?`<p class="po-rep-note" style="color:#a93226">تعذّر حساب المعاينة: ${escapeHtml(err)}</p>`:`
     <p class="rr-sum" id="rr-sum">${people?`الدفعة القادمة: ${escapeHtml(arCountWord(people,'شخص واحد','شخصان','أشخاص','شخصاً'))} · ${escapeHtml(arCountWord(orders,'أمر شراء واحد','أمرا شراء','أوامر شراء','أمر شراء'))}`:'لا أوامر مستحقّة للتذكير الآن.'}</p>
@@ -22990,7 +23000,7 @@ function rrWaitOpen(num){
   const m=document.createElement('div'); m.className='modal-overlay active'; m.id='modal-rr-wait'; m.dataset.ephemeral='1';
   m.innerHTML=`<div class="modal" style="max-width:520px;width:96vw" role="dialog" aria-modal="true" aria-labelledby="rr-wait-title">
     <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border,#eee)">
-      <h3 id="rr-wait-title" class="modal-title" style="margin:0;font-size:16px">⏳ لم تصل البضاعة بعد — <span dir="ltr">${escapeHtml(po.po_number)}</span></h3>
+      <h3 id="rr-wait-title" class="modal-title" style="margin:0;font-size:16px">لم تصل البضاعة بعد — <span dir="ltr">${escapeHtml(po.po_number)}</span></h3>
       <button class="modal-close" onclick="rrWaitClose()" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
     </div>
     <div style="padding:16px 20px">
@@ -23014,7 +23024,7 @@ async function rrWaitSave(num){
   const note=(document.getElementById('rr-wait-note')?.value||'').trim().slice(0,500);
   if(reason.v==='other' && !note){ toast('warn','اكتب السبب','اختر «سبب آخر» يتطلّب كتابته'); return; }
   if(!(window.CLOUD && CLOUD.enabled && CLOUD.client)){ toast('error','غير متصل','الإرسال يتطلّب اتصالاً بالسحابة.'); return; }
-  const text=`⏳ لم تصل البضاعة بعد — ${reason.l}${note?`: ${note}`:''}`;
+  const text=`لم تصل البضاعة بعد — ${reason.l}${note?`: ${note}`:''}`;
   const btn=document.getElementById('rr-wait-send'); if(btn) btn.disabled=true;
   try{
     // الملاحظة على الأمر أوّلاً — هي ما يقرؤه فريق المشتريات، فإن فشلت لا نُسكِت التذكير
@@ -24738,7 +24748,7 @@ function wfRequestCard(r, withActions){
     <div class="wf-card-meta">${fmtPrice(r.amount)} ر.س · ${escapeHtml(r.supplier||'—')} · يعتمده: ${wfLevelName(r.required_level)}</div>
     <div class="wf-card-meta">مُقدّم الطلب: ${escapeHtml(r.requested_by_name||r.requested_by)} · ${new Date(r.created_at).toLocaleDateString('ar-SA-u-nu-latn')}</div>
     ${r.decision_note?`<div class="wf-card-note">ملاحظة: ${escapeHtml(r.decision_note)}</div>`:''}
-    ${(r.status==='approved' && r.details && r.details.rfq_id)?`<div class="wf-card-act"><button class="btn btn-primary btn-sm" data-makepo data-id="${escapeHtml(r.id)}" style="gap:6px">📦 إنشاء أمر شراء من الترسية</button></div>`:''}
+    ${(r.status==='approved' && r.details && r.details.rfq_id)?`<div class="wf-card-act"><button class="btn btn-primary btn-sm" data-makepo data-id="${escapeHtml(r.id)}" style="gap:6px">إنشاء أمر شراء من الترسية</button></div>`:''}
     ${withActions?`<div class="wf-card-act"><input id="wfnote-${escapeHtml(r.id)}" class="wf-note" placeholder="ملاحظة (اختياري)"><button class="btn btn-accent btn-sm" data-approve data-id="${escapeHtml(r.id)}">اعتماد</button><button class="btn btn-ghost btn-sm" data-reject data-id="${escapeHtml(r.id)}">رفض</button></div>`:''}
   </div>`;
 }
@@ -25245,7 +25255,7 @@ function rfqRenderNewForm(){
       <div id="rfq-n-lines"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
         <button class="btn btn-ghost btn-sm" id="rfq-add-line" type="button">+ إضافة بند</button>
-        <button class="btn btn-ghost btn-sm" id="rfq-import-lines" type="button" title="استخرج البنود والكميات والوحدات تلقائياً">📎 استيراد البنود من ملف (PDF/Excel/صورة)</button>
+        <button class="btn btn-ghost btn-sm" id="rfq-import-lines" type="button" title="استخرج البنود والكميات والوحدات تلقائياً">استيراد البنود من ملف (PDF/Excel/صورة)</button>
         <input type="file" id="rfq-lines-file" accept=".pdf,.xlsx,.xls,.csv,.jpg,.jpeg,.png,image/*" style="display:none">
       </div></div>
     <div class="wf-field"><label>معايير التقييم (best-value) — اترك السعر 100 لاختيار الأقل سعراً فقط</label>
@@ -25376,8 +25386,8 @@ async function rfqOpenDetail(id){
     ${sups.map(s=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border,#f0ece2)">
       <span style="font-size:13px">${escapeHtml(s)} ${rfqRespBadge(smap[s]||'invited')}</span>
       <span style="display:flex;gap:6px">
-        ${fmap[s]?`<button class="btn btn-ghost btn-sm" data-qfile="${escapeHtml(s)}" title="فتح ملف عرض السعر داخل النظام — يبقى محفوظاً ولا يُحذف">📄 ملف العرض</button>`:''}
-        <button class="btn btn-ghost btn-sm" data-invite="${escapeHtml(s)}">📋 نسخ الرابط</button>
+        ${fmap[s]?`<button class="btn btn-ghost btn-sm" data-qfile="${escapeHtml(s)}" title="فتح ملف عرض السعر داخل النظام — يبقى محفوظاً ولا يُحذف">ملف العرض</button>`:''}
+        <button class="btn btn-ghost btn-sm" data-invite="${escapeHtml(s)}">نسخ الرابط</button>
       </span></div>`).join('')}
   </details>`;
 
@@ -25392,7 +25402,7 @@ async function rfqOpenDetail(id){
     </div><button class="btn btn-ghost btn-sm" id="rfq-save-w">حفظ المعايير وإعادة الاحتساب</button></details>`;
 
   // الجدول
-  html += `<div style="overflow:auto"><table class="rfq-cmp"><thead><tr><th>البند</th><th>كمية</th><th>مرجعي</th>${sups.map((s,si)=>`<th>${escapeHtml(s)}${ev.useScore&&ev.ranked[0]===s?' 🏆':''}${(!awarded&&!cancelled)?` <button data-aiimport="${si}" title="استيراد عرض بصورة (ذكاء اصطناعي)" style="border:none;background:transparent;cursor:pointer;font-size:13px">📎</button>`:''}</th>`).join('')}</tr></thead><tbody>`;
+  html += `<div style="overflow:auto"><table class="rfq-cmp"><thead><tr><th>البند</th><th>كمية</th><th>مرجعي</th>${sups.map((s,si)=>`<th>${escapeHtml(s)}${ev.useScore&&ev.ranked[0]===s?'':''}${(!awarded&&!cancelled)?` <button data-aiimport="${si}" title="استيراد عرض بصورة (ذكاء اصطناعي)" style="border:none;background:transparent;cursor:pointer;font-size:13px" aria-label="ملف العرض"><svg class="ui-i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11l-8.5 8.5a5 5 0 01-7-7L14 4a3.5 3.5 0 015 5l-8.5 8.5a2 2 0 01-3-3L15 7"/></svg></button>`:''}</th>`).join('')}</tr></thead><tbody>`;
   lines.forEach((line,li)=>{
     html += `<tr><td style="text-align:right">${escapeHtml(line.desc)}</td><td>${line.qty||1} ${escapeHtml(line.unit||'')}</td><td>${line.baseline?fmtPrice(line.baseline):'—'}</td>`;
     sups.forEach((s,si)=>{
@@ -25432,8 +25442,8 @@ async function rfqOpenDetail(id){
 
   // الإجراءات
   html += `<div class="wf-card-act" style="margin-top:12px;flex-wrap:wrap">`;
-  if(!awarded && !cancelled) html += `<button class="btn btn-accent btn-sm" id="rfq-save">💾 حفظ ومقارنة</button>`;
-  if(responded.length) html += `<button class="btn btn-ghost btn-sm" id="rfq-print">🖨 طباعة المقارنة</button>`;
+  if(!awarded && !cancelled) html += `<button class="btn btn-accent btn-sm" id="rfq-save">حفظ ومقارنة</button>`;
+  if(responded.length) html += `<button class="btn btn-ghost btn-sm" id="rfq-print">طباعة المقارنة</button>`;
   if(!awarded && !cancelled && single) html += `<button class="btn btn-ghost btn-sm" id="rfq-award-single">ترسية على ${escapeHtml(single)} (${fmtPrice(singleTotal)})</button>`;
   if(!awarded && !cancelled && splitTotal>0 && Object.keys(splitPerSup).length>1) html += `<button class="btn btn-ghost btn-sm" id="rfq-award-split">ترسية مجزّأة (${fmtPrice(splitTotal)})</button>`;
   html += `</div>`;
@@ -26101,13 +26111,13 @@ ${recent.slice(0,10).map(h=>`- ${h.name||h.code} | ${fmtPrice(h.price)} ر.س | 
       if(e.code === 'AI_NOT_CONFIGURED'){
         msg = '⚠️ الذكاء الاصطناعي غير مُفعّل بعد. يرجى من المدير إضافة Gemini API key من الإعدادات.';
       } else if(e.code === 'AI_LIMIT_REACHED'){
-        msg = '⏰ تم استنفاد الحد اليومي للذكاء الاصطناعي. سيُعاد الحد عند منتصف الليل.';
+        msg = 'تم استنفاد الحد اليومي للذكاء الاصطناعي. سيُعاد الحد عند منتصف الليل.';
       } else if(e.code === 'AI_NETWORK'){
-        msg = '🌐 تعذر الاتصال. تحقق من الإنترنت.';
+        msg = 'تعذر الاتصال. تحقق من الإنترنت.';
       } else if(e.code === 'AI_NO_MODELS_AVAILABLE'){
         msg = '⚠️ مفتاحك لا يدعم أي نموذج. اطلب من المدير الذهاب إلى الإعدادات → الذكاء الاصطناعي → اختبار الاتصال لمعرفة النماذج المتاحة، أو إنشاء مفتاح جديد من aistudio.google.com/apikey';
       } else {
-        msg = '❌ تعذر الحصول على رد. ' + (e.message || '');
+        msg = 'تعذر الحصول على رد. ' + (e.message || '');
       }
       addMsg('bot', escapeHtml(msg));
     }
@@ -26316,7 +26326,7 @@ function renderAnomalyWorkspace(){
         <div style="font-family:'Fraunces',serif;font-size:18px;color:var(--ink-2);margin-bottom:6px">لا توجد شذوذات</div>
         <div style="font-size:13px">جميع أسعار الأصناف ضمن النطاق الطبيعي ✓</div>
        </div>`
-    : summary + renderGroup(high,'danger','⚠️ خطر عالٍ') + renderGroup(med,'warn','⚡ تحذير') + renderGroup(low,'ok','ℹ️ منخفض');
+    : summary + renderGroup(high,'danger','⚠️ خطر عالٍ') + renderGroup(med,'warn','تحذير') + renderGroup(low,'ok','ℹ️ منخفض');
 }
 
 /* ── FORECAST ── */
@@ -26441,7 +26451,7 @@ function renderRecommendations(category){
       <div class="rec-rank">
         <div class="rec-rank-badge ${ranks[i]?.cls||''}">${i+1}</div>
         ${ranks[i]?.label||''}
-        ${i===0?'<span style="margin-inline-start:auto;font-size:10px;background:rgba(196,162,101,0.12);color:var(--accent-2);padding:2px 8px;border-radius:8px;font-weight:700;border:1px solid rgba(196,162,101,0.20)">المورد المقترح ⭐</span>':''}
+        ${i===0?'<span style="margin-inline-start:auto;font-size:10px;background:rgba(196,162,101,0.12);color:var(--accent-2);padding:2px 8px;border-radius:8px;font-weight:700;border:1px solid rgba(196,162,101,0.20)">المورد المقترح</span>':''}
       </div>
       <div class="rec-name">${escapeHtml(s.name)}</div>
       <div class="rec-score-bar"><div class="rec-score-fill" style="width:${(s.total/maxScore*100).toFixed(0)}%"></div></div>
@@ -26718,10 +26728,10 @@ ${topCats.map(([c,d],idx)=>`${idx+1}. ${c} - ${d.count} صنف بقيمة إجم
       errorMsg = '⚠️ الذكاء الاصطناعي غير مُفعّل';
       errorDetail = 'يرجى من المدير إضافة Gemini API key من الإعدادات → الذكاء الاصطناعي.';
     } else if(e.code === 'AI_LIMIT_REACHED'){
-      errorMsg = '⏰ تم استنفاد الحد اليومي';
+      errorMsg = 'تم استنفاد الحد اليومي';
       errorDetail = 'سيتجدد الحد عند منتصف الليل (UTC).';
     } else if(e.code === 'AI_NETWORK'){
-      errorMsg = '🌐 تعذر الاتصال';
+      errorMsg = 'تعذر الاتصال';
       errorDetail = 'تحقق من الإنترنت وحاول مرة أخرى.';
     } else if(e.code === 'AI_NO_MODELS_AVAILABLE'){
       errorMsg = '⚠️ لا توجد نماذج متاحة لمفتاحك';
@@ -26937,7 +26947,7 @@ function siShowError(msg, allowBack){
       : '';
     document.getElementById('si-review-content').innerHTML = `
       <div style="padding:30px;text-align:center">
-        <div style="font-size:48px;margin-bottom:12px">${h.transient ? '⏳' : '❌'}</div>
+        <div style="font-size:44px;margin-bottom:12px;color:${h.transient ? 'var(--gold)' : 'var(--danger)'}">${h.transient ? '<svg class="ui-i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>' : '<svg class="ui-i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>'}</div>
         <div style="font-size:16px;font-weight:600;color:${h.transient ? 'var(--gold)' : 'var(--danger)'};margin-bottom:8px">${escapeHtml(h.title)}</div>
         <div style="font-size:13px;color:var(--muted);max-width:420px;margin:0 auto;line-height:1.7">${escapeHtml(h.body)}</div>
         ${retryBtn}
@@ -27155,7 +27165,7 @@ function plRenderReport(){
       <td style="padding:8px;text-align:center;font-size:11px;color:var(--muted)" dir="ltr">${r.hasHistory && r.lastDate?escapeHtml(r.lastDate):'—'}</td>
       <td style="padding:6px;text-align:center;white-space:nowrap">
         ${r.status==='none'
-          ? `<button type="button" class="btn btn-ghost btn-sm pl-link-btn" data-i="${idx}" title="ربط بصنف مسجّل بالبحث">🔗 ربط</button>`
+          ? `<button type="button" class="btn btn-ghost btn-sm pl-link-btn" data-i="${idx}" title="ربط بصنف مسجّل بالبحث">ربط</button>`
           : `<button type="button" class="btn btn-ghost btn-sm pl-link-btn" data-i="${idx}" title="تغيير الربط">تغيير</button> <button type="button" class="btn btn-ghost btn-sm pl-unlink-btn" data-i="${idx}" title="إلغاء الربط">✕</button>`}
       </td>
     </tr>`).join('');
@@ -27175,7 +27185,7 @@ function plRenderReport(){
       <div style="font-size:13px;font-weight:600">نتيجة مطابقة ${rows.length} بند</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn btn-ghost btn-sm" id="pl-add-btn" style="display:${nNone?'inline-flex':'none'};color:#1f4e3a">
-          ➕ إضافة غير الموجود المحدَّد (<span class="pl-add-n">${nSelNone}</span>)
+          إضافة غير الموجود المحدَّد (<span class="pl-add-n">${nSelNone}</span>)
         </button>
         <button class="btn btn-ghost btn-sm" id="pl-print-btn">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/></svg>
@@ -27205,7 +27215,7 @@ function plRenderReport(){
       </table>
     </div>
     <div style="margin-top:10px;font-size:11px;color:var(--muted);line-height:1.7">
-      💡 <b>ربط</b> يفتح بحثاً في البنود المسجّلة لتربط البند بأي صنف تختاره — ويتعلّمه النظام فيتعرّف عليه تلقائياً لاحقاً.
+      <b>ربط</b> يفتح بحثاً في البنود المسجّلة لتربط البند بأي صنف تختاره — ويتعلّمه النظام فيتعرّف عليه تلقائياً لاحقاً.
       خانة التحديد تتحكّم بما يُصدَّر/يُطبَع، وزرّ «إضافة غير الموجود» يسجّل المحدَّد منها كأصناف جديدة في النظام.
     </div>`;
 
@@ -29612,9 +29622,9 @@ function siShowReview(){
     </div>
     <div style="padding:12px;background:var(--surface);border-radius:8px;border:1px solid var(--border)">
       <div style="font-size:11px;color:var(--muted);margin-bottom:4px">معلومات إضافية</div>
-      ${m.date? `<div style="font-size:12px">📅 ${escapeHtml(m.date)}</div>`:''}
-      ${m.reference? `<div style="font-size:12px">🔖 ${escapeHtml(m.reference)}</div>`:''}
-      ${m.supplier.phone? `<div style="font-size:12px">📞 <bdi dir="ltr" style="unicode-bidi:isolate">${escapeHtml(m.supplier.phone)}</bdi></div>`:''}
+      ${m.date? `<div style="font-size:12px">${escapeHtml(m.date)}</div>`:''}
+      ${m.reference? `<div style="font-size:12px">${escapeHtml(m.reference)}</div>`:''}
+      ${m.supplier.phone? `<div style="font-size:12px"><bdi dir="ltr" style="unicode-bidi:isolate">${escapeHtml(m.supplier.phone)}</bdi></div>`:''}
     </div>
   </div>`;
 
@@ -29686,7 +29696,7 @@ function siShowReview(){
         const best = row.matchedItem;
         const pendingReason = row.matchReason || `ثقة ${(row.matchScore*100).toFixed(0)}%`;
         html += `<div style="font-size:11px;color:#9b6a14;margin-top:4px">
-          🤔 قد يكون: <strong>${escapeHtml(best.name)}</strong> [${escapeHtml(best.code)}] — ${escapeHtml(pendingReason)}
+          قد يكون: <strong>${escapeHtml(best.name)}</strong> [${escapeHtml(best.code)}] — ${escapeHtml(pendingReason)}
         </div>
         <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
           <button class="btn btn-accent btn-sm" data-si-merge="${idx}" data-si-merge-code="${escapeHtml(best.code)}" style="font-size:11px;padding:4px 10px">
@@ -29713,7 +29723,7 @@ function siShowReview(){
       }
     }
 
-    html += `<div style="margin-top:5px"><button type="button" class="btn btn-ghost btn-sm" data-si-link="${idx}" style="font-size:10px;padding:2px 8px" title="ربط بصنف مسجّل بالبحث في النظام">🔗 ربط بالبحث</button></div>`;
+    html += `<div style="margin-top:5px"><button type="button" class="btn btn-ghost btn-sm" data-si-link="${idx}" style="font-size:10px;padding:2px 8px" title="ربط بصنف مسجّل بالبحث في النظام">ربط بالبحث</button></div>`;
 
     html += `      </div>
       <div style="font-size:12px;color:var(--muted);text-align:center">×${row.quantity}</div>
@@ -29721,7 +29731,7 @@ function siShowReview(){
       <div>${
         eff === 'update'  ? '<span class="si-badge match">↻ تحديث</span>'
       : eff === 'add'     ? '<span class="si-badge new">+ جديد</span>'
-      : eff === 'pending' ? '<span class="si-badge" style="background:rgba(213,140,30,0.15);color:#9b6a14">⏳ قرار</span>'
+      : eff === 'pending' ? '<span class="si-badge" style="background:rgba(213,140,30,0.15);color:#9b6a14">قرار</span>'
                           : ''
       }</div>
     </div>`;
@@ -29729,7 +29739,7 @@ function siShowReview(){
   html += `</div>`;
 
   html += `<div style="margin-top:14px;padding:12px;background:rgba(184,146,74,0.05);border-radius:8px;font-size:12px;color:var(--muted);line-height:1.6">
-    💡 <strong>تلميح:</strong> ألغِ تحديد أي بند لا تريد استيراده. عند تأكيد "نعم نفس البند"، يتعلم النظام هذا الربط ويتذكره في عروض الأسعار المستقبلية. يجب اتخاذ قرار لكل البنود المعلَّقة قبل التأكيد.
+    <strong>تلميح:</strong> ألغِ تحديد أي بند لا تريد استيراده. عند تأكيد "نعم نفس البند"، يتعلم النظام هذا الربط ويتذكره في عروض الأسعار المستقبلية. يجب اتخاذ قرار لكل البنود المعلَّقة قبل التأكيد.
   </div>`;
 
   document.getElementById('si-review-content').innerHTML = html;
@@ -30439,7 +30449,7 @@ function spExportCSV(){
     } else if(absPct<30){
       const dir=pct>0?'أعلى':'أقل';
       bar.className='price-ai-bar active warn';
-      text.innerHTML=`⚡ السعر <strong>${dir} بنسبة ${absPct.toFixed(1)}%</strong> عن المتوسط — يُنصح بالتحقق من السعر`;
+      text.innerHTML=`السعر <strong>${dir} بنسبة ${absPct.toFixed(1)}%</strong> عن المتوسط — يُنصح بالتحقق من السعر`;
     } else {
       const dir=pct>0?'أعلى':'أقل';
       bar.className='price-ai-bar active danger';
@@ -30632,7 +30642,7 @@ ${topCats.map(([cat, val]) => `- ${cat}: ${val.toFixed(0)} ر.س`).join('\n')}
 // ─── Agent Configurations ───────────────────────────────────
 const AGENTS = {
   pricing: {
-    name: 'محلل التسعير', icon: '📊', color: '#C4A265',
+    name: 'محلل التسعير', icon: '', color: '#C4A265',
     desc: 'متخصص في تحليل الأسعار واكتشاف فرص التوفير وتحديد التذبذب السعري',
     system: `أنت "محلل التسعير" لمجموعة الذيابي للمقاولات بالرياض.
 متخصص في تحليل بيانات المشتريات، اكتشاف الأنماط السعرية، وتحديد فرص التوفير.
@@ -30641,7 +30651,7 @@ const AGENTS = {
     prompts: ['ما أعلى 5 أصناف سعراً؟','أصناف ذات تذبذب سعري عالٍ','مقارنة أسعار الفئات','فرص التوفير في المشتريات']
   },
   supplier: {
-    name: 'مقيّم الموردين', icon: '🏢', color: '#3b82f6',
+    name: 'مقيّم الموردين', icon: '', color: '#3b82f6',
     desc: 'يحلل أداء الموردين ويوصي بأفضلهم بناءً على السعر والموثوقية',
     system: `أنت "مقيّم الموردين" لمجموعة الذيابي للمقاولات.
 متخصص في تقييم أداء الموردين، مقارنة العروض، والتوصية بأفضل مصادر التوريد.
@@ -30649,7 +30659,7 @@ const AGENTS = {
     prompts: ['أفضل الموردين من حيث السعر','موردون غير نشطين','مقارنة موردي صنف معين','تقييم شامل لجميع الموردين']
   },
   budget: {
-    name: 'مستشار الميزانية', icon: '💰', color: '#10b981',
+    name: 'مستشار الميزانية', icon: '', color: '#10b981',
     desc: 'يقترح تحسينات الإنفاق ويحسّن قرارات الشراء',
     system: `أنت "مستشار الميزانية" لمجموعة الذيابي للمقاولات.
 متخصص في تحليل الإنفاق وتحديد فرص التوفير وتحسين قرارات الشراء.
@@ -30665,7 +30675,7 @@ const AGENTS = {
     prompts: ['اكتشف شذوذات الأسعار','أصناف ذات مورد واحد فقط','تحليل مخاطر التوريد','تنبيهات عاجلة']
   },
   report: {
-    name: 'مولّد التقارير', icon: '📄', color: '#8b5cf6',
+    name: 'مولّد التقارير', icon: '', color: '#8b5cf6',
     desc: 'يولّد تقارير شاملة وجاهزة للاجتماعات والعروض التقديمية',
     system: `أنت "مولّد التقارير" لمجموعة الذيابي للمقاولات.
 متخصص في توليد تقارير مهنية شاملة بالعربية جاهزة للعرض والاجتماعات.
@@ -30930,7 +30940,7 @@ async function sendAgentMessage(){
           const tc=document.createElement('div');
           tc.className='agent-tool-call';
           tc.id=`tc-${round}`;
-          tc.innerHTML=`⚙️ يستخدم أداة: <strong>${getToolLabel(name)}</strong> <span style="opacity:0.6">جارٍ التنفيذ...</span>`;
+          tc.innerHTML=`يستخدم أداة: <strong>${getToolLabel(name)}</strong> <span style="opacity:0.6">جارٍ التنفيذ...</span>`;
           bubble.appendChild(tc);
         }
         const toolResult=runAgentTool(name, args||{});
@@ -30939,7 +30949,7 @@ async function sendAgentMessage(){
         if(tcEl){
           const cnt=Array.isArray(toolResult)?toolResult.length:(toolResult?.count??toolResult?.transactions??'');
           tcEl.className='agent-tool-call agent-tool-done';
-          tcEl.innerHTML=`✅ ${getToolLabel(name)}: ${cnt!==undefined&&cnt!==''?cnt+' نتيجة':'تم'}`;
+          tcEl.innerHTML=`${getToolLabel(name)}: ${cnt!==undefined&&cnt!==''?cnt+' نتيجة':'تم'}`;
         }
         // Add tool call + result to Gemini conversation
         geminiContents.push({role:'model', parts:[{functionCall:{name, args:args||{}}}]});
@@ -30971,8 +30981,8 @@ async function sendAgentMessage(){
 
   }catch(e){
     const errMsg = e.code==='AI_NOT_CONFIGURED'
-      ? '⚠️ يلزم إعداد مفتاح Gemini API — اضغط على ⚙️ إعداد مفتاح Gemini'
-      : `❌ ${escapeHtml(e.message)}`;
+      ? '⚠️ يلزم إعداد مفتاح Gemini API — اضغط على إعداد مفتاح Gemini'
+      : `${escapeHtml(e.message)}`;
     if(bubble)bubble.innerHTML=`<div style="color:var(--danger);font-size:13px">${errMsg}</div>`;
   }finally{
     AGENT_BUSY=false;
@@ -31297,7 +31307,7 @@ function regCampMessage(sup, url, stage){
     url,
     '',
     'للاستفسار — إدارة المشتريات:',
-    '📞 920000194  ·  ✉️ supply@aldeyabi.com',
+    '920000194  ·  supply@aldeyabi.com',
     '',
     'وتفضلوا بقبول فائق الاحترام،',
     '_مجموعة الذيابي — إدارة المشتريات_',
@@ -31618,14 +31628,14 @@ function renderRegCampaign(){
     ? `<div style="font-size:12.5px;color:#b91c1c">تعذّرت قراءة إعداد الإرسال الآليّ — لن يُرسَل شيء آليّاً حتى تُقرأ.</div>`
     : auto
       ? `<div style="flex:1;min-width:220px">
-           <div style="font-size:13px;font-weight:800;color:#15803d">✉ الإرسال الآليّ بالبريد مُفعَّل</div>
+           <div style="font-size:13px;font-weight:800;color:#15803d">الإرسال الآليّ بالبريد مُفعَّل</div>
            <div style="font-size:11.5px;color:#475569;margin-top:3px;line-height:1.7">يُرسَل يوميّاً: الدعوة ← تذكير بعد 7 أيام ← تذكير أخير بعد 14 يوماً، ويتوقّف فور تسجيل المورد.
            مستحقّ الآن: <b>${emailDue}</b> من <b>${byEmail.length}</b> لهم بريد.</div>
          </div>
          ${canEdit ? `<button onclick="regCampRunNow()" class="btn btn-ghost btn-sm">إرسال المستحقّ الآن</button>
          <button onclick="regCampSetAuto(false)" class="btn btn-ghost btn-sm" style="color:#b91c1c">إيقاف</button>` : ''}`
       : `<div style="flex:1;min-width:220px">
-           <div style="font-size:13px;font-weight:800;color:#334155">✉ الإرسال الآليّ بالبريد مُطفأ</div>
+           <div style="font-size:13px;font-weight:800;color:#334155">الإرسال الآليّ بالبريد مُطفأ</div>
            <div style="font-size:11.5px;color:#475569;margin-top:3px;line-height:1.7">عند التفعيل يُراسَل <b>${byEmail.length}</b> مورداً لهم بريد بثلاث رسائل متدرّجة بلا تدخّل، وتتوقّف السلسلة لمن يسجّل.</div>
          </div>
          ${canEdit ? `<button onclick="regCampSetAuto(true)" style="cursor:pointer;font-family:inherit;background:#0B1B36;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-size:12.5px;font-weight:700">تفعيل الإرسال الآليّ</button>` : ''}`;
@@ -31644,7 +31654,7 @@ function renderRegCampaign(){
         <b style="color:#b45309;font-size:16px">${all.length}</b> مورد بلا تسجيل ·
         <b style="color:#15803d">${byEmail.length}</b> لهم بريد · <b style="color:#15803d">${waOnly.length}</b> واتساب فقط${noCh.length ? ` · <b style="color:#b91c1c">${noCh.length}</b> بلا جوال ولا بريد` : ''}
       </span>
-      <button onclick="regCampExport()" style="margin-inline-start:auto;cursor:pointer;font-family:inherit;background:var(--surface,#fff);color:#0B1B36;border:1.5px solid #cbd5e1;border-radius:11px;padding:8px 14px;font-size:12.5px;font-weight:700">⬇ تصدير الحملة (${all.filter(r => r.wa).length})</button>
+      <button onclick="regCampExport()" style="margin-inline-start:auto;cursor:pointer;font-family:inherit;background:var(--surface,#fff);color:#0B1B36;border:1.5px solid #cbd5e1;border-radius:11px;padding:8px 14px;font-size:12.5px;font-weight:700">تصدير الحملة (${all.filter(r => r.wa).length})</button>
     </div>
     <div class="regcamp-auto" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px;padding:12px 14px;border-radius:12px;
          border:1px solid ${auto ? '#bbf7d0' : '#e2e8f0'};background:${auto ? '#f0fdf4' : '#f8fafc'}">${autoBox}</div>
@@ -31772,11 +31782,11 @@ function renderSupDocs(){
       ${tab('all','كل المعتمدين',F.all.length,'#0B1B36')}
       <div style="margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap">
         <button onclick="supDocLcCampaign()" id="supdoc-lc-btn" title="${escapeAttr('دعوة عامّة: ارفع شهادة المحتوى المحلي إن وُجدت أو أفِدنا بعدمها — تُستثنى الشهادات المرفوعة ومن أفاد سابقاً (' + supDocLcTargets().length + ' مستهدَف)')}"
-          style="cursor:pointer;font-family:inherit;background:#6d28d9;color:#fff;border:0;border-radius:11px;padding:9px 15px;font-size:12.5px;font-weight:700">📄 طلب شهادات المحتوى المحلي (${supDocLcTargets().length})</button>
+          style="cursor:pointer;font-family:inherit;background:#6d28d9;color:#fff;border:0;border-radius:11px;padding:9px 15px;font-size:12.5px;font-weight:700">طلب شهادات المحتوى المحلي (${supDocLcTargets().length})</button>
         <button onclick="supDocVerify()" id="supdoc-verify-btn" title="يتأكّد أن كل وثيقة مُشار إليها موجودة فعلاً في مخزن النظام (R2 أو المخزن القديم)"
-          style="cursor:pointer;font-family:inherit;background:var(--surface,#fff);color:#334155;border:1.5px solid #e2e8f0;border-radius:11px;padding:9px 15px;font-size:12.5px;font-weight:700">🔍 فحص سلامة الوثائق</button>
+          style="cursor:pointer;font-family:inherit;background:var(--surface,#fff);color:#334155;border:1.5px solid #e2e8f0;border-radius:11px;padding:9px 15px;font-size:12.5px;font-weight:700">فحص سلامة الوثائق</button>
         ${(() => { const n = list.filter(r => r.renew.length).length; return n
-          ? `<button onclick="supDocRenewAll()" title="إرسال بريد تجديد لكل مورّد في هذا التصنيف تنقصه وثيقة أو تقارب شهادته الانتهاء" style="cursor:pointer;font-family:inherit;background:#0B1B36;color:#fff;border:0;border-radius:11px;padding:9px 15px;font-size:12.5px;font-weight:700">✉ إرسال طلبات التجديد (${n})</button>` : ''; })()}
+          ? `<button onclick="supDocRenewAll()" title="إرسال بريد تجديد لكل مورّد في هذا التصنيف تنقصه وثيقة أو تقارب شهادته الانتهاء" style="cursor:pointer;font-family:inherit;background:#0B1B36;color:#fff;border:0;border-radius:11px;padding:9px 15px;font-size:12.5px;font-weight:700">إرسال طلبات التجديد (${n})</button>` : ''; })()}
       </div>
     </div>
     <div id="supdoc-verify-out"></div>
@@ -31808,7 +31818,7 @@ function renderSupDocs(){
           <td style="padding:11px 13px">${expCell(r)}</td>
           <td style="padding:11px 13px;white-space:nowrap">${lcCell(r)}</td>
           <td style="padding:11px 13px;text-align:center;white-space:nowrap">
-            ${r.renew.length ? `<button id="rnw-${escapeAttr(r.id)}" onclick="supDocRenew('${escapeAttr(r.id)}')" title="${escapeAttr('يُرسَل بريد للمورّد برابط رفع النسخة الجديدة بتاريخها الجديد: ' + r.renew.length + ' مستند')}" style="background:#0B1B36;border:0;border-radius:8px;padding:6px 11px;font-size:12px;cursor:pointer;font-family:inherit;color:#fff;margin-inline-end:6px">✉ طلب تجديد</button>` : ''}
+            ${r.renew.length ? `<button id="rnw-${escapeAttr(r.id)}" onclick="supDocRenew('${escapeAttr(r.id)}')" title="${escapeAttr('يُرسَل بريد للمورّد برابط رفع النسخة الجديدة بتاريخها الجديد: ' + r.renew.length + ' مستند')}" style="background:#0B1B36;border:0;border-radius:8px;padding:6px 11px;font-size:12px;cursor:pointer;font-family:inherit;color:#fff;margin-inline-end:6px">طلب تجديد</button>` : ''}
             <button onclick="openRegById('${escapeAttr(r.id)}')" style="background:#fff;border:1.5px solid #e2e8f0;border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer;font-family:inherit;color:#334155">الطلب</button>
           </td>
         </tr>`).join('')}</tbody>
@@ -31863,7 +31873,7 @@ async function supDocLcCampaign(){
   if(btn0){ btn0.disabled = true; btn0.textContent = 'جارٍ التحقّق…'; }
   // الاستثناء بالتحقّق لا بالمؤشّر: شهادة ضائعة ⇒ صاحبها يُسأل عنها
   const { targets: verified, broken } = await supDocLcTargetsVerified();
-  if(btn0){ btn0.disabled = false; btn0.textContent = `📄 طلب شهادات المحتوى المحلي (${supDocLcTargets().length})`; }
+  if(btn0){ btn0.disabled = false; btn0.textContent = `طلب شهادات المحتوى المحلي (${supDocLcTargets().length})`; }
   let targets = verified;
   if(!targets.length){ toast('info','لا يوجد مستهدَف','كل مورّد إمّا شهادته محفوظة أو أفادنا بعدمها'); return; }
   if(broken.length) toast('warn', `${broken.length} شهادة مفقودة من المخزن`, 'أُدرِج أصحابها في الحملة لإعادة رفعها');
@@ -31894,7 +31904,7 @@ async function supDocLcCampaign(){
     if(res.ok) sent++; else failed.push(r.name + ' — ' + (res.error||''));
     await new Promise(z => setTimeout(z, 350));      // مباعدة: لا نُغرق مزوّد البريد
   }
-  if(btn){ btn.disabled = false; btn.textContent = '📄 طلب شهادات المحتوى المحلي'; }
+  if(btn){ btn.disabled = false; btn.textContent = 'طلب شهادات المحتوى المحلي'; }
   if(failed.length) toast('warn', `أُرسل ${sent} وفشل ${failed.length}`, failed.slice(0,3).join(' · '));
   else toast('success','تمّ الإرسال', `${sent} مورّداً — سيصلهم رابط الرفع أو الإفادة`);
 }
@@ -31955,7 +31965,7 @@ async function supDocVerify(){
       <td style="padding:8px 11px;font-weight:700">${escapeHtml(j.row.name)}</td>
       <td style="padding:8px 11px">${escapeHtml((SUP_REQUIRED_DOCS.find(([k])=>k===j.doc)||[,j.doc])[1] || j.doc)}</td>
       <td style="padding:8px 11px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#64748b">${escapeHtml(j.path)}</td>
-      <td style="padding:8px 11px;text-align:center"><button onclick="supDocRenew('${escapeAttr(j.row.id)}')" style="background:#0B1B36;color:#fff;border:0;border-radius:7px;padding:5px 10px;font-size:11.5px;cursor:pointer;font-family:inherit">✉ طلب تجديد</button></td>
+      <td style="padding:8px 11px;text-align:center"><button onclick="supDocRenew('${escapeAttr(j.row.id)}')" style="background:#0B1B36;color:#fff;border:0;border-radius:7px;padding:5px 10px;font-size:11.5px;cursor:pointer;font-family:inherit">طلب تجديد</button></td>
     </tr>`).join('');
   out.innerHTML = broken.length
     ? `<div style="margin-bottom:12px;border:1px solid #fecaca;background:#fff5f5;border-radius:11px;overflow:hidden">
@@ -31965,7 +31975,7 @@ async function supDocVerify(){
     : `<div style="margin-bottom:12px;padding:11px 14px;border:1px solid #bbf7d0;background:#f0fdf4;border-radius:10px;font-size:13px;color:#15803d;font-weight:700">
         ✓ كل الوثائق سليمة — فُحِصت ${jobs.length} وثيقة، كلّها موجودة
         <span style="font-weight:500;color:#166534">(${stores.r2} على R2 · ${stores.legacy} على المخزن القديم${errors?` · ${errors} تعذّر فحصها`:''})</span></div>`;
-  if (btn){ btn.disabled = false; btn.textContent = '🔍 فحص سلامة الوثائق'; }
+  if (btn){ btn.disabled = false; btn.textContent = 'فحص سلامة الوثائق'; }
   SUPDOC_VERIFY_BUSY = false;
 }
 
@@ -32006,7 +32016,7 @@ async function supDocRenew(regId){
     if(btn){ btn.textContent = '✓ أُرسل'; btn.style.background = '#15803d'; }
   }else{
     toast('error','تعذّر الإرسال', res.error);
-    if(btn){ btn.disabled = false; btn.textContent = '✉ طلب تجديد'; }
+    if(btn){ btn.disabled = false; btn.textContent = 'طلب تجديد'; }
   }
 }
 /* إرسال جماعي لكل صفوف التصنيف المعروض — بالتسلسل (لا نُغرق مزوّد البريد) */
@@ -32268,7 +32278,7 @@ function regTimingHtml(t){
     }).join('')}</div>` : `<div class="reg-eff-note">زمن كل خطوة يُقاس للطلبات الجديدة فقط — يظهر هنا بعد أول طلب يصل بعد هذا التحديث.</div>`;
   return `<div style="flex-basis:100%;height:0"></div>
     <div class="reg-eff">
-      <div class="reg-eff-head">⚡ زمن تسجيل الموردين — الوسيط لآخر ${t.n} طلب</div>
+      <div class="reg-eff-head">زمن تسجيل الموردين — الوسيط لآخر ${t.n} طلب</div>
       <div class="reg-eff-cards">
         ${ec('من فتح الصفحة للإرسال', f1(t.medWall) + ' د', t.longOpen ? `${t.longOpen} تُرِك مفتوحاً أكثر من ساعة` : 'وسيط')}
         ${ec('زمن العمل الفعليّ', t.medActive == null ? '—' : f1(t.medActive) + ' د', t.nTimed ? `من ${t.nTimed} طلب مقيس` : 'للطلبات الجديدة')}
@@ -32796,9 +32806,9 @@ async function docvShow(i){
       stage.innerHTML = `<img src="${url}" alt="${escapeAttr(d.label)}" style="max-width:100%;max-height:100%;object-fit:contain;background:#fff;box-shadow:0 4px 20px rgba(0,0,0,.12)">`;
     } else {
       stage.innerHTML = `<div style="text-align:center;color:#475569;font-size:13px;padding:30px">
-        <div style="font-size:34px;margin-bottom:10px">📄</div>
+        <div style="font-size:34px;margin-bottom:10px;color:var(--muted)"><svg class="ui-i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6"/></svg></div>
         صيغة <b>${escapeHtml(docvExt(d.path) || 'غير معروفة')}</b> لا يعرضها المتصفّح داخل النظام.<br>الملف محفوظ في النظام — نزّله لفتحه ببرنامجه.
-        <div style="margin-top:14px"><button onclick="docvDownload()" style="background:#1a3a5c;color:#fff;border:none;border-radius:8px;padding:8px 18px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">⬇ تنزيل ${escapeHtml(d.label)}</button></div>
+        <div style="margin-top:14px"><button onclick="docvDownload()" style="background:#1a3a5c;color:#fff;border:none;border-radius:8px;padding:8px 18px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">تنزيل ${escapeHtml(d.label)}</button></div>
       </div>`;
     }
     docvPrefetchNeighbors();   // بعد العرض لا قبله — لا يزاحم الوثيقة المطلوبة
@@ -33422,7 +33432,7 @@ async function openRegDetail(jsonStr) {
     const evMap = {received:'الاستلام', approved:'القبول', rejected:'الرفض', needs_revision:'طلب تعديل', update_requested:'طلب تحديث'};
     const when = ln.at ? new Date(ln.at).toLocaleString('ar-SA') : '';
     notifyChip = `<div style="display:flex;align-items:center;gap:8px;padding:8px 14px;background:${ln.sent?'#f0fdf4':'#fef2f2'};border:1px solid ${ln.sent?'#bbf7d0':'#fecaca'};border-radius:8px;margin-bottom:16px;font-size:12px;flex-wrap:wrap">
-      <span style="font-size:14px">📧</span>
+      
       <span style="font-weight:700;color:${ln.sent?'#15803d':'#b91c1c'}">${ln.sent?'تم إشعار المورد بالبريد':'تعذّر إرسال الإشعار'}</span>
       <span style="color:#64748b">${ln.sent ? '(' + (evMap[ln.event]||ln.event) + (ln.to ? ' → ' + escapeHtml(ln.to) : '') + ')' : escapeHtml(ln.reason||'')}</span>
       <span style="color:#94a3b8;margin-inline-start:auto">${when}</span>
@@ -33436,7 +33446,7 @@ async function openRegDetail(jsonStr) {
     const mn = (m.duration_min != null) ? m.duration_min : (m.duration_ms ? +(m.duration_ms/60000).toFixed(1) : '—');
     const cell = (label, val, sub) => `<div style="flex:1;min-width:86px;text-align:center;padding:8px 6px;background:#fff;border:1px solid #e2e8f0;border-radius:8px"><div style="font-size:16px;font-weight:800;color:#0B1B36">${val}</div><div style="font-size:10.5px;color:#64748b;margin-top:2px">${label}</div>${sub?`<div style="font-size:9.5px;color:#94a3b8">${sub}</div>`:''}</div>`;
     metricsChip = `<div style="margin-bottom:16px">
-      <div style="font-size:12px;font-weight:700;color:#475569;margin-bottom:8px">⚡ كفاءة تعبئة الطلب${m.ai_used?' · <span style="color:#15803d">عُبّئ بالذكاء</span>':''}${m.resumed?' · <span style="color:#d97706">استُؤنف</span>':''}</div>
+      <div style="font-size:12px;font-weight:700;color:#475569;margin-bottom:8px">كفاءة تعبئة الطلب${m.ai_used?' · <span style="color:#15803d">عُبّئ بالذكاء</span>':''}${m.resumed?' · <span style="color:#d97706">استُؤنف</span>':''}</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         ${cell('الزمن', mn + ' د')}
         ${cell('النقرات', m.clicks != null ? m.clicks : '—')}
@@ -33534,15 +33544,15 @@ async function openRegDetail(jsonStr) {
     const docLinks = docvListFromReg(r).map((d, idx) => {
       const safeName = escapeHtml(d.label);
       return `<div style="display:inline-flex;align-items:center;gap:4px;background:#f0f4f8;border-radius:7px;border:1px solid #e2e8f0;overflow:hidden">
-        <button onclick="docvFromReg(${idx})" title="فتح داخل النظام" style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;font-size:12px;color:var(--navy,#1a3a5c);background:none;border:none;cursor:pointer;font-family:inherit">📎 ${safeName}</button>
-        <button onclick="docvFromReg(${idx});setTimeout(docvDownload,400)" title="تنزيل" style="background:none;border:none;border-right:1px solid #e2e8f0;padding:5px 8px;cursor:pointer;color:#64748b;font-size:13px">⬇</button>
+        <button onclick="docvFromReg(${idx})" title="فتح داخل النظام" style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;font-size:12px;color:var(--navy,#1a3a5c);background:none;border:none;cursor:pointer;font-family:inherit">${uiIcon('clip')} ${safeName}</button>
+        <button onclick="docvFromReg(${idx});setTimeout(docvDownload,400)" title="تنزيل" style="background:none;border:none;border-right:1px solid #e2e8f0;padding:5px 8px;cursor:pointer;color:#64748b;font-size:13px" aria-label="تنزيل"><svg class="ui-i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button>
       </div>`;
     }).join('');
     body.innerHTML += `<div style="margin-bottom:20px">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap">
         <div style="font-size:14px;font-weight:700;color:var(--navy,#1a3a5c);border-bottom:2px solid #C4A265;padding-bottom:4px;flex:1">الوثائق المرفوعة</div>
-        <button onclick="docvFromReg()" style="background:#1a3a5c;color:#fff;border:none;border-radius:7px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:inherit;white-space:nowrap">🗂 فتح المستندات في النظام</button>
-        <button onclick="downloadAllDocs(_regDetailCurrent)" style="background:#fff;color:#334155;border:1.5px solid #e2e8f0;border-radius:7px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:inherit;white-space:nowrap">⬇ تحميل الكل ZIP</button>
+        <button onclick="docvFromReg()" style="background:#1a3a5c;color:#fff;border:none;border-radius:7px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:inherit;white-space:nowrap">فتح المستندات في النظام</button>
+        <button onclick="downloadAllDocs(_regDetailCurrent)" style="background:#fff;color:#334155;border:1.5px solid #e2e8f0;border-radius:7px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:inherit;white-space:nowrap">تحميل الكل ZIP</button>
       </div>
       <div style="font-size:11.5px;color:#64748b;margin-bottom:8px">الوثائق محفوظة في النظام وتُفتح داخله — التنزيل اختياري لا ضرورة له.</div>
       <div style="display:flex;flex-wrap:wrap;gap:8px">${docLinks}</div>
@@ -33590,7 +33600,7 @@ async function openRegDetail(jsonStr) {
         <textarea id="reg-reject-note" placeholder="سبب الرفض أو ملاحظات التعديل..." rows="1" style="border:1.5px solid #e2e8f0;border-radius:8px;padding:9px 14px;font-size:13px;flex:1;font-family:inherit;min-width:200px;resize:none;line-height:1.4"></textarea>
         <div style="display:flex;gap:6px;flex-direction:column;align-items:stretch">
           <button style="background:#fffbeb;color:#d97706;border:1.5px solid #fcd34d;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;font-family:inherit" onclick="openRevisionPanel(_regDetailCurrent.id)">
-            ✏ إعادة للتعديل
+            إعادة للتعديل
           </button>
           <button style="background:#fef2f2;color:#dc2626;border:1.5px solid #fecaca;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:5px;font-family:inherit" onclick="rejectRegistration(_regDetailCurrent.id)">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>

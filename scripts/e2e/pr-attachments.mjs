@@ -101,7 +101,7 @@ T('والمرفق المُشار إليه في رسالة يُوسَم «مرف�
 // ── ② الخيط يعرض رقاقة مرفق الرسالة ──
 const thread = await page.evaluate(() => prThreadHTML(STATE.purchaseRequests[0]));
 T('خيط المناقشة يعرض رقاقة مرفق الرسالة',
-  /📎 صورة الموقع\.png/.test(thread) && /prViewAttachment\('PR-DG2026-0006','docs\/pr\//.test(thread));
+  /<svg class="ui-i"[^>]*>[\s\S]*?<\/svg> صورة الموقع\.png/.test(thread) && /prViewAttachment\('PR-DG2026-0006','docs\/pr\//.test(thread));
 T('وفيه حقل إرفاق مع الرسالة', /id="pr-msg-doc"/.test(thread) && /multiple/.test(thread));
 
 // ── ③ فتح المرفق PDF فعليّاً: المسار كاملاً حتى رسم pdf.js ──
