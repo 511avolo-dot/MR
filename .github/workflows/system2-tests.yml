@@ -73,6 +73,7 @@ on:
       - 'scripts/e2e/pr-print-one-page.mjs'
       - 'scripts/e2e/smart-pricing.mjs'
       - 'scripts/e2e/catalog-views.mjs'
+      - 'scripts/e2e/dashboard-honest.mjs'
       - 'scripts/e2e/field-catalog-readonly.mjs'
       - 'scripts/e2e/register-speed-draft.mjs'
       - 'scripts/e2e/items-package-import.mjs'
@@ -155,6 +156,7 @@ on:
       - 'scripts/e2e/pr-print-one-page.mjs'
       - 'scripts/e2e/smart-pricing.mjs'
       - 'scripts/e2e/catalog-views.mjs'
+      - 'scripts/e2e/dashboard-honest.mjs'
       - 'scripts/e2e/field-catalog-readonly.mjs'
       - 'scripts/e2e/register-speed-draft.mjs'
       - 'scripts/e2e/items-package-import.mjs'
@@ -266,6 +268,7 @@ jobs:
           node scripts/e2e/pr-print-one-page.mjs
           node scripts/e2e/smart-pricing.mjs
           node scripts/e2e/catalog-views.mjs
+          node scripts/e2e/dashboard-honest.mjs
           node scripts/e2e/field-catalog-readonly.mjs
           node scripts/e2e/register-speed-draft.mjs
           node scripts/e2e/items-package-import.mjs
