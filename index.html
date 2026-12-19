@@ -1879,6 +1879,18 @@ body.print-preview-active .print-document{display:block}
 .pr-work-queue{background:var(--prw-surface-2);border-inline-start:1px solid var(--prw-line);min-width:0;display:flex;flex-direction:column}.pr-work-queuehead{padding:20px 18px 14px;border-bottom:1px solid var(--prw-line)}.pr-work-kicker{font-size:10px;font-weight:700;color:var(--prw-gold-dark);letter-spacing:.08em}.pr-work-queue-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 13px}.pr-work-queue-title h2{font-family:'Fraunces',serif;font-size:24px;margin:0;color:var(--prw-ink)}.pr-work-total{min-width:28px;height:24px;padding:0 7px;border-radius:8px;background:var(--prw-ink);color:#fff;display:grid;place-items:center;font:600 11px 'IBM Plex Mono',monospace}
 /* سطر تعريف الخانة — يقول ما تحمله بالضبط، فلا تُقرأ خانةٌ على أنّها «الكل». */
 .pr-work-modehint{margin:0 0 9px;font-size:11px;line-height:1.75;color:var(--prw-muted)}
+.pr-work-pipeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0 0 10px}
+.pr-work-stage{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:44px;padding:6px 9px;border:1px solid var(--prw-line);border-radius:9px;background:var(--prw-paper);color:var(--prw-ink);font:inherit;text-align:start;cursor:pointer;transition:.15s var(--prw-ease)}
+.pr-work-stage:hover{border-color:var(--prw-gold-soft)}
+.pr-work-stage .lbl{font-size:11px;color:var(--prw-muted)}
+.pr-work-stage b{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.pr-work-stage .late{font-style:normal;font-size:10px;color:var(--prw-red)}
+.pr-work-stage.active{background:var(--prw-ink);border-color:var(--prw-ink);color:#fff}
+.pr-work-stage.active .lbl,.pr-work-stage.active .late{color:#e8dcc4}
+.pr-work-stage:focus-visible,.pr-work-chip:focus-visible{outline:2px solid var(--prw-gold);outline-offset:2px}
+.pr-work-chip.late.active{background:var(--prw-red);border-color:var(--prw-red)}
+.pr-work-grouplate{font-style:normal;font-size:10px;color:var(--prw-red);margin-inline-start:auto}
+.pr-work-request-hit{display:block;margin-top:5px;font-size:11px;color:var(--prw-blue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pr-work-filterrow{display:flex;gap:7px}.pr-work-filterrow input{min-width:0;flex:1;height:38px;border:1px solid var(--prw-line);border-radius:9px;background:#fff;padding:0 11px;font-family:inherit}.pr-work-filterrow button{width:38px;border:1px solid var(--prw-line);border-radius:9px;background:#fff;cursor:pointer}.pr-work-quick{display:flex;gap:5px;flex-wrap:wrap;margin-top:11px}.pr-work-chip{border:1px solid var(--prw-line);border-radius:16px;background:var(--prw-surface-2);color:var(--prw-muted);padding:5px 9px;font:inherit;font-size:11px;cursor:pointer}.pr-work-chip.active{background:var(--prw-ink);border-color:var(--prw-ink);color:#fff}
 .pr-work-list{padding:10px;overflow:auto;max-height:calc(100vh - 356px)}.pr-work-request{width:100%;padding:13px 12px;margin-bottom:8px;border:1px solid transparent;border-radius:10px;background:transparent;text-align:start;font-family:inherit;cursor:pointer;color:var(--prw-ink);display:block}.pr-work-request{transition:.18s var(--prw-ease)}.pr-work-request:hover{background:var(--prw-paper);border-color:var(--prw-line);box-shadow:var(--prw-sh1)}.pr-work-request.active{background:var(--prw-paper);border-color:var(--prw-gold);box-shadow:var(--prw-sh2),0 0 0 3px rgba(194,160,99,.13)}.pr-work-request-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.pr-work-request-id{font:600 10.5px 'IBM Plex Mono',monospace;direction:ltr;color:var(--prw-muted)}.pr-work-request-title{font-size:13px;font-weight:700;margin:5px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pr-work-request-proj{display:block;font-size:11px;font-weight:600;color:var(--prw-gold-3);margin:0 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pr-work-request-meta{display:flex;justify-content:space-between;gap:8px;align-items:center;color:var(--prw-faint);font-size:10px}.pr-work-dot{width:6px;height:6px;border-radius:50%;display:inline-block;margin-inline-end:4px;background:var(--prw-blue)}.pr-work-dot.ok{background:var(--prw-green)}.pr-work-dot.warn{background:var(--prw-gold-dark)}.pr-work-dot.danger{background:var(--prw-red)}
 .pr-work-detail{direction:rtl;min-width:0;background:var(--prw-canvas)}.pr-work-detailhead{padding:18px 28px 14px;background:var(--prw-paper);border-bottom:1px solid var(--prw-line)}.pr-work-breadcrumb{font-size:10px;color:var(--prw-faint);margin-bottom:8px}.pr-work-titlebar{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}.pr-work-titlebar h2{font-family:'Fraunces',serif;font-size:24px;line-height:1.3;margin:0 0 5px;color:var(--prw-ink)}.pr-work-sub{font-size:11px;color:var(--prw-muted)}.pr-work-version{display:inline-flex;padding:3px 8px;margin-inline-start:8px;border:1px solid var(--prw-line);border-radius:6px;background:var(--prw-surface-2);font-size:9px;color:var(--prw-muted);vertical-align:middle}.pr-work-archived{display:inline-flex;align-items:center;gap:5px;padding:0 10px;min-height:38px;border:1px solid var(--prw-line);border-radius:8px;background:var(--prw-surface-2);color:var(--prw-muted);font-size:11px}.pr-work-headbuttons{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.pr-work-headbuttons .btn{min-height:38px}
@@ -14629,7 +14641,7 @@ const PR_STAGE_AGE_LABEL = {
   execution: 'لدى المشتريات',
   receiving: 'بانتظار استلام البضاعة',
 };
-/* ⚠️ ترتيب الفحوص **نفسُ ترتيب `prQueueGroup`** (الاستلام قبل التنفيذ) كي لا
+/* ⚠️ ترتيب الفحوص **نفسُ ترتيب `prPhase`** (الاستلام قبل التنفيذ) كي لا
    تتفارق خانةُ الطلب عن شارته — والترتيب هناك مقصود وموثَّق. */
 function prStageKey(pr){
   if(!prDueLive(pr)) return null;                       // منتهٍ أو مؤرشَف ⇒ لا مرحلة جارية
@@ -14787,10 +14799,12 @@ async function renderPRPortal(){
   let view = STATE.prView || 'list';
   const canCreatePR = hasPermission('can_create_pr');
   if(!canCreatePR && (view==='create' || view==='templates')) view='list';
-  if(view==='inbox') STATE.prWorkspaceMode='approvals';
+  if(view==='inbox') STATE.prWorkspaceMode='action';
   if(view==='incoming') STATE.prWorkspaceMode='receiving';
   if(view==='depts') STATE.prWorkspaceMode='settings';
-  const mode=STATE.prWorkspaceMode||'requests';
+  /* الأسماء القديمة للأوضاع تُحوَّل لمكانها في التصميم الحاليّ (انظر `prResolveMode`). */
+  { const r=prResolveMode(STATE.prWorkspaceMode||'track'); STATE.prWorkspaceMode=r.mode; if(r.bucket) STATE.prBucket=r.bucket; }
+  const mode=STATE.prWorkspaceMode;
   const requests=prWorkspaceQueueData(mode);
   let selected=(STATE.purchaseRequests||[]).find(p=>p.id===STATE.prTrackId);
   if(!selected || (!requests.some(p=>p.id===selected.id) && !['create','templates'].includes(view))){
@@ -14849,7 +14863,6 @@ function prPoLinksOf(pr){
   if(links.length||!pr||!pr.po_number) return links;
   return [{po_number:pr.po_number,allocations:[],note:'',_legacy:true}];
 }
-function prArchiveCount(){ return prWorkspaceVisible().filter(prIsArchived).length; }
 
 /* ══════════ أطوار الطلب بعد الاعتماد — خانات صريحة لا كتلة واحدة ══════════
    ⚠️ بلاغ المالك (2026-09-17): «تصنيف وترتيب الطلبات مشتّت جدًا … عندما يتم
@@ -14868,21 +14881,6 @@ function prProcLive(pr){
 function prAwaitingReceipt(pr){
   if(!pr || prIsFinal(pr) || prIsArchived(pr)) return false;
   return prPoLinksOf(pr).length>0;
-}
-/* ══════════ «الطلبات» = ما لم يُسلَّم بعدُ لطورٍ له خانته ══════════
-   ⚠️ بلاغ المالك (2026-09-17، لقطة ثانية): «طلب مستلم ومرتبط بأمر شراء، ليه
-   لحدّ الآن بين زحمة الطلبات؟ مو واضح اللي استُلِم من اللي صدر — مختلطة في
-   بعض. شيله إلى الاستلام والإقفال **وشيله من قائمة الطلبات**، عشان أعرف
-   أتابع كمدير مشتريات الطلبات اللي باقي ما عليها أي عمل.»
-   الجذر: الخانات الجديدة كانت **مجموعاتٍ داخل القائمة نفسها**، فالطلب يظهر
-   مرّتين — في خانته وفي «الطلبات». ومجموعة الموعد تسحب طلباً صدر أمره إلى
-   صدارة القائمة فيبدو عملاً معلّقاً. الآن **الخانات متنافية**: كل طلبٍ في
-   خانة واحدة، و«جميع الطلبات» وحدها تجمعها كلّها بعناوينها. */
-function prInWorkQueue(pr){
-  if(!pr || prIsArchived(pr)) return false;
-  /* المُقفَل والملغى والمرفوض لا عمل عليها — مكانها «جميع الطلبات» والأرشيف. */
-  if(prIsFinal(pr)) return false;
-  return !prInExecution(pr) && !prAwaitingReceipt(pr);
 }
 /* استلمه أحدٌ من المشتريات ويعمل عليه — ولم يصدر أمره بعد. */
 function prInExecution(pr){
@@ -14930,90 +14928,119 @@ function prWorkspaceNeedsAction(pr){
   if(prAwaitingReply(pr)) return true;
   return prIsProcurement() && prUnclaimed(pr);
 }
-function prWorkspaceIsBlocked(pr){
-  return ['returned','rejected'].includes(pr.status)||prAgeDays(pr)>7&&['in_review','submitted'].includes(pr.status);
+/* ══════════ محطّة الطلب — أين يقف وعند مَن، مصدرٌ واحد ══════════
+   ⚠️ بلاغ المالك (2026-12-19): «معقد ومش واضح والوصول للمعلومة صعب … وين الطلب
+   المعلق، وين الطلب اللي يستلم، وين اللي ما يستلم … البحث فيه مشاكل». الجذر المقيس:
+   تسعة أوضاع تنقّل وخمسة مرشّحات وتسع مجموعات، و**ثلاثة تعريفات لـ«متأخر»** (مرشّح
+   «متعثّرة» بسبعة أيام · مجموعة زمن المرحلة · مجموعة المُعاد والمرفوض)، والمجموعات
+   «يحتاج إجراءك/متأخر/متعثّر» كانت **تسحب الطلب من محطّته** فلا يُعرف أين هو.
+   الآن: كل طلب في **محطّة واحدة** تقول أين يقف، والمحطّات السبع تتجمّع في خمس خانات
+   على مسار واحد، و«متأخر» تعريف واحد (`prIsLate`) شارةً ومرشّحاً — لا مجموعةً تُخرِجه
+   من مكانه. وما ينتظرك أنت وضعٌ مستقلّ («يحتاج إجرائي») لا مجموعةٌ تُخلط بالمسار. */
+const PR_PHASES = [
+  {key:'requester', bucket:'approval',    label:'عند مقدّم الطلب — مسودّة أو مُعاد للتعديل'},
+  {key:'review',    bucket:'approval',    label:'بانتظار قرار الاعتماد'},
+  {key:'unclaimed', bucket:'procurement', label:'بانتظار أن يستلمه أحدٌ من المشتريات'},
+  {key:'execution', bucket:'procurement', label:'تحت التنفيذ لدى المشتريات'},
+  {key:'receiving', bucket:'receiving',   label:'صدر أمر الشراء — بانتظار استلام البضاعة'},
+  {key:'done',      bucket:'done',        label:'منجز — استُلم وأُقفل'},
+  {key:'stopped',   bucket:'stopped',     label:'مرفوض أو ملغى'},
+];
+const PR_BUCKETS = [
+  {key:'approval',    label:'الاعتماد',      hint:'لم يُعتمد بعد: مسودّات · مُعادة لمقدّمها للتعديل · بانتظار قرار مدير الصيانة أو مدير المشتريات.'},
+  {key:'procurement', label:'لدى المشتريات', hint:'اعتُمد وأُذِن بتسعيره: ما لم يستلمه أحدٌ بعد أوّلاً، ثمّ ما يعمل عليه أحدٌ باسمه حتى يصدر أمر شرائه.'},
+  {key:'receiving',   label:'الاستلام',      hint:'صدر أمر شرائه وينتظر استلام البضاعة. يُقفل ويُؤرشف تلقائياً عند اكتمال استلام كل أوامره.'},
+  {key:'done',        label:'منجز',          hint:'استُلمت بضاعته كاملةً وأُقفل.'},
+  {key:'stopped',     label:'مرفوض أو ملغى', hint:'رُفض أو أُلغي — وسببه في مسار الطلب.'},
+];
+const PR_LIVE_BUCKETS = ['approval','procurement','receiving'];
+function prPhase(pr){
+  if(!pr) return 'review';
+  if(['cancelled','rejected'].includes(pr.status)) return 'stopped';
+  if(pr.status==='closed' || pr.workflow_state==='closed' || prIsArchived(pr)) return 'done';
+  /* ⚠️ صدور أمر الشراء يُقدَّم على طور التنفيذ: طلبٌ مُغطّى جزئياً يظلّ لدى
+     المشتريات، لكنّ ما صدر منه ينتظر استلام الميدان الآن. */
+  if(prAwaitingReceipt(pr) || pr.workflow_state==='ordered' || pr.status==='converted_to_po') return 'receiving';
+  if(prInExecution(pr)) return 'execution';
+  if(prProcLive(pr)) return (pr.proc_status||'received')==='received' ? 'unclaimed' : 'execution';
+  if(['draft','returned'].includes(pr.status)) return 'requester';
+  return 'review';
+}
+function prBucket(pr){
+  const k = prPhase(pr);
+  return (PR_PHASES.find(p => p.key === k) || {}).bucket || 'approval';
+}
+/* «متأخر» تعريفٌ واحد في النظام كلّه: طلبٌ جارٍ تجاوز الزمن المعتاد لمرحلته
+   (p90 المقيس — `PR_STAGE_SLA`). الموعد وحده ليس إنذاراً (يصحّ على ثلثي العمل). */
+function prIsLate(pr){
+  return PR_LIVE_BUCKETS.includes(prBucket(pr)) && prStageOverBy(pr) >= 0;
+}
+
+/* ══════════ البحث عامّ — يجد الطلب أينما كان ══════════
+   ⚠️ كان البحث يُخفي بطاقات **الخانة الحاليّة وحدها** (فالطلب المؤرشَف أو في خانة
+   أخرى «غير موجود»)، ويقارن نصّاً خامّاً بلا تطبيع عربيّ («اداره» لا تجد «إدارة»)،
+   ولا يقرأ أرقام أوامر الشراء ولا أوصاف البنود — وهي ما يحمله المتّصل عادةً.
+   الآن: كل الطلبات المرئيّة بما فيها المنجز والمؤرشَف، بـ`arNorm`، وكل الكلمات
+   مطلوبة بأي ترتيب، ويُقال سبب المطابقة حين لا تكون من بيانات الطلب نفسه. */
+function prSearchTokens(q){ return arNorm(q).split(' ').filter(Boolean); }
+/* null = لا يطابق · '' = يطابق من بيانات الطلب نفسه · نصّ = سبب المطابقة. */
+function prSearchMatch(pr, tokens){
+  if(!tokens || !tokens.length) return '';
+  const main  = arNorm([pr.id, pr.title, pr.project, pr.requester_name, pr.requester,
+                        pr.department, pr.department_id].filter(Boolean).join(' '));
+  const pos   = prPoLinksOf(pr).map(l => String(l && l.po_number || '')).filter(Boolean);
+  const items = (pr.items || []).map(it => String(it && it.description || '')).filter(Boolean);
+  const hay   = [main].concat(pos.map(arNorm), items.map(arNorm)).join(' ');
+  if(!tokens.every(t => hay.includes(t))) return null;
+  if(tokens.every(t => main.includes(t))) return '';
+  const extra = tokens.filter(t => !main.includes(t));
+  const po = pos.find(p => extra.some(t => arNorm(p).includes(t)));
+  if(po) return 'أمر الشراء ' + po;
+  const it = items.find(d => extra.some(t => arNorm(d).includes(t)));
+  return it ? 'بند: ' + it : '';
+}
+
+/* الأسماء القديمة للأوضاع تبقى مفهومة (حالة محفوظة · روابط عميقة · `prView`). */
+const PR_MODE_ALIAS = {requests:'track', all:'track', execution:'track', receiving:'track', archive:'track', links:'track', approvals:'action'};
+const PR_MODE_BUCKET = {requests:'live', all:'live', links:'live', execution:'procurement', receiving:'receiving', archive:'done'};
+function prResolveMode(mode){
+  const m = mode || 'track';
+  return { mode: PR_MODE_ALIAS[m] || m, bucket: PR_MODE_BUCKET[m] || null };
 }
 function prWorkspaceQueueData(mode){
-  let list=prWorkspaceVisible();
-  /* الأرشيف وضعٌ مستقلّ: القوائم الأخرى تعرض العامل فقط، فلا يزدحم الطابور
-     بطلبات أُقفلت باستلام كامل أو أُلغيت. */
-  if(mode==='archive') list=list.filter(prIsArchived);
-  else list=list.filter(pr=>!prIsArchived(pr));
-  /* ⚠️ الأرشيف والمحاضر والإعدادات **تُستثنى من السقوط الأخير**: صُفّي الأرشيف
-     أعلاه، والمحاضر تُطبَع من أي طلب مهما كانت حالته. بلا هذا الاستثناء يبتلعها
-     مرشّح «قيد العمل» فتظهر خاويةً. */
-  if(['archive','reports','settings'].includes(mode)){ /* لا تصفية إضافية */ }
-  else if(mode==='approvals') list=list.filter(pr=>!!prPendingApproval(pr));
-  else if(mode==='execution') list=list.filter(prInExecution);
-  else if(mode==='receiving') list=list.filter(prAwaitingReceipt);
-  else if(mode==='links') list=list.filter(pr=>prPoLinksOf(pr).length);
-  else if(mode==='discussion') list=list.filter(pr=>(pr.messages||[]).length);
-  /* «جميع الطلبات» بلا تصفية — هي الخانة الوحيدة التي تجمع الأطوار كلّها
-     (طلب المالك: «ضف خانة جميع الطلبات وهناك حط كل التصنيفات»). */
-  else if(mode==='all'){ /* لا تصفية */ }
-  else list=list.filter(prInWorkQueue);
-  const filter=STATE.prWorkspaceFilter||'all';
+  const r = prResolveMode(mode);
+  const all = prWorkspaceVisible();
+  const tokens = prSearchTokens(STATE.prWorkspaceSearch);
+  /* البحث يتجاهل الخانة والمرشّحات عن قصد: من يبحث عن طلبٍ لا يعرف خانته. */
+  if(tokens.length) return prViewSort(all.filter(pr => prSearchMatch(pr, tokens) !== null));
+  let list = all;
+  if(r.mode==='reports' || r.mode==='settings'){ /* المحضر يُطبع من أي طلب */ }
+  else if(r.mode==='action')     list = list.filter(pr => !prIsArchived(pr) && prWorkspaceNeedsAction(pr));
+  else if(r.mode==='discussion') list = list.filter(pr => (pr.messages||[]).length);
+  else {
+    const b = r.bucket || STATE.prBucket || 'live';
+    list = list.filter(pr => b==='live' ? PR_LIVE_BUCKETS.includes(prBucket(pr)) : prBucket(pr)===b);
+  }
+  const filter = STATE.prWorkspaceFilter || 'all';
   if(filter==='mine'){
-    const me=String(STATE.currentUser?.username||'').toLowerCase();
-    list=list.filter(pr=>String(pr.requester||'').toLowerCase()===me);
-  }else if(filter==='claimed') list=list.filter(prClaimedByMe);
-  else if(filter==='action') list=list.filter(prWorkspaceNeedsAction);
-  else if(filter==='blocked') list=list.filter(prWorkspaceIsBlocked);
-  const q=String(STATE.prWorkspaceSearch||'').trim().toLowerCase();
-  if(q) list=list.filter(pr=>[pr.id,pr.title,pr.project,pr.requester_name,pr.requester].some(x=>String(x||'').toLowerCase().includes(q)));
-  return prQueueSort(list);
-}
-/* ══════════ ترتيب الطابور — كان **بلا فرز إطلاقاً** ══════════
-   ⚠️ بلاغ المالك (2026-09-16): «ترتيب الطلبات المعتمدة مع قيد الاعتماد مع
-   يتم تسعيره — هناك تشتيت في ترتيبهم». الجذر: `prWorkspaceQueueData` تُرجع
-   ما تعطيه `prWorkspaceVisible()` بترتيب الجلب (نصّيّ على `id`)، فتختلط
-   الحالات بلا منطق. الترتيب الآن **بالإلحاح لا بالأبجدية**: ما ينتظرك أوّلاً،
-   ثمّ ما تعثّر، ثمّ ما ينتظر غيرك، ثمّ الجاري، ثمّ المنتهي. وداخل كل مجموعة
-   الأحدث أوّلاً **برقم الطلب عدديّاً** (لا نصّيّاً — درس تسلسل أوامر الشراء). */
-const PR_QUEUE_GROUPS = [
-  {key:'action',  label:'يحتاج إجراءك الآن'},
-  /* ⚠️ التعثّر الزمنيّ مجموعةٌ لا شارة: طلبٌ تجاوز زمن مرحلته يجب أن يُرى قبل
-     طلبٍ يسير في وقته مهما كان رقمه. ويقع **بعد** «يحتاج إجراءك» فما بيدك
-     يبقى أوّلاً. (كان المعيار «الموعد فات» فيُشتعل على 68% — انظر
-     `PR_STAGE_SLA`؛ صار «تجاوز p90 مرحلته» فيُسمّي 35% بمرحلتها.) */
-  {key:'due',     label:'تجاوز الزمن المعتاد لمرحلته'},
-  {key:'blocked', label:'متعثّر — أُعيد أو رُفض'},
-  {key:'review',  label:'قيد الاعتماد لدى غيرك'},
-  {key:'unclaimed',label:'بانتظار استلام المشتريات'},
-  {key:'execution',label:'مستلمة — تحت التنفيذ لدى المشتريات'},
-  {key:'receiving',label:'بانتظار استلام البضاعة والإقفال'},
-  /* ما لا يقع في طورٍ معلوم (مسودّة غيرك · حالة قديمة) — لا يُحشر في خانةٍ
-     تصفه بغير حقيقته. «تحت التنفيذ» على مسودّةٍ وصفٌ كاذب. */
-  {key:'other',   label:'أخرى — قيد المتابعة'},
-  {key:'closed',  label:'منتهٍ'},
-];
-function prQueueGroup(pr){
-  if(prWorkspaceNeedsAction(pr)) return 'action';
-  if(['returned','rejected'].includes(pr.status)) return 'blocked';
-  if(prStageOverBy(pr) >= 0) return 'due';
-  if(['cancelled','closed'].includes(pr.status)) return 'closed';
-  if(pr.status==='in_review') return 'review';
-  /* ⚠️ الترتيب هنا مقصود: صدور أمر الشراء يُقدَّم على طور التنفيذ. طلبٌ
-     مُغطّى جزئياً يظلّ لدى المشتريات، لكنّ ما صدر منه **ينتظر استلام الميدان
-     الآن** — وهو الفعل الأقرب استحقاقاً. */
-  if(prAwaitingReceipt(pr)) return 'receiving';
-  if(prInExecution(pr)) return 'execution';
-  if(prUnclaimed(pr)) return 'unclaimed';
-  return 'other';
+    const me = String(STATE.currentUser?.username||'').toLowerCase();
+    list = list.filter(pr => String(pr.requester||'').toLowerCase()===me);
+  } else if(filter==='claimed') list = list.filter(prClaimedByMe);
+  if(STATE.prLateOnly) list = list.filter(prIsLate);
+  return prViewSort(list);
 }
 function prQueueSeq(pr){
   const m=String(pr&&pr.id||'').match(/(\d+)\s*$/);
   return m?Number(m[1]):0;
 }
-function prQueueSort(list){
-  const rank=g=>Math.max(0,PR_QUEUE_GROUPS.findIndex(x=>x.key===g));
-  /* ⚠️ داخل مجموعة التعثّر يُقلَب المعيار: **الأشدّ تجاوزاً أوّلاً** لا الأحدث
-     رقماً. فرزٌ برقم الطلب هناك يضع ما تجاوز عتبته بشهر تحت ما تجاوزها بيوم. */
-  return list.slice().sort((a,b)=>{
-    const ga=prQueueGroup(a), gb=prQueueGroup(b);
-    const r=rank(ga)-rank(gb); if(r) return r;
-    if(ga==='due'){ const t=prStageOverBy(b)-prStageOverBy(a); if(t) return t; }
-    return prQueueSeq(b)-prQueueSeq(a);
+/* الترتيب على المسار نفسه (المحطّة)، وداخل المحطّة **المتأخر أوّلاً بالأشدّ
+   تجاوزاً**، ثمّ الأحدث برقم الطلب **عدديّاً** (لا نصّيّاً — 9 قبل 10 خطأ). */
+function prViewSort(list){
+  const rank = pr => Math.max(0, PR_PHASES.findIndex(p => p.key === prPhase(pr)));
+  return list.slice().sort((a,b) => {
+    const r = rank(a) - rank(b); if(r) return r;
+    const t = prStageOverBy(b) - prStageOverBy(a); if(t) return t;
+    return prQueueSeq(b) - prQueueSeq(a);
   });
 }
 function prWorkspaceStage(pr){
@@ -15063,99 +15090,130 @@ function uiIcon(name, size){
 function prWorkspaceNavButton(mode,key,icon,label,count){
   return `<button class="pr-work-navbtn${mode===key?' active':''}" onclick="prSetWorkspaceMode('${key}')"><span class="ico">${uiIcon(icon)}</span><span>${label}</span>${count?`<span class="pr-work-navcount">${count}</span>`:''}</button>`;
 }
-function prWorkspaceHTML({view,mode,requests,selected,canCreatePR}){
-  const all=prWorkspaceVisible(), approvals=prApprovalInbox().length;
-  const live=all.filter(p=>!prIsArchived(p));
-  const inExec=live.filter(prInExecution).length;
-  const inRecv=live.filter(prAwaitingReceipt).length;
-  const working=live.filter(prInWorkQueue).length;
-  /* عدّاد المناقشات = ما **يحتاج ردّاً** لا مجرّد ما فيه رسائل: رقمٌ لا يزول
-     بفعلٍ ليس تنبيهاً بل زينة (بلاغ المالك: «يظهر تنبيه ومنشن للرد»). */
-  const discussed=live.filter(p=>!!prDiscussionFlag(p)).length;
-  const headings={requests:'الطلبات قيد العمل',all:'جميع الطلبات',approvals:'موافقاتي',execution:'مستلمة — تحت التنفيذ',receiving:'بانتظار الاستلام والإقفال',links:'المرتبطة بأوامر شراء',discussion:'المناقشات',reports:'المحاضر',archive:'الأرشيف',settings:'إعدادات الطلبات'};
-  /* سطرٌ يقول ما تحمله الخانة بالضبط — الخانة التي لا تُعرِّف نفسها تُقرأ
-     «كل الطلبات» فيظنّ صاحبها أنّ شيئاً ضاع (بلاغ المالك: «متلخبط الوضع»). */
-  const modeHint={
-    requests:'ما لم يبدأ العمل عليه بعد: مسودّات · مُعادة · قيد الاعتماد · بانتظار استلام المشتريات. ما استُلِم أو صدر أمره له خانته.',
-    all:'كل الطلبات النشطة بأطوارها كلّها، مجموعةً بعناوينها. (المُقفَل والملغى المؤرشَف في «الأرشيف».)',
-    approvals:'ما ينتظر قرارك أنت.',
-    execution:'استلمها فريق المشتريات ويعمل عليها — ولم يصدر أمر شرائها بعد.',
-    receiving:'صدر أمر شرائها وتنتظر استلام البضاعة. يُقفَل الطلب ويُؤرشَف تلقائياً عند اكتمال استلام كل أوامره.',
-    links:'كل طلبٍ رُبط بأمر شراء، مهما كانت حالته.',
-    discussion:'ما فيه استفهام أو ردّ.',
-    archive:'المُقفَل والملغى — خارج طوابير العمل.'
-  }[mode]||'';
-  const filter=STATE.prWorkspaceFilter||'all';
-  /* عنوان مجموعة قبل أوّل طلب منها — فلا تختلط «قيد الاعتماد» بـ«معتمد» في
-     قائمة واحدة بلا فاصل (بلاغ المالك: «تشتيت في ترتيبهم وطريقة عرضهم»). */
-  let lastGroup='';
-  const queue=requests.length?requests.map(pr=>{
-    const stage=prWorkspaceStage(pr), next=prWorkspaceNext(pr);
-    const g=prQueueGroup(pr);
-    let head='';
-    if(g!==lastGroup){
-      lastGroup=g;
-      const meta=PR_QUEUE_GROUPS.find(x=>x.key===g);
-      const n=requests.filter(p=>prQueueGroup(p)===g).length;
-      head=`<div class="pr-work-group" role="separator"><span>${escapeHtml(meta?meta.label:'')}</span><b>${n}</b></div>`;
-    }
-    return head+`<button class="pr-work-request${selected?.id===pr.id&&!['create','templates'].includes(view)?' active':''}" data-prq-search="${escapeAttr([pr.id,pr.title,pr.project,pr.requester_name,pr.requester].join(' ').toLowerCase())}" onclick="prSelectWorkspaceRequest('${escapeAttr(pr.id)}')">
+/* مسار الطلب في رأس قائمة «تتبّع الطلبات»: خمس خانات متنافية بعدّاداتها، وبجانب
+   كلٍّ كم فيها متأخر — فيُعرف في نظرة أين تتكدّس الطلبات وأين تتأخّر. العدّاد على
+   كل المرئيّ لا على القائمة المصفّاة: خانةٌ يتغيّر رقمها بمرشّح آخر تُربك. */
+function prPipelineHTML(all, active){
+  const by = {}; const late = {};
+  all.forEach(pr => { const b = prBucket(pr); by[b] = (by[b]||0) + 1; if(prIsLate(pr)) late[b] = (late[b]||0) + 1; });
+  const liveN = PR_LIVE_BUCKETS.reduce((s,b) => s + (by[b]||0), 0);
+  const liveLate = PR_LIVE_BUCKETS.reduce((s,b) => s + (late[b]||0), 0);
+  const btn = (key, label, n, l) => `<button class="pr-work-stage${active===key?' active':''}" onclick="prSetBucket('${key}')" aria-pressed="${active===key}"><span class="lbl">${escapeHtml(label)}</span><b>${n}</b>${l?`<i class="late">${l} متأخر</i>`:''}</button>`;
+  return `<div class="pr-work-pipeline" aria-label="مراحل الطلب">${btn('live','الجاري',liveN,liveLate)}${PR_BUCKETS.map(b => btn(b.key, b.label, by[b.key]||0, late[b.key]||0)).join('')}</div>`;
+}
+function prQueueCardHTML(pr, selected, view, tokens){
+  const stage=prWorkspaceStage(pr), next=prWorkspaceNext(pr);
+  const hit = tokens.length ? prSearchMatch(pr, tokens) : '';
+  const chip = prStageChip(pr), disc = prDiscussionFlag(pr);
+  return `<button class="pr-work-request${selected?.id===pr.id&&!['create','templates'].includes(view)?' active':''}" onclick="prSelectWorkspaceRequest('${escapeAttr(pr.id)}')">
       <span class="pr-work-request-top"><span class="pr-work-request-id">${escapeHtml(pr.id)}</span>${prStatusBadge(pr.status)}</span>
       <span class="pr-work-request-title">${escapeHtml(pr.title||'طلب شراء')}</span>
       <span class="pr-work-request-proj" title="المشروع / الجهة">${escapeHtml(poProjectText(pr))}</span>
-      <span class="pr-work-request-meta"><span><i class="pr-work-dot ${stage[1]}"></i>${escapeHtml(stage[0])}</span><span>${escapeHtml(next[0])}</span></span>
-      ${/* بطاقة الطابور تحمل **الإنذار** (عمر المرحلة المتجاوز) لا الموعد:
-            الموعد معلومةٌ تبقى في تفاصيل الطلب حيث تُقرأ في سياقها. */''}
-      ${(()=>{const c=prStageChip(pr);return c?`<span class="pr-work-due ${c[1]}">${escapeHtml(c[0])}</span>`:'';})()}
-      ${(()=>{const f=prDiscussionFlag(pr);return f?`<span class="pr-work-tag ${f[1]}">${escapeHtml(f[0])}</span>`:'';})()}
+      <span class="pr-work-request-meta"><span><i class="pr-work-dot ${stage[1]}"></i>${escapeHtml(stage[0])}</span><span>عند: ${escapeHtml(next[0])}</span></span>
+      ${hit?`<span class="pr-work-request-hit">يطابق ${escapeHtml(hit)}</span>`:''}
+      ${chip?`<span class="pr-work-due ${chip[1]}">متأخر · ${escapeHtml(chip[0])}</span>`:''}
+      ${disc?`<span class="pr-work-tag ${disc[1]}">${escapeHtml(disc[0])}</span>`:''}
       ${pr.status==='returned'&&prCanEditRequest(pr)?`<span class="pr-work-tag info">↩ اضغط للتعديل وإعادة الإرسال</span>`:''}
     </button>`;
-  }).join(''):`<div class="pr-work-empty">لا توجد طلبات ضمن قائمة العمل الحالية.</div>`;
+}
+/* محتوى عمود القائمة — يُعاد رسمه وحده عند الكتابة في البحث فلا يفقد الحقل تركيزه. */
+function prWorkspaceQueueInnerHTML({mode,requests,selected,view}){
+  const tokens = prSearchTokens(STATE.prWorkspaceSearch);
+  const all = prWorkspaceVisible();
+  const bucket = STATE.prBucket || 'live';
+  const filter = STATE.prWorkspaceFilter || 'all';
+  const meta = PR_BUCKETS.find(b => b.key === bucket);
+  const title = tokens.length ? 'نتائج البحث في كل الطلبات'
+    : ({action:'يحتاج إجرائي', discussion:'المناقشات', reports:'المحاضر', settings:'إعدادات الطلبات'}[mode]
+       || (meta ? meta.label : 'الطلبات الجارية'));
+  const hint = tokens.length ? 'يبحث في كل الطلبات بما فيها المنجز والمؤرشف: رقم الطلب · أمر الشراء · البنود · المشروع · مقدّم الطلب.'
+    : mode==='action' ? 'ما ينتظر منك أنت: قرار اعتماد · طلبك المُعاد أو المسودّة · استفهام ينتظر ردّك'+(prIsProcurement()?' · طلب لم يستلمه أحدٌ من المشتريات.':'.')
+    : mode==='discussion' ? 'ما فيه استفهام أو ردّ.'
+    : mode==='track' ? (meta ? meta.hint : 'كل ما لم ينتهِ بعد، مرتّباً على مسار الطلب. «متأخر» = تجاوز الزمن المعتاد لمرحلته.')
+    : '';
+  const lateN = requests.filter(prIsLate).length;
+  const chips = tokens.length
+    ? `<button class="pr-work-chip" onclick="prClearSearch()">مسح البحث</button>`
+    : `<button class="pr-work-chip${filter==='all'?' active':''}" onclick="prSetWorkspaceFilter('all')">الكل</button><button class="pr-work-chip${filter==='mine'?' active':''}" onclick="prSetWorkspaceFilter('mine')">طلباتي</button>${prIsProcurement()?`<button class="pr-work-chip${filter==='claimed'?' active':''}" onclick="prSetWorkspaceFilter('claimed')">طلباتي المستلمة</button>`:''}<button class="pr-work-chip late${STATE.prLateOnly?' active':''}" aria-pressed="${!!STATE.prLateOnly}" onclick="prToggleLate()">متأخر فقط${lateN&&!STATE.prLateOnly?` · ${lateN}`:''}</button>`;
+  /* عنوان المحطّة قبل أوّل طلب منها، بعدّادها وكم فيها متأخر. */
+  let last = '';
+  const list = requests.length ? requests.map(pr => {
+    const ph = prPhase(pr); let head = '';
+    if(ph !== last){
+      last = ph;
+      const pm = PR_PHASES.find(x => x.key === ph);
+      const inG = requests.filter(p => prPhase(p) === ph);
+      const l = inG.filter(prIsLate).length;
+      head = `<div class="pr-work-group" role="separator"><span>${escapeHtml(pm ? pm.label : '')}</span>${l?`<em class="pr-work-grouplate">${l} متأخر</em>`:''}<b>${inG.length}</b></div>`;
+    }
+    return head + prQueueCardHTML(pr, selected, view, tokens);
+  }).join('') : `<div class="pr-work-empty">${tokens.length?'لا يوجد طلب يطابق البحث — جرّب رقم الطلب أو رقم أمر الشراء أو اسم بند.':(STATE.prLateOnly?'لا يوجد طلب متأخر هنا.':'لا توجد طلبات في هذه الخانة.')}</div>`;
+  return `<div class="pr-work-queuehead"><div class="pr-work-queue-title"><h2>${escapeHtml(title)}</h2><span class="pr-work-total">${requests.length}</span></div>
+      ${mode==='track'&&!tokens.length?prPipelineHTML(all, bucket):''}
+      ${hint?`<p class="pr-work-modehint">${escapeHtml(hint)}</p>`:''}
+      <div class="pr-work-quick">${chips}</div>
+    </div><div class="pr-work-list">${list}</div>`;
+}
+function prWorkspaceHTML({view,mode,requests,selected,canCreatePR}){
+  const all=prWorkspaceVisible();
+  const live=all.filter(p=>PR_LIVE_BUCKETS.includes(prBucket(p))).length;
+  const action=all.filter(p=>!prIsArchived(p)&&prWorkspaceNeedsAction(p)).length;
+  /* عدّاد المناقشات = ما **يحتاج ردّاً** لا مجرّد ما فيه رسائل. */
+  const discussed=all.filter(p=>!prIsArchived(p)&&!!prDiscussionFlag(p)).length;
   return `<section class="pr-workspace" aria-label="مساحة عمل طلبات الشراء">
     <header class="pr-work-top">
       <div class="pr-work-brand"><img class="pr-work-brandmark" src="${MARK_B64}" alt=""><div><strong>طلبات الشراء</strong><small>${escapeHtml(prWorkspaceRole())} · ${escapeHtml(STATE.currentUser?.displayName||STATE.currentUser?.username||'')}</small></div></div>
-      <label class="pr-work-search"><input value="${escapeAttr(STATE.prWorkspaceSearch||'')}" oninput="prWorkspaceSearch(this.value)" placeholder="ابحث برقم الطلب أو المشروع أو مقدّم الطلب"></label>
+      <label class="pr-work-search"><input type="search" value="${escapeAttr(STATE.prWorkspaceSearch||'')}" oninput="prWorkspaceSearch(this.value)" placeholder="ابحث في كل الطلبات: رقم الطلب · أمر الشراء · بند · مشروع" aria-label="بحث في كل طلبات الشراء"></label>
       <div class="pr-work-top-actions">${canCreatePR?`<button class="btn btn-primary btn-sm" onclick="prGoView('create')">طلب جديد</button>`:''}<button class="btn btn-light btn-sm" title="إعادة تحميل الطلبات" onclick="__prLoaded=false;renderPRPortal()">تحديث</button></div>
     </header>
     <div class="pr-work-grid">
       <nav class="pr-work-rail" aria-label="تنقل مساحة الطلبات">
-        ${prWorkspaceNavButton(mode,'requests','list','قيد العمل',working)}
-        ${prWorkspaceNavButton(mode,'approvals','check','موافقاتي',approvals)}
-        ${prWorkspaceNavButton(mode,'execution','gear','تحت التنفيذ',inExec)}
-        ${prWorkspaceNavButton(mode,'receiving','box','الاستلام والإقفال',inRecv)}
-        ${prWorkspaceNavButton(mode,'all','folder','جميع الطلبات',live.length)}
+        ${prWorkspaceNavButton(mode,'action','inbox','يحتاج إجرائي',action)}
+        ${prWorkspaceNavButton(mode,'track','list','تتبّع الطلبات',live)}
         ${prWorkspaceNavButton(mode,'discussion','chat','المناقشات',discussed)}
         ${prWorkspaceNavButton(mode,'reports','printer','المحاضر',0)}
-        ${prWorkspaceNavButton(mode,'archive','archive','الأرشيف',prArchiveCount())}
         ${hasPermission('can_manage_users')?prWorkspaceNavButton(mode,'settings','gear','الإعدادات',0):''}
       </nav>
-      <aside class="pr-work-queue" aria-label="قائمة عمل الطلبات">
-        <div class="pr-work-queuehead"><div class="pr-work-queue-title"><h2>${headings[mode]||'الطلبات'}</h2><span class="pr-work-total">${requests.length}</span></div>${modeHint?`<p class="pr-work-modehint">${escapeHtml(modeHint)}</p>`:''}
-          <div class="pr-work-quick"><button class="pr-work-chip${filter==='all'?' active':''}" onclick="prSetWorkspaceFilter('all')">الكل</button><button class="pr-work-chip${filter==='mine'?' active':''}" onclick="prSetWorkspaceFilter('mine')">طلباتي</button>${prIsProcurement()?`<button class="pr-work-chip${filter==='claimed'?' active':''}" onclick="prSetWorkspaceFilter('claimed')">طلباتي المستلمة</button>`:''}<button class="pr-work-chip${filter==='action'?' active':''}" onclick="prSetWorkspaceFilter('action')">تحتاج إجراء</button><button class="pr-work-chip${filter==='blocked'?' active':''}" onclick="prSetWorkspaceFilter('blocked')">متعثرة</button></div>
-        </div><div class="pr-work-list">${queue}</div>
-      </aside>
+      <aside class="pr-work-queue" aria-label="قائمة عمل الطلبات">${prWorkspaceQueueInnerHTML({mode,requests,selected,view})}</aside>
       <main class="pr-work-detail">${prWorkspaceDetailHTML(selected,view,mode)}</main>
     </div>
   </section>`;
 }
+let __prSearchTimer = null;
 function prWorkspaceSearch(value){
-  STATE.prWorkspaceSearch=value||'';
-  const q=String(value||'').trim().toLowerCase();
-  document.querySelectorAll('.pr-work-request[data-prq-search]').forEach(el=>{el.hidden=!!q&&!String(el.dataset.prqSearch||'').includes(q);});
-  document.querySelectorAll('.pr-work-search input,.pr-work-filterrow input').forEach(el=>{if(el!==document.activeElement)el.value=value||'';});
+  STATE.prWorkspaceSearch = value || '';
+  clearTimeout(__prSearchTimer);
+  __prSearchTimer = setTimeout(prRefreshQueue, 150);
 }
-function prSetWorkspaceMode(mode){
-  STATE.prWorkspaceMode=mode; STATE.prView='list';
-  if(mode==='reports') STATE.prDetailTab='report';
-  else if(mode==='approvals') STATE.prDetailTab='approvals';
-  else if(mode==='links'||mode==='execution') STATE.prDetailTab='links';
-  else if(mode==='all'||mode==='requests') STATE.prDetailTab='overview';
-  /* الاستلام والإقفال يهبط على «نظرة عامة»: هناك اللوحة التي تشرح أنّ الفعل
-     على أمر الشراء وأنّ الإقفال يقع تلقائياً — وهي الإرشاد المطلوب لا جدول. */
-  else if(mode==='receiving') STATE.prDetailTab='overview';
-  else if(mode==='discussion') STATE.prDetailTab='discussion';
+/* يُعيد رسم عمود القائمة وحده (لا الصفحة) فيبقى التركيز في حقل البحث. */
+function prRefreshQueue(){
+  const host = document.querySelector('.pr-work-queue'); if(!host) return;
+  const mode = STATE.prWorkspaceMode || 'track';
+  const requests = prWorkspaceQueueData(mode);
+  const selected = (STATE.purchaseRequests||[]).find(p => p.id === STATE.prTrackId) || null;
+  host.innerHTML = prWorkspaceQueueInnerHTML({mode, requests, selected, view: STATE.prView || 'list'});
+}
+function prClearSearch(){
+  STATE.prWorkspaceSearch = '';
+  document.querySelectorAll('.pr-work-search input').forEach(el => { el.value = ''; });
   renderPRPortal();
 }
+function prSetWorkspaceMode(mode){
+  const r = prResolveMode(mode);
+  STATE.prWorkspaceMode = r.mode;
+  if(r.bucket) STATE.prBucket = r.bucket;
+  STATE.prWorkspaceSearch = ''; STATE.prView = 'list';
+  if(r.mode==='reports') STATE.prDetailTab='report';
+  else if(r.mode==='discussion') STATE.prDetailTab='discussion';
+  else STATE.prDetailTab='overview';
+  renderPRPortal();
+}
+function prSetBucket(bucket){
+  STATE.prWorkspaceMode = 'track'; STATE.prBucket = bucket;
+  STATE.prWorkspaceSearch = ''; STATE.prView = 'list'; STATE.prDetailTab = 'overview';
+  renderPRPortal();
+}
+function prToggleLate(){ STATE.prLateOnly = !STATE.prLateOnly; STATE.prView = 'list'; renderPRPortal(); }
 function prSetWorkspaceFilter(filter){STATE.prWorkspaceFilter=filter;STATE.prView='list';renderPRPortal();}
 
 /* ══════════ إلغاء الطلب · الأرشفة — أفعال نهائية عبر RPC محكومة ══════════
