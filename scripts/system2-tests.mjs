@@ -299,7 +299,7 @@ const NEEDED_FNS = [
   'siSupplierKey', 'siAliasKey', 'siAliasLookup', 'siResolveItem', 'siSearchItems',
   'siItemMatches', 'histRowMatches', 'priceAgeInfo', 'priceDeviationHint',
   // دقّة السجل السعريّ: الملاحظة الواحدة · التمايز الفعليّ · ما يحتاج مراجعة
-  'priceObsKey', 'priceSpreadInfo', 'dashDistinctHistory', 'dashStats', 'dashPriceMoves', 'uiIcon', 'histFlagInfo', 'arCountWord', 'siImportResultToast', 'itemsVisibleList', 'histIsOrphan',
+  'priceObsKey', 'priceSpreadInfo', 'dashDistinctHistory', 'dashStats', 'dashPriceMoves', 'dashPriceMoveList', 'dashMonthKey', 'dashMonthDiff', 'dashMonthlyBasket', 'dashQty', 'dashBasketHtml', 'dashItemTrack', 'dashSupplierRisks', 'dashRisksHtml', 'unitNorm', 'uiIcon', 'histFlagInfo', 'arCountWord', 'siImportResultToast', 'itemsVisibleList', 'histIsOrphan',
   // تصنيف الموردين: التصفّح بما يعمل فيه المورد (مُعلَن + مُثبَت بعروض أسعار)
   'supCatIndex', 'supCatToken', 'supSplitSpecialty', 'supEvidenceIndex', 'supCatProfile', 'supInCategory', 'supCardCatsHtml',
   // تذكير الاستلام لصاحب الطلب — مرآة `_receipt-reminder.js` + الرابط العميق
@@ -326,6 +326,7 @@ const NEEDED_CONSTS = ['UI_ICONS', 'PKG_KIND', 'REG_LINK_EMAIL_KEYS', 'REG_UPDAT
   'SUP_ENTITY_RE', 'SUP_GAP_FIELDS', 'REG_SUP_COLS', 'REG_BUCKET', 'REGDOC_R2_MISS', 'REGDOC_LEGACY_HINT', 'REGDOC_SIGNED', 'REGDOC_SIGN_TTL',
   // مرفقات طلب الشراء — فضاء مفاتيح مستقلّ بنقطة خادمية أخرى
   'PRDOC_PREFIX', 'PR_DOC_TYPES', 'PR_DOC_MAX', 'PR_DOC_LIMIT', 'PR_FINAL_STATUSES',
+  'DASH_BASKET_MONTHS', 'dashItemWord', 'dashMonthWord', 'UNIT_CANON',
   'PR_DOC_KIND_LABEL', 'DOCV', 'PR_PHASES', 'PR_BUCKETS', 'PR_LIVE_BUCKETS', 'PR_MODE_ALIAS', 'PR_MODE_BUCKET', 'PR_AUDIT_LABEL',
   // متابعة المالية عبر الإيميل
   'PO_FIN_AWAIT', 'PO_FIN_DONE', 'PO_FIN_TD', 'PO_FIN_TH', 'PO_FIN_COLS',
@@ -3087,9 +3088,11 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
   T('الوارد يستثني ما صدر له أمر شراء أو أُقفل',
     /!\['closed','completed'\]\.includes\(p\.proc_status\|\|''\)/.test(CODE)
     && /partially_ordered/.test(CODE));
-  T('وبطاقة لوحة المهام صارت متابعةً لا اعتماداً',
-    /طلبات شراء لم يصدر لها أمر بعد/.test(CODE)
-    && !/طلبات شراء بانتظار اعتمادك/.test(CODE));
+  /* صار للطلبات اعتمادٌ إلكترونيّ (قرار 2026-09-13) فالبطاقة الواحدة «لم يصدر لها أمر بعد»
+     استُبدلت في م4 بما ينتظر صاحبها فعلاً — مُحدَّث للثابت الجديد لا للنموذج الملغى. */
+  T('وبطاقات لوحة المهام تقول ما ينتظرك (قرار · ردّ · متأخر) لا رقماً جامعاً',
+    !/طلبات شراء لم يصدر لها أمر بعد/.test(CODE)
+    && /طلبات شراء بانتظار قرارك/.test(CODE) && /طلبات متأخرة لدى المشتريات/.test(CODE));
 
   // ── عرض السند داخل النظام لا في تبويب خارجيّ ──
   /* ⚠️ كان هذا الحارس يُرمّز **الآليّة** (حقن blob) بديلاً عن الثابت، فمرّ من
@@ -7472,6 +7475,162 @@ G('٧٦ — طلبات الشراء (الجولة الثانية): لا تكرا
     && /\.pr-work-top-actions \.pr-work-tpl,\.pr-work-top-actions \.pr-work-reload\{display:none\}/.test(HTML));
   T('مسار الطلب في التفاصيل يتّسع للوحة ولا يقصّ مرحلته الأخيرة',
     /\.prw-node\{flex:1 1 0;min-width:100px;/.test(HTML) && !/\.prw-node\{flex-shrink:0;width:188px/.test(HTML));
+}
+
+G('٧٧ — لوحات حسب الدور (م4): ما ينتظرني · السلّة الشهرية · حركة صنف · مخاطر الموردين');
+{
+  /* ① ما ينتظرك في طلبات الشراء — بتعريفات شاشة الطلبات نفسها */
+  const W = (() => {
+    const src = [
+      `const STATE = { currentUser:{username:'mgr'}, purchaseRequests:[] };`,
+      `let __proc=true;`,
+      `function prIsProcurement(){ return __proc; }`,
+      `function prCanSeeAll(){ return true; }`,
+      `function hasPermission(){ return true; }`,
+      `function prIsLive(pr){ return pr && !['draft','rejected','cancelled'].includes(pr.status); }`,
+      grab('escapeHtml'), grab('poDays'), grab('arNorm'),
+      grab('prIsArchived'), grab('prPoLinksOf'), grabConst('PR_FINAL_STATUSES'), grab('prIsFinal'),
+      grab('prProcLive'), grab('prAwaitingReceipt'), grab('prInExecution'), grab('prUnclaimed'),
+      grab('prOpenQuestion'), grab('prDiscussionFlag'), grab('prAwaitingReply'), grab('prPendingApproval'),
+      grab('prNeedDays'), grab('prDueLive'),
+      grabConst('PR_STAGE_SLA'), grabConst('PR_STAGE_AGE_LABEL'), grab('prStageKey'),
+      grab('prStageStart'), grab('prStageInfo'), grab('prStageOverBy'),
+      grabConst('PR_PHASES'), grabConst('PR_LIVE_BUCKETS'), grab('prPhase'), grab('prBucket'), grab('prIsLate'),
+      grab('dashPrWaiting'),
+    ].join('\n\n');
+    return new Function(src + `; return { dashPrWaiting, set:(proc)=>{ __proc=!!proc; } };`)();
+  })();
+  const ago = d => new Date(Date.now() - d*864e5).toISOString();
+  const prs = [
+    { id:'A', status:'in_review', current_seq:1, requester:'f1', submitted_at:ago(1),
+      approvals:[{seq:1, decision:'pending', approver:'MGR'}] },                      // بانتظار قراري
+    { id:'B', status:'approved', workflow_state:'pricing', requester:'f1', pricing_authorized_at:ago(1) },   // لم يستلمه أحد (حديث)
+    { id:'C', status:'approved', workflow_state:'pricing', requester:'f1', proc_status:'in_progress',
+      proc_started_by:'p2', proc_started_at:ago(40), pricing_authorized_at:ago(41) },   // متأخر لدى المشتريات
+    { id:'D', status:'approved', workflow_state:'ordered', requester:'f1', proc_status:'po_issued',
+      po_links:[{po_number:'P1', linked_at:ago(60), allocations:[]}] },                // استلام متأخر
+    { id:'E', status:'closed', workflow_state:'closed', requester:'f1' },               // منجز
+  ];
+  const w = W.dashPrWaiting(prs);
+  T('بانتظار قرارك = مرحلة اعتماد معلّقة مسنَدة إليّ (بلا حساسية حالة الأحرف)', w.decide === 1);
+  T('لم يستلمها أحد = محطّة «unclaimed» للمشتريات', w.unclaimed === 1);
+  T('متأخرة لدى المشتريات = خانة المشتريات وتجاوزت المعتاد لمرحلتها', w.lateProc === 1);
+  T('استلام متأخر = خانة الاستلام وتجاوزت المعتاد', w.lateRecv === 1);
+  W.set(false);
+  T('غير المشتريات لا يُعَدّ له «لم يستلمها أحد»', W.dashPrWaiting(prs).unclaimed === 0);
+
+  /* ② السلّة الشهرية المتكررة */
+  const now = '2026-12-15T09:00:00Z';
+  STATE.items = [
+    { code:'CL-1', name:'صابون سائل 5 لتر', unit:'حبة', last_price:30 },
+    { code:'CL-2', name:'مناديل ورقية', unit:'كرتون', last_price:50 },
+    { code:'CL-3', name:'معطر جو', unit:'حبة', last_price:12 },
+    { code:'D-1', name:'كيس نفايات', unit:'كرتون', last_price:40 },
+    { code:'D-2', name:'كيس نفايات', unit:'كرتون', last_price:44 },
+  ];
+  const H2 = [
+    { code:'CL-1', name:'صابون سائل 5 لتر', price:25, date:'2026-08-01', supplier:'أ' },
+    { code:'CL-1', name:'صابون سائل 5 لتر', price:30, date:'2026-11-01', supplier:'ب' },
+  ];
+  const mkPR = (m, items, extra) => Object.assign({ status:'approved', submitted_at:`2026-${m}-05T08:00:00Z`, items }, extra||{});
+  const P = [
+    mkPR('10', [{ item_code:'CL-1', description:'صابون', unit:'حبة', requested_qty:10 },
+                { description:'مناديل ورقية', unit:'كرتون', requested_qty:4 },
+                { description:'معطر جو', unit:'كرتون', requested_qty:2 },
+                { description:'كيس نفايات', unit:'كرتون', requested_qty:9 },
+                { description:'مكنسة يدوية', unit:'حبة', requested_qty:3 }]),
+    mkPR('11', [{ item_code:'CL-1', description:'صابون', unit:'حبة', requested_qty:20 },
+                { description:'مناديل ورقية', unit:'كرتون', requested_qty:2 },
+                { description:'معطر جو', unit:'كرتون', requested_qty:2 },
+                { description:'كيس نفايات', unit:'كرتون', requested_qty:9 },
+                { description:'مكنسة يدوية', unit:'حبة', requested_qty:3 }]),
+    mkPR('12', [{ description:'مناديل ورقية', unit:'كرتون', requested_qty:6 },
+                { description:'ممسحة أرضية', unit:'حبة', requested_qty:5 }]),   // شهرٌ واحد ⇒ ليس متكرراً
+    mkPR('11', [{ item_code:'CL-1', description:'صابون', unit:'حبة', requested_qty:999 }], { status:'cancelled' }),
+    mkPR('11', [{ item_code:'CL-1', description:'صابون', unit:'حبة', requested_qty:999 }], { status:'draft' }),
+    mkPR('03', [{ item_code:'CL-1', description:'صابون', unit:'حبة', requested_qty:999 }]),     // خارج النافذة
+  ];
+  const b = api.dashMonthlyBasket(P, STATE.items, H2, now);
+  T('النافذة الفعليّة من أوّل طلبٍ داخلها حتى الشهر الحالي (لا ÷ 6 ثابتة)', b.span === 3);
+  const soap = b.lines.find(l => l.code === 'CL-1');
+  T('المُلغى والمسودّة وما خارج النافذة لا يدخل الكمية', !!soap && Math.abs(soap.avg - 10) < 1e-9);
+  T('التكلفة الشهرية = متوسط الكمية × آخر سعر', soap && soap.monthly === 300);
+  T('والتغيّر عن السعر السابق = متوسط الكمية × (آخر − سابق)', soap && soap.prev === 25 && soap.delta === 50);
+  const tissue = b.lines.find(l => l.code === 'CL-2');
+  T('المطابقة بالاسم المطبَّع حين لا كود — والمتوسط على النافذة كلّها', !!tissue && Math.abs(tissue.avg - 4) < 1e-9);
+  T('الوحدة المختلفة عن وحدة السعر لا تُسعَّر تخميناً بل تُعَدّ', b.unitDiff.some(x => x.name === 'معطر جو') && !b.lines.some(l => l.code === 'CL-3'));
+  T('الاسم الذي يخصّ صنفين لا يُطابَق تخميناً — يُعَدّ بلا سعر', b.unpriced.some(x => x.name === 'كيس نفايات') && !b.lines.some(l => /^D-/.test(l.code)));
+  T('الصنف خارج الكتالوج متكرّر بلا سعر لا صفر', b.unpriced.some(x => x.name === 'مكنسة يدوية'));
+  T('ما طُلب في شهرٍ واحد ليس متكرراً', !b.lines.concat(b.unpriced, b.unitDiff).some(x => x.months < 2 || x.name === 'ممسحة أرضية'));
+  T('الإجمالي مجموع التكاليف المسعّرة وحدها', b.total === soap.monthly + tissue.monthly);
+  const bh = api.dashBasketHtml(b);
+  T('اللوحة تُعلن غير المسعَّر وفرق الوحدة صراحةً', /بلا سعر مطابق في الكتالوج/.test(bh) && /لا تُسعَّر تخميناً/.test(bh));
+  T('واتّجاه التغيّر الكلّيّ يُقال بصيغة عربية صحيحة', /أعلى بـ 50 ر\.س/.test(bh) && /صنف واحد ارتفع/.test(bh));
+  T('بلا طلبات في النافذة: حالة فارغة تشرح متى تظهر السلّة', /تظهر السلّة/.test(api.dashBasketHtml(api.dashMonthlyBasket([], STATE.items, [], now))));
+
+  /* ③ حركة سعر صنف */
+  const H3 = [
+    { code:'X', name:'سلك 2.5', price:100, date:'2026-01-01', supplier:'أ', unit:'لفة' },
+    { code:'X', name:'سلك 2.5', price:80,  date:'2026-04-01', supplier:'ب', unit:'لفة' },
+    { code:'X', name:'سلك 2.5', price:80,  date:'2026-04-01', supplier:'ب', unit:'لفة' },   // مكرّر حرفيّاً
+    { code:'X', name:'سلك 2.5', price:120, date:'2026-09-01', supplier:'أ', unit:'لفة' },
+  ];
+  const t = api.dashItemTrack('X', H3);
+  T('الحركة على الملاحظات المتمايزة (المكرّر لا يُحتسَب مرّتين)', t.obs.length === 3);
+  T('الأدنى والأعلى بمورّديهما', t.min.price === 80 && t.min.supplier === 'ب' && t.max.price === 120);
+  T('التغيّر منذ أوّل سعر', Math.round(t.change) === 20 && t.suppliers === 2 && !t.mixedUnits);
+  T('وحدتان مختلفتان تُعلَنان', api.dashItemTrack('X', H3.concat([{ code:'X', name:'سلك 2.5', price:5, date:'2026-10-01', supplier:'ج', unit:'متر' }])).mixedUnits);
+  T('صنف بلا سعر ⇒ لا حكم', api.dashItemTrack('NONE', H3) === null);
+
+  /* ④ مخاطر قاعدة الموردين */
+  const sups = [
+    { name:'أ', phone:'0500000000', commercial_reg:'1010' },
+    { name:'ب' },                                         // بلا تواصل ولا هويّة
+    { name:'ج', email:'c@x.sa' },                         // بلا هويّة
+  ];
+  const items4 = [{ code:'K1', category:'كهرباء' }, { code:'K2', category:'كهرباء' }, { code:'S1', category:'سباكة' }];
+  const H4 = [
+    { code:'K1', name:'a', price:1, date:'2026-10-01', supplier:'أ' },
+    { code:'K2', name:'b', price:2, date:'2026-10-02', supplier:'أ' },
+    { code:'K1', name:'a', price:3, date:'2026-11-01', supplier:'أ' },
+    { code:'S1', name:'c', price:1, date:'2026-10-01', supplier:'أ' },
+    { code:'S1', name:'c', price:2, date:'2026-10-03', supplier:'ب' },
+    { code:'S1', name:'c', price:3, date:'2026-10-05', supplier:'أ' },
+    { code:'K1', name:'a', price:9, date:'2025-01-01', supplier:'ب' },   // أقدم من سنة: لا يكسر الاعتماد على مورد واحد
+  ];
+  const r = api.dashSupplierRisks(sups, items4, H4, now);
+  T('بلا وسيلة تواصل / بلا هويّة بتعريف SUP_GAP_FIELDS نفسه', r.noContact === 1 && r.noIdentity === 2);
+  T('فئة كل تسعيرها في آخر سنة من مورد واحد (≥3 ملاحظات)', r.sole.length === 1 && r.sole[0].cat === 'كهرباء' && r.sole[0].obs === 3);
+  T('وفئة لها موردان ليست مخاطرة', !r.sole.some(x => x.cat === 'سباكة'));
+  const rh = api.dashRisksHtml(r);
+  T('كل مخاطرة تحمل فعلها (عرضهم / فتح الفئة)', /dashGoSuppliers\('contact'\)/.test(rh) && /dashGoSuppliers\('identity'\)/.test(rh) && /data-cat="كهرباء"/.test(rh));
+  T('الفئة تُمرَّر بسمة بيانات لا داخل نصّ JS (اسمٌ فيه علامة اقتباس لا يكسر النقر)',
+    /onclick="filterByCategory\(this\.dataset\.cat\)"/.test(rh) && !/filterByCategory\('/.test(rh));
+  T('اسم المورد معزول ثنائيّ الاتجاه (اسمٌ بأقواس لاتينيّة لا يختلط بالعدّاد)',
+    /<bdi>\$\{escapeHtml\(s\.supplier\)\}<\/bdi>/.test(CODE) && /const sup = h => `<bdi>/.test(CODE));
+  T('بلا مخاطر: «✓» صريحة لا لوحة صامتة', /✓ لا مخاطر ظاهرة/.test(api.dashRisksHtml({ total:3, noContact:0, noIdentity:0, sole:[] })));
+
+  /* ⑤ الربط والأدوار */
+  T('بطاقة الطلبات الواحدة «لم يصدر لها أمر بعد» استُبدلت بما ينتظرك فعلاً',
+    !/طلبات شراء لم يصدر لها أمر بعد/.test(CODE) && /dashPrWaiting\(prWorkspaceVisible\(\)\)/.test(CODE)
+    && /dashGoPR\('procurement', true\)/.test(CODE) && /dashGoPR\('receiving', true\)/.test(CODE));
+  T('اللوحات تُرسَم من لوحة التحكم وبعد وصول طلبات الشراء',
+    /try\{ renderRoleBoards\(\); \}catch/.test(CODE) && /TASKS\.prLoaded = true;/.test(CODE)
+    && /if\(STATE\.page==='dashboard'\)\{ try\{ renderRoleBoards\(\); \}catch\(e\)\{\} \}/.test(CODE));
+  T('السلّة للمشتريات ومدير الأصناف، والمخاطر لمن يدير الموردين — والباقي مخفيّ',
+    /const seeBasket = prIsProcurement\(\) \|\| hasPermission\('can_manage_items'\)/.test(CODE)
+    && /const seeRisks  = hasPermission\('can_manage_suppliers'\) \|\| hasPermission\('can_review_registrations'\)/.test(CODE)
+    && /id="dash-basket-card" hidden/.test(HTML) && /id="dash-risks-card" hidden/.test(HTML));
+  T('المبالغ في السلّة خلف canViewAmounts (الكميّات تبقى)',
+    /const money = canViewAmounts\(\);/.test(CODE) && /\$\{money \? `<span class="pm-now">/.test(CODE));
+  {
+    const lc = grab('renderLineChart');
+    T('الرسم بالمحاور اللاتينيّة LTR وتاريخا الطرفين مُرسَيان على الحافّتين (لا قصّ في صفحة RTL)',
+      /style="direction:ltr"/.test(lc) && /i===0 \? 'start' : \(i===points\.length-1 \? 'end' : 'middle'\)/.test(lc)
+      && /xIdx\.push\(points\.length-1\)/.test(lc));
+  }
+  T('حركة الصنف تفتح على صنفٍ تحرّك سعره فعلاً لا على شاشة فارغة',
+    /if\(!STATE\.dashTrackCode\) STATE\.dashTrackCode = dashTrackDefault\(STATE\.history\);/.test(CODE));
 }
 
 /* ── النتيجة ─────────────────────────────────────────────────── */

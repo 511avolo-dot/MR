@@ -1004,6 +1004,53 @@ button.stat-card.stat-link:focus-visible{outline:2px solid var(--accent);outline
 .ui-i{display:inline-block;vertical-align:-.15em;flex-shrink:0}
 .empty-icon .ui-i,.report-empty-icon .ui-i{width:40px;height:40px;color:var(--muted)}
 .dash-empty{color:var(--muted);font-size:13px;padding:14px 4px;line-height:1.7}
+/* م4 — لوحات حسب الدور */
+.dash-role.single{grid-template-columns:1fr}
+.dash-role > *{min-width:0}
+.dash-risks-card{margin-bottom:18px}
+.dash-basket-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:2px 2px 10px;border-bottom:1px solid var(--border)}
+.dash-basket-total{font-size:24px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.dash-basket-total small{font-size:13px;font-weight:600;color:var(--muted)}
+.dash-basket-lbl{font-size:12px;color:var(--muted)}
+.dash-basket-delta{font-size:12px;font-weight:700}
+.dash-basket-delta.up{color:var(--danger)}
+.dash-basket-delta.down{color:var(--success)}
+.dash-note{font-size:12px;color:var(--muted);padding-top:10px;line-height:1.7}
+.dash-track-search{position:relative;margin-bottom:12px}
+.dash-track-search .input{width:100%}
+.dash-track-results{position:absolute;inset-inline:0;top:calc(100% + 4px);z-index:30;background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow-md);max-height:280px;overflow:auto}
+.dash-track-results button{display:flex;flex-direction:column;gap:2px;width:100%;text-align:start;padding:9px 12px;border:0;border-bottom:1px solid var(--border);background:none;font:inherit;color:var(--ink);cursor:pointer}
+.dash-track-results button:last-child{border-bottom:0}
+.dash-track-results button:hover,.dash-track-results button:focus-visible{background:var(--bg);outline:none}
+.dash-track-results button b{font-size:13px;font-weight:600}
+.dash-track-results button span,.dash-track-none{font-size:12px;color:var(--muted)}
+.dash-track-none{padding:10px 12px}
+.dash-track-name{display:flex;flex-direction:column;gap:2px;margin-bottom:8px;min-width:0}
+.dash-track-open{font:inherit;font-size:15px;font-weight:700;color:var(--ink);background:none;border:0;padding:0;text-align:start;cursor:pointer;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:4px}
+.dash-track-open:hover{text-decoration-color:var(--accent)}
+.dash-track-sub{font-size:12px;color:var(--muted);line-height:1.6}
+.dash-track-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.dash-fact{background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:8px 10px;min-width:0}
+.dash-fact .k{font-size:11px;color:var(--muted)}
+.dash-fact .v{font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.dash-fact .s{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dash-track-chart{overflow-x:auto}
+.dash-track-chart svg{max-width:100%;height:auto}
+.dash-risk-row{display:flex;align-items:flex-start;gap:12px;padding:12px 2px;border-bottom:1px solid var(--border)}
+.dash-risk-row:last-child{border-bottom:0}
+.dash-risk-row .btn{flex-shrink:0}
+.dash-risk-n{min-width:40px;font-size:20px;font-weight:800;color:var(--warn);font-variant-numeric:tabular-nums;line-height:1.3}
+.dash-risk-main{flex:1;min-width:0}
+.dash-risk-l{font-size:13px;font-weight:700;color:var(--ink)}
+.dash-risk-a{font-size:12px;color:var(--muted);margin-top:2px}
+.dash-sole{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dash-sole button{display:flex;flex-direction:column;gap:1px;max-width:100%;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);font:inherit;text-align:start;cursor:pointer;min-width:0}
+.dash-sole button:hover{border-color:var(--accent)}
+.dash-sole button b{font-size:12px;color:var(--ink)}
+.dash-sole button span{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:240px}
+.dash-sole-more{font-size:12px;color:var(--muted);align-self:center}
+@media(max-width:560px){.dash-track-facts{gap:6px}.dash-fact{padding:7px 8px}.dash-fact .v{font-size:14px}.dash-risk-row{flex-wrap:wrap}}
+.dash-role .chart-header .btn,.dash-risks-card .chart-header .btn{white-space:nowrap;flex-shrink:0}
 /* أحدث تغيّرات الأسعار */
 .price-moves{display:flex;flex-direction:column}
 .pm-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px solid var(--border);cursor:pointer}
@@ -3756,6 +3803,43 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
         <div id="tasks-panel"></div>
 
         <div class="stats-grid" id="stats-grid"></div>
+
+        <!-- م4: لوحات حسب الدور — تُرسَم في renderRoleBoards وتُخفى عمّن لا يعنيه -->
+        <div class="dash-twocol dash-role" id="dash-role-row">
+          <div class="chart-card" id="dash-basket-card" hidden>
+            <div class="chart-header">
+              <div>
+                <div class="chart-title">سلّة الطلبات الشهرية المتكررة</div>
+                <div class="chart-subtitle" id="dash-basket-sub">ما يُطلب كل شهر، مسعّراً بآخر سعر في السجل</div>
+              </div>
+              <button class="btn btn-ghost btn-sm" onclick="navigate('pr')">طلبات الشراء ←</button>
+            </div>
+            <div id="dash-basket"></div>
+          </div>
+          <div class="chart-card" id="dash-track-card">
+            <div class="chart-header">
+              <div>
+                <div class="chart-title">حركة سعر صنف</div>
+                <div class="chart-subtitle">ابحث عن صنف لترى أسعاره ومورّديه عبر الزمن</div>
+              </div>
+            </div>
+            <div class="dash-track-search">
+              <input class="input" id="dash-track-q" type="search" placeholder="اسم الصنف أو كوده" autocomplete="off" aria-label="بحث عن صنف لعرض حركة سعره" oninput="dashTrackSearch()">
+              <div class="dash-track-results" id="dash-track-results" hidden></div>
+            </div>
+            <div id="dash-track"></div>
+          </div>
+        </div>
+        <div class="chart-card dash-risks-card" id="dash-risks-card" hidden>
+          <div class="chart-header">
+            <div>
+              <div class="chart-title">مخاطر قاعدة الموردين</div>
+              <div class="chart-subtitle">ما قد يعطّل الشراء أو المقارنة إن لم يُعالَج</div>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="navigate('suppliers')">كل الموردين ←</button>
+          </div>
+          <div id="dash-risks"></div>
+        </div>
 
         <div class="dash-charts">
           <div class="chart-card">
@@ -7653,7 +7737,7 @@ function navigate(page){
    تجمع ما يحتاج متابعته فعلاً: أوامر متعثّرة/ناقصة، تسجيلات موردين
    بانتظار المراجعة، وطلبات شراء بانتظار اعتماده.
    ============================================================ */
-const TASKS = { regsPending:null, prPending:null, docIssues:null, loaded:false };
+const TASKS = { regsPending:null, docIssues:null, prWanted:false, prLoaded:false, loaded:false };
 function tasksGreeting(){
   const h=new Date().getHours();
   const g = h<12 ? 'صباح الخير' : (h<17 ? 'طاب يومك' : 'مساء الخير');
@@ -7713,10 +7797,12 @@ async function tasksLoadCloud(){
   try{ receiptReminderTick(); }catch(e){}
   // طلبات الشراء التي يستطيع المستخدم البتّ فيها
   if(typeof prLoadAll==='function' && (hasPermission('can_approve_l1')||hasPermission('can_approve_l2')||hasPermission('can_manage_rfq')||hasPermission('can_verify_stock'))){
-    try{ await prLoadAll(); TASKS.prPending = prIncoming().length; }catch(e){ TASKS.prPending=null; }
+    TASKS.prWanted = true;
+    try{ await prLoadAll(); TASKS.prLoaded = true; }catch(e){ TASKS.prLoaded = false; }
   }
   TASKS.loaded=true;
   renderTasksPanel();
+  if(STATE.page==='dashboard'){ try{ renderRoleBoards(); }catch(e){} }
 }
 function renderTasksPanel(){
   const host=document.getElementById('tasks-panel'); if(!host) return;
@@ -7754,9 +7840,17 @@ function renderTasksPanel(){
       go:()=>{ navigate('registrations'); try{ loadRegistrations(1); }catch(e){}
                setTimeout(()=>{ try{ supDocSetFilter('issues'); document.getElementById('supdoc-body')?.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){} }, 700); }});
   }
-  // بطاقة العمل التشغيلي المتبقي بعد اكتمال الاعتماد.
-  if(TASKS.prPending!=null || prIsProcurement()){
-    cards.push({n:TASKS.prPending, cls:'danger', l:'طلبات شراء لم يصدر لها أمر بعد', a:'تابعها واربطها بأمر الشراء', go:()=>navigate('pr')});
+  /* طلبات الشراء — ما ينتظرك أنت، بتعريفات شاشة الطلبات نفسها (محطّة الطلب · «متأخر»
+     واحد). كانت بطاقةً واحدة «لم يصدر لها أمر بعد» تجمع ما ينتظر الاعتماد وما
+     يعمل عليه زميلك وما ينتظر البضاعة — رقمٌ لا يقول ماذا تفعل. */
+  if(TASKS.prWanted || prIsProcurement()){
+    const w = TASKS.prLoaded ? dashPrWaiting(prWorkspaceVisible()) : null;
+    const v = k => w ? w[k] : null;
+    cards.push({n:v('decide'),   cls:'danger', l:'طلبات شراء بانتظار قرارك', a:'اعتمد أو أعِد للتعديل أو ارفض', go:()=>dashGoPR('action')});
+    cards.push({n:v('reply'),    cls:'info',   l:'استفهام ينتظر ردّك',        a:'سؤال على طلب شراء',             go:()=>dashGoPR('action')});
+    if(prIsProcurement()) cards.push({n:v('unclaimed'), cls:'gold', l:'طلبات لم يستلمها أحد', a:'معتمدة ومأذون بتسعيرها', go:()=>dashGoPR('procurement')});
+    cards.push({n:v('lateProc'), cls:'danger', l:'طلبات متأخرة لدى المشتريات', a:'تجاوزت الزمن المعتاد لمرحلتها', go:()=>dashGoPR('procurement', true)});
+    cards.push({n:v('lateRecv'), cls:'warn',   l:'استلام بضاعة متأخر',        a:'صدر أمرها ولم تُستلم في الزمن المعتاد', go:()=>dashGoPR('receiving', true)});
   }
   // البطاقات ذات القيمة null (لم تصل بعد) تبقى ظاهرة بهيكل نابض؛ والصفرية تُخفى
   const shown=cards.filter(c=>c.n===null || c.n>0);
@@ -7824,6 +7918,12 @@ function dashStats(items, hist, suppliers){
    نائبان يتقاسمهما أصناف لا تجمعها صلة). ووحدتان مختلفتان (كرتون مقابل حبة)
    **لا تُقارَنان** — فرق الوحدة ليس حركة سعر. */
 function dashPriceMoves(hist, limit){
+  const moves = dashPriceMoveList(hist);
+  moves.sort((a, b) => String(b.date).localeCompare(String(a.date)) || Math.abs(b.pct) - Math.abs(a.pct));
+  return moves.slice(0, limit || 8);
+}
+/* كل تغيّرات الأسعار (بلا فرز ولا قطع) — مصدرٌ واحد للوحة الحركة ولسلّة الطلبات المتكررة. */
+function dashPriceMoveList(hist){
   const groups = new Map();
   dashDistinctHistory(hist).forEach(h => {
     const price = Number(h.price);
@@ -7852,8 +7952,7 @@ function dashPriceMoves(hist, limit){
       supplier: last.supplier || '', prevSupplier: prev.supplier || ''
     });
   });
-  moves.sort((a, b) => String(b.date).localeCompare(String(a.date)) || Math.abs(b.pct) - Math.abs(a.pct));
-  return moves.slice(0, limit || 8);
+  return moves;
 }
 
 function dashPriceMovesHtml(moves){
@@ -7886,6 +7985,297 @@ function dashGoItems(flag){
   const sel = document.getElementById('items-flag');
   if(sel) sel.value = STATE.itemsFilter.flag;
   navigate('items');
+}
+
+/* ══════════ م4 — لوحات حسب الدور (2026-12-19) ══════════
+   كل لوحة تجيب سؤالاً يملكه دورٌ بعينه ويُتصرَّف عليه:
+   · مدير المشتريات — ما ينتظره في طلبات الشراء (في لوحة المهام، من محطّة الطلب نفسها).
+   · المشتريات — كم تكلّف الطلبات المتكررة شهرياً بأسعار اليوم، وأين ارتفعت.
+   · كل من يرى الأصناف — كيف تحرّك سعر صنفٍ بعينه وعند مَن.
+   · من يدير الموردين — ما في قاعدة الموردين قد يعطّل الشراء أو المقارنة.
+   ⚠️ لا رقم يجمع أسعار أصناف مختلفة إلا مضروباً في كميّةٍ طُلبت فعلاً (السلّة)،
+   ولا تسعيرَ تخميناً: صنفٌ بلا مطابقة قاطعة أو بوحدة مختلفة يُعَدّ ويُعلَن لا يُسعَّر. */
+
+/* ما ينتظرك في طلبات الشراء — تعريفات النظام نفسها (prPendingApproval · prAwaitingReply ·
+   prPhase · prIsLate) فلا يخالف العدّادُ ما تعرضه شاشة الطلبات. */
+function dashPrWaiting(prs){
+  const list = prs || [];
+  return {
+    decide:    list.filter(pr => !!prPendingApproval(pr)).length,
+    reply:     list.filter(pr => prAwaitingReply(pr)).length,
+    unclaimed: prIsProcurement() ? list.filter(pr => prPhase(pr) === 'unclaimed').length : 0,
+    lateProc:  list.filter(pr => prBucket(pr) === 'procurement' && prIsLate(pr)).length,
+    lateRecv:  list.filter(pr => prBucket(pr) === 'receiving' && prIsLate(pr)).length,
+  };
+}
+function dashGoPR(where, lateOnly){
+  navigate('pr');
+  STATE.prLateOnly = !!lateOnly;
+  if(where === 'action') prSetWorkspaceMode('action'); else prSetBucket(where);
+}
+
+/* ── سلّة الطلبات الشهرية المتكررة ──
+   الصنف «متكرر» إذا طُلب في شهرين مختلفين على الأقل خلال آخر DASH_BASKET_MONTHS.
+   المتوسط الشهري = إجمالي الكمية المطلوبة ÷ عدد أشهر النافذة الفعليّة (من أوّل طلب
+   داخلها حتى الشهر الحالي) — لا ÷ 6 ثابتة، فنظامٌ عمره ثلاثة أشهر لا يُقسَم على ستة.
+   المطابقة بالكتالوج قاطعة فقط: كود البند ثمّ الاسم المطبَّع **الفريد** (اسمٌ يخصّ
+   صنفين لا يُطابَق تخميناً). والسعر السابق من `dashPriceMoveList` بشرط أن يطابق
+   آخرُ سعرٍ فيه آخرَ سعر الصنف. */
+const DASH_BASKET_MONTHS = 6;
+function dashMonthKey(d){ const s = String(d || '').slice(0, 7); return /^\d{4}-\d{2}$/.test(s) ? s : ''; }
+function dashMonthDiff(a, b){
+  const pa = a.split('-').map(Number), pb = b.split('-').map(Number);
+  return (pb[0] - pa[0]) * 12 + (pb[1] - pa[1]);
+}
+function dashMonthlyBasket(prs, items, hist, nowIso){
+  const cur = dashMonthKey(nowIso || new Date().toISOString());
+  const byCode = new Map(), byName = new Map(), dupName = new Set();
+  (items || []).forEach(i => {
+    if(!i || !i.code) return;
+    byCode.set(String(i.code), i);
+    const k = siNormalize(i.name || '');
+    if(!k) return;
+    if(byName.has(k)) dupName.add(k); else byName.set(k, i);
+  });
+  dupName.forEach(k => byName.delete(k));
+  const groups = new Map();
+  let first = '';
+  (prs || []).forEach(pr => {
+    if(!pr || ['cancelled', 'rejected', 'draft'].includes(pr.status)) return;
+    const m = dashMonthKey(pr.submitted_at || pr.request_date || pr.created_at);
+    if(!m || !cur) return;
+    const age = dashMonthDiff(m, cur);
+    if(age < 0 || age >= DASH_BASKET_MONTHS) return;
+    if(!first || m < first) first = m;
+    (pr.items || []).forEach(it => {
+      const qty = Number(it.requested_qty);
+      if(!(qty > 0)) return;
+      const desc = String(it.description || '').trim();
+      const item = (it.item_code && byCode.get(String(it.item_code))) || (desc ? byName.get(siNormalize(desc)) : null) || null;
+      const key = item ? 'C:' + item.code : 'N:' + siNormalize(desc);
+      if(key === 'N:') return;
+      if(!groups.has(key)) groups.set(key, { item, name: item ? (item.name || item.code) : desc, unit: it.unit || '', qty: 0, months: new Set(), units: new Set() });
+      const g = groups.get(key);
+      g.qty += qty;
+      g.months.add(m);
+      if(String(it.unit || '').trim()) g.units.add(unitNorm(it.unit));
+    });
+  });
+  const span = first ? Math.min(DASH_BASKET_MONTHS, dashMonthDiff(first, cur) + 1) : 0;
+  const moveBy = new Map(), dupMove = new Set();
+  dashPriceMoveList(hist).forEach(mv => {
+    if(!mv.code) return;
+    if(moveBy.has(mv.code)) dupMove.add(mv.code); else moveBy.set(mv.code, mv);
+  });
+  dupMove.forEach(c => moveBy.delete(c));
+  const lines = [], unpriced = [], unitDiff = [];
+  groups.forEach(g => {
+    if(g.months.size < 2) return;
+    const avg = span ? g.qty / span : 0;
+    const base = { name: g.name, code: g.item ? g.item.code : '', avg, months: g.months.size, unit: g.unit };
+    const price = g.item ? Number(g.item.last_price) : NaN;
+    if(!g.item || !(price > 0)){ unpriced.push(base); return; }
+    const cu = String(g.item.unit || '').trim() ? unitNorm(g.item.unit) : '';
+    if(cu && [...g.units].some(u => u && u !== cu)){ unitDiff.push({ ...base, itemUnit: g.item.unit }); return; }
+    const mv = moveBy.get(String(g.item.code));
+    const prev = mv && Number(mv.price) === price ? Number(mv.prev) : null;
+    lines.push({ ...base, unit: g.item.unit || g.unit, price, prev, monthly: avg * price,
+                 delta: prev != null ? avg * (price - prev) : 0 });
+  });
+  lines.sort((a, b) => b.monthly - a.monthly);
+  const total = lines.reduce((s, l) => s + l.monthly, 0);
+  const delta = lines.reduce((s, l) => s + l.delta, 0);
+  return { span, first, lines, unpriced, unitDiff, total, delta,
+           rising: lines.filter(l => l.prev != null && l.price > l.prev).length,
+           falling: lines.filter(l => l.prev != null && l.price < l.prev).length };
+}
+const dashItemWord  = (n) => arCountWord(n, 'صنف واحد', 'صنفان', 'أصناف', 'صنفاً');
+const dashMonthWord = (n) => arCountWord(n, 'شهر واحد', 'شهران', 'أشهر', 'شهراً');
+function dashQty(v){ const n = Number(v) || 0; return (n >= 10 ? Math.round(n) : Math.round(n * 10) / 10).toLocaleString('en-US'); }
+function dashBasketHtml(b){
+  if(!b || !b.span) return `<div class="dash-empty">لا طلبات شراء مُرسَلة خلال آخر ${dashMonthWord(DASH_BASKET_MONTHS)} — تظهر السلّة حين يتكرّر طلب الصنف في شهرين.</div>`;
+  const n = b.lines.length + b.unpriced.length + b.unitDiff.length;
+  if(!n) return `<div class="dash-empty">لم يتكرّر طلب أيّ صنف في شهرين مختلفين خلال آخر ${dashMonthWord(b.span)}.</div>`;
+  const money = canViewAmounts();
+  let head = '';
+  if(money && b.lines.length){
+    const d = Math.round(b.delta);
+    const dTxt = d > 0 ? `<span class="dash-basket-delta up">أعلى بـ ${fmtPrice(d)} ر.س عن أسعارها السابقة · ${dashItemWord(b.rising)} ارتفع</span>`
+               : d < 0 ? `<span class="dash-basket-delta down">أقلّ بـ ${fmtPrice(-d)} ر.س عن أسعارها السابقة · ${dashItemWord(b.falling)} انخفض</span>`
+               : `<span class="dash-basket-lbl">لم تتغيّر أسعار أصنافها عن السابق</span>`;
+    head = `<div class="dash-basket-head">
+      <span class="dash-basket-total">${fmtPrice(Math.round(b.total))} <small>ر.س</small></span>
+      <span class="dash-basket-lbl">التكلفة الشهرية التقديرية · ${dashItemWord(b.lines.length)}</span>
+      ${dTxt}</div>`;
+  }
+  const rows = b.lines.slice(0, 8).map(l => {
+    const pct = l.prev != null && l.prev > 0 ? (l.price - l.prev) / l.prev * 100 : null;
+    const chip = pct == null ? '' : `<span class="pm-pct ${pct > 0 ? 'up' : 'down'}">${pct > 0 ? 'ارتفع' : 'انخفض'} ${Math.abs(pct) >= 10 ? Math.round(Math.abs(pct)) : Math.abs(pct).toFixed(1)}%</span>`;
+    return `<div class="pm-row" ${l.code ? `onclick="openItemDetail('${escapeAttr(l.code)}')" role="button" tabindex="0"` : ''}>
+      <div class="pm-main">
+        <div class="pm-name" title="${escapeAttr(l.name)}"><bdi>${escapeHtml(l.name)}</bdi></div>
+        <div class="pm-meta">${dashQty(l.avg)} ${escapeHtml(l.unit || 'وحدة')} شهرياً · طُلب في ${dashMonthWord(l.months)}</div>
+      </div>
+      <div class="pm-prices">${money ? `<span class="pm-now">${fmtPrice(Math.round(l.monthly))} ر.س</span>` : ''}${chip}</div>
+    </div>`;
+  }).join('');
+  const notes = [];
+  if(b.lines.length > 8) notes.push(`تُعرض الأعلى تكلفةً — ${dashItemWord(b.lines.length - 8)} أخرى داخلة في التقدير.`);
+  if(b.unpriced.length) notes.push(`${dashItemWord(b.unpriced.length)} متكرّرة بلا سعر مطابق في الكتالوج — غير داخلة في التقدير.`);
+  if(b.unitDiff.length) notes.push(`${dashItemWord(b.unitDiff.length)} تُطلب بوحدة غير وحدة سعرها في الكتالوج — لا تُسعَّر تخميناً.`);
+  return head + (rows ? `<div class="price-moves">${rows}</div>` : '')
+       + (notes.length ? `<div class="dash-note">${notes.map(escapeHtml).join('<br>')}</div>` : '');
+}
+
+/* ── حركة سعر صنفٍ واحد ── */
+function dashItemTrack(code, hist){
+  const obs = dashDistinctHistory(hist)
+    .filter(h => String(h.code) === String(code) && Number(h.price) > 0 && h.date)
+    .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  if(!obs.length) return null;
+  let mn = obs[0], mx = obs[0];
+  obs.forEach(h => { if(Number(h.price) < Number(mn.price)) mn = h; if(Number(h.price) > Number(mx.price)) mx = h; });
+  const first = obs[0], last = obs[obs.length - 1];
+  const units = new Set(obs.map(h => String(h.unit || '').trim() ? unitNorm(h.unit) : '').filter(Boolean));
+  return { obs, first, last, min: mn, max: mx,
+           suppliers: new Set(obs.map(h => arNorm(h.supplier || '')).filter(Boolean)).size,
+           change: obs.length > 1 && Number(first.price) > 0 ? (Number(last.price) - Number(first.price)) / Number(first.price) * 100 : null,
+           mixedUnits: units.size > 1 };
+}
+/* يفتح على صنفٍ له حركة فعلاً (حالة عملٍ لا شاشة فارغة): آخر صنفٍ تغيّر سعره،
+   وإلّا الأكثر ملاحظات. */
+function dashTrackDefault(hist){
+  const mv = dashPriceMoves(hist, 1)[0];
+  if(mv && mv.code && (STATE.items || []).some(i => i.code === mv.code)) return mv.code;
+  const cnt = new Map();
+  dashDistinctHistory(hist).forEach(h => { if(h.code && Number(h.price) > 0) cnt.set(h.code, (cnt.get(h.code) || 0) + 1); });
+  let best = '', bn = 0;
+  cnt.forEach((v, k) => { if(v > bn && (STATE.items || []).some(i => i.code === k)){ best = k; bn = v; } });
+  return best;
+}
+function renderDashTrack(){
+  const host = document.getElementById('dash-track'); if(!host) return;
+  if(!STATE.dashTrackCode) STATE.dashTrackCode = dashTrackDefault(STATE.history);
+  const code = STATE.dashTrackCode;
+  const item = (STATE.items || []).find(i => i.code === code);
+  const t = code ? dashItemTrack(code, STATE.history) : null;
+  if(!item || !t){ host.innerHTML = '<div class="dash-empty">ابحث عن صنف لترى أسعاره المسجّلة ومورّديه عبر الزمن.</div>'; return; }
+  const sup = h => `<bdi>${escapeHtml(h.supplier || 'مورد غير مسجّل')}</bdi>`;
+  const chg = t.change == null ? 'سعر واحد مسجّل'
+            : t.change === 0 ? 'بلا تغيّر منذ أوّل سعر'
+            : `${t.change > 0 ? 'ارتفع' : 'انخفض'} ${Math.abs(t.change) >= 10 ? Math.round(Math.abs(t.change)) : Math.abs(t.change).toFixed(1)}% منذ أوّل سعر`;
+  host.innerHTML = `
+    <div class="dash-track-name">
+      <button type="button" class="dash-track-open" onclick="openItemDetail('${escapeAttr(item.code)}')">${escapeHtml(item.name || item.code)}</button>
+      <span class="dash-track-sub">${escapeHtml(item.code)}${item.unit ? ' · ' + escapeHtml(item.unit) : ''} · ${priceObsWord(t.obs.length)} من ${arCountWord(t.suppliers, 'مورد واحد', 'موردَين', 'موردين', 'مورداً')} · ${escapeHtml(chg)}</span>
+    </div>
+    <div class="dash-track-facts">
+      <div class="dash-fact"><div class="k">آخر سعر</div><div class="v">${fmtPrice(t.last.price)}</div><div class="s">${fmtDate(t.last.date)} · ${sup(t.last)}</div></div>
+      <div class="dash-fact"><div class="k">أدنى سعر</div><div class="v">${fmtPrice(t.min.price)}</div><div class="s">${fmtDate(t.min.date)} · ${sup(t.min)}</div></div>
+      <div class="dash-fact"><div class="k">أعلى سعر</div><div class="v">${fmtPrice(t.max.price)}</div><div class="s">${fmtDate(t.max.date)} · ${sup(t.max)}</div></div>
+    </div>
+    ${t.mixedUnits ? '<div class="dash-note">أسعار هذا الصنف مسجّلة بأكثر من وحدة — قارنها بحذر.</div>' : ''}
+    ${t.obs.length > 1 ? '<div id="dash-track-chart" class="dash-track-chart"></div>' : ''}`;
+  if(t.obs.length > 1){
+    renderLineChart('dash-track-chart', t.obs.map(h => ({ x: h.date, y: Number(h.price), label: h.supplier || '' })), { width: 560, height: 170 });
+  }
+}
+function dashTrackSearch(){
+  const q = (document.getElementById('dash-track-q') || {}).value || '';
+  const box = document.getElementById('dash-track-results'); if(!box) return;
+  const res = q.trim() ? siSearchItems(q, 6) : [];
+  if(!q.trim()){ box.hidden = true; box.innerHTML = ''; return; }
+  box.innerHTML = res.length
+    ? res.map(r => `<button type="button" onclick="dashTrackPick('${escapeAttr(r.item.code)}')"><b>${escapeHtml(r.item.name || r.item.code)}</b><span>${escapeHtml(r.item.code)}${r.item.category ? ' · ' + escapeHtml(r.item.category) : ''}</span></button>`).join('')
+    : '<div class="dash-track-none">لا صنف يطابق البحث.</div>';
+  box.hidden = false;
+}
+function dashTrackPick(code){
+  STATE.dashTrackCode = code;
+  const box = document.getElementById('dash-track-results'); if(box){ box.hidden = true; box.innerHTML = ''; }
+  const q = document.getElementById('dash-track-q'); if(q) q.value = '';
+  renderDashTrack();
+}
+
+/* ── مخاطر قاعدة الموردين ──
+   نقصٌ يعطّل التعامل (لا وسيلة تواصل · لا هويّة قانونيّة) و«الاعتماد على مورد واحد»:
+   فئةٌ كل أسعارها في آخر 12 شهراً من موردٍ واحد (≥3 ملاحظات متمايزة) — لا مقارنة
+   ممكنة فيها، وغياب ذلك المورد يوقف تسعيرها. فئة الملاحظة من الكتالوج أوّلاً. */
+function dashSupplierRisks(suppliers, items, hist, nowIso){
+  const sups = suppliers || [];
+  const byCode = new Map((items || []).filter(i => i && i.code).map(i => [String(i.code), i]));
+  const now = nowIso ? new Date(nowIso) : new Date();
+  const since = new Date(now.getTime() - 365 * 864e5).toISOString().slice(0, 10);
+  const cats = new Map();
+  dashDistinctHistory(hist).forEach(h => {
+    if(!h.date || String(h.date).slice(0, 10) < since) return;
+    const it = byCode.get(String(h.code || ''));
+    const cat = String((it && it.category) || h.category || '').trim();
+    const sk = arNorm(h.supplier || '');
+    if(!cat || !sk) return;
+    if(!cats.has(cat)) cats.set(cat, { sups: new Map(), obs: 0 });
+    const c = cats.get(cat);
+    c.obs++;
+    if(!c.sups.has(sk)) c.sups.set(sk, h.supplier);
+  });
+  const sole = [];
+  cats.forEach((c, cat) => { if(c.sups.size === 1 && c.obs >= 3) sole.push({ cat, supplier: [...c.sups.values()][0], obs: c.obs }); });
+  sole.sort((a, b) => b.obs - a.obs);
+  return { total: sups.length,
+           noContact: sups.filter(s => supGapMatch(s, 'contact')).length,
+           noIdentity: sups.filter(s => supGapMatch(s, 'identity')).length,
+           sole };
+}
+function dashGoSuppliers(mode){ navigate('suppliers'); supSetGapFilter(mode); }
+function dashRisksHtml(r){
+  if(!r || !r.total) return '<div class="dash-empty">لا موردين مسجّلين بعد.</div>';
+  const supWord = (n) => arCountWord(n, 'مورد واحد', 'موردان', 'موردين', 'مورداً');
+  const rows = [];
+  if(r.noContact) rows.push(`<div class="dash-risk-row"><span class="dash-risk-n">${r.noContact}</span>
+    <div class="dash-risk-main"><div class="dash-risk-l">بلا هاتف ولا جوال ولا بريد</div><div class="dash-risk-a">لا يمكن طلب عرض سعر منهم ولا متابعتهم</div></div>
+    <button class="btn btn-ghost btn-sm" onclick="dashGoSuppliers('contact')">عرضهم</button></div>`);
+  if(r.noIdentity) rows.push(`<div class="dash-risk-row"><span class="dash-risk-n">${r.noIdentity}</span>
+    <div class="dash-risk-main"><div class="dash-risk-l">بلا سجل تجاري ولا رقم ضريبي</div><div class="dash-risk-a">لا يُتحقَّق من هويّتهم القانونيّة قبل الترسية</div></div>
+    <button class="btn btn-ghost btn-sm" onclick="dashGoSuppliers('identity')">عرضهم</button></div>`);
+  if(r.sole.length) rows.push(`<div class="dash-risk-row dash-risk-sole"><span class="dash-risk-n">${r.sole.length}</span>
+    <div class="dash-risk-main"><div class="dash-risk-l">فئات يأتي كل تسعيرها من مورد واحد</div><div class="dash-risk-a">آخر 12 شهراً — لا مقارنة فيها، وغياب المورد يوقف تسعيرها</div>
+      <div class="dash-sole">${r.sole.slice(0, 6).map(s => `<button type="button" data-cat="${escapeAttr(s.cat)}" onclick="filterByCategory(this.dataset.cat)" title="${escapeAttr(s.supplier)}"><b>${escapeHtml(s.cat)}</b><span><bdi>${escapeHtml(s.supplier)}</bdi> · ${priceObsWord(s.obs)}</span></button>`).join('')}${r.sole.length > 6 ? `<span class="dash-sole-more">و${arCountWord(r.sole.length - 6, 'فئة أخرى', 'فئتان أخريان', 'فئات أخرى', 'فئة أخرى')}</span>` : ''}</div>
+    </div></div>`);
+  if(!rows.length) return `<div class="dash-empty">✓ لا مخاطر ظاهرة — كل الموردين (${supWord(r.total)}) لهم وسيلة تواصل وهويّة، ولا فئة تعتمد على مورد واحد.</div>`;
+  return rows.join('');
+}
+
+/* يرسم اللوحات بحسب الدور. يُستدعى من renderDashboard وبعد وصول طلبات الشراء. */
+function renderRoleBoards(){
+  const basketCard = document.getElementById('dash-basket-card');
+  const risksCard  = document.getElementById('dash-risks-card');
+  const row = document.getElementById('dash-role-row');
+  const seeBasket = prIsProcurement() || hasPermission('can_manage_items');
+  const seeRisks  = hasPermission('can_manage_suppliers') || hasPermission('can_review_registrations');
+  if(basketCard){
+    basketCard.hidden = !seeBasket;
+    if(seeBasket){
+      const host = document.getElementById('dash-basket');
+      if(host){
+        if(!TASKS.prLoaded) host.innerHTML = '<div class="dash-empty">جارٍ تحميل طلبات الشراء…</div>';
+        else {
+          const b = dashMonthlyBasket(prWorkspaceVisible(), STATE.items, STATE.history);
+          host.innerHTML = dashBasketHtml(b);
+          const sub = document.getElementById('dash-basket-sub');
+          if(sub) sub.textContent = b.span ? `ما يُطلب في شهرين أو أكثر خلال آخر ${dashMonthWord(b.span)}، مسعّراً بآخر سعر في السجل` : 'ما يُطلب كل شهر، مسعّراً بآخر سعر في السجل';
+        }
+      }
+    }
+  }
+  if(row) row.classList.toggle('single', !seeBasket);
+  try{ renderDashTrack(); }catch(e){ console.warn('dash track', e); }
+  if(risksCard){
+    risksCard.hidden = !seeRisks;
+    if(seeRisks){
+      const host = document.getElementById('dash-risks');
+      if(host) host.innerHTML = dashRisksHtml(dashSupplierRisks(STATE.suppliers, STATE.items, STATE.history));
+    }
+  }
 }
 
 function renderDashboard(){
@@ -7937,6 +8327,7 @@ function renderDashboard(){
     lastUpdateEl.title = now.toLocaleString('ar-SA-u-nu-latn');
   }
 
+  try{ renderRoleBoards(); }catch(e){ console.warn('role boards', e); }
   renderDashboardCharts();
 }
 
@@ -10937,9 +11328,18 @@ function renderLineChart(containerId, points, opts){
   // X labels (max ~6)
   const xStep = Math.max(1, Math.ceil(points.length/6));
   let xLabels = '';
-  for(let i=0;i<points.length;i+=xStep){
-    xLabels += `<text class="chart-axis-label" x="${sx(i)}" y="${H-pad.b+16}" text-anchor="middle">${escapeHtml(points[i].x)}</text>`;
+  /* الطرفان يُرسيان على حافّتيهما (start/end) وإلّا قُصّ نصف تاريخ الطرف خارج الرسم،
+     وآخر نقطة تحمل تسميتها دائماً (الخطوة قد تتجاوزها). */
+  const xIdx = [];
+  for(let i=0;i<points.length;i+=xStep) xIdx.push(i);
+  if(xIdx[xIdx.length-1] !== points.length-1){
+    if(xIdx.length > 1 && points.length-1 - xIdx[xIdx.length-1] < xStep/2) xIdx.pop();
+    xIdx.push(points.length-1);
   }
+  xIdx.forEach(i=>{
+    const anchor = i===0 ? 'start' : (i===points.length-1 ? 'end' : 'middle');
+    xLabels += `<text class="chart-axis-label" x="${sx(i)}" y="${H-pad.b+16}" text-anchor="${anchor}">${escapeHtml(points[i].x)}</text>`;
+  });
   let yLabels = '';
   gridY.forEach(g=>{
     yLabels += `<text class="chart-axis-label" x="${pad.l-8}" y="${g.y+3}" text-anchor="end">${fmtPrice(g.v)}</text>`;
@@ -10947,7 +11347,9 @@ function renderLineChart(containerId, points, opts){
   });
   const dots = points.map((p,i)=>`<circle class="chart-dot" cx="${sx(i)}" cy="${sy(p.y)}" r="4"><title>${escapeHtml(p.x)}\n${fmtPrice(p.y)} ر.س${p.label?'\n'+p.label:''}</title></circle>`).join('');
 
-  c.innerHTML = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+  /* direction:ltr — المحاور أرقام وتواريخ لاتينيّة، وفي صفحة RTL يعكس text-anchor اتّجاهه
+     فيُقصّ تاريخ الطرف الأيسر خارج الرسم. */
+  c.innerHTML = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" style="direction:ltr">
     <defs>
       <linearGradient id="chart-gradient" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.3"/>
