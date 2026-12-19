@@ -7794,7 +7794,7 @@ G('٨٠ — سرعة شاشة طلبات الشراء (موجة واحدة · ت
   T('وعند التعذّر يسقط للتحميل الكامل (لا شاشة قديمة صامتة)',
     /if\(!\(await prReloadOne\(id\)\)\)\{ __prLoaded=false; await prLoadAll\(\); \}/.test(grab('prRefreshAfter')));
   const actions = ['prAct','prProcStage','prPostMessage','prLinkPO','prUnlinkPO','prAddAttachments','prRemoveAttachment','prCancelRequest','prToggleArchive','prSubmitNew'];
-  const bad = actions.filter(fn => { const src = grab(fn); return !/await prRefreshAfter\(/.test(src) || /__prLoaded=false; await (prLoadAll|renderPRPortal)\(/.test(src); });
+  const bad = actions.filter(fn => { const src = grab(fn); return !/(await prRefreshAfter|prRefreshInBackground)\(/.test(src) || /__prLoaded=false; await (prLoadAll|renderPRPortal)\(/.test(src); });
   T('كل فعل على طلب (اعتماد · مرحلة · رسالة · ربط · مرفق · إلغاء · أرشفة · إنشاء) يُحدِّث طلبه وحده',
     bad.length === 0, bad.join(','));
 
@@ -7805,6 +7805,34 @@ G('٨٠ — سرعة شاشة طلبات الشراء (موجة واحدة · ت
     && /setTimeout\(prRtDrain, 400\)/.test(grab('prRtEnqueue')));
   T('حدثٌ على الأصناف/الأوامر يعيد رسم الطلبات بلا إعادة تحميلها',
     /else if\(STATE\.page==='pr'\)\{ renderPRPortal\(\); \}/.test(grab('rtRerender')));
+  /* ④ الجولة الثانية: الاعتماد لا ينتظر إعادة الجلب، وسجلّ التدقيق لا يُحمَّل للجميع */
+  const act = grab('prAct');
+  T('الاعتماد يُطبَّق على القائمة فور نجاحه ويُختار التالي، والتحديث في الخلفية بلا انتظار',
+    /prApplyDecisionLocal\([\s\S]{0,120}?, action, note\.trim\(\), data\);\s*await renderPRPortal\(\);\s*prRefreshInBackground\(prId\);/.test(act)
+    && !/await prRefreshAfter\(prId\)/.test(act));
+  const apply = new Function('prPendingApproval','STATE', grab('prApplyDecisionLocal') + '; return prApplyDecisionLocal;');
+  const mkPr = () => ({ id:'P', status:'in_review', workflow_state:'maintenance_review', approvals:[{ decision:'pending', approver:'me' }] });
+  const pend = pr => pr.approvals.find(a => a.decision === 'pending');
+  const ST = { currentUser:{ displayName:'أنا' } };
+  const p1 = mkPr(); apply(pend, ST)(p1, 'approve', '', { workflow_state:'procurement_review' });
+  const p2 = mkPr(); apply(pend, ST)(p2, 'approve', '', { workflow_state:'pricing' });
+  const p3 = mkPr(); apply(pend, ST)(p3, 'return', 'أكمل البنود', {});
+  T('التطبيق المحلّيّ يُنهي قراري المعلّق ويضبط الحالة (مرحلة تالية · تسعير · إعادة)',
+    p1.approvals[0].decision === 'approved' && p1.workflow_state === 'procurement_review' && p1.status === 'in_review'
+    && p2.status === 'approved' && p3.status === 'returned' && p3.workflow_state === 'returned' && p3.return_reason === 'أكمل البنود');
+  T('سجلّ التدقيق لا يُحمَّل لكل الطلبات (أكبر الجداول، ويتجاوز سقف الألف صفّ) ويُجلب للمختار وحده',
+    !/prFetchAll\('proc_pr_audit'/.test(loadSrc) && /prEnsureFull\(selected\);/.test(grab('renderPRPortal'))
+    && /q\('proc_pr_audit'\)/.test(grab('prReloadOne')));
+  T('وتبويبه يقول «يحمّل…» أو «تعذّر» صراحةً لا يعرض سجلاً فارغاً كأنه لا أحداث',
+    /pr\._auditErr\?'تعذّر تحميل سجلّ الأحداث/.test(CODE) && /\(\) => \{ pr\._auditErr = true; \}/.test(grab('prEnsureFull')));
+  T('جلب السجلّ للطلب المختار استعلامٌ واحد يُكمِل حقله ولا يُزيل الطلب أو يستبدله',
+    (src => /from\('proc_pr_audit'\)\.select\('\*'\)\.eq\('pr_id', pr\.id\)/.test(src) && !/prReloadOne|splice/.test(src))(grab('prEnsureFull')));
+  T('وخطأ بناء الاستعلام داخل وعدٍ لا استثناءٌ متزامن يُجهِض رسم الشاشة',
+    /Promise\.resolve\(\)\.then\(\(\) => prRows\(CLOUD\.client\.from\('proc_pr_audit'\)/.test(grab('prEnsureFull')));
+  T('الاسم يُحلّ من قائمة المستخدمين المحمَّلة حين لا يتوفّر السجلّ',
+    /__prUsers : \[\]\)\.map\(x=>\[x\.username,x\.display_name\]\)/.test(grab('prPersonName')));
+  T('التحديث في الخلفية لا يعيد الرسم فوق ملاحظةٍ يكتبها المستخدم',
+    /prCanRerender\(\)/.test(grab('prRefreshInBackground')) && /prCanRerender\(\)/.test(grab('prRtDrain')));
   T('الشاشة لا تُفرَغ لرسالة التحميل إلا في أوّل فتح',
     /if\(!__prLoaded && !\(STATE\.purchaseRequests\|\|\[\]\)\.length\) host\.innerHTML = `<div class="empty">يحمّل طلبات الشراء\.\.\.<\/div>`;/.test(grab('renderPRPortal')));
 }

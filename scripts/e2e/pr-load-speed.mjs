@@ -89,8 +89,9 @@ const cold = await page.evaluate(async () => {
   const t = performance.now(); await prLoadAll(); const dt = performance.now() - t;
   return { dt, n: __qlog.length, max: window.__qmax, count: STATE.purchaseRequests.length };
 });
-ok(`① التحميل الأوّل موجةٌ واحدة: ${Math.round(cold.dt)}ms لـ${cold.n} استعلاماً (كان ≈ تسع موجات = ${9 * DELAY}ms)`,
-  cold.dt < 2.5 * DELAY && cold.max >= 10 && cold.count === 40, JSON.stringify(cold));
+ok(`① التحميل الأوّل موجةٌ واحدة: ${Math.round(cold.dt)}ms لـ${cold.n} استعلامات (كان ≈ تسع موجات = ${9 * DELAY}ms)`,
+  cold.dt < 2.5 * DELAY && cold.max >= 9 && cold.count === 40, JSON.stringify(cold));
+ok('  وسجلّ التدقيق ليس ضمن التحميل الجماعيّ', !(await page.evaluate(() => __qlog.some(q => q.table === 'proc_pr_audit'))));
 
 /* شاشة «يحتاج إجرائي» مرسومة */
 await page.evaluate(async () => { navigate('pr'); await renderPRPortal(); });
@@ -106,16 +107,19 @@ const after = await page.evaluate(async () => {
   STATE.prTrackId = first.id; await renderPRPortal();
   __qlog.length = 0;
   const t = performance.now(); await prAct(first.id, 'approve', ''); const dt = performance.now() - t;
+  const selectedNow = STATE.prTrackId, localState = (STATE.purchaseRequests.find(p => p.id === first.id) || {}).workflow_state;
+  await new Promise(r => setTimeout(r, 4 * 150));   // التحديث في الخلفية
   mo.disconnect();
   const reads = __qlog.filter(q => !q.table.startsWith('rpc:'));
   const scans = reads.filter(q => !q.filters.length);
   const upd = STATE.purchaseRequests.find(p => p.id === first.id);
   return { id:first.id, dt, reads:reads.length, scans:scans.map(q => q.table), blanked, state:upd && upd.workflow_state,
-           selected:STATE.prTrackId, stillPending:STATE.purchaseRequests.filter(p => p.workflow_state === 'maintenance_review').length };
+           selected:selectedNow, localState, full: upd && upd._full, stillPending:STATE.purchaseRequests.filter(p => p.workflow_state === 'maintenance_review').length };
 });
 ok(`② بعد الاعتماد يُجلب الطلب الذي تغيّر وحده (صفر مسح كامل لأيّ جدول)`, after.scans.length === 0 && after.reads > 0, JSON.stringify(after));
-ok(`  والزمن من النقر حتى الجاهزية ${Math.round(after.dt)}ms (القرار + موجتان على الأكثر)`, after.dt < 4 * DELAY, String(Math.round(after.dt)));
-ok('  والطلب المُحدَّث يحمل حالته الجديدة في القائمة', after.state === 'procurement_review', after.state);
+ok(`  والزمن من النقر حتى الجاهزية ${Math.round(after.dt)}ms = رحلة القرار وحدها (لا ينتظر إعادة الجلب)`, after.dt < 1.8 * DELAY, String(Math.round(after.dt)));
+ok('  والقرار يظهر في القائمة فوراً قبل إعادة الجلب', after.localState === 'procurement_review', after.localState);
+ok('  ثمّ يُكمِل التحديث في الخلفية الطلبَ بسجلّه', after.state === 'procurement_review' && after.full === true, JSON.stringify(after));
 ok('  والشاشة لم تُفرَغ لرسالة «يحمّل طلبات الشراء»', !after.blanked);
 ok('  والطلب التالي المنتظر يصير المختار تلقائياً', after.selected && after.selected !== after.id && after.stillPending === 19, JSON.stringify(after));
 
