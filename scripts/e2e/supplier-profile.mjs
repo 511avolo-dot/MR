@@ -118,7 +118,10 @@ const vis = (page, sel) => page.evaluate(s => { const e = document.querySelector
   await page.evaluate(() => openSupplierDetail('شركة النخبة'));
   await page.waitForSelector('#modal-supplier.active');
   T('الجوال: شريط التبويبات مرسوم بارتفاعه', await page.evaluate(() => document.querySelector('.sd-tabs').getBoundingClientRect().height >= 36));
-  T('الجوال: أهداف التواصل ≥ 44px', await page.evaluate(() => [...document.querySelectorAll('#sd-actions a')].every(a => a.getBoundingClientRect().height >= 44)));
+  /* ⚠️ يُقرَّب القياس: الزرّ 44px تماماً (min-height)، لكنّ النافذة تُفتح بحركة translateY فيُقرأ ارتفاعه أثناءها
+     43.99998px أحياناً — مقارنةٌ حرفيّة بـ44 كانت تُسقط الفحص عشوائيّاً (مُعاد إنتاجه: 2 من 15 تشغيلاً). */
+  { const hs = await page.evaluate(() => [...document.querySelectorAll('#sd-actions a')].map(a => Math.round(a.getBoundingClientRect().height)));
+    T('الجوال: أهداف التواصل ≥ 44px', hs.length > 0 && hs.every(h => h >= 44), JSON.stringify(hs)); }
   T('الجوال: الحقول عمود واحد', await page.evaluate(() => getComputedStyle(document.querySelector('.sd-fields')).gridTemplateColumns.split(' ').length === 1));
   await page.click('.sd-tab[data-sdtab="prices"]', { timeout: 4000 });
   T('الجوال: التبويب يعمل باللمس', await vis(page, '#sd-pane-prices') && !(await vis(page, '#sd-pane-overview')));
