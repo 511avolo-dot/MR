@@ -75,6 +75,7 @@ on:
       - 'scripts/e2e/catalog-views.mjs'
       - 'scripts/e2e/dashboard-honest.mjs'
       - 'scripts/e2e/desktop-tables-fit.mjs'
+      - 'scripts/e2e/pr-load-speed.mjs'
       - 'scripts/e2e/dashboard-role-boards.mjs'
       - 'scripts/e2e/field-catalog-readonly.mjs'
       - 'scripts/e2e/register-speed-draft.mjs'
@@ -160,6 +161,7 @@ on:
       - 'scripts/e2e/catalog-views.mjs'
       - 'scripts/e2e/dashboard-honest.mjs'
       - 'scripts/e2e/desktop-tables-fit.mjs'
+      - 'scripts/e2e/pr-load-speed.mjs'
       - 'scripts/e2e/dashboard-role-boards.mjs'
       - 'scripts/e2e/field-catalog-readonly.mjs'
       - 'scripts/e2e/register-speed-draft.mjs'
@@ -274,6 +276,7 @@ jobs:
           node scripts/e2e/catalog-views.mjs
           node scripts/e2e/dashboard-honest.mjs
           node scripts/e2e/desktop-tables-fit.mjs
+          node scripts/e2e/pr-load-speed.mjs
           node scripts/e2e/dashboard-role-boards.mjs
           node scripts/e2e/field-catalog-readonly.mjs
           node scripts/e2e/register-speed-draft.mjs

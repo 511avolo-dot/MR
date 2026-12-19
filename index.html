@@ -14841,79 +14841,187 @@ function prPermStrict(key){
 const PR_TEAM_KEYS = ['can_approve_l1','can_approve_l2','can_manage_rfq','can_verify_stock'];
 function prCanSeeAll(){ return PR_TEAM_KEYS.some(prPermStrict); }
 
-async function prLoadAll(){
-  if(__prLoaded) return;
-  if(!prCloudReady()){ STATE.purchaseRequests=[]; STATE.departments=[]; return; }
-  const fetchAll = async (table, orderCol)=>{
+/* ══════════ تحميل طلبات الشراء — موجةٌ واحدة متوازية، وتحديثٌ موضعيّ بعد كل فعل ══════════
+   ⚠️ بلاغ المالك (2026-12-19): «الشاشة تأخذ وقتاً طويلاً، وإذا وافقت على طلب أخذ وقتاً حتى
+   أدخل على طلب ثانٍ». ثلاثة أسباب متراكبة:
+   (١) أحد عشر جدولاً، **ثمانية منها واحداً بعد الآخر** (`await` متتالية) — ثماني رحلات شبكة
+       متسلسلة في كل فتح. الآن كلّها في موجة واحدة (`Promise.all`)، والاختياريّ منها متسامح.
+   (٢) **بعد كل قرار يُعاد تحميل كل شيء**: كل الطلبات ببنودها واعتماداتها ومرفقاتها وسجلّ
+       تدقيقها الكامل — من أجل طلب واحد تغيّر. الآن `prRefreshAfter(id)` يجلب صفوف ذلك الطلب
+       وحده (`.eq('pr_id', id)`) ويستبدله في القائمة، ويسقط للتحميل الكامل عند التعذّر.
+   (٣) القرار يُطلِق أحداثاً لحظية، وكل حدث كان يُفرغ الشاشة («يحمّل…») ويعيد التحميل الكامل،
+       وقد تتزامن عدّة تحميلات. الآن الأحداث تُجمَّع (`prRtQueue`) وتُحدّث طلبها وحده، والتحميل
+       الجاري لا يتكرّر (`__prLoading`)، والشاشة لا تُفرَغ إلا في أوّل تحميل. */
+let __prLoading = null;
+async function prRows(builder){ const {data,error} = await builder; if(error) throw error; return data||[]; }
+function prFetchAll(table, orderCol){
+  return (async ()=>{
     const PAGE=1000; let from=0, out=[];
     while(true){
-      const {data,error} = await CLOUD.client.from(table).select('*').order(orderCol,{ascending:false}).range(from, from+PAGE-1);
-      if(error) throw error;
-      if(!data || !data.length) break;
+      const data = await prRows(CLOUD.client.from(table).select('*').order(orderCol,{ascending:false}).range(from, from+PAGE-1));
+      if(!data.length) break;
       out = out.concat(data);
       if(data.length < PAGE) break;
       from += PAGE; if(from>100000) break;
     }
     return out;
-  };
-  try{
-    const [allPrs, items, depts] = await Promise.all([
-      fetchAll('proc_purchase_requests','created_at'),
-      fetchAll('proc_pr_items','id'),
-      fetchAll('proc_departments','id'),
-    ]);
-    const prs=(allPrs||[]).filter(p=>!String(p.id||'').startsWith('apr_') && !String(p.workflow_state||'').startsWith('award_'));
-    // ⚠️ جدولان اختياريّان (`db/system2-request-flow.sql`): يُجلبان **بتسامح**
-    // فالواجهة تعمل قبل تطبيق الترقية حيّاً وبعدها بلا فرع نشر. غيابهما يُخفي
-    // اللوحتين لا يُعطّل تحميل الطلبات كلّه.
-    let msgs=[], tpls=[], approvals=[], attachments=[], audits=[], poLinks=[], allocations=[];
-    try{ msgs = await fetchAll('proc_pr_messages','id');       window.__prMsgOK = true; }
-    catch(_){ msgs=[]; window.__prMsgOK = false; }
-    try{ tpls = await fetchAll('proc_pr_templates','created_at'); window.__prTplOK = true; }
-    catch(_){ tpls=[]; window.__prTplOK = false; }
-    try{ approvals = await fetchAll('proc_pr_approvals','id'); }catch(_){ approvals=[]; }
-    /* ⚠️ قائمة المستخدمين لازمة لمُنتقي «مدير القسم (المعتمِد)». كانت `__prUsers`
-       مُعرَّفة ولا تُملأ أبداً، فالمُنتقي يعرض «— بلا —» وحدها **مهما كان المخزَّن
-       في القاعدة** — فلا يُعرف من هو المدير ولا يمكن تغييره. وهو ما جعل اعتماد
-       الحاجة يبقى على مدير الأقسام الأوّل بلا سبيل لتحويله. (بلاغ المالك 2026-09-15)
-       يُجلَب بتسامح: الموظّف المُنطَّق تسمح له `users_select` بصفّه وحده، وهو لا يبلغ
-       شاشة الإعدادات أصلاً. */
+  })();
+}
+/* جدولٌ اختياريّ: تعذّره يُسقِط لوحته لا التحميل كلّه (نتيجة `null` = غير متاح) */
+function prSoft(promise){ return promise.then(v=>v, ()=>null); }
+function prIsRequestRow(p){ return p && !String(p.id||'').startsWith('apr_') && !String(p.workflow_state||'').startsWith('award_'); }
+/* تجميع صفوف الجداول الفرعية على طلباتها — مصدر واحد للتحميل الكامل والموضعيّ */
+function prAssemble(prs, parts){
+  const group=(rows, keep)=>{ const m={}; (rows||[]).forEach(r=>{ if(!keep || keep(r)) (m[r.pr_id]=m[r.pr_id]||[]).push(r); }); return m; };
+  const byPr=group(parts.items), msByPr=group(parts.msgs), apByPr=group(parts.approvals),
+        atByPr=group(parts.attachments, a=>!a.deleted_at), auByPr=group(parts.audits),
+        poByPr=group(parts.poLinks, l=>l.active!==false);
+  const alByLink={}; (parts.allocations||[]).forEach(a=>{ (alByLink[a.link_id]=alByLink[a.link_id]||[]).push(a); });
+  prs.forEach(p=>{
+    p.items     = (byPr[p.id]||[]).sort((a,b)=>(a.seq||0)-(b.seq||0));
+    p.messages  = (msByPr[p.id]||[]).sort((a,b)=>(a.id||0)-(b.id||0)); // الأقدم أوّلاً (قراءة حوار)
+    /* الترتيب بالإصدار ثمّ التسلسل: بعد أن صار تاريخ الإعادة يبقى محفوظاً
+       (`db/system2-approval-identity-and-history.sql`) قد يحمل الطلب صفوفاً من
+       إصدارات سابقة. `approvals` = السجل الكامل (للمحضر)، و`approvals_current`
+       = صفوف الإصدار الجاري (لمسار سير العمل) فلا يعرض المسار قرار دورة منتهية. */
+    p.approvals = (apByPr[p.id]||[]).sort((a,b)=>((a.revision||1)-(b.revision||1))||((a.seq||0)-(b.seq||0)));
+    const maxRev = p.approvals.reduce((m,a)=>Math.max(m,a.revision||1),1);
+    p.approvals_current = p.approvals.filter(a=>(a.revision||1)===maxRev);
+    p.attachments=(atByPr[p.id]||[]).sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+    p.audit=(auByPr[p.id]||[]).sort((a,b)=>new Date(a.created_at||a.at||0)-new Date(b.created_at||b.at||0));
+    p._full = parts.audits !== undefined;   // سجلّ التدقيق محمَّل لهذا الطلب (التحديث الموضعيّ) أم لا (التحميل الجماعيّ)
+    p.po_links=(poByPr[p.id]||[]).map(l=>Object.assign({},l,{allocations:alByLink[l.id]||[]}));
+    if(!p.doc_key && p.attachments[0]){ p.doc_key=p.attachments[0].object_key; p.doc_name=p.attachments[0].file_name; }
+  });
+  return prs;
+}
+async function prLoadAll(){
+  if(__prLoaded) return;
+  if(!prCloudReady()){ STATE.purchaseRequests=[]; STATE.departments=[]; return; }
+  if(__prLoading) return __prLoading;           // تحميلٌ جارٍ: لا يُطلَق ثانٍ بالتوازي
+  __prLoading = (async ()=>{
     try{
-      const {data,error} = await CLOUD.client.from('proc_users')
-        .select('username,display_name,active,role').order('display_name');
-      __prUsers = error ? [] : (data||[]).filter(u=>u && u.active!==false);
-    }catch(_){ __prUsers = []; }
-    try{ attachments = await fetchAll('proc_pr_attachments','id'); }catch(_){ attachments=[]; }
-    try{ audits = await fetchAll('proc_pr_audit','id'); }catch(_){ audits=[]; }
-    try{ poLinks = await fetchAll('proc_pr_po_links','id'); }catch(_){ poLinks=[]; }
-    try{ allocations = await fetchAll('proc_pr_item_allocations','id'); }catch(_){ allocations=[]; }
-    const byPr={}, msByPr={}, apByPr={}, atByPr={}, auByPr={}, poByPr={};
-    items.forEach(it=>{ (byPr[it.pr_id]=byPr[it.pr_id]||[]).push(it); });
-    msgs.forEach(m=>{ (msByPr[m.pr_id]=msByPr[m.pr_id]||[]).push(m); });
-    approvals.forEach(a=>{ (apByPr[a.pr_id]=apByPr[a.pr_id]||[]).push(a); });
-    attachments.forEach(a=>{ if(!a.deleted_at)(atByPr[a.pr_id]=atByPr[a.pr_id]||[]).push(a); });
-    audits.forEach(a=>{ (auByPr[a.pr_id]=auByPr[a.pr_id]||[]).push(a); });
-    poLinks.forEach(l=>{ if(l.active!==false)(poByPr[l.pr_id]=poByPr[l.pr_id]||[]).push(l); });
-    prs.forEach(p=>{
-      p.items     = (byPr[p.id]||[]).sort((a,b)=>(a.seq||0)-(b.seq||0));
-      p.messages  = (msByPr[p.id]||[]).sort((a,b)=>(a.id||0)-(b.id||0)); // الأقدم أوّلاً (قراءة حوار)
-      /* الترتيب بالإصدار ثمّ التسلسل: بعد أن صار تاريخ الإعادة يبقى محفوظاً
-         (`db/system2-approval-identity-and-history.sql`) قد يحمل الطلب صفوفاً من
-         إصدارات سابقة. `approvals` = السجل الكامل (للمحضر)، و`approvals_current`
-         = صفوف الإصدار الجاري (لمسار سير العمل) فلا يعرض المسار قرار دورة منتهية. */
-      p.approvals = (apByPr[p.id]||[]).sort((a,b)=>((a.revision||1)-(b.revision||1))||((a.seq||0)-(b.seq||0)));
-      const maxRev = p.approvals.reduce((m,a)=>Math.max(m,a.revision||1),1);
-      p.approvals_current = p.approvals.filter(a=>(a.revision||1)===maxRev);
-      p.attachments=(atByPr[p.id]||[]).sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
-      p.audit=(auByPr[p.id]||[]).sort((a,b)=>new Date(a.created_at||a.at||0)-new Date(b.created_at||b.at||0));
-      p.po_links=(poByPr[p.id]||[]).map(l=>Object.assign({},l,{allocations:allocations.filter(a=>a.link_id===l.id)}));
-      if(!p.doc_key && p.attachments[0]){ p.doc_key=p.attachments[0].object_key; p.doc_name=p.attachments[0].file_name; }
-    });
-    STATE.purchaseRequests = prs;
-    STATE.departments = depts||[];
-    STATE.prTemplates = (tpls||[]).filter(t=>t && t.active!==false);
-    __prLoaded = true;
-  }catch(e){ console.warn('[pr] load:', e?.message); STATE.purchaseRequests=STATE.purchaseRequests||[]; }
+      // ⚠️ موجة واحدة: الجداول الثلاثة الأساسية إلزاميّة، والبقيّة متسامحة (تعمل قبل ترقياتها وبعدها)
+      const [allPrs, items, depts, msgs, tpls, approvals, users, attachments, poLinks, allocations] = await Promise.all([
+        prFetchAll('proc_purchase_requests','created_at'),
+        prFetchAll('proc_pr_items','id'),
+        prFetchAll('proc_departments','id'),
+        prSoft(prFetchAll('proc_pr_messages','id')),
+        prSoft(prFetchAll('proc_pr_templates','created_at')),
+        prSoft(prFetchAll('proc_pr_approvals','id')),
+        /* ⚠️ قائمة المستخدمين لازمة لمُنتقي «مدير القسم (المعتمِد)». كانت `__prUsers`
+           مُعرَّفة ولا تُملأ أبداً، فالمُنتقي يعرض «— بلا —» وحدها **مهما كان المخزَّن
+           في القاعدة**. (بلاغ المالك 2026-09-15) يُجلَب بتسامح: الموظّف المُنطَّق تسمح له
+           `users_select` بصفّه وحده، وهو لا يبلغ شاشة الإعدادات أصلاً. */
+        prSoft(prRows(CLOUD.client.from('proc_users').select('username,display_name,active,role').order('display_name'))),
+        prSoft(prFetchAll('proc_pr_attachments','id')),
+        /* ⚠️ سجلّ التدقيق لا يُحمَّل للجميع: أكبر الجداول وأسرعها نموّاً (عدّة صفوف لكل فعل)
+           ويتجاوز سقف الألف صفّ فيضيف موجةً متسلسلة، ولا يُعرَض إلا في تبويب طلبٍ واحد.
+           يُجلب للطلب المختار وحده عند فتحه (`prEnsureFull`). */
+        prSoft(prFetchAll('proc_pr_po_links','id')),
+        prSoft(prFetchAll('proc_pr_item_allocations','id')),
+      ]);
+      window.__prMsgOK = msgs !== null;
+      window.__prTplOK = tpls !== null;
+      __prUsers = (users||[]).filter(u=>u && u.active!==false);
+      const prs = prAssemble((allPrs||[]).filter(prIsRequestRow),
+        { items, msgs, approvals, attachments, poLinks, allocations });
+      STATE.purchaseRequests = prs;
+      STATE.departments = depts||[];
+      STATE.prTemplates = (tpls||[]).filter(t=>t && t.active!==false);
+      __prLoaded = true;
+    }catch(e){ console.warn('[pr] load:', e?.message); STATE.purchaseRequests=STATE.purchaseRequests||[]; }
+  })();
+  try{ await __prLoading; } finally { __prLoading = null; }
+}
+/* تحديث طلب واحد في مكانه: صفوفه وحده من كل جدول، ثمّ يُستبدَل في القائمة (أو يُضاف إن
+   كان جديداً، أو يُزال إن لم يعُد مرئياً). يُرجِع false عند التعذّر فيسقط المستدعي للكامل. */
+async function prReloadOne(id){
+  if(!id || !prCloudReady() || !__prLoaded) return false;
+  try{
+    const c=CLOUD.client, q=(t,col)=>prRows(c.from(t).select('*').eq(col||'pr_id', id));
+    const [rows, items, msgs, approvals, attachments, audits, poLinks] = await Promise.all([
+      q('proc_purchase_requests','id'), q('proc_pr_items'),
+      prSoft(q('proc_pr_messages')), prSoft(q('proc_pr_approvals')), prSoft(q('proc_pr_attachments')),
+      prSoft(q('proc_pr_audit')), prSoft(q('proc_pr_po_links')),
+    ]);
+    const linkIds=(poLinks||[]).map(l=>l.id);
+    const allocations = linkIds.length ? await prSoft(prRows(c.from('proc_pr_item_allocations').select('*').in('link_id', linkIds))) : [];
+    const list = STATE.purchaseRequests || (STATE.purchaseRequests=[]);
+    const at = list.findIndex(p=>p.id===id);
+    const row = rows.filter(prIsRequestRow)[0];
+    if(!row){ if(at>=0) list.splice(at,1); return true; }
+    const [pr] = prAssemble([row], { items, msgs, approvals, attachments, audits, poLinks, allocations });
+    if(at>=0) list[at]=pr; else list.unshift(pr);
+    return true;
+  }catch(e){ console.warn('[pr] reloadOne:', e?.message); return false; }
+}
+/* ما بعد أيّ فعل على طلب: تحديثه وحده ثمّ إعادة الرسم — بلا إفراغ الشاشة ولا تحميل كامل */
+async function prRefreshAfter(id){
+  if(!(await prReloadOne(id))){ __prLoaded=false; await prLoadAll(); }
+  await renderPRPortal();
+}
+/* إعادة رسم لا تمحو ما يكتبه المستخدم: حقلٌ نصّيّ مُركَّز فيه كتابة ⇒ تُؤجَّل (البيانات حُدِّثت في
+   STATE وتظهر في الرسم التالي). كانت الأحداث اللحظية تُعيد الرسم فوق ملاحظةٍ يكتبها المعتمِد. */
+function prCanRerender(){
+  const a=document.activeElement, root=document.getElementById('pr-root');
+  return !(a && root && root.contains(a) && /^(TEXTAREA|INPUT)$/.test(a.tagName) && a.type!=='checkbox' && String(a.value||'').trim());
+}
+/* تحديثٌ في الخلفية لا ينتظره المستخدم */
+function prRefreshInBackground(id){
+  return prReloadOne(id).then(async ok => {
+    if(!ok){ __prLoaded=false; await prLoadAll(); }
+    if(STATE.page==='pr' && prCanRerender()) renderPRPortal();
+  });
+}
+/* الطلب المختار: يُجلب سجلّ تدقيقه وحده في الخلفية مرّة واحدة (التحميل الجماعيّ لا يحمله).
+   ⚠️ استعلامٌ واحد للسجلّ لا `prReloadOne` كاملاً: هذا مسار عرضٍ لا تحديث، فلا يجوز أن يُزيل
+   طلباً من القائمة أو يستبدله — يُكمِل حقلاً ناقصاً فقط. */
+const __prFullPending = new Set();
+function prEnsureFull(pr){
+  if(!pr || pr._full || pr._auditErr || __prFullPending.has(pr.id) || !prCloudReady()) return;
+  __prFullPending.add(pr.id);
+  // داخل وعدٍ: أيّ خطأ متزامن في بناء الاستعلام يصير رفضاً لا استثناءً يُجهِض رسم الشاشة
+  Promise.resolve().then(() => prRows(CLOUD.client.from('proc_pr_audit').select('*').eq('pr_id', pr.id))).then(rows => {
+    pr.audit = rows.slice().sort((a,b)=>new Date(a.created_at||a.at||0)-new Date(b.created_at||b.at||0));
+    pr._full = true;
+  }, () => { pr._auditErr = true; })   // لا يبقى «يحمّل…» إلى الأبد عند تعذّر الشبكة
+  .then(() => {
+    __prFullPending.delete(pr.id);
+    if(STATE.page==='pr' && STATE.prTrackId===pr.id && prCanRerender()) renderPRPortal();
+  });
+}
+/* القرار يُطبَّق على القائمة فوراً بعد نجاحه في الخادم: الطلب يغادر «يحتاج إجرائي» ويُختار التالي
+   في الحال، والتحديث الموضعيّ يجري في الخلفية فيصحّح أيّ تفصيل لم نعرفه (المرحلة التالية…). */
+function prApplyDecisionLocal(pr, action, note, data){
+  if(!pr) return;
+  const dec={approve:'approved',return:'returned',reject:'rejected'}[action];
+  const a=prPendingApproval(pr);
+  if(a){ a.decision=dec; a.acted_at=new Date().toISOString(); a.comment=note||a.comment||null;
+         a.approver_name=a.approver_name||STATE.currentUser?.displayName||a.approver; }
+  if(data && data.workflow_state) pr.workflow_state=data.workflow_state;
+  if(action==='reject') pr.status='rejected';
+  else if(action==='return'){ pr.status='returned'; pr.workflow_state='returned'; pr.return_reason=note||pr.return_reason; }
+  else if(pr.workflow_state==='pricing') pr.status='approved';
+}
+/* الأحداث اللحظية: تُجمَّع ثمّ يُحدَّث كل طلبٍ تغيّر وحده، برسمٍ واحد للدفعة */
+const prRtQueue = { ids:new Set(), full:false, t:null };
+function prRtEnqueue(payload){
+  if(STATE.page!=='pr') return;
+  const r = (payload && (payload.new && Object.keys(payload.new).length ? payload.new : payload.old)) || {};
+  const id = r.pr_id || (payload && payload.table==='proc_purchase_requests' ? r.id : null);
+  if(id) prRtQueue.ids.add(id); else prRtQueue.full = true;
+  clearTimeout(prRtQueue.t);
+  prRtQueue.t = setTimeout(prRtDrain, 400);
+}
+async function prRtDrain(){
+  const ids=[...prRtQueue.ids], full=prRtQueue.full;
+  prRtQueue.ids.clear(); prRtQueue.full=false;
+  if(STATE.page!=='pr') return;
+  let ok = !full && ids.length > 0;
+  if(ok) ok = (await Promise.all(ids.map(prReloadOne))).every(Boolean);
+  if(!ok){ __prLoaded=false; await prLoadAll(); }
+  if(prCanRerender()) renderPRPortal();
 }
 
 /* ══════════════ ترقيم الطلب — **خادميّ** لا من القائمة المعروضة ══════════════
@@ -15217,7 +15325,8 @@ async function renderPRPortal(){
     host.innerHTML = `<div class="empty"><div class="empty-title">يتطلب الاتصال بالسحابة</div><div class="empty-text">بوابة طلبات الشراء تعمل عبر السحابة. اتصل أولاً من الإعدادات.</div></div>`;
     return;
   }
-  host.innerHTML = `<div class="empty">يحمّل طلبات الشراء...</div>`;
+  // الشاشة تُفرَغ لرسالة التحميل في أوّل فتح فقط؛ بعده تبقى المعروضة حتى تصل البيانات
+  if(!__prLoaded && !(STATE.purchaseRequests||[]).length) host.innerHTML = `<div class="empty">يحمّل طلبات الشراء...</div>`;
   await prLoadAll();
   let view = STATE.prView || 'list';
   const canCreatePR = hasPermission('can_create_pr');
@@ -15235,6 +15344,7 @@ async function renderPRPortal(){
     STATE.prTrackId=selected?.id||null;
   }
   host.innerHTML=prWorkspaceHTML({view,mode,requests,selected,canCreatePR});
+  prEnsureFull(selected);
   if(view==='create'){
     if(!__prDraftItems.length) prAddDraftItem();
     /* المُنتقي يُملأ **قبل** التعبئة المسبقة: القيمة تُضبط بـ`select.value` ولا
@@ -15681,7 +15791,7 @@ async function prCancelRequest(id){
   try{
     const {error}=await CLOUD.client.rpc('pr_cancel_request',{p_pr_id:id,p_reason:String(reason).trim()});
     if(error) throw error;
-    toast('success','أُلغي الطلب',`${id} — فُكّت روابط أوامر الشراء`); __prLoaded=false; await renderPRPortal();
+    toast('success','أُلغي الطلب',`${id} — فُكّت روابط أوامر الشراء`); await prRefreshAfter(id);
   }catch(e){ reportError('prCancelRequest',e,{id},'تعذّر إلغاء الطلب: '+(e.message||e)); }
 }
 async function prToggleArchive(id,archived){
@@ -15689,7 +15799,7 @@ async function prToggleArchive(id,archived){
     const {error}=await CLOUD.client.rpc('pr_set_archived',{p_pr_id:id,p_archived:!!archived});
     if(error) throw error;
     toast('success',archived?'أُرشِف الطلب':'أُعيد الطلب من الأرشيف',id);
-    __prLoaded=false; await renderPRPortal();
+    await prRefreshAfter(id);
   }catch(e){ reportError('prToggleArchive',e,{id},'تعذّر تغيير الأرشفة: '+(e.message||e)); }
 }
 function prSelectWorkspaceRequest(id){STATE.prTrackId=id;STATE.prView='track';renderPRPortal();}
@@ -15812,7 +15922,7 @@ async function prAddAttachments(prId, input){
   const up = await prUploadDocs(prId, ok);
   if(up.done) toast('success','أُضيفت المرفقات', `${up.done} مرفق على الطلب ${prId}`);
   if(up.failed.length) toast('error','تعذّر رفع بعض المرفقات', up.failed.join(' · '));
-  __prLoaded=false; await prLoadAll(); renderPRPortal();
+  await prRefreshAfter(prId);
 }
 async function prRemoveAttachment(id, prId){
   if(!confirm('إزالة هذا المرفق من الطلب؟ يبقى محفوظاً في سجل التدقيق.')) return;
@@ -15821,7 +15931,7 @@ async function prRemoveAttachment(id, prId){
     if(error) throw new Error(error.message||'تعذّر إزالة المرفق');
     if(data && data.ok!==true) throw new Error('تعذّر إزالة المرفق');
     toast('success','أُزيل المرفق','');
-    __prLoaded=false; await prLoadAll(); renderPRPortal();
+    await prRefreshAfter(prId);
   }catch(e){ reportError('prRemoveAttachment', e, {id,pr:prId}, {title:'تعذّر إزالة المرفق', body:e.message||''}); }
 }
 function prWorkspaceOverviewHTML(pr){
@@ -15959,7 +16069,7 @@ function prWorkspaceApprovalsHTML(pr){
   /* ⚠️ الاتّزان: الوقت رقم لاتينيّ داخل نصّ عربيّ — بلا `dir="ltr"` وعمود
      مستقلّ ينكسر السطر ويبدو مائلاً (بلاغ المالك). العنوان يمينَ السطر والوقت
      يسارَه، والاسم تحته. */
-  const audit=prAuditGroups(pr).map(g=>`<div class="pr-work-event" title="${escapeAttr(g.events.join(' · '))}">
+  const audit=!pr._full && !(pr.audit||[]).length ? `<div class="pr-work-empty">${pr._auditErr?'تعذّر تحميل سجلّ الأحداث — أعد فتح الطلب':'يحمّل سجلّ الأحداث…'}</div>` : prAuditGroups(pr).map(g=>`<div class="pr-work-event" title="${escapeAttr(g.events.join(' · '))}">
       <span class="pr-work-eventrow"><b>${escapeHtml(g.events.map(prAuditLabel).join(' · '))}</b><time dir="ltr">${escapeHtml(g.when.slice(0,16).replace('T',' '))}</time></span>
       <small>${escapeHtml(g.name)}</small>${g.note?`<small>${escapeHtml(g.note)}</small>`:''}
     </div>`).join('');
@@ -16000,6 +16110,8 @@ function prPersonName(pr, username){
     ...(pr&&pr.messages||[]).map(m=>[m.author,m.author_name]),
     ...(pr&&pr.audit||[]).map(a=>[a.actor,a.actor_name]),
     [pr&&pr.requester, pr&&pr.requester_name],
+    // سجلّ التدقيق لا يُحمَّل لكل الطلبات، فقائمة المستخدمين المحمَّلة احتياطٌ للاسم
+    ...(typeof __prUsers!=='undefined' ? __prUsers : []).map(x=>[x.username,x.display_name]),
   ].find(([n,d])=>String(n||'').toLowerCase()===key && String(d||'').trim() && d!==n);
   return hit?hit[1]:u;
 }
@@ -16265,7 +16377,10 @@ async function prAct(prId, action, suppliedNote){
       (data?.workflow_state==='pricing'?'approved':'pending');
     prNotifyPR(prId, event, note);
     toast('success',`تم ${label} الطلب`,data?.workflow_state==='pricing'?'أصبح الطلب جاهزاً للتسعير':'سُجّل القرار في مسار الطلب');
-    __prLoaded=false; await prLoadAll(); renderPRPortal();
+    // لا ينتظر المعتمِد إعادة الجلب: القرار نجح في الخادم فيُطبَّق فوراً ويُختار الطلب التالي
+    prApplyDecisionLocal((STATE.purchaseRequests||[]).find(p=>p.id===prId), action, note.trim(), data);
+    await renderPRPortal();
+    prRefreshInBackground(prId);
   }catch(e){ reportError('prAct',e,{pr:prId,action},{title:'تعذّر تسجيل القرار',body:e.message||''}); }
 }
 
@@ -16383,7 +16498,7 @@ async function prProcStage(id, stage){
     if(error) throw error;
     prNotifyPR(id, META.ev);
     toast('success', META.t, META.b);
-    __prLoaded=false; await prLoadAll(); renderPRPortal();
+    await prRefreshAfter(id);
   }catch(e){
     reportError('prProcStage', e, {pr:id, stage}, {title:'تعذّر تسجيل المرحلة', body:e.message||''});
   }
@@ -17185,9 +17300,9 @@ async function prSubmitNew(asDraft){
       toast('success', asDraft?'حُفظت المسودة':'أُرسل الطلب لمدير الصيانة',
         asDraft?'يمكنك فتحها وإكمالها وإرسالها لاحقاً':'بدأ مسار الاعتماد الإلكتروني ويمكنك متابعة كل قرار من هنا.');
     }
-    __prLoaded=false; __prDraftItems=[]; __prDraftDocs=[]; __prEditId=null; __prEditStatus=null;
-    prGoView('track', pr.id);
-    prLoadAll().then(renderPRPortal);
+    __prDraftItems=[]; __prDraftDocs=[]; __prEditId=null; __prEditStatus=null;
+    STATE.prView='track'; STATE.prTrackId=pr.id;
+    await prRefreshAfter(pr.id);   // الطلب الجديد وحده يُجلَب ويُضاف للقائمة
   }catch(e){ toast('error','تعذّر الحفظ', e.message||'خطأ غير متوقع'); }
 }
 
@@ -17419,7 +17534,7 @@ async function prPostMessage(prId, kind){
     if(error) throw error;
     if(el) el.value=''; if(fileEl) fileEl.value='';
     prNotifyPR(prId, kind, txt); // بريد للطرف الآخر — الاتجاه يُحسَب على الخادم
-    __prLoaded=false; await prLoadAll(); renderPRPortal();
+    await prRefreshAfter(prId);
     toast('success', kind==='question'?'أُرسل الاستفسار':'أُرسل ردّك',
       (ids.length?`مع ${ids.length} مرفق. `:'')+'وصل إشعار بريد للطرف الآخر.');
   }catch(e){
@@ -17479,7 +17594,7 @@ async function prLinkPO(prId){
     if(error) throw error;
     prNotifyPR(prId, 'po_issued', num);
     toast('success','تمّ الربط', `الطلب ${prId} ← أمر الشراء ${num}. وصل إشعار لمُقدّم الطلب.`);
-    __prLoaded=false; await prLoadAll(); renderPRPortal();
+    await prRefreshAfter(prId);
   }catch(e){ reportError('prLinkPO', e, {pr:prId, po:num}, {title:'تعذّر الربط', body:e.message||''}); }
 }
 async function prUnlinkPO(prId, poNumber){
@@ -17490,7 +17605,7 @@ async function prUnlinkPO(prId, poNumber){
     const { error } = await CLOUD.client.rpc('pr_unlink_purchase_order', { p_pr_id: prId, p_po_number:poNumber, p_reason:reason.trim() });
     if(error) throw error;
     toast('success','فُكّ الربط','');
-    __prLoaded=false; await prLoadAll(); renderPRPortal();
+    await prRefreshAfter(prId);
   }catch(e){ reportError('prUnlinkPO', e, {pr:prId}, {title:'تعذّر فكّ الربط', body:e.message||''}); }
 }
 
@@ -20365,12 +20480,12 @@ window.CLOUD = {
       .on('postgres_changes', {event:'*', schema:'public', table:'proc_purchase_orders'}, payload=>{
         handleRealtimeChange('pos', payload);
       })
-      .on('postgres_changes', {event:'*', schema:'public', table:'proc_purchase_requests'}, ()=>{
-        if(STATE.page==='pr'){ __prLoaded=false; renderPRPortal(); }
+      .on('postgres_changes', {event:'*', schema:'public', table:'proc_purchase_requests'}, payload=>{
+        prRtEnqueue(payload);   // يُحدِّث الطلب الذي تغيّر وحده (لا تحميل كامل لكل حدث)
       })
-      .on('postgres_changes', {event:'*', schema:'public', table:'proc_pr_messages'}, ()=>{
+      .on('postgres_changes', {event:'*', schema:'public', table:'proc_pr_messages'}, payload=>{
         // الاستفهام والردّ يظهران فوراً للطرف الآخر (بدل اشتراك سلسلة الاعتماد المُلغاة).
-        if(STATE.page==='pr'){ __prLoaded=false; renderPRPortal(); }
+        prRtEnqueue(payload);
       })
       .subscribe((status)=>{
         // مراقبة حالة القناة: بعد انقطاع الشبكة كانت القناة تموت بصمت والواجهة تبقى
@@ -20490,7 +20605,8 @@ function rtRerender(){
   else if(STATE.page==='history') renderHistory();
   else if(STATE.page==='suppliers') renderSuppliers();
   else if(STATE.page==='purchase-orders') renderPurchaseOrders();
-  else if(STATE.page==='pr'){ __prLoaded=false; renderPRPortal(); }
+  // حدثٌ على الأصناف/الأوامر لا يغيّر الطلبات: إعادة رسم بالبيانات المحمّلة لا تحميلها كلّها من جديد
+  else if(STATE.page==='pr'){ renderPRPortal(); }
   try{ renderTasksPanel(); }catch(e){}
 }
 /* ما بعد تطبيق دفعة تفاضلية: يُعاد اشتقاق ما يعتمد على الصفوف المتغيّرة فقط */

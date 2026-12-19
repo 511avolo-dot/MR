@@ -2860,7 +2860,8 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
 
   // ── بنيويّ: الجدولان الاختياريّان يُجلبان بتسامح ──
   T('المحادثة والقوالب تُجلبان بتسامح (الواجهة تعمل قبل الترقية)',
-    /window\.__prMsgOK = false/.test(CODE) && /window\.__prTplOK = false/.test(CODE)
+    /window\.__prMsgOK = msgs !== null/.test(CODE) && /window\.__prTplOK = tpls !== null/.test(CODE)
+    && /prSoft\(prFetchAll\('proc_pr_messages'/.test(CODE) && /prSoft\(prFetchAll\('proc_pr_templates'/.test(CODE)
     && /p\.messages\s*=\s*\(msByPr\[p\.id\]\|\|\[\]\)\.sort\(\(a,b\)=>\(a\.id\|\|0\)-\(b\.id\|\|0\)\)/.test(CODE)
     && /STATE\.prTemplates = \(tpls\|\|\[\]\)/.test(CODE));
 
@@ -3443,7 +3444,7 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
   T('سلسلة الاعتماد مفعّلة في الواجهة عبر مسار واحد',
     /function prApprovalTimelineHTML/.test(CODE) && /async function prAct/.test(CODE));
   T('وتُجلب قرارات الاعتماد لعرضها داخل الطلب',
-    /fetchAll\('proc_pr_approvals'/.test(CODE) && /p\.approvals\s*=/.test(CODE));
+    /prFetchAll\('proc_pr_approvals'/.test(CODE) && /p\.approvals\s*=/.test(CODE));
   T('واشتراك اللحظيّ صار على المحادثة لا على سلسلة الاعتماد',
     !/table:'proc_pr_approvals'/.test(CODE) && /table:'proc_pr_messages'/.test(CODE));
 
@@ -3735,7 +3736,7 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
 
   // ── ① قائمة المستخدمين تُملأ فعلاً (لا إعلانٌ بلا إسناد) ──
   T('① `__prUsers` تُملأ من proc_users لا تبقى مصفوفة فارغة',
-    /__prUsers\s*=\s*error\s*\?\s*\[\]\s*:/.test(CODE)
+    /__prUsers = \(users\|\|\[\]\)\.filter\(u=>u && u\.active!==false\)/.test(CODE)
     && /from\('proc_users'\)[\s\S]{0,120}display_name/.test(CODE));
   T('  ومُنتقي مدير القسم يقرأ منها',
     /userOpts[\s\S]{0,200}__prUsers/.test(CODE));
@@ -7759,6 +7760,81 @@ G('٧٩ — الجهاز: جداول لا تُقصّ · خلايا لا تنكس
   T('لا شارة بخطّ 9–10px (AI · مقلوب القائمة · تلقائي · أسهم الفرز)',
     /\.rep-badge-ai\{\s*font-size:11px/.test(pageCss) && /\.rep-multi-caret\{[^}]*font-size:11px/.test(pageCss)
     && /th \.sort-arrow\{[^}]*font-size:11px/.test(pageCss) && /\.form-label \.auto\{\s*font-size:11px/.test(pageCss));
+}
+
+G('٨٠ — سرعة شاشة طلبات الشراء (موجة واحدة · تحديث موضعيّ · أحداث مجمَّعة)');
+{
+  const loadSrc = grab('prLoadAll');
+  T('التحميل الأوّل موجةٌ واحدة: لا `await` متتالية لجداول فرعية (كانت ثمانية متسلسلة)',
+    /await Promise\.all\(\[\s*prFetchAll\('proc_purchase_requests'/.test(loadSrc)
+    && !/await fetchAll\(/.test(loadSrc) && !/try\{\s*\w+ = await prFetchAll/.test(loadSrc));
+  T('تحميلٌ جارٍ لا يتكرّر (نداءات متزامنة تنتظر الوعد نفسه)', /if\(__prLoading\) return __prLoading;/.test(loadSrc));
+
+  /* ① التجميع: مصدر واحد للكامل والموضعيّ */
+  const asm = new Function(grab('prAssemble') + '; return prAssemble;')();
+  const out = asm([{ id:'A' }, { id:'B' }], {
+    items:[{ pr_id:'A', seq:2, description:'ب' }, { pr_id:'A', seq:1, description:'أ' }],
+    approvals:[{ pr_id:'A', seq:1, revision:1 }, { pr_id:'A', seq:1, revision:2 }],
+    attachments:[{ pr_id:'A', object_key:'docs/pr/A/1', deleted_at:'x' }, { pr_id:'B', object_key:'docs/pr/B/1', file_name:'b.pdf' }],
+    poLinks:[{ id:7, pr_id:'B', active:true }, { id:8, pr_id:'B', active:false }],
+    allocations:[{ link_id:7, allocated_qty:3 }],
+  });
+  T('التجميع يرتّب البنود ويفصل الإصدار الجاري ويُسقط المحذوف والرابط غير النشط',
+    out[0].items.map(i => i.description).join('') === 'أب' && out[0].approvals_current.length === 1
+    && out[0].attachments.length === 0 && out[1].po_links.length === 1 && out[1].po_links[0].allocations.length === 1
+    && out[1].doc_key === 'docs/pr/B/1');
+  T('مسار التحميل الكامل والتحديث الموضعيّ يستعملان التجميع نفسه',
+    /prAssemble\(\(allPrs\|\|\[\]\)\.filter\(prIsRequestRow\)/.test(loadSrc) && /prAssemble\(\[row\]/.test(grab('prReloadOne')));
+
+  /* ② التحديث الموضعيّ بعد الأفعال */
+  const one = grab('prReloadOne');
+  T('التحديث الموضعيّ يجلب صفوف الطلب وحده (.eq) لكل جدول، والتوزيعات بروابطه',
+    /select\('\*'\)\.eq\(col\|\|'pr_id', id\)/.test(one) && /q\('proc_purchase_requests','id'\)/.test(one)
+    && /\.in\('link_id', linkIds\)/.test(one));
+  T('وعند التعذّر يسقط للتحميل الكامل (لا شاشة قديمة صامتة)',
+    /if\(!\(await prReloadOne\(id\)\)\)\{ __prLoaded=false; await prLoadAll\(\); \}/.test(grab('prRefreshAfter')));
+  const actions = ['prAct','prProcStage','prPostMessage','prLinkPO','prUnlinkPO','prAddAttachments','prRemoveAttachment','prCancelRequest','prToggleArchive','prSubmitNew'];
+  const bad = actions.filter(fn => { const src = grab(fn); return !/(await prRefreshAfter|prRefreshInBackground)\(/.test(src) || /__prLoaded=false; await (prLoadAll|renderPRPortal)\(/.test(src); });
+  T('كل فعل على طلب (اعتماد · مرحلة · رسالة · ربط · مرفق · إلغاء · أرشفة · إنشاء) يُحدِّث طلبه وحده',
+    bad.length === 0, bad.join(','));
+
+  /* ③ الأحداث اللحظية والشاشة */
+  T('حدثا الطلبات والمحادثة يُجمَّعان ويحدّثان طلبهما وحده (لا تحميل كامل لكل حدث)',
+    /table:'proc_purchase_requests'\}, payload=>\{\s*prRtEnqueue\(payload\);/.test(CODE)
+    && /table:'proc_pr_messages'\}, payload=>\{[\s\S]{0,140}prRtEnqueue\(payload\);/.test(CODE)
+    && /setTimeout\(prRtDrain, 400\)/.test(grab('prRtEnqueue')));
+  T('حدثٌ على الأصناف/الأوامر يعيد رسم الطلبات بلا إعادة تحميلها',
+    /else if\(STATE\.page==='pr'\)\{ renderPRPortal\(\); \}/.test(grab('rtRerender')));
+  /* ④ الجولة الثانية: الاعتماد لا ينتظر إعادة الجلب، وسجلّ التدقيق لا يُحمَّل للجميع */
+  const act = grab('prAct');
+  T('الاعتماد يُطبَّق على القائمة فور نجاحه ويُختار التالي، والتحديث في الخلفية بلا انتظار',
+    /prApplyDecisionLocal\([\s\S]{0,120}?, action, note\.trim\(\), data\);\s*await renderPRPortal\(\);\s*prRefreshInBackground\(prId\);/.test(act)
+    && !/await prRefreshAfter\(prId\)/.test(act));
+  const apply = new Function('prPendingApproval','STATE', grab('prApplyDecisionLocal') + '; return prApplyDecisionLocal;');
+  const mkPr = () => ({ id:'P', status:'in_review', workflow_state:'maintenance_review', approvals:[{ decision:'pending', approver:'me' }] });
+  const pend = pr => pr.approvals.find(a => a.decision === 'pending');
+  const ST = { currentUser:{ displayName:'أنا' } };
+  const p1 = mkPr(); apply(pend, ST)(p1, 'approve', '', { workflow_state:'procurement_review' });
+  const p2 = mkPr(); apply(pend, ST)(p2, 'approve', '', { workflow_state:'pricing' });
+  const p3 = mkPr(); apply(pend, ST)(p3, 'return', 'أكمل البنود', {});
+  T('التطبيق المحلّيّ يُنهي قراري المعلّق ويضبط الحالة (مرحلة تالية · تسعير · إعادة)',
+    p1.approvals[0].decision === 'approved' && p1.workflow_state === 'procurement_review' && p1.status === 'in_review'
+    && p2.status === 'approved' && p3.status === 'returned' && p3.workflow_state === 'returned' && p3.return_reason === 'أكمل البنود');
+  T('سجلّ التدقيق لا يُحمَّل لكل الطلبات (أكبر الجداول، ويتجاوز سقف الألف صفّ) ويُجلب للمختار وحده',
+    !/prFetchAll\('proc_pr_audit'/.test(loadSrc) && /prEnsureFull\(selected\);/.test(grab('renderPRPortal'))
+    && /q\('proc_pr_audit'\)/.test(grab('prReloadOne')));
+  T('وتبويبه يقول «يحمّل…» أو «تعذّر» صراحةً لا يعرض سجلاً فارغاً كأنه لا أحداث',
+    /pr\._auditErr\?'تعذّر تحميل سجلّ الأحداث/.test(CODE) && /\(\) => \{ pr\._auditErr = true; \}/.test(grab('prEnsureFull')));
+  T('جلب السجلّ للطلب المختار استعلامٌ واحد يُكمِل حقله ولا يُزيل الطلب أو يستبدله',
+    (src => /from\('proc_pr_audit'\)\.select\('\*'\)\.eq\('pr_id', pr\.id\)/.test(src) && !/prReloadOne|splice/.test(src))(grab('prEnsureFull')));
+  T('وخطأ بناء الاستعلام داخل وعدٍ لا استثناءٌ متزامن يُجهِض رسم الشاشة',
+    /Promise\.resolve\(\)\.then\(\(\) => prRows\(CLOUD\.client\.from\('proc_pr_audit'\)/.test(grab('prEnsureFull')));
+  T('الاسم يُحلّ من قائمة المستخدمين المحمَّلة حين لا يتوفّر السجلّ',
+    /__prUsers : \[\]\)\.map\(x=>\[x\.username,x\.display_name\]\)/.test(grab('prPersonName')));
+  T('التحديث في الخلفية لا يعيد الرسم فوق ملاحظةٍ يكتبها المستخدم',
+    /prCanRerender\(\)/.test(grab('prRefreshInBackground')) && /prCanRerender\(\)/.test(grab('prRtDrain')));
+  T('الشاشة لا تُفرَغ لرسالة التحميل إلا في أوّل فتح',
+    /if\(!__prLoaded && !\(STATE\.purchaseRequests\|\|\[\]\)\.length\) host\.innerHTML = `<div class="empty">يحمّل طلبات الشراء\.\.\.<\/div>`;/.test(grab('renderPRPortal')));
 }
 
 /* ── النتيجة ─────────────────────────────────────────────────── */
