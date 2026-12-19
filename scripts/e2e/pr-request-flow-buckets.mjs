@@ -36,7 +36,7 @@ page.on('console', m => { if (/Content Security Policy/i.test(m.text())) csp.pus
 await blockSupabase(page);   // انظر app-boot.mjs — لا فحص يلمس قاعدة الإنتاج
 await page.goto(`${BASE}/index.html`, { waitUntil: 'domcontentloaded' });
 await page.waitForFunction(() => typeof window.prWorkspaceHTML === 'function'
-  && typeof window.prCanEditRequest === 'function' && typeof window.prQueueGroup === 'function');
+  && typeof window.prCanEditRequest === 'function' && typeof window.prPhase === 'function');
 await enterApp(page);
 
 /* حالة مصنوعة تغطّي الأطوار الأربعة. المواعيد محسوبة من اليوم لا ثابتة. */
@@ -80,9 +80,13 @@ const seed = async (username, displayName, opts = {}) => page.evaluate(async (a)
              proc_started_by: 'proc1',
              messages: [{ id: 1, kind: 'question', body: 'هل الكمية 10 أم 100؟',
                           author: 'proc1', author_name: 'أحمد المشتريات', created_at: '2026-09-16T10:00:00Z' }] }),
+    // ⑤ منجز ومؤرشَف — يجب أن يجده البحث وإن كانت الخانة المفتوحة غيره
+    mk(26, { status: 'closed', workflow_state: 'closed', archived_at: '2026-09-20T10:00:00Z', title: 'صيانة مكيفات',
+             po_links: [{ po_number: 'P.O-DG26-3100', allocations: [] }],
+             items: [{ id: 1, description: 'فريون R410', unit: 'أسطوانة', requested_qty: 2 }] }),
   ];
   STATE.purchaseOrders = [{ po_number: 'P.O-DG26-3210', supplier: 'مورد', status: 'تسليم جزئي', items: [] }];
-  STATE.prWorkspaceMode = 'requests'; STATE.prWorkspaceFilter = 'all'; STATE.prWorkspaceSearch = '';
+  STATE.prWorkspaceMode = 'requests'; STATE.prWorkspaceFilter = 'all'; STATE.prWorkspaceSearch = ''; STATE.prBucket = 'live'; STATE.prLateOnly = false; STATE.prDetailTab = 'overview';
   STATE.prView = 'list'; STATE.prTrackId = a.track || 'PR-DG2026-0021';
   __prLoaded = true;
   navigate('pr');
@@ -134,40 +138,43 @@ T('  وزرّ الإرسال يقول «إعادة الإرسال بعد الت�
 await seed('mostafa.kishk', 'مصطفى كشك', { perms: { can_create_pr: true, can_comment: true },
   track: 'PR-DG2026-0024' });
 await page.waitForSelector('.pr-work-queue .pr-work-list', { timeout: 15000 });
-/* ⚠️ المحكّ الذي يُعيد إنتاج اللقطة الثانية: الطلب المستلَم والمرتبط بأمر شراء
-   **يغادر القائمة الرئيسية** ولا يختفي من النظام (يبقى في خانته وفي «جميع
-   الطلبات»). كان يظهر في الاثنين معاً فتختلط الأطوار. */
+/* ⚠️ بلاغ المالك (2026-12-19): «وين الطلب المعلق، وين اللي يستلم، وين اللي ما
+   يستلم … البحث فيه مشاكل». المحكّ هنا: كل طلبٍ في محطّة واحدة على مسارٍ واحد،
+   والخانات تُفتَح بنقرٍ حقيقيّ، والبحث يجد ما خارج الخانة المفتوحة. */
 const ids = () => page.evaluate(() => [...document.querySelectorAll('.pr-work-request-id')]
   .map(e => e.textContent.trim()));
+const stage = (label) => page.evaluate((l) => {
+  const b = [...document.querySelectorAll('.pr-work-stage')].find(x => x.querySelector('.lbl')?.textContent.trim() === l)
+    || [...document.querySelectorAll('.pr-work-endbtn')].find(x => x.textContent.replace(/\d+/g, '').trim() === l);
+  return b ? { n: Number(b.querySelector('b')?.textContent || -1), active: b.classList.contains('active') } : null;
+}, label);
 {
-  const work = await ids();
-  T('«قيد العمل» بلا ما استُلِم ولا ما صدر أمره',
-    !work.includes('PR-DG2026-0022') && !work.includes('PR-DG2026-0024')
-    && work.includes('PR-DG2026-0021') && work.includes('PR-DG2026-0023'), work.join(','));
-  T('  وسطر الخانة يقول ما تحمله بالضبط',
-    await page.evaluate(() => /ما لم يبدأ العمل عليه بعد/
-      .test(document.querySelector('.pr-work-modehint')?.textContent || '')));
-  T('  وعدّاد الشريط يطابق عدد ما تعرضه القائمة',
-    await page.evaluate(() => {
-      const btn = [...document.querySelectorAll('.pr-work-navbtn')].find(b => /قيد العمل/.test(b.textContent));
-      const n = Number((btn?.querySelector('.pr-work-navcount')?.textContent || '0').trim());
-      return n === document.querySelectorAll('.pr-work-request-id').length;
-    }));
+  const live = await ids(), g = await groups();
+  T('«الجاري» يعرض كل ما لم ينتهِ، بلا المنجز',
+    live.length === 5 && !live.includes('PR-DG2026-0026'), live.join(','));
+  T('  وعناوينه محطّات المسار: عند مقدّم الطلب · ينتظر من يستلمه · تحت التنفيذ · بانتظار البضاعة',
+    g.length === 4 && /عند مقدّم الطلب/.test(g[0]) && /يستلمه أحدٌ من المشتريات/.test(g[1])
+    && /تحت التنفيذ لدى المشتريات/.test(g[2]) && /بانتظار استلام البضاعة/.test(g[3]), g.join(' | '));
+  const ap = await stage('الاعتماد'), pc = await stage('لدى المشتريات'), rc = await stage('الاستلام'), dn = await stage('منجز');
+  T('  ومسار الخانات الخمس معروض بعدّاداتها',
+    ap?.n === 1 && pc?.n === 3 && rc?.n === 1 && dn?.n === 1, JSON.stringify({ ap, pc, rc, dn }));
+  /* الحيّ يُقرأ مساراً بترتيبه (الاعتماد ‹ المشتريات ‹ الاستلام) والمنتهي سطرٌ ثانويّ. */
+  const order = await page.evaluate(() => [...document.querySelectorAll('.pr-work-flowrow .pr-work-stage .lbl')].map(e => e.textContent.trim()));
+  T('  والخانات الحيّة مرسومة مساراً بترتيبه، والمنتهي خارجه',
+    order.join('|') === 'الاعتماد|لدى المشتريات|الاستلام'
+    && await page.evaluate(() => document.querySelectorAll('.pr-work-ended .pr-work-endbtn').length === 3), order.join('|'));
 }
 await shot('3-work-queue');
-await page.click('.pr-work-navbtn:has-text("جميع الطلبات")');
+await page.click('.pr-work-stage:has-text("لدى المشتريات")');
 await page.waitForSelector('.pr-work-queue .pr-work-list', { timeout: 15000 });
-{
-  const g = await groups(), all = await ids();
-  T('و«جميع الطلبات» تجمعها كلّها بعناوين تصنيفاتها',
-    all.includes('PR-DG2026-0022') && all.includes('PR-DG2026-0024')
-    && g.some(x => /مستلمة — تحت التنفيذ/.test(x)) && g.some(x => /بانتظار استلام البضاعة والإقفال/.test(x)),
-    g.join(' | '));
-}
-await shot('3b-all-requests');
-await page.click('.pr-work-navbtn:has-text("الاستلام والإقفال")');
+T('خانة «لدى المشتريات»: ما لم يستلمه أحد أوّلاً ثمّ ما تحت التنفيذ',
+  (await ids()).join(',') === 'PR-DG2026-0023,PR-DG2026-0025,PR-DG2026-0022', (await ids()).join(','));
+T('  والخانة المفتوحة مُعلَّمة وسطرها يقول ما تحمله',
+  (await stage('لدى المشتريات'))?.active === true
+  && await page.evaluate(() => /ما لم يستلمه أحدٌ بعد أوّلاً/.test(document.querySelector('.pr-work-modehint')?.textContent || '')));
+await page.click('.pr-work-stage:has-text("الاستلام")');
 await page.waitForSelector('.pr-work-queue .pr-work-list', { timeout: 15000 });
-T('وخانة «الاستلام والإقفال» تعرض ما صدر أمره وحده',
+T('وخانة «الاستلام» تعرض ما صدر أمره وحده',
   (await ids()).join('|') === 'PR-DG2026-0024');
 await page.evaluate(async () => { STATE.prTrackId = 'PR-DG2026-0024'; await renderPRPortal(); });
 await shot('3c-receiving');
@@ -176,6 +183,28 @@ T('ولوحة الاستلام تفتح أمر الشراء وتشرح أنّ ا
     const c = document.querySelector('.pr-work-receiving');
     return !!c && /P\.O-DG26-3210/.test(c.textContent) && /أُقفل الطلب وأُرشف تلقائياً/.test(c.textContent);
   }));
+
+/* ═══ البحث عامّ: يجد ما خارج الخانة المفتوحة، ولا يفقد الحقل تركيزه ═══ */
+await page.click('.pr-work-search input');
+await page.keyboard.type('3100');
+await page.waitForFunction(() => /نتائج البحث/.test(document.querySelector('.pr-work-queue h2')?.textContent || ''), { timeout: 5000 });
+T('البحث برقم أمر الشراء يجد الطلب المنجز المؤرشَف وإن كانت خانة «الاستلام» مفتوحة',
+  (await ids()).join('|') === 'PR-DG2026-0026', (await ids()).join('|'));
+T('  ويقول لماذا طابق (رقم أمر الشراء)',
+  await page.evaluate(() => /يطابق أمر الشراء P\.O-DG26-3100/.test(document.querySelector('.pr-work-request-hit')?.textContent || '')));
+T('  والحقل يبقى مُركَّزاً بعد إعادة رسم النتائج (يُكمِل الكتابة)',
+  await page.evaluate(() => document.activeElement === document.querySelector('.pr-work-search input')));
+await shot('3d-search');
+await page.fill('.pr-work-search input', 'مكيفات الادارة');
+await page.waitForTimeout(400);
+T('  وكلمتان بأي ترتيب: مطلوبتان معاً (لا نتيجة لما لا يحملهما)', (await ids()).length === 0, (await ids()).join(','));
+await page.fill('.pr-work-search input', 'فريون');
+await page.waitForTimeout(400);
+T('  وباسم بند داخل الطلب', (await ids()).join('|') === 'PR-DG2026-0026');
+await page.click('.pr-work-chip:has-text("مسح البحث")');
+await page.waitForSelector('.pr-work-stage', { timeout: 15000 });
+T('  و«مسح البحث» يعيد الخانة كما كانت', (await ids()).join('|') === 'PR-DG2026-0024'
+  && await page.evaluate(() => (document.querySelector('.pr-work-search input')?.value || '') === ''));
 
 /* ④ التنبيه والنداء بالاسم */
 await page.evaluate(async () => { STATE.prWorkspaceMode = 'all'; STATE.prTrackId = 'PR-DG2026-0025';
@@ -202,20 +231,29 @@ T('  والنقر ينقل لصندوق الردّ وفوقه اقتباس ال�
       && q.getBoundingClientRect().top < box.getBoundingClientRect().top;
   }));
 
+/* ═══ مدير المساحة يفتح طلباً أُعيد لغيره: لا «أُعيد إليك» ═══
+   🐛 (2026-12-19) اللوحة كانت تقول «أُعيد إليك» لكل من يملك التعديل — والطلب
+   أُعيد لمقدّمه لا للمدير. وصندوق «المطلوب الآن» فوقها كان يكرّر الجملة نفسها. */
+await seed('Abdullah', 'عبدالله', { role: 'admin',
+  perms: { can_create_pr: true, can_comment: true, can_manage_users: true }, track: 'PR-DG2026-0021' });
+await page.waitForSelector('.pr-work-returned', { timeout: 15000 });
+T('لغير صاحب الطلب: «أُعيد إلى مقدّم الطلب (الاسم)» لا «أُعيد إليك»',
+  await page.evaluate(() => {
+    const h = document.querySelector('.pr-work-returned h3')?.textContent || '';
+    return /أُعيد إلى مقدّم الطلب \(مصطفى كشك\)/.test(h) && !/أُعيد إليك/.test(h);
+  }));
+T('  ولا صندوق «المطلوب الآن» فوق لوحة الإعادة',
+  await page.evaluate(() => document.querySelectorAll('.pr-work-canvas .pr-work-next').length === 0));
+
 /* ═══ ② بعين المشتريات: «طلباتي المستلمة» ═══ */
 await seed('proc1', 'أحمد المشتريات', { role: 'user',
   perms: { can_create_pr: true, can_comment: true, can_manage_rfq: true }, track: 'PR-DG2026-0022' });
 await page.waitForSelector('.pr-work-queue .pr-work-list', { timeout: 15000 });
-T('وضع «تحت التنفيذ» في شريط التنقّل بعدّاده',
+T('«يحتاج إجرائي» للمشتريات يعدّ ما لم يستلمه أحد',
   await page.evaluate(() => [...document.querySelectorAll('.pr-work-navbtn')]
-    .some(b => /تحت التنفيذ/.test(b.textContent) && /2/.test(b.querySelector('.pr-work-navcount')?.textContent || ''))));
-await page.click('.pr-work-navbtn:has-text("تحت التنفيذ")');
+    .some(b => /يحتاج إجرائي/.test(b.textContent) && (b.querySelector('.pr-work-navcount')?.textContent || '').trim() === '1')));
+await page.click('.pr-work-stage:has-text("لدى المشتريات")');
 await page.waitForSelector('.pr-work-queue .pr-work-list', { timeout: 15000 });
-T('  ويعرض المستلَمة وحدها (22 و25 لا 23 ولا 24)',
-  await page.evaluate(() => {
-    const ids = [...document.querySelectorAll('.pr-work-request-id')].map(e => e.textContent.trim());
-    return ids.length === 2 && ids.includes('PR-DG2026-0022') && ids.includes('PR-DG2026-0025');
-  }));
 T('  ومرشّح «طلباتي المستلمة» معروض للمشتريات',
   await page.locator('.pr-work-chip', { hasText: 'طلباتي المستلمة' }).count() === 1);
 await page.click('.pr-work-chip:has-text("طلباتي المستلمة")');

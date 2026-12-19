@@ -120,14 +120,17 @@ try {
      مرتبط بأمر شراء فغادر «قيد العمل» إلى «الاستلام والإقفال». الثابت الحقيقيّ
      ليس «طلبان في القائمة» بل **أنّ كل طلبٍ في خانة واحدة ولا يختفي من النظام**.
      يُقاس بلا تبديل الوضع كي لا تنكسر التأكيدات التالية على نفس الشاشة. */
-  assert.equal(await page.locator('.pr-work-request').count(),1);
+  /* (2026-12-19) «الجاري» يجمع الخانات الحيّة على مسار واحد، وكل طلبٍ في خانة
+     واحدة: 0148 بانتظار الاعتماد و0147 بانتظار الاستلام. */
+  assert.equal(await page.locator('.pr-work-request').count(),2);
   assert.deepEqual(
-    await page.evaluate(()=>({ work:prWorkspaceQueueData('requests').map(p=>p.id),
-                               recv:prWorkspaceQueueData('receiving').map(p=>p.id),
-                               all:prWorkspaceQueueData('all').map(p=>p.id).sort() })),
-    { work:['PR-DG2026-0148'], recv:['PR-DG2026-0147'],
-      all:['PR-DG2026-0147','PR-DG2026-0148'] });
-  assert.equal(await page.locator('.pr-work-stat').count(),6);// +المشروع/الجهة
+    await page.evaluate(()=>{ const inB=b=>{ STATE.prBucket=b; const r=prWorkspaceQueueData('track').map(p=>p.id); STATE.prBucket='live'; return r; };
+      return { live:inB('live'), approval:inB('approval'), recv:inB('receiving'), done:inB('done') }; }),
+    { live:['PR-DG2026-0148','PR-DG2026-0147'], approval:['PR-DG2026-0148'],
+      recv:['PR-DG2026-0147'], done:['PR-DG2026-0140'] });
+  /* خمس خانات: رقم الطلب المبتور أُزيل من الشريط (هو في المسار والعنوان). */
+  assert.equal(await page.locator('.pr-work-stat').count(),5);
+  assert.doesNotMatch(await page.locator('.pr-work-summary').innerText(),/ر\.س\s*$|—\s*ر\.س/,'«— ر.س» عادت إلى شريط الملخّص');
 
   // ── اسم المشروع في البطاقة الجانبية (بلاغ المالك 2026-09-15) ──
   const cardProj = await page.locator('.pr-work-request-proj').first().innerText();
@@ -142,7 +145,10 @@ try {
   assert.match(flowText,/م\. فهد القحطاني/,'سير العمل يعرض اسم المستخدم بدل الاسم');
   assert.ok(!/maint\.manager/.test(flowText),'اسم المستخدم ما زال يتسرّب لسير العمل');
   // و«المسؤول الحالي» يُسمّى بشخصه
-  assert.match(await page.locator('.pr-work-next').innerText(),/مدير المشتريات/,'المسؤول الحالي بلا اسم');
+  /* المشاهد هنا هو المعتمِد نفسه: لوحة القرار تحمل الفعل فلا صندوق «المطلوب الآن» يكرّرها،
+     و«عند مَن الآن» في شريط الملخّص هي ما يسمّي الشخص. */
+  assert.match(await page.locator('.pr-work-summary').innerText(),/عند مَن الآن[\s\S]*مدير المشتريات/,'المسؤول الحالي بلا اسم');
+  assert.equal(await page.locator('.pr-work-next').count(),0,'صندوق «المطلوب الآن» يكرّر لوحة القرار');
   // ولا يعرض المسار قرار دورة منتهية: الإصدار الجاري وحده (returned من إصدار 1 مستبعَد)
   assert.ok(!/أُعيد للاستكمال/.test(flowText),'مسار الإصدار الجاري يعرض قرار دورة سابقة');
   // وشريط الملخّص يحمل المشروع
@@ -221,7 +227,7 @@ try {
   assert.match(await page.locator('.pr-work-canvas').innerText(),/مدير المشتريات/);
   /* ⚠️ `0147` مرتبط بأمر شراء فمكانه «الاستلام والإقفال» لا القائمة الرئيسية
      (خانات متنافية — بلاغ 2026-09-17). تبويب «الارتباطات» داخل الطلب باقٍ. */
-  await page.locator('.pr-work-navbtn',{hasText:'الاستلام والإقفال'}).click();
+  await page.locator('.pr-work-stage',{hasText:'الاستلام'}).click();
   await page.waitForFunction(()=>[...document.querySelectorAll('.pr-work-request')]
     .some(el=>el.textContent.includes('PR-DG2026-0147')));
   await page.locator('.pr-work-request',{hasText:'PR-DG2026-0147'}).click();
@@ -234,11 +240,11 @@ try {
   /* المؤرشَف خارج كل طوابير العمل: «جميع الطلبات» تحمل الحيَّين لا الثلاثة. */
   await page.evaluate(async ()=>{ STATE.prWorkspaceMode='all'; STATE.prWorkspaceFilter='all'; STATE.prWorkspaceSearch=''; prGoView('list'); await renderPRPortal(); });
   await page.waitForSelector('.pr-workspace');
-  assert.equal(await page.locator('.pr-work-request').count(),2,'«جميع الطلبات» يجب أن تُخلى من المؤرشَف');
-  // زرّ «الأرشيف» موجود في التنقّل وبعدّاد حيّ = 1
-  const archiveBtn = page.locator('.pr-work-navbtn',{hasText:'الأرشيف'});
-  assert.equal(await archiveBtn.count(),1,'زرّ الأرشيف يجب أن يظهر في التنقّل');
-  assert.match(await archiveBtn.innerText(),/1/,'عدّاد الأرشيف يجب أن يكون 1');
+  assert.equal(await page.locator('.pr-work-request').count(),2,'«الجاري» يجب أن يُخلى من المنجز');
+  // خانة «منجز» على مسار الطلب بعدّاد حيّ = 1
+  const archiveBtn = page.locator('.pr-work-endbtn',{hasText:'منجز'});
+  assert.equal(await archiveBtn.count(),1,'خانة «منجز» يجب أن تظهر على المسار');
+  assert.match(await archiveBtn.innerText(),/1/,'عدّاد «منجز» يجب أن يكون 1');
   await archiveBtn.click();
   await page.waitForFunction(()=>document.querySelectorAll('.pr-work-request').length===1);
   const arRows = await page.locator('.pr-work-request').allInnerTexts();
@@ -291,10 +297,14 @@ try {
   assert.ok(overflow<=1,`mobile horizontal overflow: ${overflow}px`);
   /* ⚠️ عددٌ مجرَّد لا يقول أيّ وجهة سقطت. الخانتان الجديدتان (2026-09-17)
      مُسمّاتان صراحةً فيسمّي الإخفاقُ الغائبَ منهما. */
-  assert.equal(await page.locator('.pr-work-navbtn').count(),9);// +الأرشيف +التنفيذ +الاستلام
-  for(const label of ['تحت التنفيذ','الاستلام والإقفال'])
+  /* (2026-12-19) تسع وجهات صارت خمساً: ما يخصّك · التتبّع (بمسار خانات) ·
+     المناقشات · المحاضر · الإعدادات. */
+  assert.equal(await page.locator('.pr-work-navbtn').count(),5);
+  for(const label of ['يحتاج إجرائي','تتبّع الطلبات'])
     assert.equal(await page.locator('.pr-work-navbtn',{hasText:label}).count(),1,
       `وجهة «${label}» غائبة عن شريط تنقّل الطلبات`);
+  assert.equal(await page.locator('.pr-work-stage').count(),3,'مسار المراحل الحيّة الثلاث غائب على الجوال');
+  assert.equal(await page.locator('.pr-work-endbtn').count(),3,'سطر «كل الجاري · منجز · مرفوض» غائب على الجوال');
   assert.equal(await page.locator('.pr-work-summary').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),2);
   /* ⚠️ العتبة السابقة (<180px) كانت تُرمّز **تصميماً مُلغى**: شريطاً أفقيّاً
      يُظهر بطاقةً واحدة من ستّ على 393px (مقيس 2026-09-16). الطابور صار قائمةً

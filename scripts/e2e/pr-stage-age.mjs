@@ -33,7 +33,7 @@ page.on('console', m => { if (/Content Security Policy/i.test(m.text())) csp.pus
 await blockSupabase(page);
 await page.goto(`${BASE}/index.html`, { waitUntil: 'domcontentloaded' });
 await page.waitForFunction(() => typeof window.prWorkspaceHTML === 'function'
-  && typeof window.prStageChip === 'function' && typeof window.prQueueGroup === 'function');
+  && typeof window.prStageChip === 'function' && typeof window.prPhase === 'function');
 await enterApp(page);
 
 /* ستّة طلبات تغطّي: متجاوزاً بشدّة · متجاوزاً قليلاً · داخل الزمن ·
@@ -71,9 +71,8 @@ await page.evaluate(async () => {
     mk(6, { status: 'approved', workflow_state: 'ordered', proc_status: 'po_issued',
             po_links: [{ po_number: 'P.O-DG26-2', linked_at: ago(20), allocations: [] }] }),  // بضاعة داخل الزمن
   ];
-  /* ⚠️ «جميع الطلبات» هي الخانة الوحيدة التي تجمع الأطوار: «قيد العمل» تستثني
-     التنفيذ والاستلام بالتصميم (prInWorkQueue)، وطلبات هذا الفحص كلّها فيهما. */
-  STATE.prWorkspaceMode = 'all'; STATE.prWorkspaceFilter = 'all'; STATE.prWorkspaceSearch = '';
+  /* «الجاري» يجمع الخانات الحيّة كلّها (الاعتماد · المشتريات · الاستلام). */
+  STATE.prWorkspaceMode = 'track'; STATE.prBucket = 'live'; STATE.prWorkspaceFilter = 'all'; STATE.prWorkspaceSearch = '';
   STATE.prView = 'list'; STATE.prTrackId = 'PR-DG2026-0001';
   __prLoaded = true;
   navigate('pr');
@@ -92,11 +91,12 @@ const groups = await page.evaluate(() =>
 const byId = id => cards.find(c => c.id.includes(String(id).padStart(4, '0'))) || {};
 
 T('الطابور يُرسَم بالطلبات الستّة', cards.length === 6, `العدد ${cards.length}`);
-T('المتجاوز بشدّة يحمل شارة حمراء تسمّي مرحلته وعمرها',
-  /لدى المشتريات/.test(byId(1).chip) && /40/.test(byId(1).chip) && /danger/.test(byId(1).cls),
+/* المرحلة في عنوان المحطّة؛ الشارة تقول العمر مقابل المعتاد لتلك المرحلة. */
+T('المتجاوز بشدّة يحمل شارة حمراء بعمره ومعتاد مرحلته',
+  /40/.test(byId(1).chip) && /المعتاد 7 أيام/.test(byId(1).chip) && /danger/.test(byId(1).cls),
   byId(1).chip);
 T('والمتجاوز قليلاً كهرمانيّ لا أحمر',
-  /لدى المشتريات/.test(byId(2).chip) && /warn/.test(byId(2).cls) && !/danger/.test(byId(2).cls),
+  /المعتاد 7 أيام/.test(byId(2).chip) && /warn/.test(byId(2).cls) && !/danger/.test(byId(2).cls),
   byId(2).chip + ' | ' + byId(2).cls);
 T('والسائر في زمن مرحلته بلا شارة إطلاقاً', byId(3).chip === '', byId(3).chip);
 
@@ -105,15 +105,18 @@ T('والسائر في زمن مرحلته بلا شارة إطلاقاً', byId
 T('وفائت الموعد بأربعين يوماً وهو داخل زمن مرحلته: بلا شارة (نهاية ضجيج الـ68%)',
   byId(4).chip === '', byId(4).chip);
 T('وبانتظار البضاعة 40 يوماً يحمل شارة، و20 يوماً لا (عتبة 28 لا عتبة المشتريات 7)',
-  /بانتظار استلام البضاعة/.test(byId(5).chip) && byId(6).chip === '',
+  /المعتاد 28 يوماً/.test(byId(5).chip) && byId(6).chip === '',
   `5:"${byId(5).chip}" 6:"${byId(6).chip}"`);
 
-/* ── الترتيب المرسوم: الأشدّ تجاوزاً أوّلاً داخل مجموعة التعثّر ── */
+/* ── الترتيب المرسوم: داخل المحطّة الأشدّ تجاوزاً أوّلاً، والمتأخر في محطّته ── */
 const flagged = cards.filter(c => c.chip).map(c => c.id.match(/(\d+)$/)[1]);
 T('الأشدّ تجاوزاً يتصدّر المرسوم', flagged[0].endsWith('0001'), flagged.join('|'));
-T('وعنوان المجموعة يصف المعيار الجديد لا الموعد',
-  groups.some(g => /الزمن المعتاد لمرحلته/.test(g)) && !groups.some(g => /موعد التوريد/.test(g)),
+T('والمتأخر يبقى في محطّته: العناوين محطّات المسار لا «تعثّر» ولا «موعد»',
+  groups.some(g => /تحت التنفيذ لدى المشتريات/.test(g)) && groups.some(g => /بانتظار استلام البضاعة/.test(g))
+  && !groups.some(g => /الزمن المعتاد|موعد التوريد|تعثّر/.test(g)),
   groups.join(' · '));
+T('وكل شارة تأخّر تبدأ بكلمة «متأخر» صريحة', cards.filter(c => c.chip).every(c => /^متأخر ·/.test(c.chip.trim())),
+  cards.map(c => c.chip).filter(Boolean).join(' | '));
 
 /* ── الموعد معلومةٌ لم تُفقَد: تفاصيل الطلب ما زالت تحمله وشارته ── */
 await page.evaluate(() => prSelectWorkspaceRequest('PR-DG2026-0004'));
