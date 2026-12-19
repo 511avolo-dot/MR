@@ -7309,7 +7309,7 @@ G('٧٢ — تدقيق الواجهة (م1): أعطال يراها المستخ�
   const strip = CODE.slice(CODE.indexOf('const kpis=['), CODE.indexOf('el.innerHTML=kpis.map'));
   T('لا «مؤشّر صحة النظام» في شريط مؤشّرات الأوامر', !/مؤشر صحة النظام/.test(strip) && !/poHealthScore/.test(strip));
   /* النظام يستعمل Gemini عبر /api/ai؛ ادّعاء غيره أمام الفريق غير صحيح. */
-  T('لا ادّعاء «مدعوم بـ Claude» في الواجهة', !/مدعوم بـ Claude/.test(HTML) && /يعمل عبر Google Gemini/.test(HTML));
+  T('لا ادّعاء «مدعوم بـ Claude» في الواجهة', !/مدعوم بـ Claude/.test(HTML) && /عبر Google Gemini/.test(HTML));
 }
 
 G('٧٣ — تدقيق الواجهة (م2): الأرقام المضلِّلة والتكرار');
@@ -7631,6 +7631,61 @@ G('٧٧ — لوحات حسب الدور (م4): ما ينتظرني · السل�
   }
   T('حركة الصنف تفتح على صنفٍ تحرّك سعره فعلاً لا على شاشة فارغة',
     /if\(!STATE\.dashTrackCode\) STATE\.dashTrackCode = dashTrackDefault\(STATE\.history\);/.test(CODE));
+}
+
+G('٧٨ — م5: مراجعة الشاشات المتبقية (صفحة المساعد · نصوص بلا تسويق · أزرار · الجوال)');
+{
+  /* ① «موردو الفئة» عدٌّ صادق لا «نقاط» مركّبة بأوزان مخترعة */
+  const mkDoc = () => { const els = {}; return { els, getElementById: id => (els[id] ||= { innerHTML:'', value:'' }) }; };
+  const recSrc = grab('renderRecommendations');
+  const runRec = (state, cat) => {
+    const doc = mkDoc();
+    new Function('STATE','document','dashDistinctHistory','escapeHtml','fmtDate', recSrc + '; return renderRecommendations;')
+      (state, doc, api.dashDistinctHistory, s => String(s), d => d || '—')(cat);
+    return doc.els['rec-content'].innerHTML;
+  };
+  const st = { items:[{code:'A',name:'صابون',category:'تنظيف'},{code:'B',name:'سلك',category:'كهرباء'}],
+    history:[
+      {num:1,code:'A',name:'صابون',supplier:'مورد س',price:10,date:'2026-01-01'},
+      {num:2,code:'A',name:'صابون',supplier:'مورد س',price:10,date:'2026-01-01'}, // نسخة مكرّرة
+      {num:3,code:'A',name:'صابون',supplier:'مورد س',price:12,date:'2026-03-01'},
+      {num:4,code:'A',name:'صابون',supplier:'مورد ص',price:9,date:'2026-02-01'},
+      {num:5,code:'B',name:'سلك',supplier:'مورد ك',price:500,date:'2026-02-01'} ] };
+  const out = runRec(st, 'تنظيف');
+  T('موردو الفئة: لا «نقاط» ولا «الاتساق» ولا «المورد المقترح» (درجة مركّبة بأوزان مخترعة)',
+    !/نقاط|الاتساق|المورد المقترح|الأفضل/.test(out) && !/consistency|priceScore|\*0\.4/.test(recSrc));
+  T('العدّ على الملاحظات المتمايزة (النسخة المكرّرة لا تُحسب سعراً ثانياً) ومُنطاق بالفئة',
+    /مورد س/.test(out) && />2<\/div><div class="rec-metric-label">سعر مسجّل/.test(out) && !/مورد ك/.test(out));
+  T('الترتيب بعدد الأسعار (س قبل ص)', out.indexOf('مورد س') < out.indexOf('مورد ص'));
+  T('فئة بلا أسعار تقول ذلك صراحةً', /لا أسعار مسجّلة في هذه الفئة/.test(runRec(st, 'سباكة')));
+
+  /* ② توقّع الأسعار: المحور الزمن بالأيام لا ترتيب السجلّ، والملاحظات المتمايزة */
+  const fc = grab('renderForecast');
+  T('التوقّع على الملاحظات المتمايزة وبالأيام، ولا «الحد المحتمل»/«نطاق الثقة»',
+    /dashDistinctHistory\(STATE\.history\)/.test(fc) && /dayOf\(h\.date\)-d0/.test(fc)
+    && !/const xs=hist\.map\(\(_,i\)=>i\)/.test(fc) && !/الحد الأدنى المحتمل|نطاق الثقة/.test(HTML + fc));
+  T('بلا ثلاثة أسعار في تواريخ مختلفة يُسمّى الرقم متوسطاً لا تقديراً',
+    /'تقدير السعر بعد 90 يوماً' : 'متوسط الأسعار المسجّلة'/.test(fc));
+
+  /* ③ صفحة المساعد بلا شعار تسويقيّ ولا انزلاق على الجوال */
+  T('لا شعار «ذكاء اصطناعي يفهم بياناتك» ولا شارات «AI/مباشر»',
+    !/ai-page-hero|ذكاء اصطناعي يفهم بياناتك|ai-tool-badge/.test(HTML));
+  T('شبكات صفحة المساعد تصغر تحت عرض محتواها (minmax(0,1fr)) وعمود واحد على الهاتف',
+    /\.ai-tools-grid \{ display:grid; grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/.test(HTML)
+    && /\.anomaly-grid \{ display:grid; grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/.test(HTML)
+    && /@media\(max-width:600px\) \{ \.ai-tools-grid \{ grid-template-columns:minmax\(0,1fr\); \} \}/.test(HTML)
+    && /@media\(max-width:600px\) \{ \.anomaly-grid \{ grid-template-columns:minmax\(0,1fr\); \} \}/.test(HTML));
+
+  /* ④ نصوص الصفحات بلا عبارات تسويقية */
+  T('عناوين الصفحات بلا «متابعة ذكية» و«احترافي بضغطة واحدة» و«متقدمة مدمجة»',
+    !/متابعة ذكية لكل أوامر الشراء|عرض تسعير احترافي بضغطة واحدة|أدوات ذكاء اصطناعي متقدمة|الشركاء المعتمدون|بهوية رسمية موحّدة/.test(HTML));
+  T('وصف التقارير بلا قائمة «(طباعة / PDF / Word)» التي تنقلب في سطر عربيّ',
+    !/\(طباعة \/ PDF \/ Word\)/.test(HTML));
+
+  /* ⑤ أهداف اللمس وقوائم التصفية على الجوال */
+  T('أزرار تبديل عرض الأوامر وأزرار فرز الموردين بارتفاع لمس كافٍ',
+    /\.po-view-btn\{padding:7px 16px;min-height:36px;/.test(HTML) && /\.sup-th-sort\{[^}]*min-height:32px/.test(HTML));
+  T('قوائم التصفية تتقاسم الصفّ بالتساوي على الجوال', /\.toolbar > \.select\{flex:1 1 calc\(50% - 8px\);min-width:0\}/.test(HTML));
 }
 
 /* ── النتيجة ─────────────────────────────────────────────────── */
