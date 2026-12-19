@@ -14298,6 +14298,9 @@ const PR_STATUS_META = {
   rfq_issued:      {label:'طلب تسعير صادر',   cls:'info'},
   converted_to_po: {label:'تحوّل لأمر شراء',  cls:'ok'},
   cancelled:       {label:'ملغى',            cls:'danger'},
+  /* `closed` تُكتب خادميّاً عند اكتمال استلام كل أوامر الطلب — كانت تظهر للمستخدم
+     بالإنجليزية لأنّها غائبة عن هذه الخريطة. */
+  closed:          {label:'منجز — أُقفل',     cls:'ok'},
 };
 let __prLoaded = false;
 let __prDraftItems = [];   // بنود مسودة الإنشاء الحالية

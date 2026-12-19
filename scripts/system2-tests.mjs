@@ -4720,12 +4720,15 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
     T('ويجد الطلب برقم أمر الشراء المرتبط به', find('3274').join() === 'PR-DG2026-0041');
     T('وباسم بند داخله', find('صابون').join() === 'PR-DG2026-0042');
     T('وبتطبيع عربيّ: «الاداره» تجد «الإدارة»، والكلمات بأي ترتيب',
-      find('الاداره').join() === 'PR-DG2026-0041' && find('الشمال مواد').join() === 'PR-DG2026-0042');
+      find('الاداره').join() === 'PR-DG2026-0041' && find('الإدارة').join() === 'PR-DG2026-0041'
+      && find('مكيّفات').join() === 'PR-DG2026-0041' && find('الشمال مواد').join() === 'PR-DG2026-0042');
     T('وكل الكلمات مطلوبة (لا يُرجع ما يطابق بعضها)', find('صابون مكيفات').length === 0);
     T('ويقول سبب المطابقة حين لا تكون من بيانات الطلب نفسه',
       Q.prSearchMatch(S[0], Q.prSearchTokens('3274')) === 'أمر الشراء P.O-DG26-3274'
       && Q.prSearchMatch(S[1], Q.prSearchTokens('صابون')) === 'بند: صابون سائل'
       && Q.prSearchMatch(S[1], Q.prSearchTokens('0042')) === '');
+    T('وحالة الطلب المُقفَل تُعرَض بالعربية (كانت «closed»)',
+      /closed:\s*\{label:'منجز[^']*',\s*cls:'ok'\}/.test(CODE));
     T('ويُرسَم في عمود القائمة وحده فلا يفقد الحقل تركيزه',
       grab('prWorkspaceSearch').includes('setTimeout(prRefreshQueue')
       && grab('prRefreshQueue').includes("querySelector('.pr-work-queue')")
