@@ -343,7 +343,7 @@ th{
   transition:background 0.15s;
 }
 th:hover{background:var(--border)}
-th .sort-arrow{opacity:0.35;margin-inline-start:4px;font-size:10px}
+th .sort-arrow{opacity:0.35;margin-inline-start:4px;font-size:11px}
 th.sorted .sort-arrow{opacity:1;color:var(--accent-2)}
 td{
   padding:12px 16px;border-bottom:1px solid var(--border);
@@ -357,7 +357,7 @@ tbody tr:hover{background:var(--surface-2)}
   color:var(--primary);font-weight:500;
 }
 .badge{
-  display:inline-flex;align-items:center;gap:4px;
+  display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
   padding:2px 10px;border-radius:10px;font-size:11px;font-weight:500;
   background:var(--surface-2);color:var(--ink-2);
   border:1px solid var(--border);
@@ -392,6 +392,10 @@ tbody tr:hover{background:var(--surface-2)}
 .price .sar{font-size:11px;color:var(--muted);font-weight:500;margin-inline-start:3px}
 .muted{color:var(--muted);font-size:13px}
 .truncate{max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* التاريخ في الجداول لا ينكسر على سطرين («2026-03-» ثم «12») */
+td.date{white-space:nowrap}
+/* شارة «منذ N شهراً» تحت التاريخ لا بجانبه — تخصّ 8% من الصفوف، فلا تُوسِّع العمود للجميع */
+td.date > .badge{display:flex;width:max-content;margin-top:4px}
 
 .pagination{
   display:flex;justify-content:space-between;align-items:center;
@@ -424,7 +428,7 @@ tbody tr:hover{background:var(--surface-2)}
 }
 .form-label .req{color:var(--danger)}
 .form-label .auto{
-  font-size:10px;font-weight:500;color:var(--accent-2);
+  font-size:11px;font-weight:500;color:var(--accent-2);
   background:rgba(196,162,101,0.10);padding:1px 6px;border-radius:8px;
 }
 .form-input{
@@ -498,6 +502,9 @@ textarea.form-input{min-height:70px;resize:vertical;font-family:inherit}
 }
 .info-card.dark .info-title{color:#f5f1ea}
 .info-card.dark .info-text{color:#c4c9c0}
+/* خطوات القائمة على البطاقة الداكنة كانت بلون --ink-2 الداكن فوق خلفية داكنة فلا تُقرأ */
+.info-card.dark .info-steps li{color:#ddd6ca;border-bottom-color:rgba(255,255,255,0.14)}
+.info-card.dark .info-steps li strong{color:#f5f1ea}
 
 /* Item preview */
 .preview-card{margin-top:16px}
@@ -667,6 +674,10 @@ textarea.form-input{min-height:70px;resize:vertical;font-family:inherit}
   box-shadow:var(--shadow-sm);font-weight:600;
 }
 .mode-btn svg{width:14px;height:14px;stroke-width:2}
+.entry-modebar{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin-bottom:14px}
+.entry-modebar .mode-toggle{margin-bottom:0}
+.entry-file-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.entry-file-actions .btn svg{width:14px;height:14px}
 .new-item-banner{
   background:linear-gradient(135deg,rgba(184,146,74,0.08) 0%,rgba(184,146,74,0.03) 100%);
   border:1px solid rgba(196,162,101,0.25);border-radius:10px;
@@ -1791,6 +1802,9 @@ body.print-preview-active .print-document{display:block}
 
 /* ============ REPORTS CENTER ============ */
 .rep-group{margin-bottom:30px}
+#sup-count .sup-count-issues{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--border)}
+#sup-count .sup-count-issues .lbl{font-weight:700;color:var(--ink-2)}
+#sup-count .sup-count-issues .sep{opacity:.4}
 .rep-group-title{
   font-family:'Fraunces',serif;font-size:15px;font-weight:600;color:var(--ink);
   display:flex;align-items:center;gap:9px;margin-bottom:14px;
@@ -1803,8 +1817,11 @@ body.print-preview-active .print-document{display:block}
   padding:18px;display:flex;flex-direction:column;gap:12px;transition:all var(--transition);
   position:relative;overflow:hidden;
 }
-.rep-card:hover{border-color:var(--accent-2);box-shadow:var(--shadow-lg);transform:translateY(-2px)}
-.rep-card::before{content:'';position:absolute;top:0;inset-inline-start:0;width:100%;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+/* 19 بطاقة بشريطٍ ذهبيّ علويّ وزرٍّ ذهبيّ ممتلئ لكلٍّ = لا شيء يتقدّم على شيء. البطاقة هادئة،
+   والزرّ ثانويّ يتلوّن عند المرور — اللون الممتلئ للفعل الواحد الأهمّ في الشاشة لا لكل بطاقة. */
+.rep-card:hover{border-color:var(--accent-2);box-shadow:var(--shadow-sm)}
+.rep-card-foot .rep-run{border-color:var(--border);color:var(--ink)}
+.rep-card:hover .rep-run,.rep-card-foot .rep-run:focus-visible{background:var(--accent-2);border-color:var(--accent-2);color:#fff}
 .rep-card-head{display:flex;align-items:flex-start;gap:11px}
 .rep-card-icon{
   width:40px;height:40px;border-radius:10px;flex-shrink:0;display:grid;place-items:center;
@@ -1820,7 +1837,7 @@ body.print-preview-active .print-document{display:block}
 .rep-card-foot{margin-top:auto;display:flex;gap:8px;align-items:center}
 .rep-card-foot .btn{flex:1;justify-content:center}
 .rep-badge-ai{
-  font-size:9px;background:linear-gradient(135deg,#2d6a4f,#1b4332);color:#74c69d;
+  font-size:11px;background:linear-gradient(135deg,#2d6a4f,#1b4332);color:#74c69d;
   padding:2px 7px;border-radius:8px;font-weight:700;
 }
 .rep-locked{opacity:0.55;pointer-events:none;filter:grayscale(0.4)}
@@ -2099,16 +2116,16 @@ body.on-pr .topbar .search{display:none}
 .variance-table th{font-size:11px;text-transform:uppercase;letter-spacing:0.07em;color:var(--muted);font-weight:600;padding:9px 14px;text-align:start;background:var(--surface-2);border-bottom:1px solid var(--border)}
 .variance-table td{padding:9px 14px;border-bottom:1px solid var(--border);font-size:13px;color:var(--ink-2)}
 .variance-table tr:last-child td{border-bottom:none}
+/* الكود فوق الاسم لا بجانبه: كان الاسم ينكسر ثلاثة أسطر بجوار الكود.
+   (وعمود «الدرجة» حُذف: عالٍ/متوسط/منخفض بعتباتٍ مخترَعة يكرّر الشريط والنسبة) */
+.variance-table td.var-item .code{display:block;font-size:12px;margin-bottom:2px}
+.variance-table td:nth-child(3),.variance-table td:nth-child(4),.variance-table td:nth-child(5){white-space:nowrap}
 .variance-table tr:hover td{background:var(--surface-2)}
 .variance-bar-wrap{height:5px;background:var(--surface-2);border-radius:3px;overflow:hidden;width:80px;display:inline-block;vertical-align:middle;margin-inline-end:6px}
 .variance-bar-fill{height:100%;border-radius:3px;transition:width 0.6s}
 .variance-high{background:var(--danger)}
 .variance-med{background:var(--warn)}
 .variance-low{background:var(--success)}
-.volatility-badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:8px;font-weight:600;font-family:'IBM Plex Mono',monospace}
-.volatility-high{background:rgba(155,44,44,0.1);color:var(--danger)}
-.volatility-med{background:rgba(168,109,32,0.12);color:var(--warn)}
-.volatility-low{background:rgba(45,106,79,0.1);color:var(--success)}
 
 .supplier-score-card{
   display:flex;align-items:center;gap:12px;padding:12px 16px;
@@ -2374,6 +2391,9 @@ body { font-size: 14px; letter-spacing: 0.01em; }
 thead { background:linear-gradient(135deg,rgba(245,241,234,0.9) 0%,rgba(240,235,225,0.6) 100%); }
 th { font-size:11px; letter-spacing:0.08em; padding:13px 18px; font-weight:700; transition:background var(--transition); }
 td { padding:13px 18px; font-size:14px; }
+/* جداول البيانات على الجهاز: 18px على كل جانب × أحد عشر عموداً = 396px حشواً وحده،
+   فكان جدولا الأصناف والسجل يفيضان عن عرض المحتوى. */
+@media (min-width:901px){ .table-wrap th, .table-wrap td{ padding-inline:12px; } }
 tbody tr { transition: all var(--transition); }
 tbody tr:hover { background:linear-gradient(90deg,rgba(196,162,101,0.04) 0%,rgba(240,235,225,0.4) 100%); box-shadow:inset 2px 0 0 rgba(184,146,74,0.3); }
 .code-cell, .code { font-size:12px; letter-spacing:0.03em; padding:2px 7px; white-space:nowrap; background:rgba(196,162,101,0.06); border-radius:5px; border:1px solid rgba(196,162,101,0.12); transition:all var(--transition); }
@@ -2997,6 +3017,14 @@ body.data-loading .chart-card{opacity:.4;filter:blur(2.5px);pointer-events:none;
 .po-seg.active{background:var(--accent);border-color:var(--accent);color:#231F20}
 .po-seg .seg-count{opacity:.7;margin-inline-start:4px;font-size:11px}
 .po-table td,.po-table th{white-space:nowrap}
+/* الجهاز: أحد عشر عموداً لا تتّسع لعرض المحتوى (1090px عند 1440) فكان عمود الحالة يُقصّ ويلزم
+   تمريرٌ أفقيّ. الأسماء (المورد · الجهة) تلتفّ داخل عمود محدود، والشارة تحت الرقم لا بجانبه،
+   والحشو أضيق — والأرقام والتواريخ تبقى في سطر واحد. */
+.po-table td.po-c-wrap{white-space:normal;min-width:90px;max-width:140px;line-height:1.45}
+.po-table td.po-c-sector{white-space:normal;max-width:96px;line-height:1.45}
+.po-table .po-mark > span{margin-inline-start:0;margin-top:4px}
+.po-table td.po-c-delay{white-space:normal;max-width:120px;line-height:1.5}
+@media (min-width:901px){ .po-table th,.po-table td{padding-inline:10px} }
 .po-table th.sorted{color:var(--ink);position:relative}
 .po-table th.sorted::after{content:'↕';font-size:10px;margin-inline-start:4px;color:var(--accent)}
 .po-table .po-num{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13px}
@@ -3016,7 +3044,7 @@ body.data-loading .chart-card{opacity:.4;filter:blur(2.5px);pointer-events:none;
 .po-row-cancelled .po-num .seq{color:#9a9088;text-decoration:line-through}
 .po-row-cancelled .po-num .pfx{text-decoration:line-through}
 .po-row-cancelled .price,.po-row-cancelled .po-delay-pill{text-decoration:line-through;opacity:.75}
-.po-cancel-badge{display:inline-block;margin-inline-start:8px;padding:1px 8px;border-radius:20px;font-size:10px;font-weight:800;
+.po-cancel-badge{display:inline-block;margin-inline-start:8px;padding:1px 8px;border-radius:20px;font-size:11px;font-weight:800;
   background:rgba(192,57,43,0.12);color:var(--danger);vertical-align:middle;white-space:nowrap;text-decoration:none}
 .po-cancel-note{margin-top:10px;font-size:12px;background:rgba(192,57,43,0.07);border:1px solid rgba(192,57,43,0.35);
   color:var(--danger);border-radius:8px;padding:8px 12px;font-weight:600;line-height:1.7}
@@ -3024,7 +3052,7 @@ body.data-loading .chart-card{opacity:.4;filter:blur(2.5px);pointer-events:none;
 .po-row-partial td{background:rgba(196,162,101,0.10)}
 .po-row-partial:hover td{background:rgba(196,162,101,0.17)}
 .po-row-partial .po-num .seq{color:#8a6a30}
-.po-partial-badge{display:inline-flex;align-items:center;gap:5px;margin-inline-start:8px;padding:1px 8px;border-radius:20px;font-size:10px;font-weight:800;
+.po-partial-badge{display:inline-flex;align-items:center;gap:5px;margin-inline-start:8px;padding:1px 8px;border-radius:20px;font-size:11px;font-weight:800;
   background:rgba(196,162,101,0.22);color:#7a5a20;vertical-align:middle;white-space:nowrap}
 .po-partial-bar{display:inline-block;width:34px;height:5px;border-radius:3px;background:rgba(122,90,32,0.20);overflow:hidden;vertical-align:middle}
 .po-partial-bar i{display:block;height:100%;background:var(--accent-2)}
@@ -3035,7 +3063,7 @@ body.data-loading .chart-card{opacity:.4;filter:blur(2.5px);pointer-events:none;
 .po-row-done:hover td{background:rgba(45,106,79,0.10)}
 .po-row-done td:not(:first-child){color:var(--muted)}
 .po-row-done .po-num .seq{color:#1f4e3a}
-.po-done-badge{display:inline-block;margin-inline-start:8px;padding:1px 8px;border-radius:20px;font-size:10px;font-weight:800;
+.po-done-badge{display:inline-block;margin-inline-start:8px;padding:1px 8px;border-radius:20px;font-size:11px;font-weight:800;
   background:rgba(45,106,79,0.16);color:#1f4e3a;vertical-align:middle;white-space:nowrap}
 .po-gap-row td{background:repeating-linear-gradient(45deg,rgba(192,57,43,0.05),rgba(192,57,43,0.05) 8px,transparent 8px,transparent 16px);
   color:var(--danger);font-size:12px;font-weight:700;text-align:center;padding:5px 10px !important;letter-spacing:.02em}
@@ -3065,8 +3093,8 @@ body.data-loading .chart-card{opacity:.4;filter:blur(2.5px);pointer-events:none;
 .po-prio-عالي{background:rgba(196,162,101,0.16);color:#8a6a30}
 .po-prio-متوسط{background:rgba(122,113,104,0.10);color:#6a625a}
 .po-prio-منخفض{background:rgba(122,113,104,0.07);color:#9a9088}
-.po-row-actions{display:flex;gap:4px}
-.po-icon-btn{background:transparent;border:1px solid var(--border);border-radius:7px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);transition:all .15s}
+.po-row-actions{display:flex;gap:3px}
+.po-icon-btn{background:transparent;border:1px solid var(--border);border-radius:7px;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);transition:all .15s}
 .po-icon-btn:hover{border-color:var(--accent);color:var(--accent)}
 /* Board / Kanban */
 .po-board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:14px;overflow-x:auto;padding-bottom:8px}
@@ -3110,7 +3138,7 @@ body.data-loading .chart-card{opacity:.4;filter:blur(2.5px);pointer-events:none;
 .rep-multi-btn:hover{border-color:var(--accent,#9A7A45)}
 .rep-multi.has-sel .rep-multi-btn{border-color:var(--accent-2);background:rgba(196,162,101,.10);font-weight:700}
 .rep-multi-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rep-multi-caret{flex:none;opacity:.6;font-size:10px}
+.rep-multi-caret{flex:none;opacity:.6;font-size:11px}
 .rep-multi-panel{position:absolute;z-index:40;top:calc(100% + 4px);inset-inline-start:0;min-width:100%;
   max-width:280px;background:var(--surface);border:1px solid var(--border);border-radius:10px;
   box-shadow:0 10px 28px rgba(0,0,0,.16);padding:6px}
@@ -3186,7 +3214,7 @@ body.data-loading .chart-card{opacity:.4;filter:blur(2.5px);pointer-events:none;
 .po-tl-meta{font-size:11px;color:var(--muted);margin-top:2px}
 .po-drawer-actions{padding:16px 24px;display:flex;gap:8px;flex-wrap:wrap;position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--border)}
 /* Form auto fields + items */
-.po-auto-label .auto{font-size:9px;background:linear-gradient(135deg,#C4A265,#9A7A45);color:#231F20;padding:1px 6px;border-radius:6px;font-weight:700;margin-inline-start:5px}
+.po-auto-label .auto{font-size:11px;background:linear-gradient(135deg,#C4A265,#9A7A45);color:#231F20;padding:1px 6px;border-radius:6px;font-weight:700;margin-inline-start:5px}
 .form-input.auto-filled{background:rgba(196,162,101,0.07);border-color:rgba(196,162,101,0.3);color:#8a6a30;font-weight:700;font-family:'IBM Plex Mono',monospace}
 .po-items-block{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px;margin:6px 0 14px}
 .po-items-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
@@ -3204,7 +3232,9 @@ body.data-loading .chart-card{opacity:.4;filter:blur(2.5px);pointer-events:none;
 .po-import-stat b{font-size:18px;display:block;font-family:'IBM Plex Mono',monospace}
 .po-warn-row{font-size:12px;color:var(--danger);padding:3px 0}
 /* Charts/analytics within PO */
-.po-analytics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:6px}
+.po-analytics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:6px;align-items:start}
+/* جدولٌ بأعمدة كثيرة لا يُحشَر في ثلث الشاشة فتنكسر خلاياه ويُقصّ عموده الأخير */
+.po-analytics-grid > .po-card-box.wide{grid-column:1/-1}
 /* لوحة تحكم احترافية */
 .po-hero-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:14px}
 .po-hero{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 22px;display:flex;flex-direction:column;gap:4px;position:relative;overflow:hidden}
@@ -3222,7 +3252,11 @@ body.data-loading .chart-card{opacity:.4;filter:blur(2.5px);pointer-events:none;
 .po-dash-table th,.po-dash-table td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:right}
 .po-dash-table th{color:var(--muted);font-weight:700;font-size:12px}
 .po-dash-table td.lead{color:var(--ink);font-weight:600}
-.po-dash-table th.num,.po-dash-table td.num{text-align:center;font-family:'IBM Plex Mono',monospace}
+.po-dash-table th.num,.po-dash-table td.num{text-align:center;white-space:nowrap}
+.po-dash-table td.num{font-family:'IBM Plex Mono',monospace}
+/* عنوان العمود عربيّ وإن كانت خلاياه أرقاماً — بخطّ الواجهة لا بخطّ الأرقام المتباعد */
+/* عمود نصّيّ غير الأوّل (مورد · تفصيل): بخطّ الواجهة لا بخطّ الأرقام */
+.po-dash-table th.txt,.po-dash-table td.txt{text-align:right}
 .po-dash-table tbody tr:last-child td{border-bottom:none}
 .po-rep-note{font-size:13px;color:var(--muted);margin:0 0 12px}
 /* قسم متابعة الأمر داخل النموذج */
@@ -3972,23 +4006,30 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
         <div class="entry-layout">
           <div>
             <div class="form-card">
-              <div class="mode-toggle" role="tablist" aria-label="وضع الإدخال">
-                <button type="button" class="mode-btn active" id="mode-existing" data-mode="existing">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4-4"/></svg>
-                  صنف موجود
-                </button>
-                <button type="button" class="mode-btn" id="mode-new" data-mode="new">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
-                  بند جديد
-                </button>
-                <button type="button" class="mode-btn smart-import-btn" id="mode-import" title="رفع عرض سعر من مورد (PDF/Excel/صورة) واستخراج البنود تلقائياً">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              <!-- زرّا «صنف موجود/بند جديد» يبدّلان وضع هذا النموذج؛ أمّا «استيراد ذكي» و«تسعير طلب» فيفتحان
+                   أداةً أخرى — كانا داخل مفتاح التبديل نفسه بإطار ذهبيّ متقطّع فيُقرآن وضعاً ثالثاً ورابعاً. -->
+              <div class="entry-modebar">
+                <div class="mode-toggle" role="tablist" aria-label="وضع الإدخال">
+                  <button type="button" class="mode-btn active" id="mode-existing" data-mode="existing">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4-4"/></svg>
+                    صنف موجود
+                  </button>
+                  <button type="button" class="mode-btn" id="mode-new" data-mode="new">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
+                    بند جديد
+                  </button>
+                </div>
+                <div class="entry-file-actions">
+                  <span>أو من ملف:</span>
+                  <button type="button" class="btn btn-ghost btn-sm" id="mode-import" title="رفع عرض سعر من مورد (PDF/Excel/صورة) واستخراج البنود تلقائياً">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
                   استيراد ذكي
-                </button>
-                <button type="button" class="mode-btn smart-import-btn" id="mode-lookup" title="رفع طلب تسعير من قسم داخلي/مناقصة (PDF/Excel/صورة) ومطابقة بنوده بما هو مسعّر في النظام">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="mode-lookup" title="رفع طلب تسعير من قسم داخلي/مناقصة (PDF/Excel/صورة) ومطابقة بنوده بما هو مسعّر في النظام">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
                   تسعير طلب
-                </button>
+                  </button>
+                </div>
               </div>
 
               <div class="new-item-banner" id="new-item-banner" style="display:none">
@@ -4405,7 +4446,7 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
                   <th data-posort="sector">القطاع</th>
                   <th data-posort="total" style="text-align:left">الإجمالي</th>
                   <th data-posort="status">الحالة</th>
-                  <th data-posort="expected_delivery">التسليم المتوقع</th>
+                  <th data-posort="expected_delivery" title="التسليم المتوقع">موعد التسليم</th>
                   <th data-posort="days_delayed">التأخير</th>
                   <th data-posort="priority">الأولوية</th>
                   <th>إجراءات</th>
@@ -4459,7 +4500,7 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
             <div class="panel-header">
               <div class="panel-title">أكبر فرق سعريّ للصنف الواحد</div>
               <div style="display:flex;gap:6px">
-                <span class="badge" style="font-size:10px">الفرق = (أعلى − أدنى) ÷ المتوسط</span>
+                <span class="badge">الفرق = (أعلى − أدنى) ÷ المتوسط</span>
               </div>
             </div>
             <div class="panel-body" style="overflow-x:auto">
@@ -4469,7 +4510,6 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
                   <th style="text-align:end">أدنى</th>
                   <th style="text-align:end">أعلى</th>
                   <th>الفرق</th>
-                  <th>الدرجة</th>
                 </tr></thead>
                 <tbody id="variance-tbody"></tbody>
               </table>
@@ -8399,12 +8439,12 @@ function renderItems(){
         <td class="truncate" title="${escapeAttr(i.name||'')}">${escapeHtml(i.name||'—')}</td>
         <td><span class="badge gold">${escapeHtml(i.category||'—')}</span></td>
         <td class="muted">${escapeHtml(i.unit||'—')}</td>
-        <td style="text-align:end"><span class="price">${fmtPrice(i.last_price)}<span class="sar">ر.س</span></span> ${spark}</td>
+        <td style="text-align:end">${i.last_price==null?dash:`<span class="price">${fmtPrice(i.last_price)}<span class="sar">ر.س</span></span> ${spark}`}</td>
         <td style="text-align:end" class="muted">${cmp?fmtPrice(i.avg_price):dash}</td>
         <td style="text-align:end" class="muted">${cmp?fmtPrice(i.min_price):dash}</td>
         <td style="text-align:end" class="muted">${cmp?fmtPrice(i.max_price):dash}</td>
         <td style="text-align:center">${offersCell}</td>
-        <td class="muted">${fmtDate(i.last_date)}${staleChip}</td>
+        <td class="muted date">${fmtDate(i.last_date)}${staleChip}</td>
       </tr>
     `}).join('');
 
@@ -9179,8 +9219,8 @@ function renderHistory(){
         <td><span class="badge gold">${escapeHtml(h.category||'—')}</span></td>
         <td style="text-align:end"><span class="price">${fmtPrice(h.price)}<span class="sar">ر.س</span></span></td>
         <td class="muted">${escapeHtml(h.unit||'—')}</td>
-        <td class="truncate muted" title="${escapeAttr(h.supplier||'')}" style="max-width:200px">${histSupLink ? `<a href="#" data-supplier="${escapeAttr(h.supplier||'')}" data-action="open-supplier" style="color:inherit">${escapeHtml(h.supplier||'—')}</a>` : escapeHtml(h.supplier||'—')}</td>
-        <td class="muted">${fmtDate(h.date)}</td>
+        <td class="truncate muted" title="${escapeAttr(h.supplier||'')}" style="max-width:180px">${histSupLink ? `<a href="#" data-supplier="${escapeAttr(h.supplier||'')}" data-action="open-supplier" style="color:inherit">${escapeHtml(h.supplier||'—')}</a>` : escapeHtml(h.supplier||'—')}</td>
+        <td class="muted date">${fmtDate(h.date)}</td>
         <td class="muted mono" style="font-size:12px">${escapeHtml(h.reference||'—')}</td>
         <td>
           <div style="display:flex;gap:4px;justify-content:flex-end">
@@ -9702,10 +9742,14 @@ function renderSuppliers(more){
       + (_supCat && _supCat !== SUP_CAT_NONE && sort === 'offers' ? ` · <span title="من سعّر أصنافاً في هذا التصنيف يتقدّم على من أعلنه فقط">مرتّبون بما سعّروه فعلاً في «${escapeHtml(_supCat)}»</span>` : '')
       // تركيب العدد: يجيب «كيف صار العدد كذا؟» بلا تخمين — والبذرة غير المرفوعة تُميَّز
       + (!filtered && bd.seed ? ` · <b>${bd.cloud}</b> من السحابة · <b>${bd.seed}</b> من بذرة الإكسل <span style="opacity:.75">(لم تُرفع للسحابة بعد)</span>` : '')
-      + (bd.dupGroups ? ` · <a href="#" onclick="event.preventDefault();supShowDupes()" style="color:var(--warn)">⚠ ${bd.dupGroups} اسماً مكرّراً</a>` : '')
-      + ((n => n ? ` · <a href="#" onclick="event.preventDefault();supShowIdCollisions()" style="color:var(--danger)">⚠ أرقام سجلّ/ضريبيّ مشتركة بين موردين: ${n}</a>` : '')(supIdentityCollisions(STATE.suppliers).length))
-      // ملخّص النقص + روابط تُفعّل المرشّح مباشرةً (لا بحث يدويّ عمّن ينقصه ماذا)
-      + (!gapFilter ? supGapSummaryHtml() : '')
+      // سطرٌ ثانٍ مستقلّ لما يحتاج مراجعة — كان كل شيء في سطر واحد ملتفّ: العدد وتركيبه
+      // والتكرار وتصادم الأرقام والنقص، فلا يُعرف أين ينتهي الإحصاء ويبدأ التنبيه.
+      + (issues => issues.length ? `<div class="sup-count-issues">${issues.some(x=>x.warn)?'<span class="lbl">يحتاج مراجعة:</span>':''}${issues.map(x=>x.html).join('<span class="sep">·</span>')}</div>` : '')([
+        bd.dupGroups ? { warn:true, html:`<a href="#" onclick="event.preventDefault();supShowDupes()" style="color:var(--warn)">⚠ ${bd.dupGroups} اسماً مكرّراً</a>` } : null,
+        (n => n ? { warn:true, html:`<a href="#" onclick="event.preventDefault();supShowIdCollisions()" style="color:var(--danger)">⚠ أرقام سجلّ/ضريبيّ مشتركة بين موردين: ${n}</a>` } : null)(supIdentityCollisions(STATE.suppliers).length),
+        // ملخّص النقص + روابط تُفعّل المرشّح مباشرةً (لا بحث يدويّ عمّن ينقصه ماذا)
+        (g => g ? { warn: !g.includes('مكتملة'), html: g } : null)(!gapFilter ? supGapSummaryHtml().replace(/^ · /,'') : ''),
+      ].filter(Boolean))
     : '';
   const moreBox = document.getElementById('sup-more');
   if(moreBox){
@@ -18904,7 +18948,7 @@ function renderReportsCenter(){
           <div class="rep-card-foot">
             ${locked
               ? `<button class="btn btn-ghost btn-sm" disabled>صلاحية مطلوبة</button>`
-              : `<button class="btn btn-accent btn-sm" onclick="reportRun(${i})">
+              : `<button class="btn btn-ghost btn-sm rep-run" onclick="reportRun(${i})">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/></svg>
                   معاينة وتصدير
                 </button>`}
@@ -22257,6 +22301,8 @@ function poDays(n){
   if(n>=3 && n<=10) return n+' أيام';
   return n+' يوماً';
 }
+// العدد ووحدته لا ينفصلان على سطرين داخل الشارة («198» فوق «يوماً»)
+function poDaysNb(n){ return poDays(n).replace(/ /g,'\u00a0'); }
 function poDelayCell(po){
   const d=po.days_delayed||0;
   const cls=d===0?'po-delay-0':d<=7?'po-delay-mid':'po-delay-high';
@@ -22266,9 +22312,9 @@ function poDelayCell(po){
   if(po.status==='تسليم كامل'){
     const when=poFmtDate(po.actual_delivery);
     const tip=when!=='—'?` title="تاريخ الاستلام: ${escapeAttr(when)}"`:'';
-    return `<span class="po-delay-pill ${cls}"${tip}>${d===0?'سُلّم في الموعد':'سُلّم متأخراً '+poDays(d)}</span>`;
+    return `<span class="po-delay-pill ${cls}"${tip}>${d===0?'سُلّم في الموعد':'سُلّم متأخراً '+poDaysNb(d)}</span>`;
   }
-  return `<span class="po-delay-pill ${cls}">${d===0?'في الموعد':poDays(d)}</span>`;
+  return `<span class="po-delay-pill ${cls}">${d===0?'في الموعد':poDaysNb(d)}</span>`;
 }
 
 function renderPOTable(){
@@ -22286,7 +22332,7 @@ function renderPOTable(){
   if(!rows.length){ tb.innerHTML=`<tr><td colspan="11" style="text-align:center;padding:40px;color:var(--muted)">لا توجد أوامر شراء مطابقة. ابدأ بإضافة أمر أو استيراد ملف الإكسل.</td></tr>`; }
   else tb.innerHTML=rows.map((po,ri)=>{
     const n=escapeAttr(po.po_number);
-    const canEdit=hasPermission('can_edit_po'), canDel=hasPermission('can_delete_po');
+    const canEdit=hasPermission('can_edit_po');
     // فاصل يوضّح انقطاع التسلسل بين هذا الأمر وسابقه في الصفحة
     let gap='';
     if(showGaps && ri>0){
@@ -22314,20 +22360,20 @@ function renderPOTable(){
          + `<span class="po-partial-bar"><i style="width:${pi.pct}%"></i></span>${pi.received}/${pi.ordered}</span>`;
     }
     return gap+`<tr class="${cancelled?'po-row-cancelled':(done?'po-row-done':(partial?'po-row-partial':''))}" onclick="openPODrawer('${n}')" style="cursor:pointer">
-      <td>${poNumCell(po.po_number)}${mark}</td>
+      <td>${poNumCell(po.po_number)}${mark?`<div class="po-mark">${mark}</div>`:''}</td>
       <td>${poFmtDate(po.issue_date)}</td>
-      <td>${escapeHtml(po.supplier||'—')}</td>
-      <td>${poProjectCell(po)}</td>
-      <td>${escapeHtml(po.sector||'—')}</td>
+      <td class="po-c-wrap"><bdi>${escapeHtml(po.supplier||'—')}</bdi></td>
+      <td class="po-c-wrap">${poProjectCell(po)}</td>
+      <td class="po-c-sector">${escapeHtml(po.sector||'—')}</td>
       <td style="text-align:left" class="price">${fmtPrice(po.total)}</td>
       <td>${poStatusChip(po)}</td>
       <td>${poFmtDate(po.expected_delivery)}</td>
-      <td>${poDelayCell(po)}</td>
+      <td class="po-c-delay">${poDelayCell(po)}</td>
       <td><span class="po-prio po-prio-${escapeAttr(po.priority||'متوسط')}">${escapeHtml(po.priority||'—')}</span></td>
       <td><div class="po-row-actions" onclick="event.stopPropagation()">
         <button class="po-icon-btn" title="تفاصيل" onclick="openPODrawer('${n}')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
         ${canEdit?`<button class="po-icon-btn" title="تعديل" onclick="openPOModal('${n}')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 013 3L12 15l-4 1 1-4z"/></svg></button>`:''}
-        ${canDel?`<button class="po-icon-btn" title="حذف" onclick="deletePO('${n}')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></button>`:''}
+        <!-- الحذف في درج الأمر وحده (بتأكيد) لا في كل صفّ: زرّ حذفٍ بجانب «تعديل» في كل سطر نقرةٌ خاطئة واحدة عن خسارة أمر -->
       </div></td>
     </tr>`;
   }).join('');
@@ -22966,9 +23012,17 @@ function poBarRows(pairs,fmt){
   return pairs.map(([l,v])=>`<div class="po-bar-row"><span class="lbl" title="${escapeAttr(l)}">${escapeHtml(l)}</span><span class="barwrap"><span class="bar" style="width:${(v/max*100).toFixed(0)}%"></span></span><span class="val">${fmt?fmt(v):v}</span></div>`).join('');
 }
 function poPct(n,d){ return d>0 ? (n/d*100) : 0; }
+// العمود رقميّ حين تكون كل خلاياه أرقاماً (مع % · ر.س · يوم…)؛ وإلّا فهو نصّ يُكتب بخطّ الواجهة.
+// كان كل عمود غير الأوّل يأخذ خطّ الأرقام فتُكتب أسماء الموردين والتفاصيل العربية بخطّ أحاديّ المسافة.
+function poDashIsNumCell(c){
+  const t=String(c==null?'':c).replace(/<[^>]*>/g,'').replace(/ر\.س|يوم|أيام|%/g,'').trim();
+  return t==='' || /^[\d\s.,+\-−–—:#]+$/.test(t);
+}
 function poDashTable(headers,rows){
-  return `<table class="po-dash-table"><thead><tr>${headers.map((h,i)=>`<th${i?' class="num"':''}>${escapeHtml(String(h))}</th>`).join('')}</tr></thead><tbody>${
-    rows.map(r=>`<tr>${r.map((c,i)=>`<td${i?' class="num"':' class="lead"'}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const isNum=headers.map((_,i)=>i>0 && rows.every(r=>poDashIsNumCell(r[i])));
+  const cls=i=>i===0?' class="lead"':(isNum[i]?' class="num"':' class="txt"');
+  return `<table class="po-dash-table"><thead><tr>${headers.map((h,i)=>`<th${i?(isNum[i]?' class="num"':' class="txt"'):''}>${escapeHtml(String(h))}</th>`).join('')}</tr></thead><tbody>${
+    rows.map(r=>`<tr>${r.map((c,i)=>`<td${cls(i)}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 }
 function renderPODashboard(){
   const el=document.getElementById('po-dashboard'); if(!el) return;
@@ -23037,28 +23091,28 @@ function renderPODashboard(){
       <div class="po-analytics-grid">
         <div class="po-card-box"><h3>تفصيل الأوامر حسب الحالة</h3>${poDashTable(['الحالة','عدد','النسبة'],statusRows)}</div>
         <div class="po-card-box"><h3>قيمة المشتريات حسب القطاع</h3>${sectorRows.length?poDashTable(['القطاع','عدد','القيمة (ر.س)','النسبة'],sectorRows.map(r=>[r[0],r[1],fmtPrice(r[2]),poPct(r[2],sectorTotal).toFixed(1)+'%'])):'<div class="muted">لا بيانات</div>'}</div>
-        <div class="po-card-box"><h3>المشتريات حسب الجهة / المشروع</h3>${projRows.length?poDashTable(
-          ['الجهة / المشروع','عدد','القيمة (ر.س)','النسبة','متأخر'],
-          projRows.map(([k,x])=>[escapeHtml(k),x.c,fmtPrice(x.v),poPct(x.v,projTotal).toFixed(1)+'%',x.late])
-        ):'<div class="muted">لا بيانات</div>'}</div>
         <div class="po-card-box"><h3>⚠ تحليل التأخير والمخاطر</h3>${poDashTable(['المؤشر','القيمة','التفصيل'],[
-          ['نسبة الأوامر المتأخرة',poPct(lateNow.length,active.length).toFixed(1)+'%',lateNow.length+' أمر متأخر حالياً من '+active.length],
+          ['نسبة الأوامر المتأخرة',poPct(lateNow.length,active.length).toFixed(1)+'%','المتأخر حالياً: '+poFinOrders(lateNow.length)+' من '+active.length],
           ['متوسط أيام التأخير',avgDelay.toFixed(1),delays.length?('أعلى: '+maxDelay+' · أقل: '+minDelay+' يوم'):'لا يوجد تأخير'],
           ['قيمة الأوامر المتأخرة',fmtPrice(lateValue),poPct(lateValue,totalAll).toFixed(1)+'% من الإجمالي'],
           ['التسليم بدون تأخير',poPct(onTimeDelivered,delivered.length).toFixed(1)+'%',onTimeDelivered+' من '+delivered.length+' مُسلَّم في موعده'],
         ])}</div>
-        <div class="po-card-box"><h3>تقادم الأوامر المتأخرة</h3>${poDashTable(['الفئة','عدد الأوامر'],buckets.map(b=>[b[0],b[1]]))}</div>
-        <div class="po-card-box"><h3>التأخير حسب القطاع</h3>${sectorDelayRows.length?poDashTable(
+        <div class="po-card-box wide"><h3>المشتريات حسب الجهة / المشروع</h3>${projRows.length?poDashTable(
+          ['الجهة / المشروع','عدد','القيمة (ر.س)','النسبة','متأخر'],
+          projRows.map(([k,x])=>[escapeHtml(k),x.c,fmtPrice(x.v),poPct(x.v,projTotal).toFixed(1)+'%',x.late])
+        ):'<div class="muted">لا بيانات</div>'}</div>
+        <div class="po-card-box wide"><h3>التأخير حسب القطاع</h3>${sectorDelayRows.length?poDashTable(
           ['القطاع','أوامر','متأخر','إجمالي أيام','متوسط التأخير','قيمة المتأخر','الالتزام'],
           sectorDelayRows.map(r=>[escapeHtml(r.sector),r.count,r.late,r.tot,r.avg.toFixed(1)+' يوم',fmtPrice(r.lateVal),r.onTime.toFixed(0)+'%'])
         ):'<div class="muted">لا بيانات</div>'}</div>
-        <div class="po-card-box"><h3>أعلى الموردين حسب القيمة</h3>${topSup.length?poDashTable(['#','المورد','عدد','القيمة (ر.س)'],topSup.map((s,i)=>[medals[i],escapeHtml(s[0]),s[1].c,fmtPrice(s[1].v)])):'<div class="muted">لا بيانات</div>'}</div>
+        <div class="po-card-box"><h3>تقادم الأوامر المتأخرة</h3>${poDashTable(['الفئة','عدد الأوامر'],buckets.map(b=>[b[0],b[1]]))}</div>
+        <div class="po-card-box"><h3>أعلى الموردين حسب القيمة</h3>${topSup.length?poDashTable(['المورد','عدد','القيمة (ر.س)'],topSup.map((s,i)=>[medals[i]+'. <bdi>'+escapeHtml(s[0])+'</bdi>',s[1].c,fmtPrice(s[1].v)])):'<div class="muted">لا بيانات</div>'}</div>
         <div class="po-card-box"><h3>أداء مسؤولي المشتريات</h3>${offRows.length?poDashTable(['المسؤول','عدد','القيمة (ر.س)'],offRows.map(r=>[escapeHtml(r[0]),r[1],r[2]])):'<div class="muted">لا بيانات</div>'}</div>
         <div class="po-card-box"><h3>التحليل الشهري — حركة المشتريات</h3>${monRows.length?poDashTable(['الشهر','عدد','القيمة (ر.س)'],monRows):'<div class="muted">لا بيانات</div>'}</div>
         <div class="po-card-box"><h3>زمن المراحل ومرحلة الاختناق</h3>${
           ss.avgByStage.length
           ? `<div class="po-kpi-row" style="margin:0 0 12px">
-               <div class="po-kpi"><span class="t">مرحلة الاختناق (الأبطأ)</span><span class="v" style="font-size:14px">${escapeHtml(ss.bottleneck.stage)}</span><span class="t">متوسط ${poFmtDuration(ss.bottleneck.avg)}</span></div>
+               <div class="po-kpi"><span class="t">مرحلة الاختناق (الأبطأ)</span><span class="v" style="font-size:15px;font-family:inherit">${escapeHtml(ss.bottleneck.stage)}</span><span class="t">متوسط ${poFmtDuration(ss.bottleneck.avg)}</span></div>
                ${ss.avgCycle!=null?`<div class="po-kpi"><span class="t">متوسط زمن الدورة (إصدار→تسليم)</span><span class="v" style="font-size:15px">${poFmtDuration(ss.avgCycle)}</span><span class="t">${ss.cycleN} أمر مكتمل</span></div>`:''}
              </div>`+poDashTable(['المرحلة','متوسط المدة','عدد'],ss.avgByStage.map(r=>[escapeHtml(r.stage),poFmtDuration(r.avg),r.count]))
           : '<div class="muted">يُحتسب زمن المراحل من تحديثات الحالة. ابدأ بتحديث الأوامر عبر مراحلها لتظهر هنا.</div>'
@@ -25253,6 +25307,9 @@ function wfInjectUI(){
   const css = `
     .wf-bell{position:fixed;bottom:20px;inset-inline-start:20px;z-index:900;width:48px;height:48px;border-radius:50%;background:#231F20;color:var(--accent);border:1px solid rgba(196,162,101,0.4);box-shadow:0 4px 14px rgba(0,0,0,0.25);cursor:pointer;display:flex;align-items:center;justify-content:center}
     .wf-bell:hover{transform:translateY(-1px)}
+    /* الجهاز: الشريط الجانبي على اليمين، فالجرس عند inset-inline-start كان يغطّي بند «الذكاء الاصطناعي» في القائمة.
+       يُنقل إلى اليسار فوق زرّ المساعد، واللوحة تتبعه. */
+    @media (min-width:901px){ .wf-bell{inset-inline-start:auto;left:34px;bottom:96px} #wf-notif-panel{inset-inline-start:auto;left:34px;bottom:152px} }
     .wf-bell-badge{position:absolute;top:-4px;inset-inline-end:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#b8434a;color:#fff;font-size:11px;font-weight:700;display:none;align-items:center;justify-content:center}
     #wf-notif-panel{position:fixed;bottom:76px;inset-inline-start:20px;z-index:901;width:320px;max-height:60vh;overflow:auto;background:var(--surface,#fff);border:1px solid var(--border,#e5e0d5);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.18);display:none}
     .wf-notif-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--border,#eee);font-weight:700;font-size:13px;position:sticky;top:0;background:var(--surface,#fff)}
@@ -26280,10 +26337,8 @@ function renderAnalytics(){
   document.getElementById('variance-tbody').innerHTML = varItems.map(i=>{
     const v = i.variance;
     const cls = v>50?'variance-high':v>20?'variance-med':'variance-low';
-    const badgeCls = v>50?'volatility-high':v>20?'volatility-med':'volatility-low';
-    const badgeText = v>50?'عالٍ':v>20?'متوسط':'منخفض';
     return `<tr>
-      <td><span class="code" style="margin-inline-end:6px">${escapeHtml(i.code||'')}</span>${escapeHtml(i.name||'')}</td>
+      <td class="var-item"><span class="code">${escapeHtml(i.code||'')}</span>${escapeHtml(i.name||'')}</td>
       <td><span class="badge gold">${escapeHtml(i.category||'—')}</span></td>
       <td style="text-align:end;font-family:'IBM Plex Mono',monospace">${fmtPrice(i.min_price)}</td>
       <td style="text-align:end;font-family:'IBM Plex Mono',monospace">${fmtPrice(i.max_price)}</td>
@@ -26293,7 +26348,6 @@ function renderAnalytics(){
           <span style="font-family:'IBM Plex Mono',monospace;font-size:12px">${v.toFixed(0)}%</span>
         </div>
       </td>
-      <td><span class="volatility-badge ${badgeCls}">${badgeText}</span></td>
     </tr>`;
   }).join('');
 

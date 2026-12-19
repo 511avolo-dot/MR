@@ -249,7 +249,7 @@ function grabConst(name) {
 const NEEDED_FNS = [
   'poSeqParse', 'poSeriesKey', 'poNumCompare', 'poNumCell', 'poSeqSummary', 'poNextNumber',
   'poProjectList', 'poProjectCell', 'poProjectText', 'poIsPartial', 'poIsCancelled', 'poCancelInfo',
-  'poPartialInfo', 'poReceivedSum', 'poDays', 'poDelayCell', 'poStatusBadgeClass',
+  'poPartialInfo', 'poReceivedSum', 'poDays', 'poDaysNb', 'poDelayCell', 'poStatusBadgeClass',
   'poNormalizeStatus', 'poStatusStep', 'poParseDate', 'poToISO', 'poFmtDate',
   'recomputePOderived', 'poFilteredList', 'poFind',
   'repList', 'repFilterProjects', 'repFilterSectors', 'repScopeDesc', 'repDescList',
@@ -7687,6 +7687,78 @@ G('٧٨ — م5: مراجعة الشاشات المتبقية (صفحة المس
     /\.po-view-btn\{padding:7px 16px;min-height:36px;/.test(HTML) && /\.sup-th-sort\{[^}]*min-height:32px/.test(HTML));
   T('كود الصنف لا ينكسر على سطرين («BIN-» فوق «Q0001»)', /\.code-cell, \.code \{[^}]*white-space:nowrap/.test(HTML));
   T('قوائم التصفية تتقاسم الصفّ بالتساوي على الجوال', /\.toolbar > \.select\{flex:1 1 calc\(50% - 8px\);min-width:0\}/.test(HTML));
+}
+
+G('٧٩ — الجهاز: جداول لا تُقصّ · خلايا لا تنكسر · لا خطّ أرقام على العربية');
+{
+  const pageCss = HTML.replace(/\/\*[\s\S]*?\*\//g, '');   // الأنماط بلا تعليقاتها (القاعدة ٣٦)
+
+  /* ① جداول لوحة أوامر الشراء: العمود النصّيّ بخطّ الواجهة، والرقميّ بخطّ الأرقام */
+  const dashT = new Function('escapeHtml', grab('poDashIsNumCell') + ';' + grab('poDashTable') + '; return poDashTable;')(x => String(x));
+  const out = dashT(['المؤشر','القيمة','التفصيل'], [['نسبة','20.8%','10 أوامر من 48'],['قيمة','64,115.41','18.7% من الإجمالي']]);
+  const tds = [...out.matchAll(/<td class="(\w+)"/g)].map(m => m[1]);
+  T('العمود الرقميّ «num» والعمود النصّيّ «txt» (لا خطّ أرقام على «10 أوامر من 48»)',
+    tds.join(',') === 'lead,num,txt,lead,num,txt', tds.join(','));
+  const sup = dashT(['المورد','عدد','القيمة (ر.س)'], [['1. <bdi>الراشد</bdi>','2','96,795.5']]);
+  T('أعلى الموردين: الاسم في العمود الأوّل لا في عمود رقميّ ثانٍ', /class="lead">1\. <bdi>الراشد/.test(sup) && !/class="num"><bdi>/.test(sup));
+  T('عنوان العمود الرقميّ بخطّ الواجهة (الخطّ الأحاديّ للخلايا وحدها)',
+    /\.po-dash-table td\.num\{font-family:'IBM Plex Mono',monospace\}/.test(pageCss)
+    && !/\.po-dash-table th\.num[^{]*\{[^}]*monospace/.test(pageCss));
+  T('جدولا الجهة والتأخير حسب القطاع بعرض الشبكة كاملاً، والبطاقات لا تتمدّد فراغاً',
+    /<div class="po-card-box wide"><h3>المشتريات حسب الجهة/.test(HTML) && /<div class="po-card-box wide"><h3>التأخير حسب القطاع/.test(HTML)
+    && /\.po-analytics-grid > \.po-card-box\.wide\{grid-column:1\/-1\}/.test(pageCss) && /\.po-analytics-grid\{[^}]*align-items:start/.test(pageCss));
+  T('«10 أمر متأخر» صار بصيغة عدد صحيحة (poFinOrders)',
+    !/' أمر متأخر حالياً من '/.test(HTML) && /'المتأخر حالياً: '\+poFinOrders\(lateNow\.length\)/.test(HTML));
+
+  /* ② الأصناف والسجل: الشارات والتواريخ في سطر واحد */
+  T('الشارة لا تنكسر على أسطر («سلال / وحاويات / القمامة»)', /\.badge\{\s*display:inline-flex;align-items:center;gap:4px;white-space:nowrap;/.test(pageCss));
+  T('التاريخ في الجدولين لا ينكسر، وشارة «منذ N شهراً» تحت التاريخ لا بجانبه',
+    /td\.date\{white-space:nowrap\}/.test(pageCss) && /td\.date > \.badge\{display:flex;width:max-content/.test(pageCss)
+    && /<td class="muted date">\$\{fmtDate\(i\.last_date\)\}\$\{staleChip\}<\/td>/.test(HTML) && /<td class="muted date">\$\{fmtDate\(h\.date\)\}<\/td>/.test(HTML));
+  T('صنف بلا سعر يعرض «—» لا «—ر.س»', /\$\{i\.last_price==null\?dash:`<span class="price">/.test(HTML));
+  T('جداول البيانات على الجهاز بحشو أضيق', /@media \(min-width:901px\)\{ \.table-wrap th, \.table-wrap td\{ padding-inline:12px; \} \}/.test(pageCss));
+
+  /* ③ قائمة أوامر الشراء: أحد عشر عموداً تتّسع بلا قصّ */
+  const potSrc = grab('renderPOTable');
+  T('المورد والجهة والقطاع تلتفّ داخل عمود محدود، والشارة تحت الرقم',
+    /<td class="po-c-wrap"><bdi>\$\{escapeHtml\(po\.supplier/.test(potSrc) && /<td class="po-c-wrap">\$\{poProjectCell\(po\)\}/.test(potSrc)
+    && /<td class="po-c-sector">/.test(potSrc) && /<div class="po-mark">\$\{mark\}<\/div>/.test(potSrc));
+  T('لا زرّ حذف في كل صفّ — الحذف في درج الأمر (بتأكيد) وحده',
+    !/deletePO\(/.test(potSrc) && /onclick="deletePO\('\$\{n\}'\)">حذف<\/button>/.test(HTML));
+  const nb = new Function('poDays', grab('poDaysNb') + '; return poDaysNb;')(api.poDays);
+  T('العدد ووحدته لا ينفصلان داخل شارة التأخير', nb(198) === '198\u00a0يوماً' && !/ /.test(nb(212)), JSON.stringify(nb(198)));
+  T('شارات «مُسلَّم/ملغى/جزئي» بخطّ 11px لا 10px',
+    ['po-cancel-badge','po-partial-badge','po-done-badge'].every(c => new RegExp('\\.' + c + '\\{[^}]*font-size:11px').test(pageCss)));
+
+  /* ④ التحليلات: لا عمود «الدرجة» بعتبات مخترَعة، والكود فوق الاسم */
+  T('جدول الفرق السعري بلا عمود «الدرجة» (عالٍ/متوسط/منخفض)',
+    (v => !/الدرجة/.test(v) && v.includes('<th>الفرق</th>'))(HTML.slice(HTML.indexOf('id="variance-table"'), HTML.indexOf('id="variance-tbody"')))
+    && !/volatility-badge/.test(HTML) && /<td class="var-item"><span class="code">/.test(HTML));
+
+  /* ⑤ إدخال سعر: مفتاح الوضع وضعان فقط، والأداتان الأخريان خارجه */
+  const tl = HTML.slice(HTML.indexOf('<div class="mode-toggle" role="tablist" aria-label="وضع الإدخال">'));
+  const toggle = tl.slice(0, tl.indexOf('</div>'));
+  T('«استيراد ذكي» و«تسعير طلب» خارج مفتاح «صنف موجود/بند جديد»',
+    (toggle.match(/<button/g) || []).length === 2 && !/mode-import|mode-lookup/.test(toggle)
+    && /<div class="entry-file-actions">[\s\S]*?id="mode-import"[\s\S]*?id="mode-lookup"/.test(HTML) && !/smart-import-btn" id="mode-/.test(HTML));
+  T('خطوات «كيف تعمل هذه الصفحة؟» مقروءة على البطاقة الداكنة', /\.info-card\.dark \.info-steps li\{color:#ddd6ca/.test(pageCss));
+
+  /* ⑥ التقارير: لا زرّ ذهبيّ ممتلئ في كل بطاقة ولا شريط ذهبيّ علويّ */
+  T('زرّ البطاقة ثانويّ يتلوّن عند المرور، وبلا شريط علويّ',
+    /class="btn btn-ghost btn-sm rep-run" onclick="reportRun/.test(HTML) && !/class="btn btn-accent btn-sm" onclick="reportRun/.test(HTML)
+    && !/\.rep-card::before/.test(pageCss));
+
+  /* ⑦ الموردون: الإحصاء في سطر وما يحتاج مراجعة في سطر مستقلّ */
+  T('سطر «يحتاج مراجعة:» منفصل عن سطر العدد', /<div class="sup-count-issues">/.test(HTML) && /يحتاج مراجعة:/.test(HTML));
+
+  /* ⑧ الجرس لا يغطّي القائمة الجانبية على الجهاز */
+  T('الجرس على الجهاز في اليسار فوق زرّ المساعد (لا فوق بنود الشريط الجانبي)',
+    /@media \(min-width:901px\)\{ \.wf-bell\{inset-inline-start:auto;left:34px;bottom:96px\} #wf-notif-panel\{inset-inline-start:auto;left:34px;bottom:152px\} \}/.test(HTML));
+
+  /* ⑨ لا نصّ أصغر من 11px في الشارات المعروضة */
+  T('لا شارة بخطّ 9–10px (AI · مقلوب القائمة · تلقائي · أسهم الفرز)',
+    /\.rep-badge-ai\{\s*font-size:11px/.test(pageCss) && /\.rep-multi-caret\{[^}]*font-size:11px/.test(pageCss)
+    && /th \.sort-arrow\{[^}]*font-size:11px/.test(pageCss) && /\.form-label \.auto\{\s*font-size:11px/.test(pageCss));
 }
 
 /* ── النتيجة ─────────────────────────────────────────────────── */
