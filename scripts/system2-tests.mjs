@@ -2908,8 +2908,11 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
   T('لوحة القرار داخل شاشة المتابعة وتستعمل RPC',
     /async function prAct\(/.test(CODE) && /rpc\('pr_decide'/.test(CODE)
     && /prApprovalTimelineHTML\(pr\)/.test(CODE));
-  T('وحدة العملة تختفي مع الرقم المحجوب (لا «— ر.س»)',
-    /\$\{fmtPrice\(pr\.est_total\)\}\$\{canViewAmounts\(\)\?' ر\.س':''\}/.test(CODE));
+  /* الوحدة تلتصق برقمٍ حقيقيّ فقط: المحجوب يُسمّى «محجوب» والصفر «لم يُقدَّر» —
+     «— ر.س» كانت تظهر لطلبٍ لم يُسعَّر بعد وهي ليست قيمة. */
+  T('وحدة العملة لا تظهر إلا بجوار رقمٍ فعليّ (لا «— ر.س»)',
+    /!canViewAmounts\(\)\?'محجوب':Number\(pr\.est_total\)>0\?`\$\{fmtPrice\(pr\.est_total\)\} ر\.س`:'لم يُقدَّر'/.test(HTML)
+    && !/\$\{fmtPrice\(pr\.est_total\)\}\$\{canViewAmounts\(\)\?' ر\.س':''\}/.test(HTML));
 
   // ── سلوكيّ: صندوق يُشغّل دوال العرض الحقيقية ──
   const R = (() => {
@@ -3499,7 +3502,7 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
   T('وبوّابة الزرّ = بوّابة الفعل: تبويبا الرفع يختفيان بلا can_create_pr',
     /const canCreatePR = hasPermission\('can_create_pr'\)/.test(CODE)
     && /canCreatePR\?`<button[^`]+prGoView\('create'\)/.test(CODE)
-    && /hasPermission\('can_create_pr'\)\?`<button[^`]+prGoView\('templates'\)/.test(CODE));
+    && /canCreatePR\?`<button[^`]+prGoView\('create'\)[^`]+prGoView\('templates'\)/.test(CODE));
   T('والوجهة نفسها محروسة فلا تُفتَح بحالة قديمة',
     /if\(!canCreatePR && \(view==='create' \|\| view==='templates'\)\) view\s*=\s*'list'/.test(CODE)
     && /function prGoView[\s\S]{0,240}requirePermission\('can_create_pr'/.test(CODE));
@@ -3824,7 +3827,8 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
   T('  وفي شريط ملخّص شاشة الطلب',
     /المشروع \/ الجهة<\/small><b class="proj"[\s\S]{0,80}poProjectText\(pr\)/.test(CODE));
   T('  والبطاقة تُظهره قبل الاختصار على الشاشات الضيّقة (الترتيب الثاني)',
-    /repeat\(6,minmax\(0,1fr\)\)/.test(HTML));
+    /\.pr-work-summary\{display:grid;grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/.test(HTML)
+    && /<div class="pr-work-summary"><div class="pr-work-stat"><small>المشروع \/ الجهة<\/small>/.test(CODE));
 
   // ── تنبيه المعتمِد: فجوة كشفها سؤال المالك «هل وصل إيميل للسبكي؟» ──
   // بريد «بانتظار اعتمادك» يُرسَل مرّة واحدة عند الرفع؛ فتغيّر المعتمِد بعدها
@@ -4314,7 +4318,7 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
     /* ⚠️ النافذة **محدودة** والاستدعاء بصيغة الإقحام `${…}`: نمطٌ مفتوح
        (`[\s\S]*?`) يلتقط تعريف الدالّة نفسها لاحقاً في الملف فيمرّ وإن حُذف
        الاستدعاء — إيجابيّة كاذبة أمسكها البيت-بروف. */
-    && /function prWorkspaceOverviewHTML\(pr\)\{[\s\S]{0,3000}?\$\{prClaimCardHTML\(pr\)\}/.test(CODE));
+    && /function prWorkspaceOverviewHTML\(pr\)\{[\s\S]{0,3000}?const acts = [^\n]*prClaimCardHTML\(pr\)[\s\S]{0,600}?\$\{acts\}/.test(CODE));
   // «فريق المشتريات» ليست مسؤولاً — والقياس أثبت خمسة طلبات بلا صاحب.
   T('و«المسؤول» يُسمّى بشخصه متى استُلِم، ونداءٌ صريح متى كان بلا صاحب',
     /بانتظار من يستلمه من فريق المشتريات/.test(CODE)
@@ -4592,7 +4596,7 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
     /function prEditDraft\(id\)\{/.test(CODE) && /if\(!prCanEditRequest\(pr\)\)\{/.test(CODE)
     && !/if\(pr\.status!=='draft'\)\{ toast\('warn','غير قابل للتعديل'/.test(CODE));
   T('واللوحة على النظرة العامة، والطابور يدلّ على التعديل، والشاشة القديمة كذلك',
-    /function prWorkspaceOverviewHTML\(pr\)\{[\s\S]{0,3000}?\$\{prReturnedCardHTML\(pr\)\}/.test(CODE)
+    /function prWorkspaceOverviewHTML\(pr\)\{[\s\S]{0,3000}?const acts = [^\n]*prReturnedCardHTML\(pr\)[\s\S]{0,600}?\$\{acts\}/.test(CODE)
     && /pr\.status==='returned'&&prCanEditRequest\(pr\)/.test(CODE)
     && /const actionPanel = prCanEditRequest\(pr\)/.test(CODE));
   T('ولافتة المُحرِّر تُفرّق المُعاد عن المسودّة وتُظهر سبب الإعادة',
@@ -4746,7 +4750,9 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
   T('التنقّل: وضعٌ لما يخصّك ووضعٌ للتتبّع بمسار خمس خانات بعدّاداتها',
     /prWorkspaceNavButton\(mode,'action','inbox','يحتاج إجرائي',action\)/.test(CODE)
     && /prWorkspaceNavButton\(mode,'track','list','تتبّع الطلبات',live\)/.test(CODE)
-    && /PR_BUCKETS\.map\(b => btn\(b\.key, b\.label, by\[b\.key\]\|\|0, late\[b\.key\]\|\|0\)\)/.test(CODE));
+    && /flow\.map\(\(b,i\) => [^\n]*btn\(b\.key, b\.label, by\[b\.key\]\|\|0, late\[b\.key\]\|\|0\)\)/.test(CODE)
+    && /ended\.map\(b => endBtn\(b\.key, b\.label, by\[b\.key\]\|\|0, 0\)\)/.test(CODE)
+    && /endBtn\('live','كل الجاري',liveN,liveLate\)/.test(CODE));
   /* كل خانة تُعرِّف نفسها بسطر — الخانة الصامتة تُقرأ «كل الطلبات». */
   T('ولكل خانة سطرٌ يقول ما تحمله بالضبط',
     /pr-work-modehint/.test(CODE) && /\.pr-work-modehint\{/.test(HTML)
@@ -7424,6 +7430,48 @@ G('٧٥ — تدقيق الواجهة (م3-ب): سلّم خطوط واحد + أ�
   T('أنماط الشاشة بلا ألوان حالة/رماديات مكتوبة حرفيّاً', bad.length === 0, bad.slice(0, 6).join(' '));
   T('ومتغيّرات الحالة لا يعيد الوضع الداكن تعريفها (آمنة في الطباعة)',
     !/body\.dark\{[^}]*--(danger|success|warn|accent):/.test(HTML));
+}
+
+G('٧٦ — طلبات الشراء (الجولة الثانية): لا تكرار · مسار يُقرأ · جوال لا يخسر أفعاله');
+{
+  const card = grab('prQueueCardHTML'), pipe = grab('prPipelineHTML');
+  const ret = grab('prReturnedCardHTML'), ov = grab('prWorkspaceOverviewHTML');
+  /* البطاقة كانت تقول المرحلة ثلاثاً (عنوان المحطّة + شارة الحالة + سطر المرحلة). */
+  T('شارة الحالة على البطاقة حيث تُميِّز فقط (المسودّة/المُعاد · المرفوض/الملغى)',
+    /const badge = \(ph === 'requester' \|\| ph === 'stopped'\) \? prStatusBadge\(pr\.status\) : ''/.test(card)
+    && /<span class="pr-work-request-id">\$\{escapeHtml\(pr\.id\)\}<\/span>\$\{badge\}/.test(card)
+    && !/<\/span>\$\{prStatusBadge\(pr\.status\)\}/.test(card));
+  T('والمتأخر يُقاس بالمعتاد لمرحلته لا بالمطلق',
+    /المعتاد \$\{poDays\(info\.sla\)\}/.test(card) && /متأخر · /.test(card));
+  T('المسار الحيّ يُقرأ مساراً بفاصل اتّجاه، والمنتهي سطرٌ ثانويّ',
+    /pr-work-flowsep/.test(pipe) && /pr-work-ended/.test(pipe)
+    && /PR_BUCKETS\.filter\(b => PR_LIVE_BUCKETS\.includes\(b\.key\)\)/.test(pipe));
+  /* 🐛 مدير المساحة كان يقرأ «أُعيد إليك» على طلب أُعيد لغيره. */
+  T('«أُعيد إليك» لصاحب الطلب وحده، ولغيره «أُعيد إلى مقدّم الطلب»',
+    /mine\?'أُعيد إليك للاستكمال':`أُعيد إلى مقدّم الطلب/.test(ret)
+    && !/<h3>↩ أُعيد إليك للاستكمال<\/h3>/.test(ret));
+  T('ولا صندوق «المطلوب الآن» فوق بطاقة فعلٍ تقول الشيء نفسه',
+    /const nextBox = acts \? '' :/.test(ov) && /\$\{nextBox\}\$\{acts\}/.test(ov));
+  T('زرّ الرأس يسمّي وجهته ولا «متابعة الطلب» العامّة',
+    !/>متابعة الطلب<\/button>/.test(CODE) && /function prPrimaryActionHTML\(pr, stage\)\{/.test(CODE)
+    && /\$\{prPrimaryActionHTML\(pr,stage\)\}/.test(CODE));
+  T('ولا «التقرير» في الرأس (هو تبويب «محضر الطلب» نفسه) ولا «القوالب» في رأس طلبٍ بعينه',
+    !/onclick="prSetDetailTab\('report'\)">التقرير<\/button>/.test(CODE)
+    && !/hasPermission\('can_create_pr'\)\?`<button class="btn btn-ghost" onclick="prGoView\('templates'\)">القوالب/.test(CODE));
+  T('القيمة التقديرية لا تُعرَض «— ر.س»: محجوبة أو لم تُقدَّر',
+    /!canViewAmounts\(\)\?'<b class="muted">محجوبة<\/b>'/.test(HTML) && /لم تُقدَّر/.test(HTML)
+    && !/fmtPrice\(pr\.est_total\)\}\$\{canViewAmounts\(\)\?' ر\.س':''\}/.test(CODE));
+  T('ولا رقم طلب مبتور في شريط الملخّص (الرقم في المسار والعنوان)',
+    !/<small>رقم الطلب<\/small><b dir="ltr">/.test(CODE));
+  T('بحثٌ واحد على شاشة الطلبات: العامّ يُخفى ويبقى بحث الطلبات الشامل',
+    /document\.body\.classList\.toggle\('on-pr', page==='pr'\)/.test(CODE)
+    && /body\.on-pr \.topbar \.search\{display:none\}/.test(HTML));
+  /* 🐛 على الهاتف كان شريط الأفعال كلّه يُخفى — ومعه «طلب جديد» وهو المدخل الوحيد. */
+  T('«طلب جديد» يبقى على الهاتف (يُخفى «القوالب» و«تحديث» فقط)',
+    !/@media\(max-width:520px\)\{\.pr-work-top-actions\{display:none\}/.test(HTML)
+    && /\.pr-work-top-actions \.pr-work-tpl,\.pr-work-top-actions \.pr-work-reload\{display:none\}/.test(HTML));
+  T('مسار الطلب في التفاصيل يتّسع للوحة ولا يقصّ مرحلته الأخيرة',
+    /\.prw-node\{flex:1 1 0;min-width:100px;/.test(HTML) && !/\.prw-node\{flex-shrink:0;width:188px/.test(HTML));
 }
 
 /* ── النتيجة ─────────────────────────────────────────────────── */
