@@ -545,7 +545,7 @@ textarea.form-input{min-height:70px;resize:vertical;font-family:inherit}
 .supplier-grid.sup-list-mode{display:block;border:1px solid var(--border);border-radius:var(--radius,14px);background:var(--surface);overflow:hidden}
 .sup-row,.sup-head{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1.7fr) minmax(0,1.4fr) minmax(0,1.1fr) 96px minmax(0,1.1fr);gap:14px;align-items:center;padding:11px 16px}
 .sup-head{background:var(--ink,#0B1B36);color:#fff;font-size:12px;font-weight:700;position:sticky;top:0;z-index:1}
-.sup-th-sort{border:0;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer;padding:0;display:inline-flex;gap:4px;align-items:center}
+.sup-th-sort{border:0;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer;padding:6px 0;min-height:32px;display:inline-flex;gap:4px;align-items:center}
 .sup-th-sort[aria-sort="descending"]::after{content:'▼';font-size:9px}
 .sup-th-sort[aria-sort="ascending"]::after{content:'▲';font-size:9px}
 .sup-row{border-top:1px solid var(--border);cursor:pointer;transition:background .12s}
@@ -2376,7 +2376,7 @@ th { font-size:11px; letter-spacing:0.08em; padding:13px 18px; font-weight:700; 
 td { padding:13px 18px; font-size:14px; }
 tbody tr { transition: all var(--transition); }
 tbody tr:hover { background:linear-gradient(90deg,rgba(196,162,101,0.04) 0%,rgba(240,235,225,0.4) 100%); box-shadow:inset 2px 0 0 rgba(184,146,74,0.3); }
-.code-cell, .code { font-size:12px; letter-spacing:0.03em; padding:2px 7px; background:rgba(196,162,101,0.06); border-radius:5px; border:1px solid rgba(196,162,101,0.12); transition:all var(--transition); }
+.code-cell, .code { font-size:12px; letter-spacing:0.03em; padding:2px 7px; white-space:nowrap; background:rgba(196,162,101,0.06); border-radius:5px; border:1px solid rgba(196,162,101,0.12); transition:all var(--transition); }
 tr:hover .code-cell { background:rgba(196,162,101,0.10); }
 
 /* ── Forms ── */
@@ -2497,37 +2497,9 @@ body.dark .form-card { background:linear-gradient(145deg,var(--surface) 0%,rgba(
 /* ================================================================
    AI PAGE — ADVANCED INTELLIGENCE
    ================================================================ */
-.ai-page-hero {
-  background: linear-gradient(135deg, #111010 0%, #231F20 40%, #0a1f1b 100%);
-  border-radius: 20px; padding: 36px 40px; margin-bottom: 28px;
-  position: relative; overflow: hidden;
-  border: 1px solid rgba(196,162,101,0.20);
-  box-shadow: 0 16px 48px rgba(26,61,54,0.3);
-}
-.ai-page-hero::before {
-  content:''; position:absolute; top:-80px; left:-80px; width:300px; height:300px;
-  background: radial-gradient(circle, rgba(196,162,101,0.15) 0%, transparent 70%);
-  pointer-events:none;
-}
-.ai-page-hero::after {
-  content:''; position:absolute; bottom:-60px; right:-60px; width:240px; height:240px;
-  background: radial-gradient(circle, rgba(62,207,142,0.08) 0%, transparent 70%);
-  pointer-events:none;
-}
-.ai-hero-title {
-  font-family:'Fraunces',serif; font-size:30px; font-weight:700;
-  color:#f5f1ea; letter-spacing:-0.02em; margin-bottom:10px; position:relative;
-}
-.ai-hero-sub { font-size:14px; color:rgba(196,201,192,0.85); line-height:1.7; max-width:560px; position:relative; }
-.ai-hero-badge {
-  display:inline-flex; align-items:center; gap:6px;
-  background:rgba(196,162,101,0.20); border:1px solid rgba(184,146,74,0.3);
-  color:#d4aa5f; font-size:11px; font-weight:700; letter-spacing:0.08em;
-  padding:4px 12px; border-radius:20px; margin-bottom:16px;
-}
-.ai-hero-badge::before { content:''; width:6px; height:6px; border-radius:50%; background:#d4aa5f; animation:pulse 2s infinite; }
-.ai-tools-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:28px; }
-@media(max-width:1200px) { .ai-tools-grid { grid-template-columns:repeat(2,1fr); } }
+.ai-tools-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:28px; }
+@media(max-width:1200px) { .ai-tools-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) { .ai-tools-grid { grid-template-columns:minmax(0,1fr); } }
 
 .ai-tool-card {
   background: var(--surface); border: 1px solid rgba(229,220,203,0.7);
@@ -2555,13 +2527,6 @@ body.dark .form-card { background:linear-gradient(145deg,var(--surface) 0%,rgba(
 .ai-tool-icon.green { background: linear-gradient(135deg,#2d6a4f,#1b4332); color:#74c69d; }
 .ai-tool-title { font-family:'Fraunces',serif; font-size:16px; font-weight:700; color:var(--ink); margin-bottom:6px; }
 .ai-tool-desc { font-size:13px; color:var(--muted); line-height:1.6; }
-.ai-tool-badge {
-  position:absolute; top:14px; left:14px;
-  font-size:10px; font-weight:700; letter-spacing:0.08em;
-  padding:3px 8px; border-radius:8px;
-}
-.ai-tool-badge.new { background:rgba(196,162,101,0.15); color:var(--accent-2); border:1px solid rgba(196,162,101,0.20); }
-.ai-tool-badge.live { background:rgba(45,106,79,0.12); color:var(--success); border:1px solid rgba(45,106,79,0.2); }
 
 /* AI Workspace */
 .ai-workspace { display:none; }
@@ -2575,8 +2540,9 @@ body.dark .form-card { background:linear-gradient(145deg,var(--surface) 0%,rgba(
 .ai-workspace-sub { font-size:13px; color:var(--muted); margin-top:3px; }
 
 /* Anomaly detection */
-.anomaly-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:20px; }
-@media(max-width:1100px) { .anomaly-grid { grid-template-columns:1fr 1fr; } }
+.anomaly-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-bottom:20px; }
+@media(max-width:1100px) { .anomaly-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) { .anomaly-grid { grid-template-columns:minmax(0,1fr); } }
 .anomaly-card {
   background:var(--surface); border:1px solid rgba(229,220,203,0.7);
   border-radius:14px; padding:18px 20px;
@@ -2624,7 +2590,7 @@ body.dark .form-card { background:linear-gradient(145deg,var(--surface) 0%,rgba(
 .forecast-range-label { font-size:11px; color:var(--muted); margin-top:2px; }
 
 /* Supplier recommender */
-.rec-layout { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.rec-layout { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
 @media(max-width:1100px) { .rec-layout { grid-template-columns:1fr; } }
 .rec-card {
   background:var(--surface); border:1px solid rgba(229,220,203,0.7);
@@ -3021,7 +2987,7 @@ body.data-loading .chart-card{opacity:.4;filter:blur(2.5px);pointer-events:none;
 .po-kpi.gold .po-kpi-value{color:var(--accent-2)}
 .po-viewbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .po-views{display:inline-flex;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:3px;gap:2px}
-.po-view-btn{padding:7px 16px;border:none;background:transparent;color:var(--muted);font-family:inherit;font-size:13px;font-weight:600;border-radius:8px;cursor:pointer;transition:all .15s}
+.po-view-btn{padding:7px 16px;min-height:36px;border:none;background:transparent;color:var(--muted);font-family:inherit;font-size:13px;font-weight:600;border-radius:8px;cursor:pointer;transition:all .15s}
 .po-view-btn:hover{color:var(--ink)}
 .po-view-btn.active{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm)}
 .po-actions{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
@@ -3468,6 +3434,8 @@ html{overflow-x:clip}
   /* أشرطة الأدوات تلتفّ بدل أن تدفع الصفحة (صفّ أزرار الأصناف = 402px على 393px) */
   .toolbar,.toolbar>div{flex-wrap:wrap}
   .toolbar .btn{flex:0 1 auto}
+  /* قوائم التصفية تتقاسم الصفّ بالتساوي بدل أن تأخذ كلٌّ عرض أطول خياراتها (عروض متفاوتة تبدو عشوائية) */
+  .toolbar > .select{flex:1 1 calc(50% - 8px);min-width:0}
 
   /* ── النوافذ: ورقة سفليّة (سلوك التطبيقات) ────────────────────────────
      ⚠️ الأسماء الصحيحة: `.modal-overlay` هو الغلاف الثابت و`.modal` هو الصندوق
@@ -3925,7 +3893,7 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
         <div class="page-header">
           <div class="page-eyebrow">كتالوج الأصناف</div>
           <h1 class="page-title">الأصناف</h1>
-          <p class="page-subtitle">دليل شامل لجميع الأصناف المعتمدة مع آخر الأسعار، المتوسط، والأدنى والأعلى حسب السجل التاريخي.</p>
+          <p class="page-subtitle">كل أصناف الكتالوج بآخر سعر، ومعه المتوسط والأدنى والأعلى حين يكون للصنف أكثر من سعر.</p>
         </div>
         <div class="toolbar">
           <input type="text" class="input" id="items-search" placeholder="ابحث بالاسم أو الكود..." style="flex:1;max-width:360px">
@@ -4163,7 +4131,7 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
         <div class="page-header">
           <div class="page-eyebrow">أداة التسعير</div>
           <h1 class="page-title">التسعير الذكي</h1>
-          <p class="page-subtitle">ابحث عن عدة بنود في وقت واحد، اخترها، رتّبها، واطبع عرض تسعير احترافي بضغطة واحدة.</p>
+          <p class="page-subtitle">ابحث عن عدّة بنود، اخترها ورتّبها، ثم اطبع عرض التسعير أو صدّره إلى Excel.</p>
         </div>
 
         <div class="sp-layout">
@@ -4299,9 +4267,9 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
       <!-- SUPPLIERS -->
       <section class="page" id="page-suppliers">
         <div class="page-header">
-          <div class="page-eyebrow">الشركاء المعتمدون</div>
+          <div class="page-eyebrow">الموردون</div>
           <h1 class="page-title">دليل الموردين</h1>
-          <p class="page-subtitle">الموردون المعتمدون مع بيانات الاتصال الكاملة، عدد العروض السابقة، والتخصصات.</p>
+          <p class="page-subtitle">بيانات التواصل والتصنيفات لكل مورد، وما سعّره فعلاً في السجل.</p>
         </div>
         <div class="toolbar">
           <input type="text" class="input" id="sup-search" placeholder="ابحث: الاسم · ما يورّده (صنف أو تخصص) · الهاتف · البريد · السجل التجاري" style="flex:1;max-width:420px">
@@ -4374,7 +4342,7 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
         <div class="page-header">
           <div class="page-eyebrow">إدارة المشتريات</div>
           <h1 class="page-title">أوامر الشراء</h1>
-          <p class="page-subtitle">متابعة ذكية لكل أوامر الشراء — من الإصدار حتى التسليم والسداد. انقر أي مؤشر للتصفية الفورية.</p>
+          <p class="page-subtitle">أوامر الشراء من الإصدار حتى التسليم. انقر أي مؤشر لتصفية القائمة به.</p>
         </div>
 
         <div class="po-kpi-strip" id="po-kpi-strip"></div>
@@ -4457,9 +4425,9 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
       <!-- REPORTS CENTER -->
       <section class="page" id="page-reports">
         <div class="page-header">
-          <div class="page-eyebrow">مركز موحّد</div>
+          <div class="page-eyebrow">التقارير</div>
           <h1 class="page-title">مركز التقارير</h1>
-          <p class="page-subtitle">كل تقارير المنظومة في مكان واحد — بهوية رسمية موحّدة. اختر التقرير، حدّد الفترة والمرشّحات، ثم عاين وصدّر (طباعة / PDF / Word).</p>
+          <p class="page-subtitle">اختر التقرير وحدّد الفترة والمرشّحات، ثم عاينه واطبعه أو صدّره بصيغة PDF أو Word.</p>
         </div>
         <div id="reports-center"></div>
       </section>
@@ -4469,7 +4437,7 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
         <div class="page-header">
           <div class="page-eyebrow">المعايير</div>
           <h1 class="page-title">منهجية التسمية الاحترافية</h1>
-          <p class="page-subtitle">قواعد موحّدة لتسمية الأصناف بالعربية الاحترافية — لضمان الاتساق عبر جميع السجلات وسهولة البحث.</p>
+          <p class="page-subtitle">قواعد تسمية الأصناف بالعربية، كي تبقى الأسماء متّسقة ويسهل البحث بها.</p>
         </div>
         <div class="method-grid" id="method-grid"></div>
       </section>
@@ -4477,7 +4445,7 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
       <!-- ANALYTICS PAGE -->
       <section class="page" id="page-analytics">
         <div class="page-header">
-          <div class="page-eyebrow">ذكاء البيانات</div>
+          <div class="page-eyebrow">تحليل الأسعار</div>
           <h1 class="page-title">التحليلات المتقدمة</h1>
           <p class="page-subtitle">حركة الأسعار للصنف الواحد: أين يختلف السعر بين العروض، وأين ارتفع آخر سعر عن أدنى سعر سُجّل.</p>
         </div>
@@ -4733,49 +4701,41 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
 
       <section class="page" id="page-ai">
         <div class="page-header">
-          <div class="page-eyebrow">مدعوم بالذكاء الاصطناعي</div>
+          <div class="page-eyebrow">المساعد</div>
           <h1 class="page-title">مركز الذكاء الاصطناعي</h1>
-          <p class="page-subtitle">أدوات ذكاء اصطناعي متقدمة مدمجة مباشرة في بيانات نظامك — توقع الأسعار، كشف الشذوذ، توصية الموردين، وتقارير تلقائية.</p>
+          <p class="page-subtitle">أدوات تعمل على سجل الأسعار والموردين. ثلاث منها حسابات على السجل، والتقرير المكتوب وحده يُولَّد عبر Google Gemini.</p>
         </div>
 
-        <!-- Hero banner -->
-        <div class="ai-page-hero">
-          <div class="ai-hero-badge">يعمل عبر Google Gemini</div>
-          <div class="ai-hero-title">ذكاء اصطناعي يفهم بياناتك</div>
-          <div class="ai-hero-sub">يحلل النظام كامل سجلات الأسعار والموردين في الوقت الفعلي، ويقدم توصيات مدروسة لتحسين قرارات الشراء وتقليل التكاليف.</div>
-        </div>
 
         <!-- 4 AI tools -->
         <div class="ai-tools-grid">
           <div class="ai-tool-card" data-tool="anomaly" onclick="switchAITool('anomaly')">
-            <span class="ai-tool-badge live">مباشر</span>
             <div class="ai-tool-icon teal">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             </div>
             <div class="ai-tool-title">كشف الشذوذ</div>
-            <div class="ai-tool-desc">يرصد الأصناف التي انحرفت أسعارها بشكل غير طبيعي عن التاريخي ويصنفها حسب الخطورة.</div>
+            <div class="ai-tool-desc">الأصناف التي ابتعد آخر سعر لها عن متوسط أسعارها بـ10% فأكثر، مرتّبة بمقدار الفرق.</div>
           </div>
           <div class="ai-tool-card" data-tool="forecast" onclick="switchAITool('forecast')">
             <div class="ai-tool-icon gold">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
             </div>
             <div class="ai-tool-title">توقع الأسعار</div>
-            <div class="ai-tool-desc">يتنبأ بالسعر القادم لأي صنف بناءً على اتجاه السعر التاريخي مع نطاق الثقة.</div>
+            <div class="ai-tool-desc">خطّ اتجاه بسيط من الأسعار المسجّلة للصنف — تقدير تقريبيّ لا سعرٌ مضمون.</div>
           </div>
           <div class="ai-tool-card" data-tool="recommend" onclick="switchAITool('recommend')">
             <div class="ai-tool-icon blue">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
             </div>
-            <div class="ai-tool-title">توصية المورد</div>
-            <div class="ai-tool-desc">يختار أفضل مورد لكل فئة بناءً على السعر والنشاط والاتساق والموثوقية التاريخية.</div>
+            <div class="ai-tool-title">موردو الفئة</div>
+            <div class="ai-tool-desc">الموردون الأكثر تسعيراً في الفئة، وعدد الأصناف التي سعّروها.</div>
           </div>
           <div class="ai-tool-card" data-tool="report" onclick="switchAITool('report')">
-            <span class="ai-tool-badge new">AI</span>
             <div class="ai-tool-icon green">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
             </div>
             <div class="ai-tool-title">تقرير ذكي</div>
-            <div class="ai-tool-desc">يولّد تقرير مشتريات شامل بالعربية بضغطة واحدة مع توصيات قابلة للتنفيذ.</div>
+            <div class="ai-tool-desc">تقرير مكتوب بالعربية يُولَّد عبر Google Gemini من بيانات الأصناف والأسعار والموردين.</div>
           </div>
         </div>
 
@@ -4831,8 +4791,8 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8z"/></svg>
             </div>
             <div>
-              <div class="ai-workspace-title">توصية أفضل مورد</div>
-              <div class="ai-workspace-sub">تقييم الموردين بناءً على السعر والنشاط والاتساق</div>
+              <div class="ai-workspace-title">أكثر الموردين تسعيراً في الفئة</div>
+              <div class="ai-workspace-sub">عدد الأسعار والأصناف المسجّلة لكل مورد — عدٌّ من السجل لا تقييمٌ لجودة المورد</div>
             </div>
             <div style="margin-inline-start:auto;display:flex;gap:8px;align-items:center">
               <select class="select" id="rec-category" style="font-size:13px">
@@ -26845,20 +26805,24 @@ function renderForecast(code){
   const item = STATE.items.find(i=>i.code===code);
   if(!item||!item.avg_price) return;
 
-  const hist = STATE.history.filter(h=>h.code===code&&h.price&&h.date).sort((a,b)=>a.date.localeCompare(b.date));
+  /* الملاحظات المتمايزة وحدها (النسخ المكرّرة لا تُرجّح الخطّ)، والمحور الأفقيّ
+     **الزمن بالأيام** لا ترتيب السجلّ — سعران في يوم وسعرٌ بعد سنة ليسا ثلاث خطوات متساوية. */
+  const hist = dashDistinctHistory(STATE.history).filter(h=>h.code===code&&h.price&&h.date).sort((a,b)=>a.date.localeCompare(b.date));
   let forecast, low, high, trend='مستقر', trendPct=0;
+  const dayOf = d => Math.round(new Date(String(d).slice(0,10)).getTime()/86400000);
+  const spanDays = hist.length ? dayOf(hist[hist.length-1].date) - dayOf(hist[0].date) : 0;
 
-  if(hist.length>=3){
-    // Simple linear regression
-    const n=hist.length;
-    const xs=hist.map((_,i)=>i), ys=hist.map(h=>Number(h.price));
+  if(hist.length>=3 && spanDays>0){
+    const n=hist.length, d0=dayOf(hist[0].date);
+    const xs=hist.map(h=>dayOf(h.date)-d0), ys=hist.map(h=>Number(h.price));
     const xMean=xs.reduce((a,b)=>a+b,0)/n, yMean=ys.reduce((a,b)=>a+b,0)/n;
     const slope=(xs.reduce((s,x,i)=>s+(x-xMean)*(ys[i]-yMean),0))/(xs.reduce((s,x)=>s+(x-xMean)**2,0)||1);
-    forecast = Math.max(0, yMean + slope*n);
+    // التقدير بعد 90 يوماً من آخر سعر؛ والاتجاه = التغيّر المقدَّر في سنة نسبةً للمتوسط
+    forecast = Math.max(0, yMean + slope*((xs[n-1]+90)-xMean));
     const std = Math.sqrt(ys.reduce((s,y)=>s+(y-yMean)**2,0)/n);
-    low = Math.max(0, forecast - std*1.2);
-    high = forecast + std*1.2;
-    trendPct = yMean>0?slope/yMean*100:0;
+    low = Math.max(0, forecast - std);
+    high = forecast + std;
+    trendPct = yMean>0?slope*365/yMean*100:0;
     trend = Math.abs(trendPct)<5?'مستقر':trendPct>0?'تصاعدي':'تنازلي';
   } else {
     forecast = item.avg_price;
@@ -26898,91 +26862,65 @@ function renderForecast(code){
 
   document.getElementById('forecast-result').innerHTML = `
     <div class="forecast-price-display">
-      <div class="forecast-price-label">السعر المتوقع</div>
+      <div class="forecast-price-label">${hist.length>=3 && spanDays>0 ? 'تقدير السعر بعد 90 يوماً' : 'متوسط الأسعار المسجّلة'}</div>
       ${sparkSVG}
       <div class="forecast-price-val">${fmtPrice(forecast)}</div>
       <div class="forecast-price-unit">ريال سعودي / ${escapeHtml(item.unit||'وحدة')}</div>
       <div style="margin-top:10px;display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 14px;font-size:12px;font-weight:600;color:${trendColor}">
-        ${trendIcon} الاتجاه ${trend} ${Math.abs(trendPct)>0.5?`(${Math.abs(trendPct).toFixed(1)}%)` : ''}
+        ${trendIcon} الاتجاه ${trend} ${Math.abs(trendPct)>0.5?`(${Math.abs(trendPct).toFixed(1)}% سنوياً)` : ''}
       </div>
     </div>
     <div class="forecast-range">
       <div class="forecast-range-item">
         <div class="forecast-range-val low">${fmtPrice(low)}</div>
-        <div class="forecast-range-label">الحد الأدنى المحتمل</div>
+        <div class="forecast-range-label">أدنى النطاق (± تشتّت الأسعار)</div>
       </div>
       <div style="width:1px;background:var(--border)"></div>
       <div class="forecast-range-item">
         <div class="forecast-range-val high">${fmtPrice(high)}</div>
-        <div class="forecast-range-label">الحد الأعلى المحتمل</div>
+        <div class="forecast-range-label">أعلى النطاق</div>
       </div>
     </div>
     <div style="margin-top:14px;padding:12px;background:rgba(196,162,101,0.06);border-radius:10px;border:1px solid rgba(196,162,101,0.15);font-size:13px;color:var(--ink-2)">
-      <strong>ملاحظة:</strong> التوقع مبني على ${hist.length} سجل سعري تاريخي باستخدام الانحدار الخطي البسيط.
+      <strong>ملاحظة:</strong> ${hist.length>=3 && spanDays>0 ? `خطّ اتجاه من ${hist.length} أسعار متمايزة على ${spanDays} يوماً — تقدير تقريبيّ، وأسعار موردين مختلفين تدخل فيه معاً.` : 'أقلّ من ثلاثة أسعار في تواريخ مختلفة، فالرقم هو متوسط الأسعار المسجّلة لا اتجاهاً.'}
     </div>`;
 }
 
 /* ── SUPPLIER RECOMMENDATIONS ── */
 function renderRecommendations(category){
-  const hist = category
-    ? STATE.history.filter(h=>h.category===category)
-    : STATE.history;
-
-  // Score each supplier
-  const supMap={};
-  hist.forEach(h=>{
-    if(!h.supplier||!h.price) return;
-    if(!supMap[h.supplier]) supMap[h.supplier]={name:h.supplier,prices:[],items:new Set(),dates:[]};
-    supMap[h.supplier].prices.push(Number(h.price));
-    supMap[h.supplier].items.add(h.code);
-    supMap[h.supplier].dates.push(h.date||'');
+  /* عدٌّ صادق من السجل: كم سعراً متمايزاً سجّل المورد في الفئة وكم صنفاً.
+     ⚠️ كانت هنا «نقاط» مركّبة بأوزان مخترعة (اتساق = تشتّت أسعار أصناف مختلفة ·
+     «سعر» = 100 − متوسط أسعار أصناف لا يجمعها شيء) تُعلن «المورد المقترح» —
+     رقمٌ لا يعني شيئاً يُقرأ توصية. القاعدة (م2): لا درجة مركّبة بأوزان مخترعة. */
+  const catOf = h => (STATE.items.find(i => i.code === h.code) || {}).category || h.category || '';
+  const hist = dashDistinctHistory(STATE.history).filter(h => h.supplier && h.price && (!category || catOf(h) === category));
+  const supMap = {};
+  hist.forEach(h => {
+    const k = h.supplier;
+    if(!supMap[k]) supMap[k] = { name:k, n:0, items:new Set(), last:'' };
+    supMap[k].n++; supMap[k].items.add(h.code);
+    if((h.date||'') > supMap[k].last) supMap[k].last = h.date || '';
   });
-
-  const scored = Object.values(supMap).map(s=>{
-    const avg = s.prices.reduce((a,b)=>a+b,0)/(s.prices.length||1);
-    const std = Math.sqrt(s.prices.reduce((a,p)=>a+(p-avg)**2,0)/(s.prices.length||1));
-    const consistency = Math.max(0,100 - (std/avg*100||0));
-    const activityScore = Math.min(100, s.prices.length*5);
-    const diversityScore = Math.min(100, s.items.size*10);
-    const priceScore = avg>0 ? Math.max(0, 100 - avg/10) : 50;
-    const total = consistency*0.4 + activityScore*0.3 + diversityScore*0.2 + priceScore*0.1;
-    return {...s, avg, consistency, activityScore, diversityScore, total: Math.round(total), offerCount:s.prices.length, itemCount:s.items.size};
-  }).sort((a,b)=>b.total-a.total).slice(0,4);
-
-  if(scored.length===0){
-    document.getElementById('rec-content').innerHTML=`<div style="padding:40px;text-align:center;color:var(--muted);grid-column:1/-1">لا توجد بيانات كافية للتوصية</div>`;
+  const rows = Object.values(supMap)
+    .sort((a,b) => b.n - a.n || b.items.size - a.items.size || a.name.localeCompare(b.name,'ar'))
+    .slice(0, 8);
+  const box = document.getElementById('rec-content');
+  if(!box) return;
+  if(!rows.length){
+    box.innerHTML = `<div style="padding:40px;text-align:center;color:var(--muted);grid-column:1/-1">لا أسعار مسجّلة في هذه الفئة</div>`;
     return;
   }
-
-  const maxScore=scored[0].total||1;
-  const ranks=[{cls:'gold',label:'الأفضل'},{cls:'silver',label:'ثانياً'},{cls:'bronze',label:'ثالثاً'},{cls:'',label:'رابعاً'}];
-
-  document.getElementById('rec-content').innerHTML = scored.map((s,i)=>`
-    <div class="rec-card ${i===0?'top':''}">
-      <div class="rec-rank">
-        <div class="rec-rank-badge ${ranks[i]?.cls||''}">${i+1}</div>
-        ${ranks[i]?.label||''}
-        ${i===0?'<span style="margin-inline-start:auto;font-size:10px;background:rgba(196,162,101,0.12);color:var(--accent-2);padding:2px 8px;border-radius:8px;font-weight:700;border:1px solid rgba(196,162,101,0.20)">المورد المقترح</span>':''}
-      </div>
-      <div class="rec-name">${escapeHtml(s.name)}</div>
-      <div class="rec-score-bar"><div class="rec-score-fill" style="width:${(s.total/maxScore*100).toFixed(0)}%"></div></div>
-      <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:700;color:var(--primary)">نقاط: ${s.total}</div>
+  const max = rows[0].n || 1;
+  box.innerHTML = rows.map(s => `
+    <div class="rec-card">
+      <div class="rec-name"><bdi>${escapeHtml(s.name)}</bdi></div>
+      <div class="rec-score-bar"><div class="rec-score-fill" style="width:${(s.n/max*100).toFixed(0)}%"></div></div>
       <div class="rec-metrics">
-        <div class="rec-metric">
-          <div class="rec-metric-val">${s.consistency.toFixed(0)}%</div>
-          <div class="rec-metric-label">الاتساق</div>
-        </div>
-        <div class="rec-metric">
-          <div class="rec-metric-val">${s.offerCount}</div>
-          <div class="rec-metric-label">العروض</div>
-        </div>
-        <div class="rec-metric">
-          <div class="rec-metric-val">${s.itemCount}</div>
-          <div class="rec-metric-label">الأصناف</div>
-        </div>
+        <div class="rec-metric"><div class="rec-metric-val">${s.n}</div><div class="rec-metric-label">سعر مسجّل</div></div>
+        <div class="rec-metric"><div class="rec-metric-val">${s.items.size}</div><div class="rec-metric-label">صنف</div></div>
+        <div class="rec-metric"><div class="rec-metric-val" style="font-size:12px">${s.last ? escapeHtml(fmtDate(s.last)) : '—'}</div><div class="rec-metric-label">آخر سعر</div></div>
       </div>
-    </div>
-  `).join('');
+    </div>`).join('');
 }
 
 /* ── AI REPORT GENERATOR ── */
