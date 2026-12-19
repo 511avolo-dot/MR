@@ -7685,6 +7685,7 @@ G('٧٨ — م5: مراجعة الشاشات المتبقية (صفحة المس
   /* ⑤ أهداف اللمس وقوائم التصفية على الجوال */
   T('أزرار تبديل عرض الأوامر وأزرار فرز الموردين بارتفاع لمس كافٍ',
     /\.po-view-btn\{padding:7px 16px;min-height:36px;/.test(HTML) && /\.sup-th-sort\{[^}]*min-height:32px/.test(HTML));
+  T('كود الصنف لا ينكسر على سطرين («BIN-» فوق «Q0001»)', /\.code-cell, \.code \{[^}]*white-space:nowrap/.test(HTML));
   T('قوائم التصفية تتقاسم الصفّ بالتساوي على الجوال', /\.toolbar > \.select\{flex:1 1 calc\(50% - 8px\);min-width:0\}/.test(HTML));
 }
 
