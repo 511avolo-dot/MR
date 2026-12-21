@@ -352,7 +352,6 @@ function renderPurchaseOrders(){}
 function renderPOTable(){}
 function poSave(po){ recomputePOderived(po); }
 function poStageTimeline(){ return []; }
-function poSupplierRating(){ return null; }
 function poUpsertLocal(){}
 function poCloudUpsert(){}
 function saveUserEntry(){}
@@ -7835,6 +7834,43 @@ G('٨٠ — سرعة شاشة طلبات الشراء (موجة واحدة · ت
     /prCanRerender\(\)/.test(grab('prRefreshInBackground')) && /prCanRerender\(\)/.test(grab('prRtDrain')));
   T('الشاشة لا تُفرَغ لرسالة التحميل إلا في أوّل فتح',
     /if\(!__prLoaded && !\(STATE\.purchaseRequests\|\|\[\]\)\.length\) host\.innerHTML = `<div class="empty">يحمّل طلبات الشراء\.\.\.<\/div>`;/.test(grab('renderPRPortal')));
+}
+
+G('٨١ — أرقام بلا مصدر: التقييم وأداء الموردين وإنذارات الأوامر (م5-ج)');
+{
+  // «التقييم» لا يُدخَل في أي مكان ولا يوجد في البيانات ⇒ كل عمود/إنذار عليه صفرٌ أو «—» دائماً
+  T('لا قراءة لتقييم مورّد غير موجود (لا poSupplierRating ولا إنذار «بتقييم ضعيف»)',
+    !/poSupplierRating/.test(CODE) && !/بتقييم ضعيف/.test(HTML));
+  T('تقرير أداء الموردين ولوحة الأوامر المطبوعة بلا عمود «التقييم»',
+    !/<th class="center">التقييم<\/th>/.test(grab('buildSupplierPerformanceReport')) && !/>التقييم<\/th>/.test(grab('poPrintDashboard')));
+  const sc = grab('scComputeData') + grab('scRender');
+  T('أداء الموردين بلا درجة مركّبة ولا نجوم ولا أوزان', !/score|stars|\*0\.5|\*0\.3|★/.test(sc));
+  const mk = new Function('STATE','CLOUD', grab('priceObsKey')+grab('dashDistinctHistory')+grab('priceSpreadInfo')+grab('scComputeData')+'; return scComputeData;');
+  const ST = {
+    suppliers:[{name:'أ'},{name:'ب'},{name:'ج'}],
+    items:[{code:'X', avg_price:100, min_price:80, max_price:120, offers:2}, {code:'Y', avg_price:50, min_price:50, max_price:50, offers:1}],
+    history:[
+      {code:'X', name:'x', supplier:'أ', price:120, date:'2026-01-01'},
+      {code:'X', name:'x', supplier:'أ', price:120, date:'2026-01-01'},   // نسخة مكرّرة
+      {code:'Y', name:'y', supplier:'أ', price:50,  date:'2026-02-01'},   // صنف بسعر واحد
+      {code:'X', name:'x', supplier:'ب', price:80,  date:'2026-03-01'},
+    ]};
+  const rows = (async () => mk(ST, {enabled:false})())();
+  rows.then(r => {
+    const a = r.find(x=>x.name==='أ'), b = r.find(x=>x.name==='ب');
+    T('السجلّ المكرّر يُحتسَب سعراً واحداً', a && a.deals === 2 && a.itemsN === 2);
+    T('الفرق عن متوسط الصنف على الأصناف ذات الفرق السعري وحدها (الصنف بسعر واحد لا يُحتسَب صفراً)',
+      a.varN === 1 && Math.abs(a.avgVar - 20) < 1e-9 && b.varN === 1 && Math.abs(b.avgVar + 20) < 1e-9);
+    T('من لا سعر له ولا طلب تسعير لا يظهر، والترتيب بعدد الأسعار', !r.some(x=>x.name==='ج') && r[0].name === 'أ');
+  });
+  await rows;
+  T('إنذار عدده صفر يُخفَت ولونه هادئ، والبطاقات بلا شريط لونيّ جانبيّ',
+    /\$\{count\?'':' zero'\}/.test(CODE) && /\.po-alert-card\.zero\{opacity:\.62\}/.test(HTML) && !/\.po-alert-card\.(red|amber|gold)\{border-inline-start/.test(HTML));
+  const al = grab('renderPOAlerts');
+  T('زرّ «إكمال الاستلام» ليس في خليّة أرقام (خطّها الأحاديّ يفرّق الحروف العربية)',
+    !/<td class="num"><button/.test(al) && /<th>المورد<\/th><th>المشروع \/ الجهة<\/th>/.test(al));
+  T('أمرٌ بلا كميّات مسجّلة يعرض «—» لا «0/0»', /\$\{pi\.ordered\?`<span class="po-partial-badge">/.test(al) && /\$\{pi\.ordered\?pi\.remaining:'—'\}/.test(al));
+  T('بطاقات التقارير بحجم محتواها (لا فراغ تحت البطاقة بلا حقول)', /\.rep-grid\{[^}]*align-items:start/.test(HTML));
 }
 
 /* ── النتيجة ─────────────────────────────────────────────────── */
