@@ -7864,12 +7864,18 @@ G('٨١ — أرقام بلا مصدر: التقييم وأداء الموردي
     T('من لا سعر له ولا طلب تسعير لا يظهر، والترتيب بعدد الأسعار', !r.some(x=>x.name==='ج') && r[0].name === 'أ');
   });
   await rows;
+  const vc = new Function(grab('scVarCell')+'; return scVarCell;')();
+  T('الفرق عن متوسط الصنف: الإشارة باتّجاه ltr وما دون ±0.05% صفرٌ محايد',
+    /<bdi dir="ltr"[^>]*>\+12\.0%<\/bdi>/.test(vc({avgVar:12,varN:2})) && /<bdi dir="ltr"[^>]*>-3\.5%<\/bdi>/.test(vc({avgVar:-3.5,varN:1}))
+    && /var\(--ink-2\)">0\.0%</.test(vc({avgVar:0.01,varN:4})) && /—/.test(vc({avgVar:null})));
   T('إنذار عدده صفر يُخفَت ولونه هادئ، والبطاقات بلا شريط لونيّ جانبيّ',
     /\$\{count\?'':' zero'\}/.test(CODE) && /\.po-alert-card\.zero\{opacity:\.62\}/.test(HTML) && !/\.po-alert-card\.(red|amber|gold)\{border-inline-start/.test(HTML));
   const al = grab('renderPOAlerts');
   T('زرّ «إكمال الاستلام» ليس في خليّة أرقام (خطّها الأحاديّ يفرّق الحروف العربية)',
     !/<td class="num"><button/.test(al) && /<th>المورد<\/th><th>المشروع \/ الجهة<\/th>/.test(al));
   T('أمرٌ بلا كميّات مسجّلة يعرض «—» لا «0/0»', /\$\{pi\.ordered\?`<span class="po-partial-badge">/.test(al) && /\$\{pi\.ordered\?pi\.remaining:'—'\}/.test(al));
+  T('شريط «تعذّر الاتصال» تحت الشريط العلويّ وبخلفية مُصمَتة (لا يتداخل مع حقل البحث)',
+    /\.hyd-bar\{position:fixed;top:80px;/.test(HTML) && /\.hyd-bar\.offline\{[^}]*background:linear-gradient\([^}]*\),var\(--surface\)\}/.test(HTML));
   T('بطاقات التقارير بحجم محتواها (لا فراغ تحت البطاقة بلا حقول)', /\.rep-grid\{[^}]*align-items:start/.test(HTML));
 }
 
