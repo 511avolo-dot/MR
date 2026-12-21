@@ -1811,7 +1811,7 @@ body.print-preview-active .print-document{display:block}
   padding-bottom:8px;border-bottom:1px solid var(--border);
 }
 .rep-group-title .rg-dot{width:8px;height:8px;border-radius:50%;background:var(--accent-2)}
-.rep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.rep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;align-items:start}
 .rep-card{
   background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
   padding:18px;display:flex;flex-direction:column;gap:12px;transition:all var(--transition);
@@ -2968,12 +2968,13 @@ body.data-loading .stat-meta::after{content:'';position:absolute;inset-inline-st
   background-size:200% 100%;animation:skelShimmer 1.1s ease-in-out infinite}
 /* الكتل المركّبة (الرسوم والقوائم) تُعتَّم بدل تفكيك كل رقم فيها */
 body.data-loading .chart-card{opacity:.4;filter:blur(2.5px);pointer-events:none;transition:opacity .2s}
-.hyd-bar{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:1600;display:none;
+.hyd-bar{position:fixed;top:80px;left:50%;transform:translateX(-50%);z-index:900;display:none;
   align-items:center;gap:10px;padding:9px 18px;border-radius:24px;font-size:13px;font-weight:600;
   background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-md);color:var(--ink-2)}
 .hyd-bar.show{display:inline-flex}
 .hyd-bar .spin{width:14px;height:14px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
-.hyd-bar.offline{border-color:rgba(192,57,43,0.4);color:var(--danger);background:rgba(192,57,43,0.06)}
+/* تحت الشريط العلويّ وبخلفية مُصمَتة: كان شفّافاً فوق حقل البحث فيتداخل النصّان */
+.hyd-bar.offline{border-color:rgba(192,57,43,0.4);color:var(--danger);background:linear-gradient(rgba(192,57,43,0.06),rgba(192,57,43,0.06)),var(--surface)}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* ============ لوحة المهام والتنبيهات (عند الدخول) ============ */
@@ -3290,9 +3291,8 @@ body.data-loading .chart-card{opacity:.4;filter:blur(2.5px);pointer-events:none;
 .po-alert-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;cursor:pointer;transition:all .15s}
 .po-alert-card:hover{border-color:var(--accent);box-shadow:var(--shadow-sm)}
 .po-alert-card .ac-count{font-size:28px;font-weight:800;font-family:'IBM Plex Mono',monospace}
-.po-alert-card.red{border-inline-start:3px solid var(--danger)}
-.po-alert-card.amber{border-inline-start:3px solid var(--accent)}
-.po-alert-card.gold{border-inline-start:3px solid var(--accent-2);background:rgba(196,162,101,0.06)}
+.po-alert-card.zero{opacity:.62}
+.po-alert-card.zero:hover{opacity:1}
 .po-alert-card .ac-label{font-size:13px;color:var(--ink-2);font-weight:600;margin-top:4px}
 .po-ai-summary{background:linear-gradient(135deg,rgba(196,162,101,0.08),rgba(154,122,69,0.04));border:1px solid rgba(196,162,101,0.25);border-radius:var(--radius);padding:14px 18px;margin-bottom:16px;font-size:13px;line-height:1.7;color:var(--ink-2)}
 .po-ai-summary .ai-tag{font-size:10px;background:linear-gradient(135deg,#2d6a4f,#1b4332);color:#74c69d;padding:2px 8px;border-radius:8px;font-weight:700;margin-inline-end:8px}
@@ -18447,7 +18447,7 @@ function buildSupplierPerformanceReport(){
     const delivered=sp.filter(o=>o.status==='تسليم كامل');
     const onTime=delivered.filter(o=>(o.days_delayed||0)===0).length;
     const onTimeRate=delivered.length? onTime/delivered.length*100 : null;
-    return {name:s.name, offers:s.offers_count||0, poCount:sp.length, value, onTimeRate, rating:poSupplierRating(s.name)};
+    return {name:s.name, offers:s.offers_count||0, poCount:sp.length, value, onTimeRate};
   }).filter(x=>x.poCount>0 || x.offers>0).sort((a,b)=>b.value-a.value);
   const rows=rows0.map((x,idx)=>`<tr>
     <td class="center">${idx+1}</td>
@@ -18456,8 +18456,7 @@ function buildSupplierPerformanceReport(){
     <td class="num">${x.poCount}</td>
     <td class="num price">${fmtPrice(x.value)}</td>
     <td class="center">${x.onTimeRate!=null?`<span class="print-badge ${x.onTimeRate>=80?'ok':x.onTimeRate>=50?'warn':'danger'}">${x.onTimeRate.toFixed(0)}%</span>`:'—'}</td>
-    <td class="center">${x.rating!=null?('★ '+x.rating.toFixed(1)):'—'}</td>
-  </tr>`).join('') || '<tr><td colspan="7" class="center" style="padding:16px;color:#888">لا توجد بيانات موردين</td></tr>';
+  </tr>`).join('') || '<tr><td colspan="6" class="center" style="padding:16px;color:#888">لا توجد بيانات موردين</td></tr>';
   const totVal=rows0.reduce((s,x)=>s+x.value,0);
   const body=`
     <div class="print-grid-stats" style="grid-template-columns:repeat(3,1fr)">
@@ -18468,11 +18467,11 @@ function buildSupplierPerformanceReport(){
     <div class="print-section">
       <div class="print-section-title">أداء الموردين (مرتّب بقيمة الأوامر)</div>
       <table class="print-table">
-        <thead><tr><th class="center" style="width:30px">#</th><th>المورد</th><th class="num">العروض</th><th class="num">الأوامر</th><th class="num">قيمتها</th><th class="center">الالتزام بالموعد</th><th class="center">التقييم</th></tr></thead>
+        <thead><tr><th class="center" style="width:30px">#</th><th>المورد</th><th class="num">العروض</th><th class="num">الأوامر</th><th class="num">قيمتها</th><th class="center">الالتزام بالموعد</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
     </div>`;
-  return printDocOpen({compactHeader:true, signature:false, eyebrow:'AL-DEYABI GROUP · SUPPLIER PERFORMANCE', title:'تقرير تقييم وأداء الموردين', subtitle:'العروض، الأوامر، الالتزام بالمواعيد، والتقييم'}, body);
+  return printDocOpen({compactHeader:true, signature:false, eyebrow:'AL-DEYABI GROUP · SUPPLIER PERFORMANCE', title:'تقرير تقييم وأداء الموردين', subtitle:'العروض، الأوامر، والالتزام بالمواعيد'}, body);
 }
 
 function buildSupplierDirectoryReport(){
@@ -21461,14 +21460,6 @@ function poNextNumber(){
 // تحقّق أمني: يمنع رموزاً قد تُحقَن في معالِجات inline (يسمح بالحروف/الأرقام و . _ - / ومسافة)
 function poValidNumber(num){ return /^[\p{L}\p{N}._\-\/ ]+$/u.test(String(num||'')); }
 
-function poSupplierRating(name){
-  if(!name||!STATE.suppliers) return null;
-  const s=STATE.suppliers.find(x=>x.name===name);
-  if(!s) return null;
-  const r=s.rating ?? s.stars ?? s['التقييم'];
-  const n=Number(r);
-  return isNaN(n)?null:n;
-}
 
 /* ---------- filtering ---------- */
 function poFilteredList(){
@@ -23284,15 +23275,11 @@ function poPrintDashboard(){
   const supMap={};
   all.filter(o=>o.status!=='ملغى').forEach(o=>{ const s=o.supplier||'—'; supMap[s]=(supMap[s]||0)+(Number(o.total)||0); });
   const topSup=Object.entries(supMap).sort((a,b)=>b[1]-a[1]).slice(0,8);
-  const supRows=topSup.map(([s,v],i)=>{
-    const r=poSupplierRating(s);
-    return `<tr>
+  const supRows=topSup.map(([s,v],i)=>`<tr>
       <td class="center">${i+1}</td>
       <td>${escapeHtml(s)}</td>
       <td class="num price">${fmtSAR(v)}</td>
-      <td class="center">${r!=null?('★ '+r.toFixed(1)):'—'}</td>
-    </tr>`;
-  }).join('') || '<tr><td colspan="4" class="center" style="color:#888;padding:14px">—</td></tr>';
+    </tr>`).join('') || '<tr><td colspan="3" class="center" style="color:#888;padding:14px">—</td></tr>';
 
   // أبرز المتأخرات
   const lateList=all.filter(o=>!PO_TERMINAL.includes(o.status)&&(o.days_delayed||0)>0)
@@ -23336,7 +23323,7 @@ function poPrintDashboard(){
     <div class="print-section">
       <div class="print-section-title">أعلى الموردين قيمةً</div>
       <table class="print-table">
-        <thead><tr><th class="center" style="width:34px">#</th><th>المورد</th><th class="num">إجمالي القيمة</th><th class="center">التقييم</th></tr></thead>
+        <thead><tr><th class="center" style="width:34px">#</th><th>المورد</th><th class="num">إجمالي القيمة</th></tr></thead>
         <tbody>${supRows}</tbody>
       </table>
     </div>
@@ -23367,7 +23354,6 @@ function renderPOAlerts(){
   const esc=all.filter(o=>(o.days_delayed||0)>30 && !PO_TERMINAL.includes(o.status));
   const near=all.filter(o=>{ if(PO_TERMINAL.includes(o.status)) return false; const d=poParseDate(o.expected_delivery); if(!d) return false; const diff=Math.round((d-poParseDate(new Date()))/86400000); return diff>=0&&diff<=3; });
   const noReason=all.filter(o=>(o.days_delayed||0)>0 && !o.delay_reason && !PO_TERMINAL.includes(o.status));
-  const weak=all.filter(o=>{ const r=poSupplierRating(o.supplier); return r!=null && r<=2; });
   // تسليم جزئي: عمل مفتوح لم يُقفَل — يُرتَّب بالأقدم متابعةً أولاً
   const partial=all.filter(poIsPartial)
     .map(o=>({o, pi:poPartialInfo(o)}))
@@ -23378,27 +23364,27 @@ function renderPOAlerts(){
       <td>${poNumCell(o.po_number)}</td>
       <td>${escapeHtml(o.supplier||'—')}</td>
       <td>${escapeHtml(poProjectText(o))}</td>
-      <td class="num"><span class="po-partial-badge"><span class="po-partial-bar"><i style="width:${pi.pct}%"></i></span>${pi.received}/${pi.ordered}</span></td>
-      <td class="num">${pi.remaining}</td>
+      <td class="num">${pi.ordered?`<span class="po-partial-badge"><span class="po-partial-bar"><i style="width:${pi.pct}%"></i></span>${pi.received}/${pi.ordered}</span>`:'<span class="muted" title="لا بنود بكميّات مسجّلة على الأمر">—</span>'}</td>
+      <td class="num">${pi.ordered?pi.remaining:'—'}</td>
       <td class="num" style="color:${stale?'#a93226':'inherit'}">${pi.daysSince==null?'—':escapeHtml(poDays(pi.daysSince))}</td>
-      <td class="num"><button class="btn btn-accent btn-sm" onclick="event.stopPropagation();poReceiveOpen('${escapeAttr(o.po_number)}')" data-requires-perm="can_edit_po">إكمال الاستلام</button></td>
+      <td><button class="btn btn-accent btn-sm" onclick="event.stopPropagation();poReceiveOpen('${escapeAttr(o.po_number)}')" data-requires-perm="can_edit_po">إكمال الاستلام</button></td>
     </tr>`;
   }).join('');
-  const card=(cls,count,label,seg,statusFilter)=>`<div class="po-alert-card ${cls}" onclick="poAlertJump('${seg||''}','${statusFilter||''}')"><div class="ac-count" style="color:${cls==='red'?'#c0392b':(cls==='amber'||cls==='gold')?'#9A7A45':'var(--ink)'}">${count}</div><div class="ac-label">${escapeHtml(label)}</div></div>`;
+  // اللون للعدد وحده، وما عدده صفر يُخفَت (لا إنذار على لا شيء)
+  const card=(cls,count,label,seg,statusFilter)=>`<div class="po-alert-card ${cls}${count?'':' zero'}" onclick="poAlertJump('${seg||''}','${statusFilter||''}')"><div class="ac-count" style="color:${!count?'var(--muted)':cls==='red'?'var(--danger)':(cls==='amber'||cls==='gold')?'var(--accent-2)':'var(--ink)'}">${count}</div><div class="ac-label">${escapeHtml(label)}</div></div>`;
   el.innerHTML=`
     <div class="po-alert-grid">
       ${card('red',esc.length,'تصعيد فوري (> 30 يوم)','late')}
       ${card('amber',near.length,'قاربت على التأخير (≤ 3 أيام)','undelivered')}
       ${card('gold',partial.length,'تسليم جزئي — بانتظار الإقفال','partial')}
       ${card('',noReason.length,'متأخر بدون سبب محدد','late')}
-      ${card('',weak.length,'موردون بتقييم ضعيف (≤ 2)','all')}
     </div>
     ${partial.length?`
     <div class="po-card-box">
       <h3>أوامر بتسليم جزئي — متابعة وإقفال</h3>
       <p class="po-rep-note">استُلم جزء من البنود ولم يُقفَل الأمر بعد. أكمل الاستلام ليُقفَل تلقائياً، أو تابع المورد بالكميات المتبقّية. الصفوف مرتّبة بالأطول انتظاراً منذ آخر استلام.</p>
       <table class="po-dash-table">
-        <thead><tr><th>رقم الأمر</th><th class="num">المورد</th><th class="num">المشروع / الجهة</th><th class="num">المستلَم</th><th class="num">المتبقّي</th><th class="num">منذ آخر استلام</th><th class="num">إجراء</th></tr></thead>
+        <thead><tr><th>رقم الأمر</th><th>المورد</th><th>المشروع / الجهة</th><th class="num">المستلَم</th><th class="num">المتبقّي</th><th class="num">منذ آخر استلام</th><th>إجراء</th></tr></thead>
         <tbody>${partialRows}</tbody>
       </table>
     </div>`:''}
@@ -26114,39 +26100,37 @@ async function rfqOpenDetail(id){
 }
 
 /* ════════════════════════════════════════════════════════════════
-   بطاقات أداء الموردين (Supplier Scorecards) — محسوبة من بيانات النظام
+   أداء الموردين — أرقام من بيانات النظام بلا درجة مركّبة (2026-12-21)
+   كانت «درجة» = تنافسية×50% + استجابة×30% + نشاط×20% ونجوم منها، بأوزان
+   مخترعة وقيمة افتراضية 60 لمن لا بيانات له (قاعدة م2: لا درجة مركّبة).
+   الآن: عدد الأسعار المتمايزة · الأصناف · الفرق عن متوسط الصنف (على الأصناف
+   ذات الفرق السعري فقط، فالصنف بسعر واحد لا يُحتسَب صفراً) · آخر سعر.
    ════════════════════════════════════════════════════════════════ */
 async function scComputeData(){
   const sup = {}; // name -> metrics
-  const touch = n => { if(!n) return null; if(!sup[n]) sup[n]={name:n, deals:0, varSum:0, varN:0, last:null, invited:0, submitted:0}; return sup[n]; };
+  const touch = n => { if(!n) return null; if(!sup[n]) sup[n]={name:n, deals:0, items:new Set(), varSum:0, varN:0, last:null, invited:0, submitted:0}; return sup[n]; };
   (STATE.suppliers||[]).forEach(s=> touch(s.name));
-  // خريطة كود→صنف لمرة واحدة بدل بحث خطّي لكل سجل (كان O(سجل×أصناف))
   const itemByCode = new Map((STATE.items||[]).map(i=>[i.code, i]));
-  // من السجل التاريخي: عدد التعاملات + التنافسية + آخر تعامل
-  (STATE.history||[]).forEach(h=>{
+  dashDistinctHistory(STATE.history||[]).forEach(h=>{
     const m = touch(h.supplier); if(!m) return;
     m.deals++;
+    if(h.code) m.items.add(h.code);
     if(h.date && (!m.last || h.date>m.last)) m.last = h.date;
     const it = itemByCode.get(h.code);
-    const ref = it ? (Number(it.avg_price)||0) : 0;
+    if(!it || !priceSpreadInfo(it).spread) return;
+    const ref = Number(it.avg_price)||0;
     if(ref>0 && Number(h.price)>0){ m.varSum += ((Number(h.price)-ref)/ref)*100; m.varN++; }
   });
-  // من عروض RFQ: نسبة الاستجابة
   try{
     if(CLOUD && CLOUD.enabled){
       const {data} = await CLOUD.client.from('proc_rfq_quotes').select('supplier,status').limit(3000);
       (data||[]).forEach(q=>{ const m=touch(q.supplier); if(!m) return; m.invited++; if(q.status==='submitted') m.submitted++; });
     }
   }catch(e){}
-  // حساب الدرجات
-  return Object.values(sup).map(m=>{
-    const avgVar = m.varN ? (m.varSum/m.varN) : null;                    // % عن السوق
-    const comp = avgVar==null ? 60 : Math.max(0, Math.min(100, 70 - avgVar));
-    const resp = m.invited ? (m.submitted/m.invited*100) : 0;
-    const act  = Math.min(100, m.deals*4);
-    const score = Math.round(comp*0.5 + resp*0.3 + act*0.2);
-    return { ...m, avgVar, comp:Math.round(comp), resp:Math.round(resp), act:Math.round(act), score, stars: Math.max(1, Math.round(score/20)) };
-  }).sort((a,b)=>b.score-a.score);
+  return Object.values(sup).filter(m=>m.deals>0 || m.invited>0).map(m=>({
+    name:m.name, deals:m.deals, itemsN:m.items.size, last:m.last, invited:m.invited, submitted:m.submitted,
+    varN:m.varN, avgVar: m.varN ? (m.varSum/m.varN) : null
+  })).sort((a,b)=>b.deals-a.deals || a.name.localeCompare(b.name,'ar'));
 }
 let __SC_BUILT=false;
 function openScorecards(){
@@ -26155,11 +26139,13 @@ function openScorecards(){
     __SC_BUILT=true;
     const css=`#modal-sc{position:fixed;inset:0;z-index:950;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:20px}
       .sc-modal{width:min(860px,97vw);max-height:90vh;overflow:auto;background:var(--surface,#fff);border-radius:14px;border:1px solid var(--border,#e5e0d5)}
-      .sc-t{width:100%;border-collapse:collapse;font-size:13px}.sc-t th,.sc-t td{border-bottom:1px solid var(--border,#eee);padding:8px;text-align:center}
-      .sc-t th{background:var(--surface-2,#faf8f3);position:sticky;top:0}.sc-bar{height:6px;border-radius:3px;background:#eee;overflow:hidden}.sc-bar>i{display:block;height:100%;background:var(--accent,#C4A265)}`;
+      .sc-t{width:100%;border-collapse:collapse;font-size:13px}.sc-t th,.sc-t td{border-bottom:1px solid var(--border,#eee);padding:8px 10px;text-align:center;white-space:nowrap}
+      .sc-t td.sc-name{text-align:right;font-weight:600;white-space:normal;min-width:180px}
+      .sc-t th{background:var(--surface-2,#faf8f3);position:sticky;top:0;font-weight:700}
+      .sc-t td.num{font-variant-numeric:tabular-nums}`;
     const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
     const m=document.createElement('div');m.id='modal-sc';
-    m.innerHTML=`<div class="sc-modal"><div class="wf-modal-head"><h3>بطاقات أداء الموردين <span style="font-size:10px;background:#f0fdf4;color:var(--success);border:1px solid #bbf7d0;padding:2px 7px;border-radius:10px;vertical-align:middle">مُفعّل</span></h3><button id="sc-close" class="btn btn-ghost btn-sm">✕</button></div><div class="wf-pane" id="sc-body"></div></div>`;
+    m.innerHTML=`<div class="sc-modal"><div class="wf-modal-head"><h3>أداء الموردين</h3><button id="sc-close" class="btn btn-ghost btn-sm" aria-label="إغلاق">✕</button></div><div class="wf-pane" id="sc-body"></div></div>`;
     document.body.appendChild(m);
     document.getElementById('sc-close').addEventListener('click',()=>m.style.display='none');
     m.addEventListener('click',e=>{ if(e.target===m) m.style.display='none'; });
@@ -26167,21 +26153,27 @@ function openScorecards(){
   document.getElementById('modal-sc').style.display='flex';
   scRender();
 }
+// الإشارة داخل bdi باتّجاه ltr وإلّا انقلبت في سطر عربيّ («1.1%-»)، وما دون ±0.05% صفرٌ محايد لا «+0.0%» أحمر
+function scVarCell(r){
+  if(r.avgVar==null) return '<span class="muted">—</span>';
+  const v = Math.abs(r.avgVar) < 0.05 ? 0 : r.avgVar;
+  const col = v===0 ? 'var(--ink-2)' : (v<0 ? 'var(--success)' : 'var(--danger)');
+  return `<bdi dir="ltr" style="color:${col}">${v>0?'+':''}${v.toFixed(1)}%</bdi> <span class="muted" style="font-size:11px" title="عدد الأسعار الداخلة في الحساب">(${r.varN})</span>`;
+}
 async function scRender(){
   const el=document.getElementById('sc-body'); el.innerHTML='<div class="wf-empty">جارٍ حساب الأداء…</div>';
   const rows = await scComputeData();
   if(!rows.length){ el.innerHTML='<div class="wf-empty">لا توجد بيانات كافية</div>'; return; }
-  el.innerHTML = `<div class="muted" style="font-size:12px;margin-bottom:10px">الدرجة = تنافسية سعرية (50%) + سرعة الاستجابة لعروض الأسعار (30%) + نشاط التعامل (20%).</div>
-  <div style="overflow:auto"><table class="sc-t"><thead><tr><th>المورّد</th><th>الدرجة</th><th>التقييم</th><th>التنافسية</th><th>الاستجابة</th><th>تعاملات</th><th>مقابل السوق</th><th>آخر تعامل</th></tr></thead><tbody>
+  const anyRfq = rows.some(r=>r.invited);
+  el.innerHTML = `<div class="muted" style="font-size:12px;margin-bottom:10px;line-height:1.7">مرتّبون بعدد الأسعار المسجّلة. «الفرق عن متوسط الصنف» يُحسب على الأصناف التي لها أكثر من سعر فقط، وبجانبه عدد الأسعار الداخلة فيه.</div>
+  <div style="overflow:auto"><table class="sc-t"><thead><tr><th>المورّد</th><th>الأسعار المسجّلة</th><th>الأصناف</th><th>الفرق عن متوسط الصنف</th>${anyRfq?'<th>ردّ على طلبات التسعير</th>':''}<th>آخر سعر</th></tr></thead><tbody>
   ${rows.map(r=>`<tr>
-    <td style="text-align:right;font-weight:600">${escapeHtml(r.name)}</td>
-    <td><b>${r.score}</b><div class="sc-bar"><i style="width:${r.score}%"></i></div></td>
-    <td>${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</td>
-    <td>${r.comp}</td>
-    <td>${r.invited?(r.resp+'%'):'—'}</td>
-    <td>${r.deals}</td>
-    <td style="color:${r.avgVar==null?'#999':(r.avgVar<=0?'#1f7a55':'#a23b41')}">${r.avgVar==null?'—':((r.avgVar>0?'+':'')+r.avgVar.toFixed(1)+'%')}</td>
-    <td class="muted">${r.last||'—'}</td>
+    <td class="sc-name"><bdi>${escapeHtml(r.name)}</bdi></td>
+    <td class="num">${r.deals}</td>
+    <td class="num">${r.itemsN}</td>
+    <td class="num">${scVarCell(r)}</td>
+    ${anyRfq?`<td class="num">${r.invited?(r.submitted+' من '+r.invited):'—'}</td>`:''}
+    <td class="muted" dir="ltr">${r.last?escapeHtml(r.last):'—'}</td>
   </tr>`).join('')}
   </tbody></table></div>`;
 }
