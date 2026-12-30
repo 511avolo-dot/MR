@@ -1,3 +1,4 @@
+import csv
 # فحص مستقلّ يقرأ الإكسل النهائي نفسه ويقارنه بالمصدر
 import json,re,os,sys,collections
 from openpyxl import load_workbook
@@ -16,7 +17,11 @@ codes=[r[0] for r in I]
 ck('الكود بصيغة ABC-0000',[c for c in codes if not re.fullmatch('[A-Z]{3}-\\d{4}',c)])
 ck('لا كود مكرر',dup(codes)); ck('لا اسم عربي مكرر',dup(fold(r[1]) for r in I)); ck('لا اسم إنجليزي مكرر',dup(fold(r[2]) for r in I))
 ck('نفس الكلمات بترتيب آخر',dup(' '.join(sorted(fold(r[1]).split())) for r in I if not r[1].startswith(('توصيلة كهرباء','مجرى تصريف مياه'))))
-ck('لا خانة فارغة',[r for r in I if any(x in (None,'') for x in r)])
+ck('لا خانة فارغة',[r for r in I if any(x in (None,'') for x in r[:5])])
+ck('بلد الصنع السعودية أو فارغ',[r for r in I if (r[5] or '') not in ('','السعودية')])
+ck('كل «السعودية» لها دليل ورابط',[c for c in (r[0] for r in I if r[5]) if c not in {e['code'] for e in csv.DictReader(open(H+'/origin_evidence.csv',encoding='utf-8-sig')) if e['url'].startswith('https://')}])
+STORE=re.compile(r'باسلام|باوزير|القلعة المتقدمة|كلينيت|أوفيس سبلاي|بنده|تميمي|الصلال|مصدر البناء|الحلفاء|أدواتي|أرياف|كيان باك|درب باك|فيوتشر باك|بست باك|المستورد|أجواد|أمنيات')
+ck('لا اسم متجر في الاسم',[r[1] for r in I if STORE.search(r[1])])
 OKP=('كرتون كبير','شد وصل حديد 1 بوصة'); PK=re.compile(r'شد \d|\bشد\b|كرتون|درزن|دزينة|شدة|باكت|باكيت|\d+ ?(حبة|حبات|كيس شد)')
 ck('لا كمية أو شد في الاسم',[r[1] for r in I if PK.search(r[1]) and not r[1].endswith(OKP) and not r[1].startswith(('شد وصل ','كرتون شحن بني'))])
 ck('لا رموز غريبة أو أرقام هندية',[r[1] for r in I if re.search('[٠-٩۰-۹\uFB50-\uFEFF؟?*]|  ',r[1])])

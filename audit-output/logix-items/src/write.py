@@ -16,7 +16,11 @@ for p in PFX.values():
     for n,r in enumerate(sorted((r for r in rows if r['p']==p),key=key),1): r['code']=f'{p}-{n:04d}'; r['cat']=CAT[p]; final.append(r)
 catno={c:i for i,c in enumerate([CAT[p] for p in PFX.values() if any(r['p']==p for r in rows)],1)}
 UNITS=['حبة','كرتون','درزن','علبة','باكيت','ربطة','شدة','طقم','زوج','لفة','رول','كيس','شوال','شكارة','بالة','صندوق','لوح','متر','متر مربع','متر طولي','متر مكعب','لتر','جالون','مل','جركن','سطل','برميل','أسطوانة','عبوة','كيلو','جرام','طن','مقطوعية','خدمة','يوم','شهر']
-items=[[r['code'],r['ar'],r['en'],catno[r['cat']],r['cat']] for r in final]
+from origin import origin
+ORG={r['code']:origin(r['ar']) for r in final}
+# رقم القائمة الإلزامية: يُملأ من lcgpa.csv (كود الصنف،الرقم) حين يتوفر ملف الهيئة الرسمي؛ لا تخمين
+LC=dict(csv.reader(open('lcgpa.csv',encoding='utf-8-sig'))) if os.path.exists('lcgpa.csv') else {}
+items=[[r['code'],r['ar'],r['en'],catno[r['cat']],r['cat'],(ORG[r['code']] or ('',))[0],LC.get(r['code'],'')] for r in final]
 owner=collections.OrderedDict()
 for r in final:
     for c in r['codes']: owner.setdefault(c,[]).append(r)
@@ -30,9 +34,11 @@ added=[[r['code'],r['ar'],r['cat']] for r in final if not r['codes']]
 # دليل كل مضاف يبقى داخلياً (ليس في ملف التسليم)
 with open('evidence.csv','w',encoding='utf-8-sig',newline='') as f:
     k=csv.writer(f); k.writerow(['name','why','url']); k.writerows([r['ar'],r['why'] or 'اخترتَ إضافته',r.get('url','')] for r in final if not r['codes'])
+with open('origin_evidence.csv','w',encoding='utf-8-sig',newline='') as f:
+    k=csv.writer(f); k.writerow(['code','name','evidence','url']); k.writerows([r['code'],r['ar'],*ORG[r['code']][1:]] for r in final if ORG[r['code']])
 dl=[[m[0],m[1],m[4][6:],m[2],m[3]] for m in mp if m[4].startswith('حُذف')]
 cats=[[catno[c],c,PFX[c],sum(r['cat']==c for r in final)] for c in catno]
-SH=[('الأصناف',['كود الصنف','اسم الصنف','الاسم الإنجليزي','رقم الفئة','الفئة'],items,[13,52,52,10,28]),
+SH=[('الأصناف',['كود الصنف','اسم الصنف','الاسم الإنجليزي','رقم الفئة','الفئة','بلد الصنع','رقم البند في القائمة الإلزامية'],items,[13,52,52,10,28,14,20]),
     ('الوحدات',['م','الوحدة'],[[i,u] for i,u in enumerate(UNITS,1)],[6,18]),
     ('الفئات',['رقم الفئة','الفئة','رمز الكود','عدد الأصناف'],cats,[10,30,12,13]),
     ('الكود القديم والجديد',['الكود القديم','الاسم القديم','الكود الجديد','الاسم الجديد','ماذا حدث'],mp,[18,52,24,52,26]),
