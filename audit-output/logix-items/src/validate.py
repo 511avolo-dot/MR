@@ -18,7 +18,7 @@ ck('لا كود مكرر',dup(codes)); ck('لا اسم عربي مكرر',dup(fo
 ck('نفس الكلمات بترتيب آخر',dup(' '.join(sorted(fold(r[1]).split())) for r in I if not r[1].startswith(('توصيلة كهرباء','مجرى تصريف مياه'))))
 ck('لا خانة فارغة',[r for r in I if any(x in (None,'') for x in r)])
 OKP=('كرتون كبير','شد وصل حديد 1 بوصة'); PK=re.compile(r'شد \d|\bشد\b|كرتون|درزن|دزينة|شدة|باكت|باكيت|\d+ ?(حبة|حبات|كيس شد)')
-ck('لا كمية أو شد في الاسم',[r[1] for r in I if PK.search(r[1]) and not r[1].endswith(OKP) and not r[1].startswith('شد وصل ')])
+ck('لا كمية أو شد في الاسم',[r[1] for r in I if PK.search(r[1]) and not r[1].endswith(OKP) and not r[1].startswith(('شد وصل ','كرتون شحن بني'))])
 ck('لا رموز غريبة أو أرقام هندية',[r[1] for r in I if re.search('[٠-٩۰-۹\uFB50-\uFEFF؟?*]|  ',r[1])])
 ck('الإنجليزي بلا عربي',[r[2] for r in I if re.search('[\u0600-\u06FF]',r[2])])
 ck('كل كود قديم مذكور مرة',set(BY)^{str(r[0]) for r in M} or dup(str(r[0]) for r in M))

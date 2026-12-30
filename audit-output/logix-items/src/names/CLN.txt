@@ -54,7 +54,7 @@ CLN-Q0052,CLN-Q0009|عربة دلاء مزدوجة كروم تركي|Turkish Chr
 CLN-Q0022|عربة دلاء مزدوجة صيني|Chinese Double Bucket Trolley
 CLN-Q0084|عربة دلو صغيرة مع عصارة 20 لتر|Small Bucket Trolley with Wringer 20 L
 CLN-059|عربة دلو صغيرة صفراء 18 لتر|Small Bucket Trolley, Yellow, 18 L
-CLN-Q0082|عربة دلو مفرد أصفر AF08079|Single Bucket Trolley, Yellow, AF08079
+CLN-Q0082|عربة دلو مفردة أصفر AF08079|Single Bucket Trolley, Yellow, AF08079
 G006|عربة نظافة متعددة الوظائف|Multi-Function Janitorial Cart
 CLN-160|عربة نظافة متكاملة 91 سم|Complete Janitorial Cart 91 cm
 CLN-Q0071|عصا تلسكوبية 4 متر|Telescopic Pole 4 m
