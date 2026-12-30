@@ -13,3 +13,4 @@ test.pdf
 m/
 __live.html
 live*.html
+__pycache__/

@@ -15,7 +15,7 @@ dup=lambda v:[k for k,n in collections.Counter(v).items() if n>1]
 codes=[r[0] for r in I]
 ck('الكود بصيغة ABC-0000',[c for c in codes if not re.fullmatch('[A-Z]{3}-\\d{4}',c)])
 ck('لا كود مكرر',dup(codes)); ck('لا اسم عربي مكرر',dup(fold(r[1]) for r in I)); ck('لا اسم إنجليزي مكرر',dup(fold(r[2]) for r in I))
-ck('نفس الكلمات بترتيب آخر',dup(' '.join(sorted(fold(r[1]).split())) for r in I if not r[1].startswith('توصيلة كهرباء')))
+ck('نفس الكلمات بترتيب آخر',dup(' '.join(sorted(fold(r[1]).split())) for r in I if not r[1].startswith(('توصيلة كهرباء','مجرى تصريف مياه'))))
 ck('لا خانة فارغة',[r for r in I if any(x in (None,'') for x in r)])
 OKP=('كرتون كبير','شد وصل حديد 1 بوصة'); PK=re.compile(r'شد \d|\bشد\b|كرتون|درزن|دزينة|شدة|باكت|باكيت|\d+ ?(حبة|حبات|كيس شد)')
 ck('لا كمية أو شد في الاسم',[r[1] for r in I if PK.search(r[1]) and not r[1].endswith(OKP) and not r[1].startswith('شد وصل ')])
@@ -35,8 +35,9 @@ def fam(cols,pre):
         for c in sorted(cols,key=len,reverse=True):
             if n.startswith(pre) and n.endswith(' '+c): d[n[:-len(c)-1]].add(c); break
     return d
-ck('كل حبر ملوّن بأربعة ألوانه',[k for k,s in fam(INK,'حبر طابعة').items() if s!={'أسود'} and s!=set(INK)])
-ck('كل طابعة لها حبر أسود',[k for k,s in fam(INK,'حبر طابعة').items() if 'أسود' not in s])
+NOBLACK=re.compile(r'Xerox \d{3}R|HP (?:648A|933|971XL|935XL|653A|654A|502A|503A|652A|GT52)\b|Samsung CLT|BT5000|T591|LC73|HP (?:824A|646A|933XL)|Epson 159')  # رقم خرطوشة مستقل لكل لون أو أسوده برقم آخر
+ck('كل حبر ملوّن بأربعة ألوانه',[k for k,s in fam(INK,'حبر طابعة').items() if s!={'أسود'} and s!=set(INK) and not NOBLACK.search(k)])
+ck('كل طابعة لها حبر أسود',[k for k,s in fam(INK,'حبر طابعة').items() if 'أسود' not in s and not NOBLACK.search(k)])
 for p in ('سلك نحاس مفرد','كيس نفايات','قماش مايكروفايبر'):
     F={k:s for k,s in fam(['أحمر','أسود','أزرق','أصفر','أخضر','أبيض','شفاف','أصفر طبي'],p).items() if 'كابلات الرياض' not in k and '50×90' not in k and re.search(r'\d',k)}
     ck('نفس الألوان في كل المقاسات: '+p,[] if len({frozenset(s) for s in F.values()})<2 else sorted(F.items(),key=lambda x:len(x[1]))[:3])

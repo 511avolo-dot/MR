@@ -82,3 +82,7 @@
 حبر طابعة Brother DCP-L3560CDW أزرق سيان|حبر طابعة Brother TN-279 (طابعة DCP-L3560CDW) أزرق سيان|Brother TN-279 Toner (DCP-L3560CDW), Cyan
 حبر طابعة Brother DCP-L3560CDW أسود|حبر طابعة Brother TN-279 (طابعة DCP-L3560CDW) أسود|Brother TN-279 Toner (DCP-L3560CDW), Black
 حبر طابعة Brother DCP-L3560CDW أصفر|حبر طابعة Brother TN-279 (طابعة DCP-L3560CDW) أصفر|Brother TN-279 Toner (DCP-L3560CDW), Yellow
+# --- أسماء عامة صار لها أصناف محددة تباع فعلاً
+معطر جو الرحاب 300 مل|معطر جو الرحاب بخور 300 مل|Al Rehab Air Freshener, Bakhoor, 300 ml
+حذاء سلامة|حذاء سلامة مقاس 42|Safety Shoes, Size 42
+إسفنج موج|إسفنج موج ذهبي|Mauj Sponge, Gold

@@ -359,7 +359,7 @@ def anybrand(rows):
         fam=set()
         for r,x in l:
             if x&(BR-{'2','بوصة'}) or 'أي ماركة' in r['ar']: continue
-            if any(x<y and (y-x)<=BR for q,y in l if q is not r): fam.add(base(r['ar']))
+            if any(x<y and (y-x)<=BR and (y-x)&(BR-{'2','بوصة'}) for q,y in l if q is not r): fam.add(base(r['ar']))
         for r,x in l:
             if base(r['ar']) in fam and 'أي ماركة' not in r['ar']: r['ar']+=' (أي ماركة)'; r['en']+=' (Any Brand)'; n+=1
     return n
