@@ -179,11 +179,14 @@ if A('known3')==[1]:
     for z in rows:
         if z['ar']=='زيت عطري أروماتيك فيس مون 1 لتر': z['ar']='زيت عطري أروماتيك فيس مون'; z['en']='Aromatic Fragrance Oil, Face Moon'
 # نفس الاسم = صنف واحد
+import variants as VAR
+rows,MISS=VAR.apply(rows); print('تسميات لم تُطابق:',MISS)
 mg={}
 for r in rows:
     if r['ar'] in mg: mg[r['ar']]['codes']+=r['codes']
     else: mg[r['ar']]=r
 rows=list(mg.values())
+VAR.anybrand(rows)
 # checks
 first={}
 for r in rows:

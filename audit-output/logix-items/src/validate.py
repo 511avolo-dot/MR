@@ -18,12 +18,26 @@ ck('لا كود مكرر',dup(codes)); ck('لا اسم عربي مكرر',dup(fo
 ck('نفس الكلمات بترتيب آخر',dup(' '.join(sorted(fold(r[1]).split())) for r in I))
 ck('لا خانة فارغة',[r for r in I if any(x in (None,'') for x in r)])
 OKP=('كرتون كبير','شد وصل حديد 1 بوصة'); PK=re.compile(r'شد \d|\bشد\b|كرتون|درزن|دزينة|شدة|باكت|باكيت|\d+ ?(حبة|حبات|كيس شد)')
-ck('لا كمية أو شد في الاسم',[r[1] for r in I if PK.search(r[1]) and not r[1].endswith(OKP)])
+ck('لا كمية أو شد في الاسم',[r[1] for r in I if PK.search(r[1]) and not r[1].endswith(OKP) and not r[1].startswith('شد وصل حديد')])
 ck('لا رموز غريبة أو أرقام هندية',[r[1] for r in I if re.search('[٠-٩۰-۹\uFB50-\uFEFF؟?*]|  ',r[1])])
 ck('الإنجليزي بلا عربي',[r[2] for r in I if re.search('[\u0600-\u06FF]',r[2])])
 ck('كل كود قديم مذكور مرة',set(BY)^{str(r[0]) for r in M} or dup(str(r[0]) for r in M))
 ck('كل كود جديد في الربط موجود',[r for r in M if r[2] and set(r[2].split('، '))-set(codes)])
 ck('كل محذوف له سبب',[r for r in S['المحذوف'] if not r[2]])
+N={r[1] for r in I}
+INK=['أسود','أزرق سيان','أحمر ماجنتا','أصفر']
+def fam(cols,pre):
+    d=collections.defaultdict(set)
+    for n in N:
+        for c in sorted(cols,key=len,reverse=True):
+            if n.startswith(pre) and n.endswith(' '+c): d[n[:-len(c)-1]].add(c); break
+    return d
+ck('كل حبر ملوّن بأربعة ألوانه',[k for k,s in fam(INK,'حبر طابعة').items() if s!={'أسود'} and s!=set(INK)])
+ck('كل طابعة لها حبر أسود',[k for k,s in fam(INK,'حبر طابعة').items() if 'أسود' not in s])
+for p in ('سلك نحاس مفرد','كيس نفايات','قماش مايكروفايبر'):
+    F={k:s for k,s in fam(['أحمر','أسود','أزرق','أصفر','أخضر','أبيض','شفاف','أصفر طبي'],p).items() if len(k)<40 and re.search(r'\d',k)}
+    ck('نفس الألوان في كل المقاسات: '+p,[] if len({frozenset(s) for s in F.values()})<2 else sorted(F.items(),key=lambda x:len(x[1]))[:3])
+ck('لا مرادفات لمادة واحدة',[n for n in N if re.match('مطهر أرضيات |معقم ومطهر |منظف عام |منظف شامل |بريزة |صابون يدين (?!رغوة|سائل)',n) or 'MPC' in n or 'للجهاز' in n])
 AR=re.compile(r'(\d+(?:\.\d+)?)\s*(مل|لتر|جرام|كجم|جالون|بوصة|واط|أمبير|سم|مم)')
 ck('كل صنف من المصدر أو مضاف',set(codes)-{c for r in M if r[2] for c in r[2].split('، ')}-{r[0] for r in S['المضاف']})
 num=lambda s:set(re.findall(r'\d+(?:\.\d+)?',s))
