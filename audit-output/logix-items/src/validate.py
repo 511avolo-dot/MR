@@ -24,7 +24,7 @@ ck('رقم القائمة للسعودي وحده وموجود في القائم
 ck('كل صنف سعودي له رقم أو سبب مكتوب',[x['name'] for x in LM if not x['number'] and x['why_blank'] in ('','بلا قاعدة')])
 ck('الرقم في الملف = خريطة القائمة',{str(r[0]):str(r[6] or '') for r in I if r[5]}.items()^{x['code']:x['number'] for x in LM}.items())
 ck('كل «السعودية» لها دليل ورابط',[c for c in (r[0] for r in I if r[5]) if c not in {e['code'] for e in csv.DictReader(open(H+'/origin_evidence.csv',encoding='utf-8-sig')) if e['url'].startswith('https://')}])
-STORE=re.compile(r'باسلام|باوزير|القلعة المتقدمة|أوفيس سبلاي|بنده|تميمي|الصلال|مصدر البناء|الحلفاء|أدواتي|أرياف|درب باك|فيوتشر باك|بست باك|المستورد|أجواد|أمنيات')
+STORE=re.compile(r'المنيع|الخنيزان|باسلام|باوزير|القلعة المتقدمة|أوفيس سبلاي|بنده|تميمي|الصلال|مصدر البناء|الحلفاء|أدواتي|أرياف|درب باك|فيوتشر باك|بست باك|المستورد|أجواد|أمنيات')
 ck('لا اسم متجر في الاسم',[r[1] for r in I if STORE.search(r[1])])
 OKP=('شد وصل حديد 1 بوصة',); PK=re.compile(r'شد \d|\bشد\b|كرتون|درزن|دزينة|شدة|باكت|باكيت|\d+ ?(حبة|حبات|كيس شد)')
 ck('لا كمية أو شد في الاسم',[r[1] for r in I if PK.search(r[1]) and not r[1].endswith(OKP) and not r[1].startswith(('شد وصل ','كرتون شحن بني'))])

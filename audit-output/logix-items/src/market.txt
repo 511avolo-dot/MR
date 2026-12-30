@@ -227,7 +227,7 @@ CLN|موزع صابون سائل أوتوماتيك كلين لاين 1 لتر|C
 CLN|موزع صابون رغوة يدوي كلين لاين 1 لتر {}|Clean Line Manual Foam Soap Dispenser 1 L, {}|صبانه فوم كلين لاين + {0}|أبيض;أسود
 CLN|موزع صابون رغوة أوتوماتيك 1 لتر|Automatic Foam Soap Dispenser 1 L|(?:فوم\|رغوه) + اوتوماتيك + 1000
 CLN|موزع صابون رغوة ستيل 1 لتر|Steel Foam Soap Dispenser 1 L|موزع صابون رغوه استيل
-CLN|موزع صابون سائل ستيل|Steel Liquid Soap Dispenser|موزع صابون سائل استيل
+CLN|موزع صابون سائل ستيل أفقي تايوان|Horizontal Steel Liquid Soap Dispenser, Taiwan|موزع صابون سائل استيل
 CLN|موزع معقم بخاخ أوتوماتيك 1 لتر|Automatic Spray Sanitizer Dispenser 1 L|معقم سائل + ا[وت]+و?ماتيك
 CLN|موزع مناديل سي فولد ستيل {}|Steel C-Fold Tissue Dispenser, {}|سي فولد استيل + {0}|صغير;كبير
 CLN|موزع مناديل ماكسي رول كلين لاين {}|Clean Line Maxi Roll Dispenser, {}|ماكسي رول كلين لاين + {0}|أبيض;رمادي
@@ -1549,7 +1549,6 @@ CLN|ممسحة زجاج فولت 35 سم|Voltt Window Squeegee 35 cm|مساحه 
 CLN|عصا تنظيف زجاج تلسكوبية فولت {}|Voltt Telescopic Window Pole {}|عصا ممسحه الزجاج + {0}|3 متر;6 متر;9 متر
 CLN|كاشطة زجاج وأرضيات أولفا ستانلس|Olfa Stainless Scraper|قطاعه اولفا متعدده
 CLN|شفرات كاشطة أولفا|Olfa Scraper Blades|شفرات غيار اولفا
-CLN|مرش بخاخ يد 1 لتر|Trigger Spray Bottle 1 L|بخاخ مرش مع
 CLN|مضخة رش تعقيم {}|Disinfection Sprayer {}|(?:مضخه تعقيم\|مضخه محموله خلف).*{0}|20 لتر;22 لتر
 CLN|موزع مناديل حمام جامبو ميني {}|Mini Jumbo Toilet Roll Dispenser, {}|موزع ورق ميني جامبو - {0}|أبيض;أسود
 CLN|موزع مناديل أوتوكت قطع تلقائي {}|Auto-Cut Towel Dispenser, {}|موزع مناشف ايدي (?:بالقطع التلقائي - \|قطع تلقائي - ){0}|أبيض;أسود
@@ -2349,7 +2348,6 @@ CON|رول قصدير المثلوثة 45 سم|Al Mathlotha Aluminum Foil Roll 4
 CON|رول قصدير سانيتا {}|Sanita Aluminum Foil Roll {}|قصدير سانيتا {0q}|30 سم;45 سم
 CON|ورق شمعي أورينكس رول {}|Orinex Wax Paper Roll {}|ورق شمعي رول اورينكس {0q}\|ورق شمعي رول اورينكس ?{0}|30 سم;45 سم
 CON|مولع فحم المزروع {}|Al Mazrou Charcoal Starter, {}|مولع فحم المزروع {0}|صغير;كبير
-CON|قفازات نايلون شفاف|Clear Nylon Gloves|قفازات نايلون
 CON|فرشاة أسنان استخدام مرة واحدة|Disposable Toothbrush|فرشه اسنان 500
 CON|مناديل مطبخ ورق نشاف بني|Brown Absorbent Kitchen Roll|ورق نشاف - بني\|مطعم بني تنشيف
 CON|مناديل بامبو سحب سفلي|Bamboo Bottom-Pull Tissue|مناديل بامبو علاقي
@@ -2593,7 +2591,8 @@ CON|مناديل ورقية كيس سحب {}|{} Soft Pack Facial Tissue|@بند�
 CON|رول تغليف طعام نايلون {} 30 سم|{} Cling Film 30 cm|@بنده + {0} cling film + 30 ?cm|سانيتا;أورينكس;ماوج
 CON|رول تغليف طعام نايلون ماوج 45 سم|Maog Cling Film 45 cm|@بنده + maog cling film 45
 CON|رول ورق زبدة {} 30 سم|{} Baking Paper Roll 30 cm|@بنده + {0} (?:cooking )?baking paper + 30 ?cm|سانيتا;جوفي
-CON|فحم {} مكعبات|{} Charcoal Cubes|@بنده + {0} + charcoal + cubes|الحمراء;أورينكس
+CON|فحم مكعبات الحمراء 1 كجم|Al Hamra Charcoal Cubes 1 kg|al hamra + charcoal cubes 1kg
+CON|فحم مكعبات أورينكس طبيعي 2 كجم|Orinex Natural Charcoal Cubes 2 kg|orinex natural + charcoal cubes 2kg
 
 CHM|منظف متعدد الأغراض جيف زهور بخاخ 470 مل|Jif Multi-Purpose Spray, Floral, 470 ml|@بنده + jif + everywhere cleaner floral
 # --- مصانع سعودية: دافا · قو غرين · برايتكس · بيرل · الوطني
@@ -3112,3 +3111,84 @@ DRA|قلب باب {}|Door Lock Cylinder {}|(?:سلندر\|قلب) باب.*{0n} �
 
 CON|كوب بلاستيك {}|Plastic Cup {}|(?:كاسات عصير\|اكواب عصير بلاستيك\|كوب بلاستيك).*{0n} ?ا?ون?ص|8 أونص;12 أونص
 CON|قفازات فينيل {} مقاس S|{} Vinyl Gloves, Size S|(?:فينيل\|vinyl).*(?:صغير\|small\|\bs\b)|أبيض;أزرق
+HVC|مكيف سبليت 12000 وحدة بارد|Split Air Conditioner 12000 BTU, Cooling Only|^(?!.*hot).*air con.*split.*12000
+HVC|مكيف سبليت 12000 وحدة حار بارد|Split Air Conditioner 12000 BTU, Hot and Cold|air con.*split + hot + 12000
+HVC|مكيف سبليت 18000 وحدة بارد|Split Air Conditioner 18000 BTU, Cooling Only|^(?!.*hot).*air con.*split.*18000
+HVC|مكيف سبليت 18000 وحدة حار بارد|Split Air Conditioner 18000 BTU, Hot and Cold|air con.*split + hot + 18000
+HVC|مكيف سبليت 24000 وحدة بارد|Split Air Conditioner 24000 BTU, Cooling Only|^(?!.*hot).*air con.*split.*24000
+HVC|مكيف سبليت 24000 وحدة حار بارد|Split Air Conditioner 24000 BTU, Hot and Cold|air con.*split + hot + 24000
+HVC|مكيف سبليت 30000 وحدة بارد|Split Air Conditioner 30000 BTU, Cooling Only|^(?!.*hot).*air con.*split.*30000
+HVC|مكيف سبليت 30000 وحدة حار بارد|Split Air Conditioner 30000 BTU, Hot and Cold|air con.*split + hot + 30000
+HVC|مكيف سبليت 36000 وحدة بارد|Split Air Conditioner 36000 BTU, Cooling Only|^(?!.*hot).*air con.*split.*36000
+HVC|مكيف سبليت 36000 وحدة حار بارد|Split Air Conditioner 36000 BTU, Hot and Cold|air con.*split + hot + 36000
+HVC|مكيف شباك 18000 وحدة بارد|Window Air Conditioner 18000 BTU, Cooling Only|^(?!.*hot).*window.*18000
+HVC|مكيف شباك 18000 وحدة حار بارد|Window Air Conditioner 18000 BTU, Hot and Cold|window + hot + 18000
+HVC|مكيف شباك 21500 وحدة بارد|Window Air Conditioner 21500 BTU, Cooling Only|^(?!.*hot).*window.*21500
+HVC|مكيف شباك 21500 وحدة حار بارد|Window Air Conditioner 21500 BTU, Hot and Cold|window + hot + 21500
+HVC|مكيف كاسيت 1.5 طن حار بارد|Cassette Air Conditioner 1.5 Ton, Hot and Cold|cassette + hot + 1.5 ton
+HVC|مكيف كاسيت 2 طن حار بارد|Cassette Air Conditioner 2 Ton, Hot and Cold|cassette + hot + [^.]2 ton
+HVC|مكيف كاسيت 3 طن حار بارد|Cassette Air Conditioner 3 Ton, Hot and Cold|cassette + hot + 3 ton
+HVC|مكيف كاسيت 4 طن حار بارد|Cassette Air Conditioner 4 Ton, Hot and Cold|cassette + hot + 4 ton
+HVC|مكيف كاسيت 1.5 طن بارد|Cassette Air Conditioner 1.5 Ton, Cooling Only|cassette + cold only + 1.5 ton
+HVC|مكيف كاسيت 2.5 طن بارد|Cassette Air Conditioner 2.5 Ton, Cooling Only|cassette + cold only + 2.5 ton
+HVC|مكيف كاسيت 3 طن بارد|Cassette Air Conditioner 3 Ton, Cooling Only|cassette + cold only + 3 ton
+HVC|مكيف دولابي 48000 وحدة بارد|Floor Standing Air Conditioner 48000 BTU, Cooling Only|(?:free stand cold only\|floor standing ac).*48000
+HVC|مكيف دولابي 48000 وحدة حار بارد|Floor Standing Air Conditioner 48000 BTU, Hot and Cold|free stand hot + 48000
+HVC|مكيف دولابي 60000 وحدة بارد|Floor Standing Air Conditioner 60000 BTU, Cooling Only|^(?!.*hot).*(?:free stand\|floor stand).*60000
+HVC|مكيف مخفي 48000 وحدة حار بارد|Concealed Air Conditioner 48000 BTU, Hot and Cold|concealed + hot + 48000
+HVC|مكيف مخفي 33000 وحدة حار بارد|Concealed Air Conditioner 33000 BTU, Hot and Cold|concealed + hot + 33000
+HVC|مكيف متنقل 12000 وحدة بارد|Portable Air Conditioner 12000 BTU, Cooling Only|^(?!.*hot).*portable.*12000
+HVC|مكيف متنقل 14000 وحدة بارد|Portable Air Conditioner 14000 BTU, Cooling Only|^(?!.*hot).*portable.*14000
+HVC|مكيف صحراوي 1/2 حصان|Evaporative Cooler 1/2 HP|evaporative cooler + 1 2 hp
+HVC|مكيف صحراوي 1/3 حصان|Evaporative Cooler 1/3 HP|evaporative cooler + 1 3 hp
+HVC|مروحة عمودية 16 بوصة|Pedestal Fan 16 inch|fan (?:pedestal\|.*vertical).*16 in\|fan (?:pedestal )?16 in
+HVC|مروحة طاولة 12 بوصة|Table Fan 12 inch|(?:fan table 12 in\|fan 12 in.*table)
+HVC|ستارة هوائية للباب {}|Air Curtain {}|air curtains + {0}|90 سم;120 سم;150 سم
+HVC|دفاية زيت {} ريشة|Oil Heater, {} Fins|heater + {0n} fins|7;9;11;13;15
+HVC|دفاية كهربائية سيراميك|Ceramic Electric Heater|heater ceramic
+HVC|دفاية كهربائية هالوجين|Halogen Electric Heater|halogen heater
+HVC|جهاز تنقية هواء|Air Purifier|^(?!.*(?:filter core\|replacement)).*air purifier
+HVC|جهاز ترطيب هواء 3 لتر|Air Humidifier 3 L|humidifier 3 l
+CAF|برادة ماء تعبئة علوية حار بارد|Water Dispenser, Top Loading, Hot and Cold|water dispenser top loading hot cold
+CAF|برادة ماء تعبئة سفلية حار بارد|Water Dispenser, Bottom Loading, Hot and Cold|water dispenser bottom loading hot cold
+CAF|برادة ماء ستانلس 3 صنابير 75 لتر|Stainless Steel Water Cooler, 3 Taps, 75 L|water cooler 75 l(?:iter)? .*(?:3 spigot\|stainless)
+CAF|برادة ماء ستانلس 3 صنابير 90 لتر|Stainless Steel Water Cooler, 3 Taps, 90 L|water cooler 90 l(?:iter)? 3 spigot
+CAF|ثلاجة ميني بار 3.2 قدم|Mini Bar Refrigerator 3.2 cu ft|mini bar + 3.2 cu ft
+CAF|ثلاجة باب واحد {} قدم|Single Door Refrigerator {} cu ft|(?:one\|single) door + refrigerator + \b{0n} cu ft|1.6;3;6.3;13.6
+CAF|ثلاجة عرض مشروبات باب زجاج 3.2 قدم|Glass Door Beverage Cooler 3.2 cu ft|cooling glass door + 3.2 cu ft
+CAF|ثلاجة بابين {} قدم|Top Mount Refrigerator {} cu ft|refrigerator (?:tmf\|top mount\|2 door) + \b{0n} cu ft|13.3;14.5;18;21.5
+CAF|فريزر أفقي {} قدم|Chest Freezer {} cu ft|chest + \b{0n} cu ft|5;7;8.9;14.8;17.7
+CAF|فريزر عمودي {} قدم|Upright Freezer {} cu ft|(?:upright freezer\|freezer upright) + \b{0n} cu ft|9.3;11.1;21
+CAF|مايكرويف {}|Microwave Oven {}|microwave + {0}|20 لتر;25 لتر;30 لتر;42 لتر
+CAF|غلاية ماء كهربائية {}|Electric Kettle {}|kettle + {0}|1 لتر;1.5 لتر;1.7 لتر;2 لتر
+CAF|ماكينة قهوة مقطرة|Drip Coffee Machine|drip coffee
+CAF|ماكينة قهوة إسبريسو|Espresso Coffee Machine|espresso
+CAF|محمصة خبز كهربائية|Electric Toaster|^(?!.*sandwich).*toaster
+CAF|صانعة ساندويتش كهربائية|Electric Sandwich Maker|sandwich maker
+CEQ|غسالة ملابس تعبئة أمامية {}|Front Load Washing Machine {}|front load + \b{0n} kg|7 كجم;8 كجم;9 كجم;10 كجم;12 كجم;13 كجم;15 كجم;21 كجم
+CEQ|غسالة ملابس تعبئة علوية {}|Top Load Washing Machine {}|top load + \b{0n} kg|8 كجم;10 كجم;12 كجم;13 كجم;15 كجم;17 كجم;19 كجم
+CEQ|غسالة ملابس حوضين {}|Twin Tub Washing Machine {}|twin tub + \b{0n} kg|7 كجم;8 كجم;9 كجم;10 كجم;12 كجم;14 كجم;18 كجم
+CEQ|نشافة ملابس {}|Clothes Dryer {}|^(?!.*(?:wash\|load)).*dryer.*\b{0n} kg|8 كجم;9 كجم;10 كجم;12 كجم;18 كجم
+CEQ|مكواة ملابس بخار|Steam Iron|steam iron
+CEQ|مكواة ملابس عمودية بالبخار|Vertical Garment Steamer|vertical steam iron\|steam iron vertical
+CEQ|مكواة ملابس جافة|Dry Iron|dry iron
+PST|جهاز صاعق حشرات كهربائي {}|Electric Insect Killer {}|insect killer + {0}|20 واط;25 واط;30 واط;36 واط;40 واط
+ITD|شاشة تلفزيون ذكية {} بوصة|Smart TV {} inch|\btv\b + smart + {0n} inch|43;50;55;65;75;85;98
+SAF|كاميرا مراقبة واي فاي داخلية|Indoor Wi-Fi Security Camera|indoor security wi fi camera
+SAF|كاميرا مراقبة أنالوج {} ميجابكسل داخلية|Analog CCTV Camera {} MP, Indoor|كاميرا مراقبه هيكفيجن {0n} ميجا داخليه|2;5
+SAF|كاميرا مراقبة أنالوج {} ميجابكسل خارجية|Analog CCTV Camera {} MP, Outdoor|كاميرا مراقبه هيكفيجن {0n} ميجا خارجيه|2;5;8
+SAF|كاميرا مراقبة IP {} ميجابكسل داخلية|IP CCTV Camera {} MP, Indoor|كاميرا ip هيكفيجن {0n} ميجا داخليه|2;6;8
+SAF|كاميرا مراقبة IP {} ميجابكسل خارجية|IP CCTV Camera {} MP, Outdoor|كاميرا ip هيكفيجن {0n} ميجا خارجيه|2;6;8
+SAF|جهاز تسجيل كاميرات DVR {} قنوات 5 ميجا|DVR Recorder {} Channel 5 MP|جهاز تسجيل dvr هيكفيجن {0n} قن\S+ 5|4;8
+SAF|جهاز تسجيل كاميرات DVR {} قناة 5 ميجا|DVR Recorder {} Channel 5 MP|جهاز تسجيل dvr هيكفيجن {0n} قن\S+ 5|16;32
+SAF|جهاز تسجيل كاميرات DVR {} قنوات 8 ميجا|DVR Recorder {} Channel 8 MP|جهاز تسجيل dvr هيكفيجن {0n} قن\S+ 8|4;8
+SAF|جهاز تسجيل كاميرات DVR {} قناة 8 ميجا|DVR Recorder {} Channel 8 MP|جهاز تسجيل dvr هيكفيجن {0n} قن\S+ 8|16;32
+SAF|جهاز تسجيل كاميرات NVR {} قنوات|NVR Recorder {} Channel|جهاز تسجيل شبكي nvr 4k, عدد {0n} قن\|nvr dahua {0n} channel|4;8
+SAF|جهاز تسجيل كاميرات NVR {} قناة|NVR Recorder {} Channel|جهاز تسجيل شبكي nvr 4k, عدد {0n} قن\|nvr dahua {0n} channel|16;32
+SAF|حاجز مواقف آلي ذراع تلسكوبي 4 متر|Automatic Parking Barrier, 4 m Telescopic Arm|بوابه حاجز سيارات.*تلسكوبي 4
+SAF|حاجز مواقف آلي ذراع دائري 4 متر|Automatic Parking Barrier, 4 m Round Arm|بوابه حاجز سيارات.*دائري 4
+SAF|حاجز مواقف آلي ذراع تلسكوبي 6 متر|Automatic Parking Barrier, 6 m Telescopic Arm|بوابه حاجز سيارات.*تلسكوبي 6
+SAF|حاجز مواقف آلي ذراع دائري 6 متر|Automatic Parking Barrier, 6 m Round Arm|بوابه حاجز سيارات.*دائري 6
+SAF|بوابة دوارة ثلاثية الأذرع للأفراد|Tripod Turnstile Gate|بوابه دواره ثلاثيه
+ITD|سويتش شبكة PoE {} منافذ جيجا|PoE Gigabit Network Switch, {} Ports|سويتش poe هيكفيجن {0n} منا?فذ جيجا|4;8
+ITD|سويتش شبكة PoE {} منفذ جيجا|PoE Gigabit Network Switch, {} Ports|سويتش poe هيكفيجن {0n} منا?فذ جيجا|16;24

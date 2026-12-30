@@ -99,6 +99,9 @@ def final(rows):
         out.append(r)
     for p,a,e,h in mk: out.append(dict(p=p,codes=[],ar=a,en=e,why=h[0],tag='',url=h[2]))
     for r in out: r['ar']=re.sub(r'(?<=\d )جم\b','جرام',r['ar'])   # وحدة واحدة للجرام
+    for r in out:   # كتابة واحدة للكلمة
+        for a,b in (('ميكرويف','مايكرويف'),('مكينة','ماكينة'),('كوع هواية','كوع تهوية'),('ويندي dvr','ويندي DVR')): r['ar']=re.sub(r'(?<![\u0621-\u064Aّ])(ل?)'+a,r'\1'+b,r['ar'])
+        r['en']=r['en'].replace('Fastenpower','FastenPower').replace('dvr-','DVR-') if r['en'] else r['en']
     en={r['ar']:r['en'] for r in out if r['en']}   # تحويل بلا إنجليزي = يأخذ إنجليزي الصنف الهدف، والهدف يجب أن يوجد
     for r in out:
         if not r['en']: assert r['ar'] in en,('هدف غير موجود',r['ar']); r['en']=en[r['ar']]
