@@ -9,7 +9,7 @@ def N(i): return (ANS.get(i) or {}).get('n','')
 PFX={'مواد التنظيف الكيماوية':'CHM','أدوات التنظيف':'CLN','مستهلكات':'CON','سباكة':'PLM','كهربائي':'ELE','عدد وأدوات وقطع غيار':'TLS','مبيدات ومكافحة الآفات':'PST','معدات التنظيف':'CEQ','المعدات الثقيلة والمركبات':'HEQ','تقنية المعلومات والأجهزة':'ITD','مدني وبناء':'CIV','إضاءة':'LGT','أغذية ومشروبات':'FNB','تبريد وتكييف':'HVC','دهانات وبويات':'PNT','قرطاسية ومكتبية':'STN','زراعة وتشجير':'AGR','خدمات':'SVC','القوى العاملة':'MPW','أثاث وديكور':'FUR','الأمن والسلامة':'SAF','سلال وحاويات القمامة':'BIN','اكسسوارات الأبواب':'DRA','معدات الكافيتيريا':'CAF','رياضة وترفيه':'SPT','الزي الموحد وملابس العمل':'UNF','كيماويات معالجة المياه':'WTR','عام':'GEN'}
 rows=[]; dele=[]; tag={}
 SC={'لافندر':'Lavender','ياسمين':'Jasmine','ليمون':'Lemon','ورد':'Rose','شمام':'Melon','فراولة':'Strawberry','صنوبر':'Pine','أصلي':'Original','أوركيد':'Orchid','أزهار':'Flowers','عود':'Oud','مسك':'Musk'}
-CO={'أسود':'Black','أبيض':'White','أزرق':'Blue','شفاف':'Clear','أصفر (نفايات طبية)':'Yellow (Medical)','أخضر':'Green','أحمر':'Red','أصفر':'Yellow'}
+CO={'أسود':'Black','أبيض':'White','أزرق':'Blue','شفاف':'Clear','أصفر طبي':'Yellow Medical','أخضر':'Green','أحمر':'Red','أصفر':'Yellow'}
 def scents(q):
     extra=[x.strip() for x in re.split(r'[،,\n/]| و(?=\w)',N(q)) if x.strip()]
     return [QS[q]['o'][k] for k in A(q)]+extra
@@ -104,7 +104,7 @@ for r in [t for t in TIS if t[0]=='MIC']:
     for j,c in enumerate(scents('microcol')):
         add('CLN',r[2].split(',') if j==0 else [],f"قماش مايكروفايبر {'ريكسو ' if rex else ''}40×40 سم {c}",f"{'Rexo ' if rex else ''}Microfiber Cloth 40×40 cm, {CO.get(c,c)}",None if j==0 else 'لون اخترته')
 # bags
-cols=scents('bagcol'); sizes=scents('bagsize')
+cols=[c.replace('أصفر (نفايات طبية)','أصفر طبي') for c in scents('bagcol')]; sizes=scents('bagsize')
 B0=A('bags')==[0]
 d=collections.OrderedDict()
 if B0:
@@ -118,9 +118,14 @@ if B0:
         d[(z,c)]+=codes.split(',')
     for (z,c),cs in d.items(): add('CON',cs,f'كيس نفايات {z} جالون {c}',f'Trash Bag {z} gal, {CO.get(c,c)}',None if cs else 'لون أو مقاس اخترته')
 else:
+    # شبكة بلا ماركة (كل مقاس × كل لون اختاره المالك) + الأصناف ذات الماركة كما في المصدر، ولا يُخترع لون لم يُذكر
+    for z in sizes:
+        for c in cols: d[(z,c)]=[]
     for _,codes,z,c,b,be in BAGS:
-        for j,cc in enumerate([c] if c else cols[:1]):
-            add('CON',codes.split(','),f"كيس نفايات {b+' ' if b else ''}{z} جالون {cc}",f"{be+' ' if be else ''}Trash Bag {z} gal, {CO.get(cc,cc)}")
+        if b: add('CON',codes.split(','),f"كيس نفايات {b} {z} جالون{' '+c if c else ''}",f"{be} Trash Bag {z} gal{', '+CO.get(c,c) if c else ''}")
+        elif (z,c or cols[0]) in d: d[(z,c or cols[0])]+=codes.split(',')
+        else: add('CON',codes.split(','),f"كيس نفايات {z} جالون {c or cols[0]}",f"Trash Bag {z} gal, {CO.get(c or cols[0],c or cols[0])}")
+    for (z,c),cs in d.items(): add('CON',cs,f'كيس نفايات {z} جالون {c}',f'Trash Bag {z} gal, {CO.get(c,c)}',None if cs else 'لون أو مقاس اخترته')
 g=collections.OrderedDict()
 for t in [t for t in TIS if t[0]=='TIS']:
     _,codes,ar,en,z,b,be=t
