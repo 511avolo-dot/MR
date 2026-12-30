@@ -1,0 +1,18 @@
+CAF-Q0001|ماكينة تحضير قهوة FETCO CBS-2141 XTS|FETCO Coffee Brewer CBS-2141 XTS
+CAF-Q0002|موزع قهوة حراري FETCO LUXUS L4S-10 مقاس 1 جالون|FETCO LUXUS Thermal Dispenser L4S-10, 1 gal
+CAF-Q0003|حامل موزع قهوة FETCO S4SO-10-1|FETCO Dispenser Stand S4SO-10-1
+CAF-Q0009|ماكينة قهوة أوتوماتيكية AMORE RUBIN أحمر|AMORE RUBIN Automatic Coffee Machine, Red
+CAF-Q0006|مطحنة بن WPM ZD-18 أسود|WPM Coffee Grinder ZD-18, Black
+CAF-Q0004|مكبس قهوة فرنسي زجاج GFP01B مقاس 600 مل|French Press, Glass, GFP01B, 600 ml
+CAF-Q0007|خلاط كاتم للصوت Waring BMK2-1500|Waring Sound-Enclosure Blender BMK2-1500
+CAF-Q0010|عصارة برتقال كهربائية Waring CJ6|Waring Citrus Juicer CJ6
+CAF-Q0011|ثلاجة عرض حلويات Waring DS1500 مقاس 150 سم|Waring Dessert Display DS1500, 150 cm
+CAF-Q0005|ميكرويف تجاري Menumaster MCS10TSSA مقاس 1000 واط|Menumaster Commercial Microwave MCS10TSSA, 1000 W
+CAF-Q0008|سخان شاي صيني 20 لتر|Chinese Tea Urn 20 L
+CAF-Q0012|كوب سيراميك أبيض|Ceramic Mug, White
+CAF-Q0013|كوب زجاج نفة|Nafa Glass Cup
+CAF-001|كوب شاي كبير|Tea Cup, Large
+CAF-002|كوب قهوة عربي|Arabic Coffee Cup
+CAF-Q0016|فنجال قهوة بعلبة|Coffee Cup, Boxed
+CAF-Q0014|صحن أركوبال|Arcopal Plate
+CAF-Q0015|ملعقة أكل ستيل|Dining Spoon

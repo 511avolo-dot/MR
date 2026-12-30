@@ -1,0 +1,11 @@
+@uniform|UNF-009|طقم زي تي بوي|Tea Boy Uniform
+@uniform|UNF-004|طقم زي حرفي|Craftsman Uniform
+@uniform|UNF-010|طقم سكراب عامل نظافة|Cleaner Scrubs
+@uniform|UNF-008|طقم سكراب عاملة نظافة|Female Cleaner Scrubs
+@uniform|UNF-007|طقم سكراب فني|Technician Scrubs
+@uniform|UNF-006|طقم زي عامل خارجي|Outdoor Worker Uniform
+@uniform|UNF-001|طقم زي عامل نظافة داخلي|Indoor Cleaner Uniform
+@uniform|UNF-002|طقم زي عاملة نظافة داخلي|Indoor Female Cleaner Uniform
+@uniform|UNF-003|طقم زي فني|Technician Uniform
+@uniform|UNF-011|طقم قميص وبنطلون|Shirt & Trousers Set
+@uniform|UNF-005|طقم زي مهندس|Engineer Uniform

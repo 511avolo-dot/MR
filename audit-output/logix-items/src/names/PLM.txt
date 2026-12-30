@@ -1,0 +1,135 @@
+@ppr|x
+PLM-042|شمعة فلتر كربون CTO|CTO Carbon Filter Cartridge
+PLM-041|شمعة فلتر رمل UDF تاتو|Tato UDF Sand Filter Cartridge
+PLM-043|شمعة فلتر بيضاء|White Filter Cartridge
+PLM-045|فلتر تنقية مياه 7 مراحل|7-Stage Water Purifier
+PLM-126|كوع توصيل لفلتر RO مقاس 1/4 بوصة|RO Filter Elbow Connector 1/4 inch
+PLM-040|وصلة خزان مياه NB|NB Water Tank Fitting
+PLM-143|أوتوماتيك دينمو|Automatic Pump Controller
+PLM-093|أوتوماتيك دينمو إيطالي|Italian Automatic Pump Controller
+PLM-086|أوتوماتيك دينمو كنزوا|Kenzo Automatic Pump Controller
+PLM-144|دينمو مياه|Water Pump Dynamo
+PLM-162|مضخة مياه 1 حصان|Water Pump 1 HP
+MEC-Q0001|مضخة مياه 2 بوصة|Water Pump 2 inch
+MEC-Q0002|مضخة مياه متحركة 300 GPM|Mobile Water Pump 300 GPM
+PLM-044|خلاط مجلى دروبس فضي|Drops Kitchen Sink Mixer, Silver
+PLM-009|خلاط مجلى|Kitchen Sink Mixer
+PLM-010|خلاط مجلى كروم فيكوا|Viqua Chrome Kitchen Sink Mixer
+1863|خلاط مجلى جداري أوتوماتيك كون فلو|Con Flow Wall-Mounted Automatic Sink Mixer
+PLM-095|خلاط مطبخ رخام الواحة|Al Waha Kitchen Mixer for Marble Counter
+PLM-029|خلاط دش أوتوماتيك كروم HA|HA Automatic Chrome Shower Mixer
+PLM-013|خلاط دش كروم إيطالي ميلازو|Milazzo Italian Chrome Shower Mixer
+PLM-134|خلاط مغسلة|Washbasin Mixer
+PLM-088|خلاط مغسلة الواحة|Al Waha Washbasin Mixer
+PLM-094|خلاط شطاف الواحة|Al Waha Bidet Mixer
+3807|هراب كروم نوريكا إيطالي الأفق|Al Ofuq Norica Italian Chrome Pop-Up Waste
+PLM-005|هراب مغسلة أوتوماتيك إيطالي|Italian Automatic Washbasin Waste
+PLM-049|هراب مغسلة|Washbasin Waste
+PLM-053|هراب شاور|Shower Waste
+PLM-091|رأس هوز هراب أوتوماتيك|Automatic Waste Hose Head
+PLM-096|رأس هوز هراب 1 بوصة|Waste Hose Head 1 inch
+PLM-097|هوز هراب 1-1/2 بوصة|Waste Hose 1-1/2 inch
+PLM-090|هوز هراب مغسلة 1-1/4 بوصة|Washbasin Waste Hose 1-1/4 inch
+PLM-114|أدابتر PPR حار 1 بوصة|PPR Adapter 1 inch (Hot)
+PLM-115|نقاصة PPR حار 1/2 بوصة|PPR Reducer 1/2 inch (Hot)
+PLM-106|بزبوز إيطالي 1/2 بوصة|Italian Bib Tap 1/2 inch
+PLM-022|تيب سباكة ستامينا أخضر صغير|Stamina Plumbing Tape, Green, Small
+PLM-023,PLM-008|تيب سباكة أخضر عريض|Plumbing Tape, Green, Wide
+PLM-153|شريط تفلون|PTFE Thread Seal Tape
+PLM-063|شطرطون سباكة صغير|Plumbing Tape, Small
+PLM-055|شطرطون سباكة كبير|Plumbing Tape, Large
+PLM-136|ثرموستات سخان 220 فولت|Water Heater Thermostat 220 V
+PLM-161|عنصر تسخين لسخان المياه|Water Heater Heating Element
+PLM-006|قلب سخان مياه الخزف السعودي|Saudi Ceramics Water Heater Core
+PLM-028,PLM-019|سخان مياه الخزف السعودي 50 لتر|Saudi Ceramics Water Heater 50 L
+PLM-036|سخان مياه الجزيرة 30 لتر|Al Jazirah Water Heater 30 L
+PLM-160,PLM-149|سخان مياه كهربائي 50 لتر|Electric Water Heater 50 L
+PLM-148|سخان مياه كهربائي فوري|Instant Electric Water Heater
+PLM-057|جرجور مغسلة|Washbasin Drain Trap
+PLM-014,PLM-024|لي جرجور مغسلة 1-1/4 بوصة|Washbasin Trap Flexible Pipe 1-1/4 inch
+PLM-152|سيفون مغسلة|Washbasin Bottle Trap
+PLM-132|حامل صابون لدورات المياه|Bathroom Soap Holder
+PLM-150|حامل مناديل صغير للحمام|Small Toilet Tissue Holder
+PLM-133|حامل ورق تنشيف رول|Roll Towel Holder
+1|خزان مياه 5000 لتر|Water Tank 5000 L
+PLM-072|خزان مياه عمودي أبيض BM مقاس 10000 لتر|BM Vertical Water Tank, White, 10000 L
+PLM-073|غطاء خزان بلاستيك أبيض وسط|Plastic Tank Cover, White, Medium
+PLM-087|شيك ولف خزان إيطالي|Italian Tank Check Valve
+PLM-146|عوامة خزان|Tank Float Valve
+3|عوامة نحاس|Brass Float Valve
+PLM-089|شفاط مجاري مطاط|Rubber Drain Plunger
+PLM-062|سدة حديد 2 بوصة|Steel Plug 2 inch
+PLM-092|سدة مغسلة مطاط|Rubber Washbasin Plug
+PLM-054|جلبة ذكر كروم|Chrome Male Socket
+PLM-059|جلبة حديد 1 بوصة|Steel Socket 1 inch
+PLM-060|كوع حديد 1 بوصة|Steel Elbow 1 inch
+PLM-065|تي حديد 3/4 بوصة|Steel Tee 3/4 inch
+PLM-061|شد وصل حديد 1 بوصة|Steel Union 1 inch
+PLM-058,7|نبل حديد 1 بوصة|Steel Nipple 1 inch
+PLM-064|كلبس حديد 1 بوصة|Steel Clamp 1 inch
+6|نقاصة حديد|Steel Reducer
+8|كوع نحاس سن داخلي|Brass Female-Thread Elbow
+PLM-080|كلبس مسمار لماسورة حار 1 بوصة|Nail Clip for PPR Pipe 1 inch
+PLM-111|كلبس مسمار ألماني 2 بوصة|German Nail Clip 2 inch
+PLM-047|سكر زاوية ألماني 1/2 بوصة|German Angle Valve 1/2 inch
+PLM-046|سكر زاوية 1/2 بوصة|Angle Valve 1/2 inch
+PLM-031|سكر زاوية نحاس كروم|Chrome Brass Angle Valve
+PLM-015|سكر زاوية ألماني بادن|Baden German Angle Valve
+PLM-075|سكر زاوية إيطالي|Italian Angle Valve
+PLM-069|محبس إيطالي 3/4 بوصة|Italian Valve 3/4 inch
+PLM-125|محبس خلط ثرموستاتي زورن ويلكنز ZW1070XL مقاس 1/2 بوصة|Zurn Wilkins ZW1070XL Thermostatic Mixing Valve 1/2 inch
+4|صمام هواء ميكانيكي|Mechanical Air Valve
+PLM-138|سيفون مرحاض|Toilet Flush Cistern
+PLM-020|سيفون ضغط كروم SHS|SHS Chrome Pressure Flush Valve
+PLM-032|سيفون ضغط نرويجي SNAS بدون عمود|SNAS Norwegian Pressure Flush Valve without Column
+PLM-048|سيفون كرسي عربي|Squat Toilet Flush Cistern
+PLM-118,PLM-033|سيفون مخفي جيبريت ألفا 12 سم|Geberit Alpha Concealed Cistern 12 cm
+PLM-119,PLM-034|ضغطة سيفون مخفي دائرية جيبريت ألفا|Geberit Alpha Round Flush Plate
+PLM-004|عدة سيفون الخزف السعودي|Saudi Ceramics Flush Valve Kit
+PLM-016|ماسورة سيفون ضغط|Pressure Flush Valve Pipe
+PLM-050|ماكينة سيفون كرسي إفرنجي|Western Toilet Flush Mechanism
+PLM-039|قفيز ربط لي|Hose Clamp
+PLM-131|وصلة خرطوم|Hose Coupling
+PLM-011,PLM-007|شطاف بلاستيك أبيض فيرولي|Ferroli Plastic Bidet Spray, White
+PLM-129|شطاف كروم مربع كامل ديكدال|Decdal Square Chrome Bidet Spray Set
+PLM-117|شطاف جروهي موديل كانا|Grohe Kana Bidet Spray
+PLM-021|شطاف كروم ألماني راكهاد|Rakhad German Chrome Bidet Spray
+PLM-012|شطاف كروم مورس|Morse Chrome Bidet Spray
+PLM-147|شطاف مع كامل ملحقاته|Bidet Spray Set with Accessories
+PLM-003|شطاف أيديال ستاندرد|Ideal Standard Bidet Spray
+PLM-116|هوز شطاف بلاستيك إيطالي مع الرأس|Italian Plastic Bidet Hose with Head
+PLM-066|صفاية بلاستيك 15×15 سم|Plastic Floor Drain 15×15 cm
+PLM-017|غراء مواسير PVC مقاس 1/8 جالون|PVC Pipe Glue 1/8 gal
+PLM-025|غراء مواسير حار 714 مقاس 1/4 كجم|Hot-Pipe Glue 714, 1/4 kg
+PLM-079|غراء مواسير 1/2 كجم|Pipe Glue 1/2 kg
+PLM-100|غراء مواسير صغير|Pipe Glue, Small
+PLM-035|سيليكون سباكة|Plumbing Silicone Sealant
+PLM-056|كرسي حمام إفرنجي 25 سم|Western Toilet 25 cm
+PLM-001|كرسي حمام معلق جروهي|Grohe Wall-Hung Toilet
+PLM-120|كرسي حمام إفرنجي|Western Toilet
+PLM-139|كرسي حمام عربي|Squat Toilet
+PLM-124|غطاء كرسي حمام|Toilet Seat Cover
+PLM-130|غطاء كرسي حمام جروهي|Grohe Toilet Seat Cover
+PLM-151|لي خلاط|Mixer Flexible Hose
+PLM-026|لي خلاط إسباني ميلان 60 سم|Milan Spanish Mixer Hose 60 cm
+PLM-027|لي مجدول إسباني ميلان 60 سم|Milan Spanish Braided Hose 60 cm
+PLM-037|لي حراري إسباني 60 سم|Spanish Heat-Resistant Hose 60 cm
+PLM-051|لي مغسلة 60 سم|Washbasin Hose 60 cm
+PLM-068|لي سخان 50 سم|Water Heater Hose 50 cm
+PLM-074|لي سخان 60 سم|Water Heater Hose 60 cm
+PLM-085|لي سخان 80 سم|Water Heater Hose 80 cm
+PLM-067|لي سخان 100 سم|Water Heater Hose 100 cm
+PLM-038|لي ماء العائد 1 بوصة|Return Water Hose 1 inch
+PLM-123|خرطوم مياه 500 متر|Water Hose 500 m
+10|وصلة بداية ري زراعي|Irrigation Start Connector
+PLM-158|ماسورة صرف UPVC مقاس 4 بوصة|UPVC Drain Pipe 4 inch
+PLM-127|ماسورة صرف ستانلس أسفل المغسلة 24×30 سم|Stainless Under-Sink Drain Pipe 24×30 cm
+PLM-128|ماسورة صرف ستانلس للمغسلة|Stainless Washbasin Drain Pipe
+X|PLM-145|PLM-051
+X|PLM-142|PLM-078
+X|9|PLM-062
+X|PLM-159|PLM-079
+X|PLM-135|PLM-098
+X|PLM-140|PLM-077
+X|PLM-137|PLM-158
+X|PLM-141|PLM-158

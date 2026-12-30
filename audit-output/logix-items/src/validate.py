@@ -1,0 +1,46 @@
+# فحص مستقلّ يقرأ الإكسل النهائي نفسه ويقارنه بالمصدر
+import json,re,os,sys,collections
+from openpyxl import load_workbook
+H=os.path.dirname(os.path.abspath(__file__)); BY={r['code']:r for r in json.load(open(H+'/items.json'))}
+p=[f for f in os.listdir(H+'/..') if f.endswith('.xlsx')][0]; w=load_workbook(f'{H}/../{p}',read_only=True)
+S={s.title:[list(r) for r in s.iter_rows(min_row=2,values_only=True)] for s in w}; I=S['الأصناف']; M=S['الكود القديم والجديد']
+bad=0
+def ck(n,x):
+    global bad; x=list(x); bad+=bool(x); print('PASS' if not x else 'FAIL',n,x[:6])
+def fold(s):
+    s=re.sub('[\u064B-\u0652\u0640]','',s.lower())
+    for a,b in [('أ','ا'),('إ','ا'),('آ','ا'),('ة','ه'),('ى','ي'),('×','x')]: s=s.replace(a,b)
+    return re.sub(r'\s+',' ',s).strip()
+dup=lambda v:[k for k,n in collections.Counter(v).items() if n>1]
+codes=[r[0] for r in I]
+ck('الكود بصيغة ABC-0000',[c for c in codes if not re.fullmatch('[A-Z]{3}-\\d{4}',c)])
+ck('لا كود مكرر',dup(codes)); ck('لا اسم عربي مكرر',dup(fold(r[1]) for r in I)); ck('لا اسم إنجليزي مكرر',dup(fold(r[2]) for r in I))
+ck('نفس الكلمات بترتيب آخر',dup(' '.join(sorted(fold(r[1]).split())) for r in I))
+ck('لا خانة فارغة',[r for r in I if any(x in (None,'') for x in r)])
+OKP=('كرتون كبير','شد وصل حديد 1 بوصة'); PK=re.compile(r'شد \d|\bشد\b|كرتون|درزن|دزينة|شدة|باكت|باكيت|\d+ ?(حبة|حبات|كيس شد)')
+ck('لا كمية أو شد في الاسم',[r[1] for r in I if PK.search(r[1]) and not r[1].endswith(OKP)])
+ck('لا رموز غريبة أو أرقام هندية',[r[1] for r in I if re.search('[٠-٩۰-۹\uFB50-\uFEFF؟?*]|  ',r[1])])
+ck('الإنجليزي بلا عربي',[r[2] for r in I if re.search('[\u0600-\u06FF]',r[2])])
+ck('كل كود قديم مذكور مرة',set(BY)^{str(r[0]) for r in M} or dup(str(r[0]) for r in M))
+ck('كل كود جديد في الربط موجود',[r for r in M if r[2] and set(r[2].split('، '))-set(codes)])
+ck('كل محذوف له سبب',[r for r in S['المحذوف'] if not r[2]])
+AR=re.compile(r'(\d+(?:\.\d+)?)\s*(مل|لتر|جرام|كجم|جالون|بوصة|واط|أمبير|سم|مم)')
+ck('كل صنف من المصدر أو مضاف',set(codes)-{c for r in M if r[2] for c in r[2].split('، ')}-{r[0] for r in S['المضاف']})
+num=lambda s:set(re.findall(r'\d+(?:\.\d+)?',s))
+E=str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹','01234567890123456789')
+src=collections.defaultdict(str)
+for r in M:
+    if r[2] and not r[4].startswith('حُذف'):
+        for c in r[2].split('، '): src[c]+=' '+str(r[1]).translate(E)+' '+str(BY[str(r[0])].get('en') or '')
+print('--- أرقام في الاسم الجديد ليست في المصدر (للمراجعة)')
+for r in I:
+    if r[0] in src:
+        x=num(r[1])-num(src[r[0]])
+        if x: print('  ',r[0],r[1],'|',src[r[0]].strip()[:110])
+print('--- أحجام أو مقاسات في المصدر سقطت من الاسم الجديد (للمراجعة)')
+for r in M:
+    if r[2] and '، ' not in r[2] and not r[4].startswith('حُذف'):
+        s=str(r[1]).translate(E); s=s.replace('ملي','مل')
+        for n,u in AR.findall(s):
+            if n not in num(str(r[3])): print('  ',r[0],r[1],'=>',r[3]); break
+print('أصناف:',len(I),'فشل:',bad); sys.exit(bool(bad))

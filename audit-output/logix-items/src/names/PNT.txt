@@ -1,0 +1,38 @@
+PIN-031|أساس داخلي|Interior Primer
+PIN-011|غيار رولة دهان|Paint Roller Refill
+PIN-017|تنر بارد برميل|Cold Thinner, Barrel
+PIN-038,PIN-021|تنر حار إيطالي 17 لتر|Italian Hot Thinner 17 L
+PIN-037|تنر 1/2 كجم|Thinner 1/2 kg
+PIN-041,PIN-024|سلقون حديد رمادي روافد برميل|Rawafed Grey Steel Primer, Barrel
+PIN-045|دهان إيزي كوت أبيض مطفي 18 لتر|Easycoat Paint, White Matt, 18 L
+PIN-002|دهان أرصفة جوتن أبيض|Jotun Curb Paint, White
+PIN-003|دهان أرصفة جوتن أسود|Jotun Curb Paint, Black
+PIN-051|دهان بلاستيك داخلي|Interior Emulsion Paint
+PIN-004|دهان زيتي خارجي جوتن لون 5983|Jotun Exterior Oil Paint, Colour 5983
+PIN-0001|دهان زيتي جوتن أبيض مطفي|Jotun Oil Paint, White Matt
+PIN-052|دهان زيتي لامع|Gloss Enamel Paint
+PIN-039,PIN-022|رولة دهان تركي 9 بوصة|Turkish Paint Roller 9 inch
+PIN-029|رولة دهان يد تركي صفراء|Turkish Hand Paint Roller, Yellow
+PIN-050|رولة دهان تركي ناردن|Narden Turkish Paint Roller
+PIN-033|رولة دهان صغيرة|Paint Roller, Small
+PIN-032|رولة دهان داخلي لايف|Life Interior Paint Roller
+PIN-030|سكين معجون مقاس 5|Putty Knife Size 5
+PIN-028|مقشطة حادة|Sharp Scraper
+PIN-009,PIN-035,PIN-046|شريط لاصق دهانات أبيض 2 بوصة|Masking Tape, White, 2 inch
+PIN-023|عصا رولة دهان 2 متر|Paint Roller Pole 2 m
+PIN-012|عصا رولة دهان 6 متر|Paint Roller Pole 6 m
+@a_brush|فرشاة دهان 1 بوصة|Paint Brush 1 inch
+PIN-025,PIN-036|فرشاة دهان 2 بوصة|Paint Brush 2 inch
+PIN-026|فرشاة دهان 3 بوصة|Paint Brush 3 inch
+@a_brush|فرشاة دهان 4 بوصة|Paint Brush 4 inch
+@a_brush|فرشاة دهان نيسكو 1 بوصة|Nisco Paint Brush 1 inch
+PIN-047|فرشاة دهان نيسكو 2 بوصة|Nisco Paint Brush 2 inch
+PIN-048|فرشاة دهان نيسكو 3 بوصة|Nisco Paint Brush 3 inch
+PIN-049|فرشاة دهان نيسكو 4 بوصة|Nisco Paint Brush 4 inch
+PIN-006|معجون جدران 85 كجم|Wall Putty 85 kg
+CIV-004|معجون فينيش فيتونيت أبيض|Vetonit Finishing Putty, White
+PIN-027|مسدس رش دهان بقمع|Paint Spray Gun with Cup
+X|PIN-054|PIN-037
+X|PIN-010|PIN-039
+X|PIN-034|PIN-023
+X|PIN-053|PIN-006

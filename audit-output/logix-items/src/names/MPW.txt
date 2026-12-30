@@ -1,0 +1,35 @@
+%mp
+MP-031|حارس أمن|Security Guard
+MP-030|سائق|Driver
+MP-006|مساعد إداري|Administrative Assistant
+MP-032|عامل تحميل وتنزيل|Loading & Unloading Worker
+MP-028|عامل زراعة|Gardener
+MP-033|عامل عام|General Laborer
+MP-029|عامل مساعد|Helper
+MP-027|عامل نظافة|Cleaner
+MP-022|فني تكييف|HVAC Technician
+MP-024|فني حدادة|Blacksmith Technician
+MP-025|فني زراعة|Landscaping Technician
+MP-021|فني سباكة|Plumbing Technician
+MP-026|فني عام|General Technician
+MP-020|فني كهرباء|Electrical Technician
+MP-019|فني ميكانيكا|Mechanical Technician
+MP-023|فني نجارة|Carpentry Technician
+MP-004|مراقب تكاليف|Cost Controller
+MP-001|مدير مشروع|Project Manager
+MP-003|مسؤول موارد بشرية|HR Officer
+MP-005|مسؤول وثائق|Document Controller
+MP-011|مشرف زراعة|Landscaping Supervisor
+MP-009|مشرف صيانة|Maintenance Supervisor
+MP-012|مشرف عام|General Supervisor
+MP-007|مشرف موقع|Site Supervisor
+MP-008|مشرف نظافة|Cleaning Supervisor
+MP-010|مشرف وردية|Shift Supervisor
+MP-002|منسق إداري|Administrative Coordinator
+MP-016|مهندس تكييف وتبريد|HVAC Engineer
+MP-017|مهندس صيانة|Maintenance Engineer
+MP-014|مهندس كهرباء|Electrical Engineer
+MP-015|مهندس مدني|Civil Engineer
+MP-018|مهندس مشروعات|Project Engineer
+MP-013|مهندس ميكانيكا|Mechanical Engineer
+%

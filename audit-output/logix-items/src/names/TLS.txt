@@ -1,0 +1,63 @@
+SPR-048|أفوميتر تايلندي|Thai Multimeter
+SPR-039|كلامب ميتر لقياس التيار|Clamp Meter
+SPR-077|تستر كهرباء|Voltage Tester
+SPR-020|مسدس سيليكون ثقيل أوسكو 10003|OSCO Heavy-Duty Silicone Gun 10003
+SPR-019,SPR-051|مسدس سيليكون|Silicone Gun
+CLN-Q0019,CLN-Q0014|ترولي نقل بلاتفورم 300 كجم|Platform Trolley 300 kg
+CLN-Q0013|ترولي نقل بلاتفورم ياباني 300 كجم|Japanese Platform Trolley 300 kg
+SPR-032|جاك تكسير وسط|Demolition Hammer, Medium
+SPR-Q0003|جاك رفع 2 طن|Jack 2 Ton
+SPR-031|جريندر وسط|Angle Grinder, Medium
+SPR-Q0001|دباسة لاسلكية إنجكو F15-35|Ingco Cordless Brad Nailer F15-35
+SPR-030|دريل هيلتي وسط|Hilti Hammer Drill, Medium
+SPR-080|شنيور كهربائي|Electric Drill
+SPR-055|ريشة دريل هيلتي 13 مم|Hilti Drill Bit 13 mm
+SPR-Q0004|رافعة طبليات يدوية 2 طن|Hand Pallet Jack 2 Ton
+60-01-001N|رافعة طبليات يدوية هيدروليك BM25M مقاس 2.5 طن|Hydraulic Hand Pallet Truck BM25M, 2.5 Ton
+SPR-067|رولمان بلي NTN 6000ZZ|NTN 6000ZZ Bearing
+SPR-058|ريشة دريل جدار صيني 10 مم|Chinese Masonry Drill Bit 10 mm
+SPR-052|ريشة دريل 8 مم|Drill Bit 8 mm
+SPR-053|ريشة دريل 12 مم|Drill Bit 12 mm
+SPR-054|ريشة دريل 16 مم|Drill Bit 16 mm
+@a_drill|ريشة دريل 6 مم|Drill Bit 6 mm
+@a_drill|ريشة دريل 10 مم|Drill Bit 10 mm
+@a_drill|ريشة دريل 14 مم|Drill Bit 14 mm
+SPR-057|قرص جريندر 4.5 بوصة|Grinder Disc 4.5 inch
+SPR-076|زرادية|Pliers
+SPR-072|زرادية قفل منحنية حديد 7 بوصة|Curved Locking Pliers, Steel, 7 inch
+SPR-041|طقم زراديات كهربائي|Electrician's Pliers Set
+SPR-042|طقم مفكات كهربائي|Electrician's Screwdriver Set
+SPR-081|طقم مفاتيح ربط|Spanner Set
+SPR-074|طقم مفاتيح ألن سداسية H1.5-H8|Hex Allen Bit Set H1.5-H8
+SPR-073|طقم ريش دريل خشب بوش 3-10 مم|Bosch Wood Drill Bit Set 3-10 mm
+SPR-075|طقم ساحب رولمان بلي 25-50 مم|Bearing Puller Set 25-50 mm
+@ladders|x
+SPR-078|سلم ألمنيوم حرف A مقاس 5 درجات|Aluminium A-Frame Ladder, 5 Steps
+SPR-029|سلم 10 درجات|Ladder, 10 Steps
+SPR-079|سلم ألمنيوم حرف A ارتفاع 3 متر|Aluminium A-Frame Ladder, 3 m
+SPR-037|شنطة عدة فني سباكة كاملة|Plumber's Complete Tool Bag
+SPR-038|شنطة عدة فني كهرباء كاملة|Electrician's Complete Tool Bag
+35-10-300K|ضاغط هواء يوروماتيك ZA65-300L-K مقاس 300 لتر 3 حصان|Euromatic Air Compressor ZA65-300L-K, 300 L, 3 HP
+TTC,3669S|عربة نقل تكنو|TECNO Trolley
+SPR-021,SPR-047,SPR-034,SPR-061|عربة تحميل بضائع|Goods Trolley
+CLN-Q0008|عربة يدوية لنقل الأجهزة 300 كجم|Equipment Hand Truck 300 kg
+CLN-Q0010|عربة يد (برويطة) 90 لتر|Wheelbarrow 90 L
+SPR-064|كاشطة كبيرة بمقبض خشب|Scraper with Wooden Handle, Large
+SPR-069|كاوية لحام 200 واط|Soldering Iron 200 W
+SPR-059|كفر عربة تحميل متحرك 5 بوصة|Trolley Caster, Swivel, 5 inch
+SPR-060|كفر عربة تحميل ثابت 5 بوصة|Trolley Caster, Fixed, 5 inch
+SPR-066|مبرد ألواح جبس|Gypsum Board Rasp
+SPR-082|شريط قياس (متر)|Measuring Tape
+SPR-083|مسامير وبراغي متنوعة|Assorted Screws & Bolts
+SPR-063|مسطرين حديد لوازم بمقبض خشب 7 بوصة|Lawazim Steel Trowel, Wooden Handle, 7 inch
+SPR-036|مسطرين وسط|Trowel, Medium
+SPR-040|مطرقة بيد طويلة 4 كجم|Sledgehammer 4 kg
+SPR-071|مطرقة صغيرة|Hammer, Small
+SPR-070|مفك عادي ثقيل وسط|Heavy-Duty Flat Screwdriver, Medium
+SPR-062|مقص ألواح معدنية ستانلي MaxSteel 2-14-563|Stanley MaxSteel Aviation Snips 2-14-563
+SPR-056|مقص مواسير|Pipe Cutter
+SPR-065|منشار يدوي للخشب لوازم PRO7 مقاس 12 بوصة|Lawazim PRO7 Wood Hand Saw 12 inch
+SPR-033|منفاخ كهربائي وسط|Electric Blower, Medium
+SPR-Q0002|منفاخ هواء لاسلكي إنجكو 20 فولت|Ingco Cordless Air Blower 20 V
+X|SPR-035|CLN-Q0010
+X|SPR-049|SPR-059

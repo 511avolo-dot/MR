@@ -1,0 +1,41 @@
+PEST-076|مبيد أجيندا|Agenda Insecticide
+PEST-Q0015|مبيد صراصير بخاخ أرس بدون رائحة 300 مل|ARS Odorless Cockroach Spray 300 ml
+PEST-Q0003,PEST-045,PEST-040,PEST-077|مبيد حشري كي أوثرين 25 EC مقاس 1 لتر|K-Othrine 25 EC Insecticide 1 L
+PEST-015|مبيد أوثرين للتضبيب الحراري|Othrin Thermal Fogging Concentrate
+PEST-008,PEST-073|مبيد حشري بودرة بيف باف|Pif Paf Insecticide Powder
+PEST-011,PEST-037|مبيد حشري بخاخ شوت 300 مل|Shot Insect Spray 300 ml
+PEST-038|مبيد حشري بودرة برايت|Bright Insecticide Powder
+PEST-036|بودرة صراصير|Cockroach Powder
+PEST-079|مبيد بوما|Boma Pesticide
+PEST-Q0009,PEST-024|جل صراصير إيكو جل 10 جرام|Eco Gel Cockroach Gel 10 g
+PEST-Q0014|حقنة جل صراصير|Cockroach Gel Syringe
+PEST-083|مبيد طفيليات خارجية دياسيدول 60% مقاس 1 لتر|Diacidol 60% Ectoparasite Concentrate 1 L
+PEST-005,PEST-004,PEST-010,PEST-026,PEST-027|مبيد حشري بخاخ ريد 300 مل|Raid Insect Spray 300 ml
+PEST-042,PEST-002,PEST-009|مبيد حشري بخاخ ريد بدون رائحة 300 مل|Raid Odorless Insect Spray 300 ml
+PEST-006|مبيد حشري سايبر مافوكس 10 EW|Cyper Mafox 10 EW Insecticide
+FUR-014|طارد سائل للصراصير والناموس|Liquid Cockroach & Mosquito Repellent
+PEST-Q0013|طارد عقارب وحشرات|Scorpion & Insect Repellent
+PEST-Q0005,PEST-047|طعم فئران لين بونيرات 2.5 كجم|Bonirat Soft Rodent Bait 2.5 kg
+PEST-018|طعم قوارض قوالب شمعية بونيرات|Bonirat Rodenticide Wax Blocks
+PEST-Q0004,PEST-046,PEST-017|طعم فئران حبوب كيل رات 500 جرام|Kill Rat Grain Bait 500 g
+PEST-Q0010,PEST-053,PEST-023|طعم تونة للنمل|Tuna Ant Bait
+PEST-032,PEST-049,PEST-Q0007|مبيد نمل أبيض فيبروسايد 1 لتر|Fibrocide Termiticide 1 L
+PEST-080|مبيد نمل أبيض 1 لتر|Termite Insecticide 1 L
+PEST-055,PEST-031,PEST-Q0012|طعم ذباب كلين فلاي 200 جرام|Clean Fly Bait 200 g
+PEST-020,PEST-Q0006|لاصق فئران أرس|ARS Rodent Glue Trap
+PEST-052,PEST-030,PEST-016|مبيد حشري كلاش 25 EC مقاس 1 لتر|Clash 25 EC Insecticide 1 L
+PEST-013,PEST-056,PEST-Q0001|مبيد حشري كلاش 50 SC مقاس 1 لتر|Clash 50 SC Insecticide 1 L
+PEST-Q0011,PEST-054|مبيد أعشاب جلايفو 48% SL مقاس 1 لتر|Glyfo 48% SL Herbicide 1 L
+PEST-034|مبيد أعشاب جلايستوب|Glystop Herbicide
+PEST-075|مبيد حشري بخاخ بيف باف بدون رائحة 300 مل|Pif Paf Odorless Insect Spray 300 ml
+PEST-028|مبيد حشري بخاخ بيف باف بدون رائحة 250 مل|Pif Paf Odorless Insect Spray 250 ml
+PEST-050,PEST-033,PEST-035,PEST-Q0008,PEST-072|مبيد حشري بخاخ بيف باف|Pif Paf Insect Spray
+CLNM-574,PEST-065|مبيد حشري بخاخ 250 مل|Insect Spray 250 ml
+PEST-070,PEST-069|مبيد حشري للنباتات إيميدور 200 SL مقاس 1 لتر|Imidor 200 SL Plant Insecticide 1 L
+PEST-003|مبيد حشري للحدائق والأشجار 1 لتر|Garden & Tree Insecticide 1 L
+PEST-Q0002,PEST-044,PEST-014|مبيد حشري سقنت 1 لتر|Saqnet Insecticide 1 L
+PEST-082|مرشة مبيدات زراعية|Agricultural Pesticide Sprayer
+PEST-081|مرشة مبيدات منزلية|Indoor Pesticide Sprayer
+PEST-078|مبيد مونثورين|Monthorin Pesticide
+X|PEST-001,CON-003|PEST-005
+X|PEST-029|PEST-042

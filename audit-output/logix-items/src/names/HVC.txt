@@ -1,0 +1,42 @@
+HVAC-014|مضخة سحب (فاكيوم) تكييف|HVAC Vacuum Pump
+HVAC-013|ساعة فريون R410 أصلي|R410 Manifold Gauge Set, Original
+HVAC-012|ساعة فريون R410 صيني|R410 Manifold Gauge Set, Chinese
+HVAC-007|شريط ألمنيوم تكييف كبير|Aluminium Tape, Large
+HVAC-006|شريط عازل تكييف أسود|AC Insulation Tape, Black
+HVAC-021|شريط عازل تكييف أسود عريض|AC Insulation Tape, Black, Wide
+HVAC-030|عازل أنابيب تكييف أرمافلكس|Armaflex AC Pipe Insulation
+HVAC-Q0002|غاز MAPP جالاكسي 400 جرام|Galaxy MAPP Gas 400 g
+HVAC-026|فريون R134a|Refrigerant R134a
+HVAC-Q0004,HVAC-025|فريون R410 هانيويل|Honeywell Refrigerant R410
+MEC-001|فريون R410 أمريكي|American Refrigerant R410
+HVAC-011|فريون R410 هندي|Indian Refrigerant R410
+HVAC-Q0003|فريون R22 هانيويل 13.6 كجم|Honeywell Refrigerant R22, 13.6 kg
+HVAC-Q0001|فريون R407C هانيويل 11.3 كجم|Honeywell Refrigerant R407C, 11.3 kg
+HVAC-Q0013|فلتر ألمنيوم كيس 59×49 سم|Aluminium Bag Filter 59×49 cm
+HVAC-023|فلتر ألمنيوم كيس 68×47.5 سم|Aluminium Bag Filter 68×47.5 cm
+HVAC-Q0010|فلتر ألمنيوم 49.5×39 سم|Aluminium Filter 49.5×39 cm
+HVAC-Q0009|فلتر ألمنيوم 52×44.5 سم|Aluminium Filter 52×44.5 cm
+HVAC-Q0011|فلتر ألمنيوم 59×54 سم|Aluminium Filter 59×54 cm
+HVAC-Q0005|سيخ لحام نحاس هاريس|Harris Copper Brazing Rod
+HVAC-001,HVAC-018|كمبروسر سكرول ZR310 ثلاثي الفاز 220 فولت|Scroll Compressor ZR310, 3 Ph, 220 V
+HVAC-029|ماسورة نحاس تكييف|AC Copper Pipe
+HVAC-022|وحدة مناولة هواء AHU|Air Handling Unit (AHU)
+HVAC-003|مروحة تهوية سقف 3000 CFM|Ceiling Ventilation Fan 3000 CFM
+HVAC-004|مروحة تهوية سقف دفع مباشر 800 CFM|Direct-Drive Ceiling Fan 800 CFM
+HVAC-002|مروحة هواء نقي 3000 CFM|Fresh Air Fan 3000 CFM
+HVAC-005|مروحة شفط حديد|Steel Exhaust Fan
+MEC-002|مروحة شفط حديد مربعة تات-202 مقاس 50 سم|Square Steel Exhaust Fan TAT-202, 50 cm
+HVAC-015,HVAC-024|مروحة شفط 50 سم|Exhaust Fan 50 cm
+HVAC-016|مروحة شفط دائرية 15 سم|Round Exhaust Fan 15 cm
+HVAC-Q0007|مروحة محورية 630 مم 3 فاز|Axial Fan 630 mm, 3 Ph
+HVAC-017|موتور مروحة محورية 630 واط|Axial Fan Motor 630 W
+HVAC-031|موتور مروحة مكثف|Condenser Fan Motor
+HVAC-027|كباستور تشغيل مكيف|AC Run Capacitor
+HVAC-033|منظف كويل مكيفات|AC Coil Cleaner
+HVAC-032|ثرموستات مكيف|AC Thermostat
+HVAC-Q0014|وحدة تحكم تشيلر أوتوماتيك 4 وحدات|Automatic Chiller Controller, 4 Units
+%proj
+HVAC-020|مراوح تهوية مبنى المحجوزات|Ventilation Fans, Confiscated Goods Warehouse
+%
+X|HVAC-008,HVAC-019|HVAC-001
+X|HVAC-028|HVAC-Q0009

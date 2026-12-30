@@ -1,0 +1,40 @@
+%svc
+SVC-015|صيانة تكييف|HVAC Maintenance
+SVC-018|صيانة حدادة|Metalwork Maintenance
+SVC-016|صيانة دهانات|Painting Maintenance
+SVC-019|صيانة زراعة|Landscaping Maintenance
+SVC-020|صيانة سباكة|Plumbing Maintenance
+SVC-014|صيانة شبكات|Network Maintenance
+SVC-013|صيانة كهرباء|Electrical Maintenance
+SVC-012|صيانة ميكانيكا|Mechanical Maintenance
+SVC-017|صيانة نجارة|Carpentry Maintenance
+SVC-005|أجور صيانة عامة|General Maintenance Charges
+CON-006|صيانة مسبح دورية|Periodic Pool Maintenance
+SVC-010|إعادة لف دينمو|Pump Motor Rewinding
+SVC-Q0001|تركيب جهاز بصمة|Fingerprint Device Installation
+CIV-017|تركيب وزرة فايبر|Fiber Skirting Installation
+SVC-002|أجور عمالة وتركيب|Labour & Installation
+SVC-006|تنظيف مفروشات|Upholstery Cleaning
+SVC-003|تنظيف وتكريب نخيل|Palm Tree Cleaning & Pruning
+SVC-007|جلي وتلميع رخام كريستال|Marble Crystallization & Polishing
+SVC-009|سحب مياه صرف صحي|Sewage Suction
+SVC-011|قص مفتاح|Key Cutting
+SVC-030|مقاول باطن أنظمة حريق|Subcontractor, Fire Systems
+SVC-034|مقاول باطن مبردات وتشيلرات|Subcontractor, Chillers
+SVC-031|مقاول باطن حراسة|Subcontractor, Security Guarding
+SVC-032|مقاول باطن أبواب زجاجية وأوتوماتيكية|Subcontractor, Glass & Automatic Doors
+SVC-033|مقاول باطن وحدات UPS|Subcontractor, UPS
+SVC-024|مقاول باطن غازات طبية|Subcontractor, Medical Gases
+SVC-023|مقاول باطن غلايات|Subcontractor, Boilers
+SVC-026|مقاول باطن كيميائيات|Subcontractor, Chemicals
+SVC-027|مقاول باطن تحلية مياه|Subcontractor, Water Desalination
+SVC-028|مقاول باطن معالجة مياه|Subcontractor, Water Treatment
+SVC-021|مقاول باطن مصاعد|Subcontractor, Elevators
+SVC-025|مقاول باطن معدات غسيل|Subcontractor, Washing Equipment
+SVC-029|مقاول باطن معدات مغسلة|Subcontractor, Laundry Equipment
+SVC-022|مقاول باطن ميكانيكا|Subcontractor, Mechanical
+%proj
+SVC-004|تنظيف واجهات مبنى 4 أدوار|Facade Cleaning, 4-Floor Building
+SVC-001|تركيب بوابة ذكية مع 10 كاميرات|Smart Gate with 10 Cameras, Installation
+SVC-008|صيانة مباني المشاريع والخدمات والتعمير|Maintenance of Projects, Services & Development Buildings
+%

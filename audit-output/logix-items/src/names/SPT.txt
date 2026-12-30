@@ -1,0 +1,12 @@
+EQP-012|أرضية مطاطية رياضية Emirates سماكة 2 سم|Emirates Rubber Gym Flooring 2 cm
+EQP-006|جهاز تجديف رياضي|Rowing Machine
+EQP-007|جهاز رياضي متعدد 5 محطات WNQ-518BK|5-Station Multi-Gym WNQ-518BK
+EQP-004|جهاز مشي تجاري V6-PRO|Commercial Treadmill V6-PRO
+EQP-011|حصيرة يوغا|Yoga Mat
+EQP-005|دراجة رياضية مائلة DHZ X9109|DHZ Recumbent Bike X9109
+EQP-010|طقم دمبل مطاطي 2.5-25 كجم|Rubber Dumbbell Set 2.5-25 kg
+EQP-008|مقعد بطن F1-A61|Abdominal Bench F1-A61
+EQP-009|مقعد قابل للتعديل F1-A85|Adjustable Bench F1-A85
+SPT-Q0001|طاولة بلياردو|Billiard Table
+SPT-Q0003|طاولة بلياردو كبيرة سوداء مع غطاء|Billiard Table, Large, Black, with Cover
+SPT-Q0002,SPT-Q0004|حامل عصي بلياردو|Billiard Cue Rack

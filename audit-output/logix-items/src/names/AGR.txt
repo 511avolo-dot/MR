@@ -1,0 +1,38 @@
+AGR-037|حوض زراعة 35 سم|Planter Pot 35 cm
+AGR-039|حوض زراعة 52 سم|Planter Pot 52 cm
+AGR-020|حوض زراعة مستطيل|Rectangular Planter
+AGR-036|نبات داخلي ارتفاع 1 متر مع التربة|Indoor Plant 1 m High with Soil
+AGR-014|أروكاريا كبير|Araucaria, Large
+AGR-018|أكاسيا جلوكا مركن 35 لتر|Acacia Glauca, 35 L Pot
+AGR-013|أويندر داخلي|Oweinder Indoor Plant
+AGR-003|بيتموس محلي|Local Peat Moss
+AGR-004|بيرلايت|Perlite
+AGR-017|بفتة مشكل|Mixed Vinca
+AGR-023,AGR-026|تربة زراعية ألمانية|German Potting Soil
+AGR-028|تربة زراعية محلية|Agricultural Soil
+AGR-002|تربة زراعية ديانا|Diana Potting Soil
+AGR-011|محسن تربة|Soil Conditioner
+AGR-029|رمل زراعي|Garden Sand
+AGR-016|دراسينا هاواي كبير|Dracaena Hawaiian, Large
+AGR-007|زرع رواع|Rawa Plant
+AGR-015|زنبق السلام|Peace Lily
+AGR-001|سباثيفيلوم|Spathiphyllum
+AGR-005|زهور حولية|Annual Flowers
+AGR-021,AGR-012|سماد عضوي نافكال|Nafcal Organic Fertilizer
+AGR-035|سماد نباتات داخلية|Indoor Plant Fertilizer
+AGR-022|سماد ورقي بودرة|Foliar Fertilizer Powder
+AGR-027|سماد مركب ألماني|German Compound Fertilizer
+AGR-025|بوتس|Pothos
+AGR-010|شذاب|Rue Plant
+AGR-008|نبات الكف كبير|Kaf Palm Plant, Large
+AGR-009|كنا مشكلة|Mixed Canna
+AGR-019|لوز حساوي كبير|Al-Hasa Almond Tree, Large
+AGR-006|داليا|Dahlia
+AGR-006|مدادات أرضية|Ground Cover Creepers
+AGR-038|ملمع نباتات داخلية 250 مل|Indoor Plant Leaf Shine 250 ml
+AGR-032|لي ري زراعي|Garden Hose
+AGR-034|محبس ري|Irrigation Valve
+AGR-033|نقاط ري|Drip Emitter
+AGR-033|رشاش ري|Sprinkler
+AGR-040|طقم أدوات زراعية|Gardening Tool Set
+X|AGR-031,AGR-030|AGR-036

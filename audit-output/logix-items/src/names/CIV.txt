@@ -1,0 +1,56 @@
+PIN-019|إيبوكسي عازل أسطح|Epoxy Roof Waterproofing
+PIN-018|عازل أسطح مطاطي هيرو برميل|Hero Elastomeric Roof Waterproofing, Barrel
+CIV-038|أسمنت|Cement
+PIN-005|أسمنت أسود كيس|Black Cement Bag
+CIV-029|مونة أسمنت سوداء سطل كبير|Black Mortar, Large Bucket
+CIV-058|لياسة أسمنت أبيض جاهزة مقاومة للحريق|Fire-Rated White Cement Plaster
+CIV-023|بوند لياسة|Plaster Bonding Agent
+CIV-039|إيبوكسي معجون أم سيل|M-Seal Epoxy Putty
+CIV-028|إيبوكسي معجون|Epoxy Putty
+CIV-049,CIV-031|إيبوكسي رمادي روافد مع المصلب 15 كجم|Rawafed Grey Epoxy with Hardener 15 kg
+CIV-033,CIV-027|إيبوكسي رمادي برميل|Grey Epoxy, Barrel
+CIV-060|باب دورة مياه HPL فينوليك 13 مم ارتفاع 2120 مم|HPL Phenolic Toilet Door 13 mm, 2120 mm
+CIV-056|برغي ذاتي الحفر فاستن باور مجلفن 1/2 بوصة|Fastenpower Self-Drilling Screw, Galvanized, 1/2 inch
+CIV-057|برغي ذاتي الحفر فاستن باور مجلفن 1 بوصة|Fastenpower Self-Drilling Screw, Galvanized, 1 inch
+CIV-026|بلاط أرضيات مكتبي|Office Floor Tiles
+CIV-046,CIV-030|بورسلين هندي سلوفينيا شوكو لامع 160×80 سم|Slovenia Indian Porcelain Tile, Choco Gloss, 160×80 cm
+CIV-011|رخام طبيعي مايا جراي تركي|Turkish Maya Gray Marble
+CIV-042|شريط لاصق وجهين شفاف|Clear Double-Sided Tape
+CIV-045|شريط لاصق رمادي 2 بوصة|Grey Duct Tape 2 inch
+CIV-041|خابور جدار 6 مم|Wall Plug 6 mm
+CIV-036|خابور جدار 8 مم|Wall Plug 8 mm
+CIV-043|خابور جدار فيشر 6 مم|Fischer Wall Plug 6 mm
+CIV-040|خابور جبس|Gypsum Wall Plug
+CIV-020|زاوية لياسة ثقيلة 7×7 طول 3 متر|Heavy Plaster Corner Bead 7×7, 3 m
+CIV-010|سكة جانبية حديد|Steel Side Rail
+CIV-025,CIV-047,CIV-035|سيليكون ألماني GP شفاف|GP German Silicone, Clear
+CIV-009|سيليكون ألماني أبيض|German Silicone, White
+CIV-008|سيليكون ألماني أسود|German Silicone, Black
+PIN-016|شبك تمديد صوفي|Wool Mesh
+PIN-015|شبك جبس|Gypsum Mesh
+CIV-018|شبك لياسة 15 سم|Plaster Mesh 15 cm
+CIV-019|شبك لياسة ألماني|German Plaster Mesh
+CIV-034|مسمار علبة|Box of Nails
+CIV-044|مسمار سكروب 1-1/2 بوصة|Screw Nail 1-1/2 inch
+CIV-021|مسمار صلب أزرق 2.5 سم|Blue Steel Nail 2.5 cm
+SPR-018|مسمار خشبي (عويد)|Wooden Dowel
+CIV-054|مسمار جبس أسود 1 بوصة|Black Drywall Screw 1 inch
+CIV-055|مسمار جبس أسود 2 بوصة|Black Drywall Screw 2 inch
+CIV-059|غراء معدني سوبر من جزأين|Metal Super Glue, Two-Part
+PIN-008|ترويبة سافيتو فوجا كبير كيس|Saveto Fuga Grout, Large Bag
+PIN-007|جبس كيس|Gypsum Bag
+CIV-053|لوح جبس كناوف مقاوم للحريق 3000×1200 مم|Knauf Fire-Resistant Gypsum Board 3000×1200 mm
+CIV-052|مجرى U كناوف 20×3000 مم سماكة 0.55 مم|Knauf U-Channel 20×3000 mm, 0.55 mm
+CIV-050,CIV-032|نايلون أخضر 300 ميكرون|Green Plastic Sheet 300 Micron
+CIV-007,PIN-014|نايلون تغليف 200 ميكرون|Plastic Sheet 200 Micron
+CIV-Q0002|نعلة فايبر APG-S15P مقاس 15 سم|Fiber Threshold APG-S15P, 15 cm
+CIV-016|وزرة فايبر APG-S15P مقاس 15 سم|Fiber Skirting APG-S15P, 15 cm
+CIV-022|وردة حديد|Steel Washer
+PIN-013,CIV-006|ورق صنفرة 150|Sandpaper Grit 150
+%proj
+CIV-048|إيبوكسي أرضيات لعدد 3 حظائر 24×12 متر|Epoxy Flooring for 3 Hangars 24×12 m
+CIV-014|باب صيانة تصنيع وتركيب|Access Door, Fabrication & Installation
+CIV-015|باب مزدوج تصنيع وتركيب|Double Door, Fabrication & Installation
+GEN-001|توريد وتركيب أبواب دورات مياه ارتفاع 2120 مم|Toilet Doors Supply & Installation, 2120 mm
+CIV-061|غرفة مستعملة 12×3.75 متر|Used Portable Cabin 12×3.75 m
+%
