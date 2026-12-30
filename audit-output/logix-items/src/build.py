@@ -92,6 +92,9 @@ for f in sorted(glob.glob('names/*.txt')):
             elif k=='rust':
                 if A(k)==[0]: add(p,[x[1]],'مزيل صدأ 400 مل','Rust Remover 400 ml')
                 else: add(p,[x[1]],'مزيل صدأ 800 مل','Rust Remover 800 ml')
+            elif k=='wire':
+                if A(k)==[1]: dele.append(([x[1]],None,'غير مفهوم'))
+                else: add(p,[x[1]],'سلك 2×6 مم²','Wire 2×6 mm²')
             elif k=='mesh':
                 if A(k)==[0]: add(p,[x[1]],'شبك صنفرة','Abrasive Sanding Mesh')
                 elif A(k)==[1]: dele.append(([x[1]],None,'غير مفهوم'))
@@ -164,8 +167,14 @@ h=A('scope_heavy')[0]
 if h in(0,1): drop('vehproj','مرتبط بلوحة أو مشروع')
 if h==1: drop('veh','مركبة أو معدة ثقيلة')
 if A('unclear')==[0]:
-    U=set('IT-042 PLM-114 PEST-079 CLNM-025 PLM-115 AGR-032 ELE-088 CLN-022 ELE-084'.split())
+    U=set('IT-042 PLM-114 PEST-079 CLNM-025 PLM-115 AGR-032 ELE-088 CLN-022'.split())
     rows=[r for r in rows if not (r['codes'] and set(r['codes'])<=U)]; dele.append((sorted(U),None,'غير مفهوم'))
+if A('known3')==[1]:
+    K=set('GEN-020 SAF-016 SAF-017'.split())
+    for z in rows: z['codes']=[c for c in z['codes'] if c not in K] if z['codes']!=['GEN-020'] and not set(z['codes'])<={'SAF-016','SAF-017'} else ['!']
+    rows=[z for z in rows if z['codes']!=['!']]; dele.append((sorted(K),None,'غير مفهوم'))
+    for z in rows:
+        if z['ar']=='زيت عطري أروماتيك فيس مون 1 لتر': z['ar']='زيت عطري أروماتيك فيس مون'; z['en']='Aromatic Fragrance Oil, Face Moon'
 # نفس الاسم = صنف واحد
 mg={}
 for r in rows:

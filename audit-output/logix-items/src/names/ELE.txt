@@ -67,7 +67,7 @@ ELE-042|سلك كابلات الرياض THHN رقم 10|Riyadh Cables THHN Wire 
 @a_wire|سلك كابلات الرياض THHN رقم 6|Riyadh Cables THHN Wire No. 6
 ELE-038|سلك مبروم وطني 2×2.5 مم²|Local Twisted Wire 2×2.5 mm²
 ELE-039|سلك مبروم وطني 2×4 مم²|Local Twisted Wire 2×4 mm²
-ELE-084|سلك 2×6 مم²|Wire 2×6 mm²
+@wire|ELE-084
 ELE-048|كابل كابلات الرياض XLPE مقاس 4×240 مم²|Riyadh Cables XLPE Cable 4×240 mm²
 ELE-083|علبة كهرباء بلاستيك 1437|Plastic Electrical Box 1437
 ELE-078|علبة كهرباء بلاستيك 1047|Plastic Electrical Box 1047
