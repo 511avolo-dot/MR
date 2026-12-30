@@ -119,7 +119,6 @@ CHM|منعم ملابس كمفورت وردي 3.9 لتر|Comfort Fabric Softener
 CHM|مزيل بقع فانيش {} 1.8 لتر|Vanish Stain Remover, {}, 1.8 L|فاني?ش + 1[.,]8 + {0}|وردي;أبيض
 CHM|مزيل بقع فانيش وردي 3 لتر|Vanish Stain Remover, Pink, 3 L|فانيش + وردي + 3 ?لتر
 CHM|مزيل بقع فانيش بودرة {}|Vanish Stain Remover Powder {}|فاني?ش + {0}|450 جرام;500 جرام
-CHM|أقراص غسالة صحون فنش|Finish Dishwasher Tablets|فنش + اقراص
 CHM|ملمع غسالة صحون فنش 400 مل|Finish Rinse Aid 400 ml|فنش + 400
 CHM|ملح غسالة صحون فنش {}|Finish Dishwasher Salt {}|ملح + (?:فني?ش\|فينيش\|فانش) + {0}|1.5 كجم;2 كجم
 # ===== صابون ومعقم =====
@@ -531,7 +530,6 @@ CHM|مسحوق غسيل العملاق {} 5 كجم|Al Emlaq Washing Powder, {}, 
 CHM|مسحوق غسيل الوزير {}|Al Wazir Washing Powder {}|مسحوق غسيل.*الوزير\|الوزير.*مسحوق غسيل + {0}|600 جرام;2.5 كجم;25 كجم
 CHM|مسحوق غسيل كلين هوت 25 كجم|Clean Hot Washing Powder 25 kg|كلين هوت مسحوق
 CHM|مسحوق غسيل شفا ماكس {}|Shifa Max Washing Powder {}|شفا ماكس مسحوق + {0}|5 كجم;10 كجم
-CHM|مسحوق غسيل فانيش 1 كجم|Vanish Washing Powder 1 kg|مسحوق غسيل فانش.*1000
 CHM|مسحوق غسيل لين 1 كجم|Leen Washing Powder 1 kg|لين مسحوق غسيل
 CHM|جل غسيل ملابس الوزير 2.75 لتر|Al Wazir Laundry Gel 2.75 L|جل الوزير المركز
 CHM|جل غسيل ملابس أريال لافندر 2.35 لتر|Ariel Laundry Gel, Lavender, 2.35 L|اريال جل سائل
@@ -604,7 +602,6 @@ CHM|منظف أسطح ذا بينك ستاف 500 مل|The Pink Stuff Surface Cle
 CHM|منظف أرضيات ذا بينك ستاف 750 مل|The Pink Stuff Floor Cleaner 750 ml|منظف الارضيات المعجزه
 CHM|منظف ثلاجة دكتور بيكمان 250 مل|Dr Beckmann Fridge Cleaner 250 ml|بيكمان منظف للثلاجه
 CHM|كبسولات غسالة صحون {}|{} Dishwasher Capsules|(?:كبسول\|اقراص) + غساله + (?:الصحون\|الاطباق) + {0}|موبي;فيري
-CHM|كبسولات غسالة صحون فانيش|Vanish Dishwasher Capsules|فانيش الكل في واحد
 CHM|صابون يدين سائل موبي فواكه 20 لتر|Mobi Liquid Hand Soap, Fruits, 20 L|ايادي 20 لتر فواكه
 CHM|صابون يدين سائل مودرنا 30 لتر|Moderna Liquid Hand Soap 30 L|مودرنا سائل غسيل اليدين
 CHM|صابون يدين سائل لايف بوي 180 مل|Lifebuoy Liquid Hand Soap 180 ml|لايف بوي.*180
@@ -630,7 +627,7 @@ CON|طفاية سجائر أتوم اش|Atom Ash Cigarette Extinguisher|اتوم
 CHM|معطر أعواد فواحة أروماتك {}|Aromatic Reed Diffuser, {}|@أروماتك + اعواد فواحه {0}|إليقنت;أتراكشن;لكجري
 CLN|جهاز تعطير أروماتك كريستال {}|Aromatic Crystal Scent Diffuser, {}|@أروماتك + كريستال الذكي + {0}|أخضر;بني;وردي;رمادي
 CLN|جهاز تعطير أروماتك دايموند {}|Aromatic Diamond Scent Diffuser, {}|@أروماتك + الذكي دايموند + {0}|أسود;فضي;ذهبي
-PST|جهاز طارد ناموس كهربائي {}|{} Electric Mosquito Repellent Device|جهاز + (?:ناموس\|طارد) + {0} |ريد;أرس
+PST|جهاز طارد ناموس كهربائي {}|{} Electric Mosquito Repellent Device|جهاز + (?:ناموس\|طارد) + {0} |أرس
 PST|مضرب حشرات كهربائي قابل للشحن|Rechargeable Electric Insect Swatter|مضرب الحشرات
 PST|أشواك طرد الحمام|Bird Spikes|اشواك طارد الحمام
 # --- أدوات
@@ -782,7 +779,6 @@ CON|علبة طعام قصب سكر بغطاء شفاف|Bagasse Food Container w
 CON|حامل أكواب ورقي لكوبين|Paper Cup Carrier for 2 Cups|حامل اكواب ثنائي
 CON|حامل أكواب ورقي لأربعة أكواب|Paper Cup Carrier for 4 Cups|حامل اكواب رباعي
 CON|غطاء كوب ورقي بلاستيك {}|Plastic Lid for Paper Cup, {}|غطاء بلاستيك للاكواب + لون {0}|أبيض;أسود
-CON|واقي حرارة ورقي للأكواب|Paper Cup Sleeve|واقي حراره ورقي
 CON|كوب ورقي قهوة 2 أونص|Paper Coffee Cup 2 oz|كاسات قهوه ورقيه 2 اونص
 CON|كوب ورقي كابتشينو بغطاء 8 أونص|Cappuccino Paper Cup with Lid 8 oz|كابتشينو مع الغطاء 8
 CON|كوب ورقي مخروطي|Paper Cone Cup|اكواب ورق مخروطيه
@@ -2328,7 +2324,6 @@ CHM|سائل غسيل صحون وفير بلس 4 لتر|Wafeer Plus Dishwashing 
 CHM|منظف بلاط حمضي البراق|Al Barraq Acid Tile Cleaner|اسيد منظف بلاط
 CHM|منظف مواقد سيراميك دكتور بيكمان 250 مل|Dr Beckmann Ceramic Hob Cleaner 250 ml|المنظف القوي لمواقد
 CHM|مزيل بقع دكتور بيكمان 550 مل|Dr Beckmann Stain Remover 550 ml|بيكمان 550
-PST|نفثالين كرات|Naphthalene Balls|حبوب نفثالين
 CLN|طرمبة تسليك حمام أحمر تايواني|Taiwanese Toilet Plunger Pump, Red|طرمبه حمام
 CLN|ممسحة أرضيات عريضة 75 سم|Wide Mop 75 cm|مساحه عادي 75
 CLN|دعاسة باب ورود {}|Flower Pattern Door Mat {}|دعاسه ورود + {0}|38×58 سم;78×112 سم
@@ -2436,7 +2431,7 @@ CHM|مسحوق غسيل أومو أوتوماتيك {} 4.5 كجم|Omo Automatic 
 CHM|مسحوق غسيل أومو أوتوماتيك لافندر 4 كجم|Omo Automatic Powder, Lavender, 4 kg|@بنده + ^ omo automatic + lavender 4kg
 CHM|مسحوق غسيل أومو عادي {} {}|Omo Top-Load Powder, {}, {}|@بنده + ^ omo + semi automatic + {0} + {1}|أصلي;كمفورت|4.5 كجم;6 كجم
 CHM|مسحوق غسيل أومو عادي 100 جرام|Omo Top-Load Powder 100 g|@بنده + omo semi automatic washing powder 100g
-CHM|جل غسيل ملابس أومو {}|Omo Laundry Gel {}|@بنده + omo liquid active + {0}|2 لتر;3 لتر
+CHM|جل غسيل ملابس أومو أكتيف {}|Omo Active Laundry Gel {}|@بنده + omo liquid active + {0}|2 لتر;3 لتر
 CHM|جل غسيل ملابس أومو {} 3 لتر|Omo Laundry Gel, {}, 3 L|@بنده + omo liquid + {0} + 3l|لافندر;للبشرة الحساسة;فانيلا
 CHM|شامبو عبايات أومو 2 لتر|Omo Abaya Shampoo 2 L|@بنده + omo liquid black abaya
 CHM|شامبو عبايات أومينو أصلي 1.5 لتر|Omino Abaya Shampoo, Original, 1.5 L|@بنده + omino abaya
@@ -2621,7 +2616,7 @@ CHM|مطهر دافا {} 30 لتر|Dava Disinfectant, {}, 30 L|@دافا + مط�
 CHM|مطهر دافا نسيم البحر 3 لتر|Dava Disinfectant, Sea Breeze, 3 L|@دافا + حجم 3 لتر برائحه نسيم
 CHM|مطهر دافا {} 3 لتر|Dava Disinfectant, {}, 3 L|@دافا + (?:مطهر.*الا?رضيات\|مطهر.*ارضيات) + 3 لتر + {0}|صنوبر;لافندر;ورد;عطور فرنسية;عطر الحرم
 CHM|مطهر أسطح دافا 1 لتر|Dava Surface Disinfectant 1 L|@دافا + الاسطح 1 لتر
-CHM|معقم دافا {}|Dava Sanitizer {}|@دافا + دافا معقم ومطهر {0}|500 مل;750 مل;4 لتر;30 لتر
+CHM|مطهر جراثيم دافا {}|Dava Germicidal Disinfectant {}|@دافا + دافا معقم ومطهر {0}|500 مل;750 مل;4 لتر;30 لتر
 CHM|معقم يدين دافا 500 مل|Dava Hand Sanitizer 500 ml|معقم ايدي جل 500 ملي من دافا
 CHM|معطر جو دافا انتعاش الطبيعة 500 مل|Dava Air Freshener, Nature Fresh, 500 ml|@دافا + معطر جو 500
 CHM|ملمع أثاث دافا 500 مل|Dava Furniture Polish 500 ml|@دافا + ملمع الاثاث
@@ -2656,8 +2651,8 @@ CHM|مزيل بقع ملابس {} قو غرين 1 لتر|Go Green {} Clothes Sta
 CHM|مزيل صدأ قو غرين {}|Go Green Rust Remover {}|@قو غرين + الصدا + {0}|5 لتر;20 لتر
 CHM|مزيل ترسبات قو غرين {}|Go Green Descaler {}|@قو غرين + الترسبات + {0}|5 لتر;20 لتر
 CHM|منظف محركات سيارات قو غرين {}|Go Green Car Engine Cleaner {}|@قو غرين + مكينه السياره + {0}|5 لتر;20 لتر
-CHM|منظف قلوي قو غرين {}|Go Green Alkaline Cleaner {}|@قو غرين + قلوي + {0}|5 لتر;20 لتر
-CHM|معقم قو غرين {}|Go Green Sanitizer {}|@قو غرين + ضد الجراثيم + {0}|500 مل;750 مل;5 لتر;30 لتر
+CHM|مزيل دهون قلوي قو غرين {}|Go Green Alkaline Degreaser {}|@قو غرين + قلوي + {0}|5 لتر;20 لتر
+CHM|مطهر جراثيم قو غرين {}|Go Green Germicidal Disinfectant {}|@قو غرين + ضد الجراثيم + {0}|500 مل;750 مل;5 لتر;30 لتر
 CHM|معقم أسطح قو غرين 750 مل|Go Green Surface Sanitizer 750 ml|@قو غرين + ومعقم الاسطح gogreen
 CHM|منظف زجاج قو غرين {}|Go Green Glass Cleaner {}|@قو غرين + ملمع الزجاج + {0}|650 مل;5 لتر
 CHM|منظف أفران قو غرين 1 لتر|Go Green Oven Cleaner 1 L|@قو غرين + افران المطابخ gogreen
@@ -2941,7 +2936,6 @@ TLS|زرادية برشام|Hand Riveter|زراديه برشام
 TLS|زرادية كبس ترامل|Cable Lug Crimping Plier|زراديه كبس
 TLS|زرادية تعرية أسلاك|Wire Stripper|زراديه (?:تعريه\|تجريد)
 TLS|زرادية معزولة 1000 فولت 8 بوصة|Insulated Pliers 1000 V, 8 inch|زراديه معزوله
-TLS|كماشة 8 بوصة|Pincer 8 inch|كماشه + 8 ?(?:بوصه\|")
 TLS|شاكوش مخلب {}|Claw Hammer {}|شاكوش (?:مخلب\|قلاعي).*{0n}|16 أونص;8 أونص
 TLS|شاكوش حداد {}|Machinist Hammer {}|شاكوش (?:حدادي\|مربع\|حداده\|فيبر).*{0n}|300 جرام;500 جرام;1000 جرام;1500 جرام;2000 جرام
 TLS|شاكوش مطاط {}|Rubber Mallet {}|شاكوش (?:ربل\|مطاط).*{0n}|8 أونص;16 أونص;24 أونص;32 أونص
@@ -2955,7 +2949,7 @@ TLS|ريشة دريل خشب {}|Wood Drill Bit {}|ريشه خشب.*\b{0n}|12 م�
 TLS|ريشة كور خرسانة {}|Core Drill Bit {}|ريشه كور.*\b{0n}|102 مم;107 مم;112 مم
 TLS|ريشة مدرجة 4-32 مم|Step Drill Bit 4-32 mm|(?:بنطه مدرجه\|ريشه هرمي).*4-32
 TLS|طقم خرامات خشب|Hole Saw Set|(?:طقم خرامات\|طقم.*خرامه)
-TLS|طقم مفاتيح مشتركة {}|Combination Wrench Set, {}|طقم مفاتيح مشترك.*{0n} قطع|7 قطع;8 قطع;12 قطعة
+TLS|طقم مفاتيح ربط {}|Combination Wrench Set, {}|طقم مفاتيح مشترك.*{0n} قطع|7 قطع;8 قطع;12 قطعة
 TLS|مفتاح مشترك (بلدي) {}|Combination Wrench {}|مفتاح مشترك.*\b{0n} ?مم|24 مم;26 مم;28 مم;30 مم;32 مم;34 مم
 TLS|مفتاح إنجليزي {}|Adjustable Wrench {}|مفتاح انجليزي {0n} بوصه|14 بوصة;24 بوصة
 TLS|مفتاح مواسير {}|Pipe Wrench {}|مفتاح مواسير.*\b{0n} بوصه|10 بوصة;14 بوصة
@@ -3115,3 +3109,6 @@ FUR|خزانة ملفات معدن درجين|Metal Filing Cabinet, 2 Drawers|fi
 ITD|سويتش شبكة TP-Link {} منفذ جيجا|TP-Link Gigabit Switch, {} Ports|tp link {0n} port gigabit|16;24
 DRA|كيلون باب 55 مم|Mortise Lock 55 mm|كيلون باب.*55
 DRA|قلب باب {}|Door Lock Cylinder {}|(?:سلندر\|قلب) باب.*{0n} سم|8 سم;10 سم
+
+CON|كوب بلاستيك {}|Plastic Cup {}|(?:كاسات عصير\|اكواب عصير بلاستيك\|كوب بلاستيك).*{0n} ?ا?ون?ص|8 أونص;12 أونص
+CON|قفازات فينيل {} مقاس S|{} Vinyl Gloves, Size S|(?:فينيل\|vinyl).*(?:صغير\|small\|\bs\b)|أبيض;أزرق

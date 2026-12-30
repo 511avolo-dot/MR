@@ -98,6 +98,7 @@ def final(rows):
                 r['why']=h[0]; r['url']=h[2]
         out.append(r)
     for p,a,e,h in mk: out.append(dict(p=p,codes=[],ar=a,en=e,why=h[0],tag='',url=h[2]))
+    for r in out: r['ar']=re.sub(r'(?<=\d )جم\b','جرام',r['ar'])   # وحدة واحدة للجرام
     en={r['ar']:r['en'] for r in out if r['en']}   # تحويل بلا إنجليزي = يأخذ إنجليزي الصنف الهدف، والهدف يجب أن يوجد
     for r in out:
         if not r['en']: assert r['ar'] in en,('هدف غير موجود',r['ar']); r['en']=en[r['ar']]

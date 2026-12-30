@@ -19,6 +19,10 @@ ck('لا كود مكرر',dup(codes)); ck('لا اسم عربي مكرر',dup(fo
 ck('نفس الكلمات بترتيب آخر',dup(' '.join(sorted(fold(r[1]).split())) for r in I if not r[1].startswith(('توصيلة كهرباء','مجرى تصريف مياه'))))
 ck('لا خانة فارغة',[r for r in I if any(x in (None,'') for x in r[:5])])
 ck('بلد الصنع السعودية أو فارغ',[r for r in I if (r[5] or '') not in ('','السعودية')])
+LM=list(csv.DictReader(open(H+'/lcgpa_map.csv',encoding='utf-8-sig'))); LT={x['code'] for x in csv.DictReader(open(H+'/lcgpa_list.csv',encoding='utf-8-sig'))}
+ck('رقم القائمة للسعودي وحده وموجود في القائمة الرسمية',[r for r in I if (r[6] or '') and (r[5]!='السعودية' or str(r[6]) not in LT)])
+ck('كل صنف سعودي له رقم أو سبب مكتوب',[x['name'] for x in LM if not x['number'] and x['why_blank'] in ('','بلا قاعدة')])
+ck('الرقم في الملف = خريطة القائمة',{str(r[0]):str(r[6] or '') for r in I if r[5]}.items()^{x['code']:x['number'] for x in LM}.items())
 ck('كل «السعودية» لها دليل ورابط',[c for c in (r[0] for r in I if r[5]) if c not in {e['code'] for e in csv.DictReader(open(H+'/origin_evidence.csv',encoding='utf-8-sig')) if e['url'].startswith('https://')}])
 STORE=re.compile(r'باسلام|باوزير|القلعة المتقدمة|أوفيس سبلاي|بنده|تميمي|الصلال|مصدر البناء|الحلفاء|أدواتي|أرياف|درب باك|فيوتشر باك|بست باك|المستورد|أجواد|أمنيات')
 ck('لا اسم متجر في الاسم',[r[1] for r in I if STORE.search(r[1])])

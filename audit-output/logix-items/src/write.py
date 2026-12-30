@@ -18,9 +18,14 @@ catno={c:i for i,c in enumerate([CAT[p] for p in PFX.values() if any(r['p']==p f
 UNITS=['حبة','كرتون','درزن','علبة','باكيت','ربطة','شدة','طقم','زوج','لفة','رول','كيس','شوال','شكارة','بالة','صندوق','لوح','متر','متر مربع','متر طولي','متر مكعب','لتر','جالون','مل','جركن','سطل','برميل','أسطوانة','عبوة','كيلو','جرام','طن','مقطوعية','خدمة','يوم','شهر']
 from origin import origin
 ORG={r['code']:origin(r['ar']) for r in final}
-# رقم القائمة الإلزامية: يُملأ من lcgpa.csv (كود الصنف،الرقم) حين يتوفر ملف الهيئة الرسمي؛ لا تخمين
-LC=dict(csv.reader(open('lcgpa.csv',encoding='utf-8-sig'))) if os.path.exists('lcgpa.csv') else {}
-items=[[r['code'],r['ar'],r['en'],catno[r['cat']],r['cat'],(ORG[r['code']] or ('',))[0],LC.get(r['code'],'')] for r in final]
+# رقم القائمة الإلزامية: قواعد lcgpa.py على نص القائمة الرسمية، وللمصنوع في السعودية وحده
+from lcgpa import number
+LC={r['code']:number(r['ar']) for r in final if ORG[r['code']]}
+with open('lcgpa_map.csv','w',encoding='utf-8-sig',newline='') as fh:
+    LT={x['code']:x for x in csv.DictReader(open('lcgpa_list.csv',encoding='utf-8-sig'))}; cw=csv.writer(fh); cw.writerow(['code','name','number','list_name','effective','why_blank'])
+    for r in final:
+        if r['code'] in LC: n,y=LC[r['code']]; cw.writerow([r['code'],r['ar'],n or '',LT[n]['name'] if n else '',LT[n]['effective'] if n else '',y])
+items=[[r['code'],r['ar'],r['en'],catno[r['cat']],r['cat'],(ORG[r['code']] or ('',))[0],(LC.get(r['code']) or ('',))[0] or ''] for r in final]
 owner=collections.OrderedDict()
 for r in final:
     for c in r['codes']: owner.setdefault(c,[]).append(r)
