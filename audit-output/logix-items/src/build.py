@@ -181,6 +181,9 @@ if A('known3')==[1]:
 # نفس الاسم = صنف واحد
 import variants as VAR
 rows,MISS=VAR.apply(rows); print('تسميات لم تُطابق:',MISS)
+import market as MKT
+rows,INF=MKT.final(rows)
+for k,v in INF.items(): print('السوق',k,len(v),v)
 mg={}
 for r in rows:
     if r['ar'] in mg: mg[r['ar']]['codes']+=r['codes']

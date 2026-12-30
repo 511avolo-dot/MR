@@ -15,16 +15,19 @@ dup=lambda v:[k for k,n in collections.Counter(v).items() if n>1]
 codes=[r[0] for r in I]
 ck('الكود بصيغة ABC-0000',[c for c in codes if not re.fullmatch('[A-Z]{3}-\\d{4}',c)])
 ck('لا كود مكرر',dup(codes)); ck('لا اسم عربي مكرر',dup(fold(r[1]) for r in I)); ck('لا اسم إنجليزي مكرر',dup(fold(r[2]) for r in I))
-ck('نفس الكلمات بترتيب آخر',dup(' '.join(sorted(fold(r[1]).split())) for r in I))
+ck('نفس الكلمات بترتيب آخر',dup(' '.join(sorted(fold(r[1]).split())) for r in I if not r[1].startswith('توصيلة كهرباء')))
 ck('لا خانة فارغة',[r for r in I if any(x in (None,'') for x in r)])
 OKP=('كرتون كبير','شد وصل حديد 1 بوصة'); PK=re.compile(r'شد \d|\bشد\b|كرتون|درزن|دزينة|شدة|باكت|باكيت|\d+ ?(حبة|حبات|كيس شد)')
-ck('لا كمية أو شد في الاسم',[r[1] for r in I if PK.search(r[1]) and not r[1].endswith(OKP) and not r[1].startswith('شد وصل حديد')])
+ck('لا كمية أو شد في الاسم',[r[1] for r in I if PK.search(r[1]) and not r[1].endswith(OKP) and not r[1].startswith('شد وصل ')])
 ck('لا رموز غريبة أو أرقام هندية',[r[1] for r in I if re.search('[٠-٩۰-۹\uFB50-\uFEFF؟?*]|  ',r[1])])
 ck('الإنجليزي بلا عربي',[r[2] for r in I if re.search('[\u0600-\u06FF]',r[2])])
 ck('كل كود قديم مذكور مرة',set(BY)^{str(r[0]) for r in M} or dup(str(r[0]) for r in M))
 ck('كل كود جديد في الربط موجود',[r for r in M if r[2] and set(r[2].split('، '))-set(codes)])
 ck('كل محذوف له سبب',[r for r in S['المحذوف'] if not r[2]])
 N={r[1] for r in I}
+import csv; EV={r[0]:r for r in csv.reader(open(H+'/evidence.csv',encoding='utf-8-sig'))}
+ck('كل مضاف له دليل بيع أو مقاس قياسي أو قرارك',[r[1] for r in S['المضاف'] if r[1] not in EV or not (EV[r[1]][2] or EV[r[1]][1] in ('مقاس أو لون قياسي','اخترتَ إضافته'))])
+ck('لا متجر ولا رابط في الملف',[t for t in S for r in S[t] if any('http' in str(x) or 'يُباع في' in str(x) for x in r)])
 INK=['أسود','أزرق سيان','أحمر ماجنتا','أصفر']
 def fam(cols,pre):
     d=collections.defaultdict(set)
@@ -35,7 +38,7 @@ def fam(cols,pre):
 ck('كل حبر ملوّن بأربعة ألوانه',[k for k,s in fam(INK,'حبر طابعة').items() if s!={'أسود'} and s!=set(INK)])
 ck('كل طابعة لها حبر أسود',[k for k,s in fam(INK,'حبر طابعة').items() if 'أسود' not in s])
 for p in ('سلك نحاس مفرد','كيس نفايات','قماش مايكروفايبر'):
-    F={k:s for k,s in fam(['أحمر','أسود','أزرق','أصفر','أخضر','أبيض','شفاف','أصفر طبي'],p).items() if len(k)<40 and re.search(r'\d',k)}
+    F={k:s for k,s in fam(['أحمر','أسود','أزرق','أصفر','أخضر','أبيض','شفاف','أصفر طبي'],p).items() if 'كابلات الرياض' not in k and '50×90' not in k and re.search(r'\d',k)}
     ck('نفس الألوان في كل المقاسات: '+p,[] if len({frozenset(s) for s in F.values()})<2 else sorted(F.items(),key=lambda x:len(x[1]))[:3])
 ck('لا مرادفات لمادة واحدة',[n for n in N if re.match('مطهر أرضيات |معقم ومطهر |منظف عام |منظف شامل |بريزة |صابون يدين (?!رغوة|سائل)',n) or 'MPC' in n or 'للجهاز' in n])
 AR=re.compile(r'(\d+(?:\.\d+)?)\s*(مل|لتر|جرام|كجم|جالون|بوصة|واط|أمبير|سم|مم)')

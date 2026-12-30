@@ -1,0 +1,526 @@
+# الفئة|الاسم|الإنجليزي|الاستعلام|القيم... — كل سطر يُطابَق مع منتج حقيقي، وما لا يُطابَق لا يُضاف
+# ===== أروماتك: الزيوت تُباع بالجرام حسب موقع الشركة =====
+CHM|زيت عطري أروماتك {} {}|Aromatic Fragrance Oil, {}, {}|@أروماتك + زيت عطري {0} + {1}|هارموني;أتراكشن;سيجنتشر;فيس مون;إليقنت;لكجري;وايت فلاور;نايت;أكتف;سوفت;بلوم;رياض سيزون;عنبر مسك|100 جم;500 جم;1000 جم
+CHM|زيت عطري أروماتك {} {}|Aromatic Fragrance Oil, {}, {}|@أروماتك + زيت عطري {0} + {1}|ميدنايت;جاسمين كلين;شيري;أوركيد;أوشن;لافندر;باودر;أفكشن;رويال عود;عنبر|100 جم;500 جم
+CHM|زيت عطري أروماتك {} 1000 جم|Aromatic Fragrance Oil, {}, 1000 g|@أروماتك + كيلو زيت عطري + {0}(?! مسك)[^،]{0,14}1000|ميدنايت;جاسمين كلين;شيري;أوركيد;أوشن;لافندر;باودر;أفكشن;رويال عود;عنبر
+CHM|زيت عطري أروماتك ريد {}|Aromatic Fragrance Oil, Red, {}|@أروماتك + زيت عطري ريد + {0}|500 جم;1000 جم
+CHM|معطر جو أروماتك {} 500 مل|Aromatic Air Freshener, {}, 500 ml|@أروماتك + معطر (?:جو|مفارش) {0}|إليقنت;جاردن;فيس مون;شيري;ليلك;لافندر;جرايس;لكجري;ميدنايت;رويال عود;باودر;سوفت;عنبر;بلوم;أتراكشن;أوشن;أوركيد;رياض سيزون
+CHM|معطر جو أروماتك {} 150 مل|Aromatic Air Freshener, {}, 150 ml|@أروماتك + معطر جو {0} 150|أتراكشن;أوشن;بلوم;رويال عود;سوفت
+CHM|معطر جو أروماتك {} 1 لتر|Aromatic Air Freshener, {}, 1 L|@أروماتك + معطر جو {0} 1000|أتراكشن;أوشن;بلوم;رويال عود;سوفت
+CLN|جهاز تعطير أروماتك AF60 متنقل {}|Aromatic Portable Scent Diffuser AF60, {}|@أروماتك + af60 + {0}|أبيض;أسود;وردي
+CLN|جهاز تعطير أروماتك {} {}|Aromatic Scent Diffuser {}, {}|@أروماتك + {0} + {1}|AF200;AF280;RS200|أبيض;أسود
+CLN|جهاز تعطير أروماتك AF300 جداري {}|Aromatic Plug-In Scent Diffuser AF300, {}|@أروماتك + af300 + بلج + {0}|أبيض;أسود;خشبي كارمل;خشبي بلاتينيوم;خشبي جولد;خشبي أسود;خشبي اسبريسو
+CLN|جهاز تعطير أروماتك AF450 {}|Aromatic Scent Diffuser AF450, {}|@أروماتك + af450 + {0}|رمادي;أزرق;أسود;بيج
+CLN|جهاز تعطير أروماتك AF3000 {}|Aromatic Central Scent Diffuser AF3000, {}|@أروماتك + af3000 + {0}|أسود;فضي;ذهبي
+# ===== مطهرات ومنظفات أرضيات =====
+CHM|مطهر جنتو {} 3 لتر|Gento Disinfectant, {}, 3 L|جنتو + مطهر + {0}|ورد;لافندر;صنوبر;عود;عطور فرنسية
+CHM|مطهر داك {} 3 لتر|DAC Disinfectant, {}, 3 L|داك + مطهر + {0}|ورد;لافندر;صنوبر;أزهار;بخور
+CHM|مطهر موبي {} 3 لتر|Mobi Disinfectant, {}, 3 L|موبي + مطهر + 3 ?لتر + {0}|ورد;لافندر;صنوبر;ليمون;نعناع;توت
+CHM|مطهر موبي {} 20 لتر|Mobi Disinfectant, {}, 20 L|موبي + (?:مطهر|ارضيات) + 20 ?لتر + {0}|ورد;صنوبر;لافندر
+CHM|مطهر السيف {}|Al Saif Disinfectant {}|مطهر السيف + {0}|500 مل;750 مل;4 لتر
+CHM|مطهر درامر صنوبر {}|Dramar Disinfectant, Pine, {}|درامر + {0}|2 لتر;4 لتر
+CHM|مطهر دلتا {}|Delta Disinfectant {}|دلتا + مطهر + {0}|30 لتر
+CHM|منظف أرضيات دلتا 30 لتر|Delta Floor Cleaner 30 L|دلتا + منظف (?:ال)?ارضيات + 30
+CHM|منظف زجاج دلتا 30 لتر|Delta Glass Cleaner 30 L|دلتا + زجاج + 30
+CHM|سائل غسيل صحون دلتا 30 لتر|Delta Dishwashing Liquid 30 L|دلتا + (?:صحون|الصحون) + 30
+CHM|صابون يدين سائل دلتا 30 لتر|Delta Liquid Hand Soap 30 L|دلتا + (?:صابون يد|الايدي) + 30
+CHM|منعم ملابس دلتا 30 لتر|Delta Fabric Softener 30 L|دلتا + (?:منعم|ملين) + 30
+CHM|مطهر كلوركس {} 3 لتر|Clorox Disinfectant, {}, 3 L|كلوركس + مطهر + 3 ?لتر + {0}|ورد;زهور;لافندر
+CHM|مطهر كلوركس {} 5 لتر|Clorox Disinfectant, {}, 5 L|كلوركس + مطهر + (?<![.,\d])5 ?لتر + {0}|صنوبر;لافندر
+CHM|مطهر كلوركس سنتيفا {} 900 مل|Clorox Scentiva Disinfectant, {}, 900 ml|كلوركس + سنتي + {0}|صنوبر;لافندر
+CHM|مبيض كلوركس {} 1.89 لتر|Clorox Bleach, {}, 1.89 L|كلوركس + 1[.,]89 + {0}|زهور;برتقال
+CHM|منظف مطبخ كلوركس ليمون 750 مل|Clorox Kitchen Cleaner, Lemon, 750 ml|كلوركس + مطبخ + 750
+CHM|منظف حمامات كلوركس 750 مل|Clorox Bathroom Cleaner 750 ml|كلوركس + (?:الحمام|حمام) + 750
+CHM|مزيل عفن وفطريات كلوركس 750 مل|Clorox Mold and Mildew Remover 750 ml|كلوركس + فطريات + 750
+CHM|منظف متعدد الأغراض كلوركس {}|Clorox Multi-Purpose Cleaner {}|كلور[وي]?كس + متعدد + {0}|470 مل;750 مل
+CHM|مزيل بقع ملابس ملونة كلوركس {}|Clorox Color Stain Remover {}|كلوركس + (?:ملون|للملابس) + {0}|500 مل;900 مل;3 لتر
+CHM|منظف مرحاض هاربيك لافندر {}|Harpic Toilet Cleaner, Lavender, {}|@موقع هاربيك الرسمي + lavender + {0}|495 مل;750 مل;1 لتر
+CHM|منظف مرحاض هاربيك أصلي 495 مل|Harpic Toilet Cleaner, Original, 495 ml|هاربيك + الاصلي + 495
+CHM|منظف مرحاض موبي 600 مل|Mobi Toilet Cleaner 600 ml|موبي + مراحيض + 600
+CHM|أقراص مرحاض هاربيك {} 50 جرام|Harpic Toilet Block, {}, 50 g|هاربيك + اقراص + {0}|لافندر;أزرق
+CHM|أقراص مرحاض هاربيك ياسمين 50 جرام|Harpic Toilet Block, Jasmine, 50 g|هاربيك + اقراص + الياسمسن
+CHM|جل أرضيات العملاق {} {}|Al Emlaq Floor Gel, {}, {}|العملاق + جل + {0} + {1}|صنوبر;ليمون;ورد;لافندر;نسيم البحر|1 كجم;2 كجم
+CHM|جل أرضيات العملاق 500 جرام|Al Emlaq Floor Gel 500 g|العملاق + 500 ?(?:جرام|مل)
+CHM|معطر أرضيات العملاق {} 750 مل|Al Emlaq Floor Freshener, {}, 750 ml|العملاق + 750 + {0}|لافندر;مسك;عود;ورد;ياسمين;بوكيه
+CHM|مزيل دهون العملاق 750 مل|Al Emlaq Degreaser 750 ml|العملاق + الدهون + 750
+CHM|منظف بلاط ديكسن {}|Dixen Tile Cleaner {}|(?:ديسكن|ديكسن|ديكسين|dixen) + {0}|2 لتر;4 لتر
+CHM|أسيد مجاري البراق|Al Barraq Drain Acid|اسيد مجاري البراق
+CHM|مسلك مجاري يودو سائل 1 لتر|Yudo Liquid Drain Opener 1 L|يودو + مسلك + سائل
+CHM|مسلك مجاري يودو حبوب 1 كجم|Yudo Granular Drain Opener 1 kg|يودو + مسلك + حبوب
+CHM|مزيل دهون زماك ليمون 650 مل|Zmak Degreaser, Lemon, 650 ml|زماك + ليمون + 650
+CHM|منظف متعدد الأغراض داستي 1 لتر|Dasty Multi-Purpose Cleaner 1 L|داستي + 1000
+CHM|مزيل دهون فلاش {} 750 مل|Flash Degreaser, {}, 750 ml|فلاش + (?:الدهون|للدهون) + 750 + {0}|لافندر;ليمون
+CHM|معقم أسطح فلاش 700 مل|Flash Surface Sanitizer 700 ml|(?:معقم) + فلاش + 700
+CHM|مزيل دهون ديفينس ليمون 1 لتر|Defence Degreaser, Lemon, 1 L|ديفينس + الدهون + 1 ?لتر
+CHM|مزيل بقع ديفينس 1 لتر|Defence Stain Remover 1 L|ديفينس + البقع + 1 ?لتر
+CHM|سائل غسيل صحون ديفينس ليمون 1 لتر|Defence Dishwashing Liquid, Lemon, 1 L|ديفينس + الصحون + 1 ?لتر
+CHM|مطهر الحرمين ديفينس {}|Defence Al Haramain Disinfectant {}|ديفينس + الحرمين + {0}|1 لتر;3 لتر
+CHM|مطهر الحرم دايفرسي 5 لتر|Diversey Al Haram Disinfectant 5 L|(?:دايفيرسي|دايفرسي) + 5 ?لتر
+CHM|منظف أفران فورنيت 300 مل|Fornet Oven Cleaner 300 ml|فورنيت + 300\|٣٠٠
+CHM|منظف أفران مستر مصل 300 مل|Mr Muscle Oven Cleaner 300 ml|مستر مصل + للافران + 300
+CHM|مزيل غراء وملصقات 450 مل|Adhesive and Label Remover 450 ml|مزيل الغراء + 450
+# ===== رضا هايجين: مواد احترافية 5 لتر =====
+CHM|منظف متعدد الأغراض رضا هايجين KG3 سعة 5 لتر|Reda Hygiene Multi-Purpose Cleaner KG3, 5 L|رضا + kg3
+CHM|منظف ومعقم متعدد الأغراض رضا هايجين KG2 سعة 5 لتر|Reda Hygiene Multi-Purpose Sanitizer KG2, 5 L|رضا + kg2
+CHM|مزيل دهون رضا هايجين KG1 سعة 5 لتر|Reda Hygiene Degreaser KG1, 5 L|رضا + kg1\b
+CHM|منظف أفران رضا هايجين KG11 سعة 5 لتر|Reda Hygiene Oven Cleaner KG11, 5 L|رضا + kg11
+CHM|منظف أسطح صلبة رضا هايجين FG3 سعة 5 لتر|Reda Hygiene Hard Surface Cleaner FG3, 5 L|رضا + fg3
+CHM|منظف أسطح قليل الرغوة رضا هايجين FG4 سعة 5 لتر|Reda Hygiene Low-Foam Surface Cleaner FG4, 5 L|رضا + fg4
+CHM|معطر أقمشة وسجاد رضا هايجين FG5 سعة 5 لتر|Reda Hygiene Fabric and Carpet Freshener FG5, 5 L|رضا + fg5
+CHM|منظف ومزيل روائح رضا هايجين FG6 سعة 5 لتر|Reda Hygiene Odor-Removing Cleaner FG6, 5 L|رضا + fg6
+CHM|منظف مضاد للجراثيم رضا هايجين FG7 سعة 5 لتر|Reda Hygiene Antibacterial Cleaner FG7, 5 L|رضا + fg7
+CHM|ملمع أرضيات رضا هايجين FG8 سعة 5 لتر|Reda Hygiene Floor Cleaner and Polish FG8, 5 L|رضا + fg8
+CHM|منظف مرحاض رضا هايجين FG10 سعة 5 لتر|Reda Hygiene Toilet Cleaner FG10, 5 L|رضا + fg10
+CHM|منظف زجاج رضا هايجين FG12 سعة 5 لتر|Reda Hygiene Glass Cleaner FG12, 5 L|رضا + fg12
+CHM|شامبو سجاد رضا هايجين FG14 سعة 5 لتر|Reda Hygiene Carpet Shampoo FG14, 5 L|رضا + fg14
+CHM|مطهر رضا هايجين صنوبر FG17 سعة 5 لتر|Reda Hygiene Disinfectant, Pine, FG17, 5 L|رضا + fg17
+CHM|مزيل ملمع أرضيات رضا هايجين FG18 سعة 5 لتر|Reda Hygiene Floor Polish Remover FG18, 5 L|رضا + fg18
+CHM|صابون يدين رغوة رضا هايجين 5 لتر|Reda Hygiene Foam Hand Soap 5 L|رضا + الرغوي + 5 ?لتر
+CHM|صابون يدين سائل رضا هايجين 5 لتر|Reda Hygiene Liquid Hand Soap 5 L|رضا + (?:غسيل اليدين\|غسول يدين) + 5 ?لتر
+CHM|معقم يدين رضا هايجين 5 لتر|Reda Hygiene Hand Sanitizer 5 L|رضا + معقم + لليدين + 5 ?لتر
+CHM|منظف غسالة صحون رضا هايجين 5 لتر|Reda Hygiene Dishwasher Detergent 5 L|رضا + لغسالات + عالي الجوده
+CHM|مزيل بقع سجاد رضا هايجين 750 مل|Reda Hygiene Carpet Stain Remover 750 ml|رضا + السجاد + 750
+# ===== فاين سوليوشنز =====
+CHM|منظف أرضيات فاين سوليوشنز 4 لتر|Fine Solutions Floor Cleaner 4 L|fine solutions floor cleaner 4 liter
+CHM|منظف زجاج فاين سوليوشنز 4 لتر|Fine Solutions Glass Cleaner 4 L|fine solutions glass cleaner 4 liter
+CHM|مزيل دهون فاين سوليوشنز 4 لتر|Fine Solutions Degreaser 4 L|fine solutions degreaser 4
+CHM|مزيل ترسبات فاين سوليوشنز 4 لتر|Fine Solutions Descaler 4 L|fine solutions descaler 4
+CHM|منظف أفران وشوايات فاين سوليوشنز 4 لتر|Fine Solutions Grill and Oven Cleaner 4 L|fine solutions grill
+CHM|معقم أسطح فاين سوليوشنز 4 لتر|Fine Solutions Surface Sanitizer 4 L|fine solutions quat surface sanitizer 4
+CHM|ملمع ستيل فاين سوليوشنز 500 مل|Fine Solutions Steel Polish 500 ml|fine solutions stainless
+CHM|ملمع أثاث فاين سوليوشنز 500 مل|Fine Solutions Furniture Polish 500 ml|fine solutions furniture
+CHM|سائل غسيل صحون فاين سوليوشنز {}|Fine Solutions Dishwashing Liquid {}|fine solutions dishwashing liquid {0n}|4 لتر;30 لتر
+CHM|مطهر فاين سوليوشنز 30 لتر|Fine Solutions Disinfectant 30 L|fine solutions disinfectant 30
+CHM|كلور فاين سوليوشنز 30 لتر|Fine Solutions Chlorine Bleach 30 L|fine solutions clor 30
+CHM|معقم يدين فاين سوليوشنز 5 لتر|Fine Solutions Hand Sanitizer 5 L|fine solutions hand sanitizer
+CHM|صابون يدين سائل فاين سوليوشنز 4 لتر|Fine Solutions Liquid Hand Soap 4 L|fine solutions liquid hand soap
+CHM|صابون يدين رغوة فاين سوليوشنز 4 لتر|Fine Solutions Foam Hand Soap 4 L|fine solutions foam
+# ===== غسيل الصحون والملابس =====
+CHM|سائل غسيل صحون فيري ليمون {}|Fairy Dishwashing Liquid, Lemon, {}|فيري + ليمون + {0}|400 مل;1 لتر;1.25 لتر;1.5 لتر
+CHM|سائل غسيل صحون موبي ليمون {}|Mobi Dishwashing Liquid, Lemon, {}|موبي + (?:صحون\|للصحون) + ليمون + {0}|500 مل;700 مل;1 لتر;3 لتر;20 لتر
+CHM|سائل غسيل صحون موبي تفاح {}|Mobi Dishwashing Liquid, Apple, {}|موبي + (?:صحون\|للصحون) + تفاح + {0}|700 مل;20 لتر
+CHM|سائل غسيل صحون داك ليمون 1 لتر|DAC Dishwashing Liquid, Lemon, 1 L|داك + للصحون + 1 ?لتر
+CHM|سائل غسيل صحون لوكس ليمون 750 مل|Lux Dishwashing Liquid, Lemon, 750 ml|لوكس + صحون + 750
+CHM|سائل غسيل صحون جيف 750 مل|Jif Dishwashing Liquid 750 ml|جيف + الصحون + 750
+CHM|معجون غسيل أواني الوزير {} 750 جرام|Al Wazir Dishwashing Paste, {}, 750 g|الوزير + معجون + {0}|ليمون;شمام;تفاح
+CHM|كريم تنظيف جيف أصلي {}|Jif Cream Cleaner, Original, {}|جف + كريم + الاصلي + {0}|500 مل;750 مل
+CHM|كريم تنظيف جيف ليمون {}|Jif Cream Cleaner, Lemon, {}|جف + كريم + ليمون + {0}|500 مل
+CHM|منظف مطبخ جيف بخاخ 500 مل|Jif Kitchen Spray 500 ml|جيف + المطبخ + 500\|٥٠٠
+CHM|منظف حمامات جيف بخاخ 470 مل|Jif Bathroom Spray 470 ml|جيف + حمام + 470\|٤٧٠
+CHM|مسحوق غسيل تايد {}|Tide Washing Powder {}|تايد + {0}|100 جرام;110 جرام;2.5 كجم;5 كجم;7 كجم;9 كجم;19 كجم
+CHM|مسحوق غسيل أريال {}|Ariel Washing Powder {}|ا[ري]+[اي]*ل + {0}|100 جرام;110 جرام;260 جرام;1.5 كجم;2.5 كجم;5 كجم;7 كجم;9 كجم
+CHM|مسحوق غسيل إكسترا أبيض {}|Extra White Washing Powder {}|اكسترا وايت + {0}|10 كجم;25 كجم
+CHM|مسحوق غسيل بونكس {}|Bonux Washing Powder {}|بونكس + {0}|100 جرام;110 جرام;1.5 كجم
+CHM|مسحوق غسيل برسيل {}|Persil Washing Powder {}|برسيل + مسحوق + {0}|5 كجم;7 كجم
+CHM|منظف ملابس سائل برسيل {} 2.9 لتر|Persil Liquid Detergent, {}, 2.9 L|برسيل + جل + 2[.,]9 + {0}|لافندر;ورد;أصلي
+CHM|منظف ملابس بيضاء برسيل 3 لتر|Persil White Garment Detergent 3 L|برسيل + اثواب + 3 ?لتر
+CHM|شامبو عبايات برسيل {}|Persil Abaya Shampoo {}|برسيل + (?:عباي\|عبا) + {0}|1 لتر;2.9 لتر
+CHM|شامبو عبايات موبي {}|Mobi Abaya Shampoo {}|موبي + عبا + {0}|700 مل;1 لتر;2 لتر;3 لتر
+CHM|شامبو ملابس موبي {}|Mobi Laundry Shampoo {}|موبي + ملابس + شامبو + {0}|700 مل;3 لتر;20 لتر
+CHM|منعم ملابس موبي {} {}|Mobi Fabric Softener, {}, {}|موبي + منعم + {0} + {1}|أزرق;وردي|3 لتر;20 لتر
+CHM|منعم ملابس كمفورت أزرق {}|Comfort Fabric Softener, Blue, {}|ك[وم]+فورت + ازرق + {0}|1 لتر;3 لتر;3.9 لتر
+CHM|منعم ملابس كمفورت وردي 3.9 لتر|Comfort Fabric Softener, Pink, 3.9 L|كمفورت + زهري + 3[.,]9
+CHM|منعم ملابس داوني {}|Downy Fabric Softener {}|داوني + {0}|1 لتر;2 لتر;3 لتر
+CHM|مزيل بقع فانيش {} 1.8 لتر|Vanish Stain Remover, {}, 1.8 L|فاني?ش + 1[.,]8 + {0}|وردي;أبيض
+CHM|مزيل بقع فانيش وردي 3 لتر|Vanish Stain Remover, Pink, 3 L|فانيش + وردي + 3 ?لتر
+CHM|مزيل بقع فانيش بودرة {}|Vanish Stain Remover Powder {}|فاني?ش + {0}|450 جرام;500 جرام
+CHM|أقراص غسالة صحون فنش|Finish Dishwasher Tablets|فنش + اقراص
+CHM|ملمع غسالة صحون فنش 400 مل|Finish Rinse Aid 400 ml|فنش + 400
+CHM|ملح غسالة صحون فنش {}|Finish Dishwasher Salt {}|ملح + (?:فني?ش\|فينيش\|فانش) + {0}|1.5 كجم;2 كجم
+# ===== صابون ومعقم =====
+CHM|صابون يدين سائل موبي {} {}|Mobi Liquid Hand Soap, {}, {}|موبي + (?:يدين\|لليدين\|اليدين) + {0} + {1}|تفاح;ورد;عود;مسك|300 مل;450 مل
+CHM|صابون يدين سائل موبي {} 300 مل|Mobi Liquid Hand Soap, {}, 300 ml|موبي + 300 + {0}|فواكه
+CHM|صابون يدين سائل موبي {} 450 مل|Mobi Liquid Hand Soap, {}, 450 ml|موبي + 450 + {0}|فواكه;رومانسي;جوز الهند
+CHM|صابون يدين سائل موبي {} 3 لتر|Mobi Liquid Hand Soap, {}, 3 L|موبي + (?:للايدي\|لليدين) + 3 ?لتر + {0}|تفاح;ورد;عود;مسك;فواكه;رومانسي
+CHM|صابون يدين سائل موبي {} 20 لتر|Mobi Liquid Hand Soap, {}, 20 L|موبي + (?:للايدي\|لليدين\|ايادي) + 20 ?لتر + {0}|ورد;مسك
+CHM|صابون يدين سائل لوكس {} {}|Lux Liquid Hand Soap, {}, {}|لوكس + يد + {0} + {1}|ياسمين;ورد;أوركيد;نعناع|250 مل;500 مل
+CHM|صابون يدين سائل لوكس {} {}|Lux Liquid Hand Soap, {}, {}|لوكس + سائل يدين + {0} + {1}|فاوانيا;سحر الجمال|250 مل;500 مل
+CHM|صابون يدين سائل ديتول {} {}|Dettol Liquid Hand Soap, {}, {}|(?:ديتول\|dettol antibacterial handwash) + {0} + {1}|أصلي;ليمون;ورد;نعناع|200 مل;400 مل
+CHM|صابون يدين سائل ديتول أصلي 1 لتر|Dettol Liquid Hand Soap, Original, 1 L|dettol antibacterial handwash original 1000
+CHM|صابون يدين سائل جنتو {} 500 مل|Gento Liquid Hand Soap, {}, 500 ml|يدين سائل جنتو + 500 + {0}|الانتعاش;نعناع;الحماية القصوى
+CHM|صابون يدين سائل روزيت {} 5 لتر|Rosette Liquid Hand Soap, {}, 5 L|روزيت + {0}|ورد;ليمون
+CHM|صابون يدين سائل وندرفل 400 مل|Wonderful Liquid Hand Soap 400 ml|وندرفل + سائل + 400
+CHM|صابون يدين رغوة وندرفل 500 مل|Wonderful Foam Hand Soap 500 ml|وندر ?فل + رغوه + 500
+CHM|صابون يدين رغوة دافا 450 مل|Dava Foam Hand Soap 450 ml|دافا + رغوه + 450
+CHM|صابون يدين رغوة ديفينس {} 3 لتر|Defence Foam Hand Soap, {}, 3 L|ديفينس + رغوه + {0}|زهور وردية;بلو آيس
+CHM|صابون يدين رغوة ون يوز {}|One Use Foam Hand Soap {}|ون يوز + رغوي + {0}|650 مل;5 لتر
+CHM|معقم يدين ديتول 50 مل|Dettol Hand Sanitizer 50 ml|dettol hand sanitizer
+CHM|معقم يدين بروتكت بلس {}|Protect Plus Hand Sanitizer {}|بروتكت بلس + {0}|1 لتر;5 لتر
+CHM|مطهر أسطح بخاخ ديتول 450 مل|Dettol Surface Disinfectant Spray 450 ml|ديتول + بخاخ + 450
+CHM|منظف مطبخ ديتول برتقال 500 مل|Dettol Kitchen Cleaner, Orange, 500 ml|ديتول + مطبخ + 500
+CHM|منظف حمامات ديتول 500 مل|Dettol Bathroom Cleaner 500 ml|dettol healthy bathroom
+CHM|منظف زجاج ديتول 500 مل|Dettol Glass Cleaner 500 ml|dettol glass cleaner
+# ===== سجاد وملمعات =====
+CHM|شامبو سجاد موبي {}|Mobi Carpet Shampoo {}|موبي + (?:سجاد\|بالسجاد) + {0}|700 مل;1.5 لتر;3 لتر
+CHM|منظف سجاد دكتور بيكمان 650 مل|Dr Beckmann Carpet Cleaner 650 ml|بيكمان + سجاد + 650
+CHM|مزيل بقع مفروشات دكتور بيكمان 400 مل|Dr Beckmann Upholstery Stain Remover 400 ml|بيكمان + مفروشات + 400
+CHM|شامبو سجاد وان تاتش 1 لتر|One Touch Carpet Shampoo 1 L|سجاد + ون تتش
+CHM|شامبو سجاد ماركلين 4 لتر|Marclean Carpet Shampoo 4 L|ماركلين + سجاد
+CHM|منظف زجاج موبي 600 مل|Mobi Glass Cleaner 600 ml|موبي + الزجاج + 600
+CHM|منظف زجاج سترونغ 600 مل|Strong Glass Cleaner 600 ml|سترونغ + زجاج
+CHM|مزيل كهرباء ساكنة موبي 300 مل|Mobi Anti-Static Spray 300 ml|الساكنه + 300
+CHM|ملمع أثاث موبي 300 مل|Mobi Furniture Polish 300 ml|موبي + خشب + 300
+CHM|ملمع أثاث بليدج أصلي 300 مل|Pledge Furniture Polish, Original, 300 ml|بليدج.*ملمع + 300
+# ===== معطرات =====
+CHM|معطر جو كوتاج {} 300 مل|Cottage Air Freshener, {}, 300 ml|كوتاج + {0}|ياسمين;كيوي;زهور;شمام;عود;لافندر;فراولة;ليمون;ورد
+CHM|معطر جو موبي {} 300 مل|Mobi Air Freshener, {}, 300 ml|معطر جو موبي + {0}|عود;لافندر;ياسمين;ورد
+CHM|معطر جو فريدا {} 460 مل|Freeda Air Freshener, {}, 460 ml|فريدا + {0}|خوخ;توت;بهجة
+CHM|معطر جو لامونت {} 250 مل|Lamont Air Freshener, {}, 250 ml|لامونت + {0}|كيوي;لافندر;توت;ورد;أمور أمور;باريس
+CHM|معطر جو إيرويك ورد 290 مل|Air Wick Air Freshener, Rose, 290 ml|ايرويك + 290
+CHM|معطر سجاد إيرويك بودرة 500 جرام|Air Wick Carpet Freshener Powder 500 g|ايرويك + السجاد + 500
+CHM|معطر جو وندرفل {} 350 مل|Wonderful Air Freshener, {}, 350 ml|وندرفل + معطر + {0}|فانيلا;عود
+CHM|معطر جو مذهلة 500 مل|Mudhila Air Freshener 500 ml|مذهله + 500
+CHM|معطر جو الرحاب {} 500 مل|Al Rehab Air Freshener, {}, 500 ml|الرحاب + 500 + {0}|إيلينا;زهرة هاواي;صبايا
+CHM|معطر حمام فورسان {} 125 مل|Forsan Toilet Freshener, {}, 125 ml|فرسان + {0}|أخضر;أبيض
+CHM|معطر جو ديتول نيوترا إير 300 مل|Dettol Neutra Air Freshener 300 ml|dettol neutra air
+# ===== مبيدات =====
+PST|مبيد حشري بخاخ بيف باف {}|Pif Paf All Insect Killer Spray {}|pifpaf all insect + {0}|300 مل;400 مل
+PST|مبيد ناموس وذباب بخاخ بيف باف {}|Pif Paf Mosquito and Fly Killer {}|pifpaf mosquito & fly killer - + {0}|400 مل;600 مل
+PST|مبيد حشرات زاحفة بخاخ بيف باف {}|Pif Paf Crawling Insect Killer {}|pifpaf crawling insect killer - + {0}|400 مل;600 مل
+PST|مبيد صراصير ونمل بودرة بيف باف 100 جرام|Pif Paf Cockroach and Ant Powder 100 g|pifpaf cockroach
+PST|عبوة تعبئة جهاز ناموس ريد|Raid Mosquito Repellent Refill|ريد عبوه
+PST|مبيد حشري بودرة ريد 250 جرام|Raid Insect Powder 250 g|ريد بودره + 250\|٢٥٠
+PST|مبيد صراصير ونمل بودرة بايجون 250 جرام|Baygon Cockroach and Ant Powder 250 g|بايجون + 250
+PST|مصيدة حشرات كهربائية {}|Electric Insect Trap {}|مصيده حشرات + {0}|16 واط;30 واط
+PST|مصيدة فئران|Mouse Trap|مصيده الفئران
+# ===== أدوات النظافة =====
+CLN|مساحة أرضيات معدن {}|Metal Floor Squeegee {}|@أدوات التنظيف + بلاط حديد + {0}|35 سم;45 سم;55 سم;75 سم
+CLN|مساحة أرضيات بلجيكية {}|Belgian Floor Squeegee {}|مساحه + بلجيكي + {0}|35 سم;45 سم;55 سم;75 سم
+CLN|مساحة أرضيات هايجين مونو {}|Mono Hygiene Floor Squeegee {}|مونو + مساحه + {0}|30 سم;40 سم;50 سم;60 سم;70 سم
+CLN|مساحة أرضيات إيطالية TTS مقاس 45 سم {}|TTS Italian Floor Squeegee 45 cm, {}|tts + مساحه + {0}|أحمر;أخضر;أزرق;أصفر
+CLN|ممسحة زجاج ستيل {}|Steel Window Squeegee {}|مساحه زجاج + استيل + {0}|35 سم;40 سم;45 سم
+CLN|ممسحة زجاج ألمنيوم {}|Aluminum Window Squeegee {}|مساحه زجاج + المنيوم + {0}|25 سم;35 سم;45 سم
+CLN|ممسحة زجاج بعصا خشب {}|Window Squeegee, Wooden Handle, {}|مساحه زجاج + خشب + {0}|20 سم;25 سم;30 سم
+CLN|ممسحة زجاج بعصا تلسكوبية {}|Window Squeegee, Telescopic Handle, {}|مساحه زجاج + (?:تلسكوب\|المنيوم) + {0}|2 متر;3 متر
+CLN|قطن بديل لأداة توزيع المياه على الزجاج 45 سم|Window Washer Refill, Cotton, 45 cm|اسبير فرشه قزاز + 45
+CLN|ممسحة غبار (دست موب) {}|Dust Mop {}|ممسحه غبار + {0}|40 سم;60 سم;80 سم;90 سم
+CLN|قماش بديل لممسحة الغبار {}|Dust Mop Refill {}|غيار + غبار + {0}|40 سم;60 سم;80 سم;90 سم
+CLN|ممسحة مايكروفايبر مسطحة {}|Flat Microfiber Mop {}|مساحه (?:مايكروفايبر\|سيراميك) + {0}|40 سم;60 سم;80 سم
+CLN|قماش بديل لممسحة مايكروفايبر {}|Flat Microfiber Mop Refill {}|غيار + فيبر + {0}|40 سم;60 سم
+CLN|ممسحة قطن كريستال كلين لاين رقم {}|Clean Line Crystal Cotton Mop No. {}|كريستال كلين لاين + {0}|16;24;32
+CLN|ممسحة دوارة مع دلو ودواسة|Spin Mop with Bucket and Pedal|دواسه قدم
+CLN|ممسحة إسفنجية بعصارة PVA|PVA Sponge Mop|pva
+CLN|عصا ممسحة ألمنيوم {}|Aluminum Mop Handle {}|عصا + المنيوم + {0}|130 سم;150 سم
+CLN|عصا ممسحة خشب {}|Wooden Mop Handle {}|عصا + خشب + {0}|120 سم;130 سم;140 سم;145 سم;175 سم
+CLN|مكنسة ناعمة بعصا {}|Soft Broom with Handle {}|مكانس (?:الماني )?ناعم + {0}|30 سم;40 سم;60 سم
+CLN|مكنسة خشنة بعصا {}|Hard Broom with Handle {}|مكانس الماني خشن + {0}|30 سم;40 سم;60 سم
+CLN|مكنسة ليف أسود فيتو {}|Vito Black Fiber Broom {}|فيتو مكنسه ليف اسود + {0}|30 سم;40 سم;60 سم
+CLN|منظفة سقف بعصا تلسكوبية 1.5 متر|Ceiling Duster, Telescopic Handle 1.5 m|زعافه سقف
+CLN|منفضة مايكروفايبر بعصا 2.5 متر|Microfiber Duster, Extendable 2.5 m|منفضه غبار
+CLN|لباد جلي {} {}|Floor Pad, {}, {}|لباد تنظيف ارضيات + {1q} + {0}|أبيض;أسود;أحمر|17 بوصة;20 بوصة
+CLN|لباد جلي 3M أسود {}|3M Floor Pad, Black, {}|3m + باد ارضيات + {0}|17 بوصة;20 بوصة
+CLN|فرشاة بلاط بعصا|Tile Brush with Handle|فرشه بلاط + (?:العصا\|بعصا)
+CLN|فرشاة مرحاض ستانلس بقاعدة|Stainless Toilet Brush with Holder|فرش حمام + استيل
+CLN|جاروف إيطالي بعصا طويلة|Italian Long-Handle Dustpan|جاروف ايطالي
+CLN|ملقاط نفايات {}|Litter Picker {}|(?:ملقاط\|التقاط) + {0}|80 سم;85 سم
+CLN|سكين كشط بلاط بمقبض طويل|Long-Handle Floor Scraper|سكين بلاط + طويل
+CLN|شفرات بديلة لسكين البلاط|Floor Scraper Replacement Blades|اسبير سكين بلاط
+CLN|عبوة بخاخ فارغة 500 مل|Empty Spray Bottle 500 ml|بخاخ ايطالي 500 مل
+CLN|عبوة بخاخ فارغة 1 لتر|Empty Spray Bottle 1 L|بخاخ ايطالي 1000 مل
+CLN|بخاخ ضغط يدوي {}|Hand Pressure Sprayer {}|بخاخ + ضغط + {0}|1.5 لتر;2 لتر;5 لتر;7 لتر
+CLN|عربة دلو مفردة {}|Single Mop Bucket Trolley {}|عرب[يه]+ نظافه + {0}|28 لتر;32 لتر;36 لتر
+CLN|عربة دلاء مزدوجة {}|Double Mop Bucket Trolley {}|عربه نظافه + (?:مجوز\|حوضين) + {0}|46 لتر;60 لتر;81 لتر
+CLN|عربة نظافة 3 أدوار بكيس وغطاء {}|3-Tier Janitor Cart with Bag and Cover, {}|عربه نظافه 3 ادوار + بغطا + {0}|رمادي;أزرق
+CLN|عربة نظافة 3 أدوار بعصارة|3-Tier Janitor Cart with Wringer|عربه نظافه + 3 ادوار + عصاره
+CLN|عربة خدمة غرف بكيس واحد وعصارة|Housekeeping Cart, One Bag, with Wringer|1 كيس + عصاره
+CLN|عربة تقديم طعام 3 أدوار بلاستيك {}|3-Tier Plastic Service Cart, {}|عربه تقديم طعام + {0}|أصفر;رمادي;أسود
+CLN|عربة ملابس كروم صغيرة|Chrome Laundry Cart, Small|عربه ملابس كروم
+CLN|عصارة عربة نظافة بلاستيك|Mop Wringer, Plastic|راس عصاره بلاستيك
+CLN|عصارة عربة نظافة حديد|Mop Wringer, Metal|راس عصاره حديد
+CLN|لافتة أرضية مبللة|Wet Floor Sign|ارض زلقه
+CLN|لافتة ممنوع الدخول|No Entry Floor Sign|اشاره تحذيريه + ممنوع الدخول
+CLN|موزع صابون سائل يدوي كلين لاين شفاف 1 لتر|Clean Line Manual Liquid Soap Dispenser, Clear, 1 L|صابون كلين لاين شفاف 1000
+CLN|موزع صابون سائل أوتوماتيك كلين لاين 1 لتر|Clean Line Automatic Liquid Soap Dispenser 1 L|(?:موزع\|صبانه) صابون + اوتوماتيك + 1000
+CLN|موزع صابون رغوة يدوي كلين لاين 1 لتر {}|Clean Line Manual Foam Soap Dispenser 1 L, {}|صبانه فوم كلين لاين + {0}|أبيض;أسود
+CLN|موزع صابون رغوة أوتوماتيك 1 لتر|Automatic Foam Soap Dispenser 1 L|(?:فوم\|رغوه) + اوتوماتيك + 1000
+CLN|موزع صابون رغوة ستيل 1 لتر|Steel Foam Soap Dispenser 1 L|موزع صابون رغوه استيل
+CLN|موزع صابون سائل ستيل|Steel Liquid Soap Dispenser|موزع صابون سائل استيل
+CLN|موزع معقم بخاخ أوتوماتيك 1 لتر|Automatic Spray Sanitizer Dispenser 1 L|معقم سائل + ا[وت]+و?ماتيك
+CLN|موزع مناديل سي فولد ستيل {}|Steel C-Fold Tissue Dispenser, {}|سي فولد استيل + {0}|صغير;كبير
+CLN|موزع مناديل ماكسي رول كلين لاين {}|Clean Line Maxi Roll Dispenser, {}|ماكسي رول كلين لاين + {0}|أبيض;رمادي
+CLN|موزع مناديل أوتوكت كلين لاين|Clean Line Auto-Cut Tissue Dispenser|مناديل اوتو كات كلين
+CLN|موزع أغطية مقعد المرحاض|Toilet Seat Cover Dispenser|toilet seat cover dispenser
+CLN|جهاز معطر جو أوتوماتيك كلين لاين|Clean Line Automatic Air Freshener Dispenser|جهاز معطر جو + كلين لاين
+CLN|شفاط مرحاض تايواني {}|Taiwanese Toilet Plunger, {}|طرمبه حمام ضغط تايواني + {0}|صغير;كبير
+CLN|دعاسة باب {}|Door Mat {}|دعاسه + {0}|60×120 سم;50×100 سم
+CLN|قماش مايكروفايبر 50×90 سم {}|Microfiber Cloth 50×90 cm, {}|مايكروفايبر + (?:90\*50|9050|90 ?x ?50|50 ?x ?90) + {0}|أزرق;أحمر
+CLN|رول قماش مايكروفايبر|Microfiber Cloth Roll|رول + مايكرو ?فايبر
+CLN|قماش تنظيف أبيض رول 30 ياردة|White Cleaning Cloth Roll 30 yd|قماش + ابيض + 30 ياردا?ه
+CLN|قماش تنظيف أحمر رول {}|Red Cleaning Cloth Roll {}|قماش + احمر + {0}|20 ياردة;22 ياردة
+CLN|ليف أخضر ألماني {}|German Green Scouring Pad, {}|ليف اخضر الماني + {0}|صغير;كبير
+CLN|إسفنج فيليدا|Vileda Sponge|(?:فيلدا\|فيليدا) + اسفنج
+# ===== حاويات =====
+BIN|حاوية نفايات بلاستيك بعجلات {} {}|Plastic Wheeled Waste Bin {}, {}|سله نفايات كبيره + {0} + {1} + (?:كفر)|120 لتر;240 لتر|أحمر;أخضر;أزرق
+BIN|حاوية نفايات بلاستيك بعجلات {} أسود|Plastic Wheeled Waste Bin {}, Black|حاويه قمامه + {0} + عجل|240 لتر;360 لتر
+BIN|حاوية نفايات بلاستيك بدواسة {}|Plastic Pedal Waste Bin {}|^(?!.*(?:مقسم\|استيل)) + (?:دعس\|دواسه) + (?:سله\|حاويه) + {0}|8 لتر;20 لتر;30 لتر;45 لتر;68 لتر;87 لتر;90 لتر;100 لتر;120 لتر;240 لتر
+BIN|سلة فرز نفايات بلاستيك بدواسة {}|Plastic Sorting Pedal Bin {}|سله مهملات بلاستيك مقسم مع دعسه + {0}|20 لتر;40 لتر;60 لتر
+BIN|حاوية نفايات دائرية بلاستيك {}|Round Plastic Waste Bin {}|سله نفايات كبيره دائريه + {0}|60 لتر;80 لتر;100 لتر;120 لتر;168 لتر
+BIN|سلة نفايات بلاستيك بغطاء متحرك {}|Swing-Lid Plastic Bin {}|سله مهملات + غطا. متحرك + {0}|10 لتر;35 لتر;55 لتر
+BIN|سلة نفايات بلاستيك بغطاء دفع {}|Push-Lid Plastic Bin {}|بغطا. دفع + {0}|25 لتر;40 لتر;60 لتر;100 لتر
+BIN|سلة نفايات ستيل بدواسة {}|Steel Pedal Bin {}|سله مهملات استيل بدعسه + {0}|5 لتر;7 لتر;12 لتر;20 لتر;30 لتر
+BIN|سلة نفايات مربعة {} {}|Square Waste Bin {}, {}|سله مهملات مربع + {0} + {1}|15 لتر;25 لتر|أخضر;رمادي;أزرق
+BIN|سلة فرز نفايات ستيل {} خانات|Steel Recycling Bin, {} Compartments|استيل + التدوير + {0} خانات|3;4
+# ===== مستهلكات =====
+CON|كيس نفايات {} {}|Trash Bag {}, {}|(?:كيس\|اكياس\|نفايات) + {0}|5 جالون|أسود;أبيض;أزرق;شفاف;أصفر طبي
+CON|كوب ورقي {}|Paper Cup {}|(?:كاس\|كوب\|اكواب) + (?:ورق) + {0}|2.5 أونص;4 أونص;7 أونص;8 أونص;9 أونص;16 أونص
+CON|كوب بلاستيك {}|Plastic Cup {}|(?:كاس\|كوب\|اكواب) + بلاستيك + {0}|6 أونص;7 أونص;10 أونص;14 أونص;16 أونص
+CON|صحن بلاستيك دائري مسطح رقم {}|Round Flat Plastic Plate No. {}|صحون دا[يئ]ريه مسطحه + {0}|18;22;26
+CON|صحن بلاستيك بيضاوي رقم {}|Oval Plastic Plate No. {}|بيضاوي + {0}|1
+CON|صحن بلاستيك مستطيل رقم {}|Rectangular Plastic Plate No. {}|صحون + مستطيل + {0}|1;2;3;4
+CON|صحن بلاستيك عميق رقم {}|Deep Plastic Plate No. {}|(?:الشوربه\|عميق\|شوربه) + صح + {0}|10;15
+CON|رول قصدير {}|Aluminum Foil Roll {}|قصدير + {0}|30 سم;45 سم
+CON|رول تغليف طعام نايلون {}|Cling Film Roll {}|(?:تغليف\|نايلون تغليف) + {0}|30 سم;45 سم
+CON|سفرة طعام بلاستيك {}|Plastic Table Cover {}|(?:سفره\|مفارش سفره\|السفره) + {0}|120×120 سم;100×110 سم;140×140 سم
+CON|غطاء أحذية بلاستيك|Disposable Shoe Cover|غطا. اقدام
+CON|غطاء ذراع بلاستيك|Disposable Sleeve Cover|غطا. ذراع
+CON|مريول بلاستيك شفاف|Clear Plastic Apron|مريول
+CON|قفازات قطن|Cotton Gloves|قفازات? قطن\|قفاز يدين قطن
+CON|قفازات قطن منقطة PVC|Cotton Gloves with PVC Dots|مطاطيه + قطن
+CON|محراك خشب كبير|Large Wooden Coffee Stirrer|محراك خشبي كبير
+CON|نكاشة أسنان مغلفة|Wrapped Toothpicks|نكاش اسنان\|للاسنان مغلف
+CON|مصاصة عصير مغلفة|Wrapped Straws|(?:مصاص\|مزاز) + مغلف
+CON|مناديل معطرة {}|Scented Wet Towel, {}|(?:مناشف معطره\|مناشف منعشه) + {0}|ليمون;لافندر;ياسمين;أوركيد
+CON|مناديل ماكسي رول {} 300 متر|{} Maxi Roll Tissue 300 m|ماكسي? رول + 300 + {0}|مشوار;سانيتا;زادو
+CON|مناديل أوتوكت رول {}|{} Auto-Cut Tissue Roll|اوتوك?[واا]*ت + {0}|نابكو;سلايل;سندس;سكوت;أفينو
+CON|أكياس حفظ طعام بسحاب {}|Zip Food Storage Bag, {}|بالمزلاج + {0}|وسط;كبير
+CON|رول ستريتش تغليف {}|Stretch Wrap Roll {}|ستريتش + {0}|3 كجم;4 كجم
+CON|شريط لاصق تغليف شفاف 70 ياردة|Clear Packing Tape 70 yd|تيب تغليف شفاف
+# ===== كهرباء =====
+ELE|سلك نحاس مفرد كابلات الرياض {} {}|Riyadh Cables Single Copper Wire {}, {}|سلك مفرد + الرياض + {0} + {1}|1.5 مم²;2.5 مم²;4 مم²;6 مم²;10 مم²|أحمر;أسود;أزرق;أخضر;أبيض
+ELE|سلك نحاس مفرد كابلات الرياض {} أصفر|Riyadh Cables Single Copper Wire {}, Yellow|سلك مفرد + الرياض + {0} + (?<!اخضر )اصفر|1.5 مم²;2.5 مم²;4 مم²;10 مم²
+ELE|سلك نحاس مفرد كابلات الرياض {} أخضر/أصفر (تأريض)|Riyadh Cables Single Copper Wire {}, Green/Yellow (Earth)|سلك مفرد + الرياض + {0} + ارضي|1.5 مم²;2.5 مم²;4 مم²
+ELE|سلك نحاس مفرد {} {}|Single Copper Wire {}, {}|لفه سلك مفرد + {0} + {1}|1.5 مم²;2.5 مم²;4 مم²;6 مم²;10 مم²|أحمر;أسود;أزرق;أصفر;أخضر;أبيض
+ELE|سلك نحاس مفرد {} أخضر/أصفر (تأريض)|Single Copper Wire {}, Green/Yellow (Earth)|لفه سلك مفرد + {0} + ارضي|1.5 مم²;2.5 مم²;4 مم²
+ELE|سلك تأريض معزول {}|Insulated Earth Wire {}|(?:تاريض معزول\|سلك معزول) + {0}|10 مم²;16 مم²;25 مم²
+ELE|سلك تأريض نحاس غير معزول {}|Bare Copper Earth Wire {}|غير معزول + {0}|10 مم²;16 مم²;25 مم²
+ELE|سلك مبروم وطني 2×{} مم²|National Twisted Cable 2×{} mm²|سلك مبروم + (?:خطين\|2 خط) + {0} ?مل|1.5;2.5;4;6;10
+ELE|سلك مبروم وطني 3×{} مم²|National Twisted Cable 3×{} mm²|سلك مبروم + 3 ?خط + {0} ?مل|1.5;2.5;4;6;10
+ELE|سلك مبروم وطني 4×{} مم²|National Twisted Cable 4×{} mm²|سلك مبروم + 4 خط + {0} ?مل|1.5;2.5;4;6;10
+ELE|كابل نحاس كابلات الرياض 4×{} مم²|Riyadh Cables Copper Cable 4×{} mm²|كيبل + (?:4 خطوط\|نحاس 4) + {0} ?مل|10;16;25;35;50
+ELE|رأس نهاية كابل (كوس) {}|Cable Lug {}|راس نهايه كيبل + {0}|16 مم;25 مم;35 مم;50 مم
+ELE|طبلون كهرباء الفنار {} 100 أمبير|Alfanar Distribution Board {}, 100 A|طبلون + الفنار + {0} + 100|8 خط;12 خط;18 خط;24 خط;30 خط;36 خط
+ELE|طبلون كهرباء الفنار {} 150 أمبير|Alfanar Distribution Board {}, 150 A|طبلون + الفنار + {0} + 150|24 خط;30 خط;36 خط
+ELE|طبلون كهرباء الفنار {} 200 أمبير|Alfanar Distribution Board {}, 200 A|طبلون + الفنار + {0} + 200|24 خط;30 خط;36 خط;42 خط
+ELE|قاطع كهربائي مفرد {}|Circuit Breaker, 1-Pole, {}|^(?!.*(?:مجوز\|ثلاثي)) مفتاح طبلون + (?:حساس\|مفرد) + {0}|16 أمبير;20 أمبير;32 أمبير;40 أمبير;50 أمبير;63 أمبير
+ELE|قاطع كهربائي مزدوج {}|Circuit Breaker, 2-Pole, {}|مفتاح طبلون + مجوز + {0}|20 أمبير;32 أمبير;40 أمبير;50 أمبير;63 أمبير
+ELE|قاطع كهربائي ثلاثي {}|Circuit Breaker, 3-Pole, {}|مفتاح طبلون + ثلاثي + {0}|32 أمبير;40 أمبير;50 أمبير;63 أمبير
+ELE|قاطع رئيسي MCCB ثلاثي الفنار {}|Alfanar MCCB, 3-Phase, {}|mccb + {0}|60 أمبير;100 أمبير;150 أمبير
+ELE|قاطع حماية وتسرب أرضي RCBO الفنار|Alfanar RCBO|rcbo
+ELE|ماسورة كهرباء إيجا {} أسود|EGA Conduit Pipe {}, Black|ماسوره كهربا + ايجا + {0}|20 مم;25 مم
+ELE|جلبة ماسورة كهرباء إيجا {} أسود|EGA Conduit Coupling {}, Black|جلبه كهربا + ايجا + {0}|20 مم;25 مم
+ELE|علبة تفريع كهرباء إيجا {} {} أسود|EGA Junction Box, {}, {}, Black|قسام كهربا + {0} + ايجا + {1}|مفرد;مزدوج|20 مم;25 مم
+ELE|ماسورة كهرباء بلاستيك رمادي {}|Grey PVC Conduit {}|ماسوره كهربا + رمادي + {0}|63 مم;75 مم
+ELE|كوع كهرباء بلاستيك رمادي {}|Grey PVC Conduit Elbow {}|كوع كهربا + رمادي + {0}|63 مم;75 مم
+ELE|ماسورة كهرباء حديد EMT {}|EMT Steel Conduit {}|ماسوره حديد + emt + {0}|1/2 بوصة;3/4 بوصة;1 بوصة
+ELE|جلبة كهرباء حديد EMT {}|EMT Conduit Coupling {}|جلبه كهربا + حديد + {0}|1/2 بوصة;3/4 بوصة;1 بوصة
+ELE|كوع كهرباء حديد EMT {}|EMT Conduit Elbow {}|كوع كهربا + حديد + {0}|1/2 بوصة;3/4 بوصة;1 بوصة
+ELE|ملبوش كهرباء حديد EMT {}|EMT Conduit Connector {}|ملبوش + حديد + {0}|1/2 بوصة;3/4 بوصة;1 بوصة
+ELE|لي جرجور كهرباء {} {}|Flexible Corrugated Conduit, {}, {}|جرجور كهربا + {0} + {1}|رمادي;أسود|16 مم;23 مم
+ELE|لي كهرباء أحمر {}|Red Concrete Conduit Hose {}|لي صبه كهربا + {0}|16 مم;23 مم
+ELE|علبة كهرباء حديد {} الفنار|Alfanar Metal Box, {}|علب[هة]? حديد + {0}|مفرد;مزدوج;ثلاثي;رباعي
+ELE|علبة كهرباء بلاستيك {}|Plastic Electrical Box {}|علبه كهربا + {0}|7×7 سم;7×14 سم
+ELE|علبة فيش مقاومة للماء لجراند|Legrand Weatherproof Socket Box|وتر بروف + ليجراند
+ELE|كلبس كابلات {}|Cable Clip {}|كلبس + {0}|6 مم;7 مم;8 مم;10 مم;12 مم;14 مم
+ELE|شطرطون كهرباء 3M {}|3M Electrical Tape, {}|شريط عزل كهربا + {0}|أسود;أبيض;أصفر;أحمر
+ELE|مفتاح {} لجراند بيلانكو {}|Legrand Belanko {} Switch, {}|^(?!.*دركسون) مفتاح + {0} + بلانكو + {1}|مفرد;مزدوج;ثلاثي;رباعي;جرس|أبيض;أسود
+ELE|مفتاح درج {} لجراند بيلانكو {}|Legrand Belanko Two-Way {} Switch, {}|مفتاح + {0} + بلانكو + دركسون + {1}|مفرد;مزدوج;ثلاثي;رباعي|أبيض;أسود
+ELE|مفتاح سخان لجراند بيلانكو {} 20 أمبير|Legrand Belanko Water Heater Switch 20 A, {}|مفتاح سخان + بلانكو + {0}|أبيض;أسود
+ELE|مفتاح مكيف لجراند بيلانكو {} 45 أمبير 7×7 سم|Legrand Belanko AC Switch 45 A, {}, 7×7 cm|^ مفتاح مكيف 45 امبير بلانكو + {0}|أبيض;أسود
+ELE|مفتاح مكيف لجراند بيلانكو {} 45 أمبير 7×14 سم|Legrand Belanko AC Switch 45 A, {}, 7×14 cm|مفتاح مكيف 45 امبير 7x14 سم بلانكو + {0}|أبيض;أسود
+ELE|مفتاح ستارة لجراند بيلانكو {}|Legrand Belanko Curtain Switch, {}|مفتاح ستاره + بلانكو + {0}|أبيض;أسود
+ELE|فيش {} لجراند بيلانكو {}|Legrand Belanko {} Socket, {}|فيش {0q} + بلانكو + {1}|تلفون;دش;كمبيوتر|أبيض;أسود
+ELE|فيش مع مفتاح لجراند بيلانكو {} 13 أمبير|Legrand Belanko Switched Socket 13 A, {}|فيش 13 امبير مع مفتاح بلانكو + {0}|أبيض;أسود
+ELE|فيش بدون مفتاح لجراند بيلانكو {} 13 أمبير|Legrand Belanko Unswitched Socket 13 A, {}|فيش 13 امبير بدون مفتاح بلانكو + {0}|أبيض;أسود
+ELE|فيش لجراند 7×14 سم {}|Legrand Socket 7×14 cm, {}|فيش 13 امبير 7x14 سم بدون مفتاح لي[جق]ر + {0}|أبيض;أسود
+ELE|تسكيرة لجراند بيلانكو {} 7×7 سم|Legrand Belanko Blank Plate, {}, 7×7 cm|تسكيره + بلانكو + {0}|أبيض;أسود
+ELE|مفتاح {} الفنار ماسة بيانو {}|Alfanar Masa Piano {} Switch, {}|مفتاح + {0} + ماسه + {1}|مفرد;مزدوج;ثلاثي;رباعي;جرس|أبيض;أسود;رمادي
+ELE|مفتاح سخان الفنار ماسة بيانو {} 20 أمبير|Alfanar Masa Piano Water Heater Switch 20 A, {}|مفتاح سخان + ماسه + {0}|أبيض;أسود;رمادي
+ELE|مفتاح مكيف الفنار ماسة بيانو {} 45 أمبير|Alfanar Masa Piano AC Switch 45 A, {}|مفتاح مكيف + ماسه + {0}|أبيض;أسود;رمادي
+ELE|فيش الفنار ماسة {} 13 أمبير|Alfanar Masa 13 A Socket, {}|فيش ثلاثي + ماسه + {0}|أبيض;أسود;رمادي
+ELE|فيش مزدوج الفنار ماسة {} 13 أمبير|Alfanar Masa Double 13 A Socket, {}|فيش ثنائي + ماسه + {0}|أبيض;أسود;رمادي
+ELE|فيش {} الفنار ماسة {}|Alfanar Masa {} Socket, {}|فيش {0q} + ماسه + {1}|تلفون;دش;كمبيوتر|أبيض;أسود;رمادي
+ELE|تسكيرة الفنار ماسة {} 7×7 سم|Alfanar Masa Blank Plate, {}, 7×7 cm|تسكيره + ماسه + {0}|أبيض;أسود;رمادي
+ELE|مفتاح {} الفنار ألفا أبيض|Alfanar Alpha {} Switch, White|مفتاح + {0} + الفا + الفنار|مفرد;ثلاثي;رباعي;جرس
+ELE|فيش الفنار ألفا أبيض 13 أمبير|Alfanar Alpha 13 A Socket, White|فيش + 13 + الفا
+ELE|دايمر إنارة 1000 واط|Light Dimmer 1000 W|دايمر + 1000
+ELE|دايمر مروحة|Fan Dimmer|دايمر مروحه
+ELE|مفتاح كرت غرف فنادق|Hotel Card Switch|كرت فنادق
+ELE|توصيلة كهرباء {} مخارج {}|Extension Cord, {} Sockets, {}|توصيله كهربا + (?<!\d){0n} ?(?:منافذ\|مخارج) + {1}|3;4;5;6|3 متر;5 متر
+ELE|قسام كهرباء {} مخارج|Multi-Way Adapter, {} Sockets|(?:قسام مكعب\|توصيله جداريه) + {0} ?(?:منافذ\|مخارج)|3
+ELE|سستة سحب أسلاك|Wire Pulling Fish Tape|سسته سحب
+ELE|تايمر كهربائي ياباني|Japanese Electric Timer|تايمر + كاواموارا
+# ===== إضاءة =====
+LGT|لمبة LED {} {}|LED Bulb {}, {}|^ لمبه led + {0} + {1}|7 واط;9 واط;12 واط;13 واط;15 واط|أبيض;أصفر
+LGT|لمبة LED 9 واط كريمي|LED Bulb 9 W, Natural White|لمبه ليد كرو + 9 + كريمي
+LGT|لمبة LED كبسولة {} {}|LED High-Power Bulb {}, {}|كبسوله + {0} + {1}|100 واط;150 واط;200 واط|أبيض;أصفر
+LGT|لمبة أنبوب LED {} {}|LED Tube {}, {}|لمبه قلم + {0} + {1}|30 سم;60 سم;90 سم;120 سم|أبيض;أصفر;كريمي
+LGT|لمبة سبوت GU10 قدرة 7 واط {}|GU10 LED Spot Lamp 7 W, {}|gu10 + 7 واط + {0}|أبيض;أصفر;كريمي
+LGT|سبوت LED {} {}|LED Downlight {}, {}|^(?!.*اطار) سبوت (?:led\|cob) + {0} + {1}|7 سم;10 سم;14 سم;20 سم|أبيض;أصفر;كريمي
+LGT|إطار سبوت لايت مفرد {} {}|Single Spotlight Frame {}, {}|اطار سبوت + دا[يئ]ري + {0} + {1}|7 سم;10 سم|أبيض;أسود
+LGT|بنل LED 60×60 سم {}|LED Panel 60×60 cm, {}|بنل led 60 + {0}|أبيض;أصفر;كريمي
+LGT|بنل LED لطش {} {}|Surface LED Panel {}, {}|بنل لطش + {0} + {1}|20 سم;30 سم|أبيض;أصفر;كريمي
+LGT|كشاف LED خارجي {} {}|LED Floodlight {}, {}|كشاف + خارجي + {0} + {1}|50 واط;100 واط;150 واط;200 واط;300 واط|أبيض;أصفر
+LGT|كشاف شوارع LED {} {}|LED Street Light {}, {}|كشاف شوارع + عدسات + {0} + {1}|100 واط;150 واط;250 واط|أبيض;أصفر
+LGT|كشاف هنجر LED {} {}|LED High Bay Light {}, {}|كشاف + هنجر + {0} + {1}|100 واط;150 واط;200 واط;300 واط|أبيض;أصفر
+LGT|كشاف شمسي {} {}|Solar Floodlight {}, {}|كشاف + (?:شمسي\|شمسيه) + {0} + {1}|100 واط;150 واط;300 واط;400 واط|أبيض;أصفر
+LGT|كشاف حديقة غرس {} أصفر|Garden Spike Light {}, Warm White|كشاف حديقه غرس + {0} + اصفر|5 واط;10 واط;15 واط;20 واط
+LGT|كشاف دفن أرضي {} أصفر|In-Ground Light {}, Warm White|كشاف دفن + {0} + اصفر|5 واط;12 واط;20 واط;30 واط;40 واط
+LGT|شريط LED {} 220 فولت|LED Strip 220 V, {}|شريط ليد + 50 ?متر + {0}|أبيض;أصفر;كريمي
+LGT|عمود كشاف شارع {}|Street Light Arm {}|عا?مود كشاف شارع + {0}|20 سم;50 سم
+# ===== سباكة =====
+PLM|ماسورة CPVC حار بحريني {}|Bahrain CPVC Hot Pipe {}|ماسوره + ضغط 80 + {0q}|1/2 بوصة;3/4 بوصة;1 بوصة
+PLM|كوع CPVC حار بحريني {}|Bahrain CPVC Hot Elbow {}|كوع زاويه + حار + بحريني + {0q}|1/2 بوصة;3/4 بوصة;1 بوصة
+PLM|كوع فاتح CPVC حار بحريني {}|Bahrain CPVC Hot 45° Elbow {}|كوع فاتح + حار + بحريني + {0q}|1/2 بوصة;3/4 بوصة;1 بوصة
+PLM|تي CPVC حار بحريني {}|Bahrain CPVC Hot Tee {}|قسام عادي + حار + بحريني + {0q}|1/2 بوصة;3/4 بوصة;1 بوصة
+PLM|جلبة CPVC حار بحريني {}|Bahrain CPVC Hot Coupling {}|جلبه عادي + حار + بحريني + {0q}|1/2 بوصة;3/4 بوصة;1 بوصة
+PLM|جلبة ذكر CPVC حار بحريني {}|Bahrain CPVC Hot Male Adapter {}|جلبه ذكر + حار + بحريني + {0q}|1/2 بوصة;3/4 بوصة;1 بوصة
+PLM|سدة CPVC حار بحريني {}|Bahrain CPVC Hot Cap {}|سده + حار + بحريني + {0q}|1/2 بوصة;3/4 بوصة;1 بوصة
+PLM|شد وصل CPVC حار بحريني {}|Bahrain CPVC Hot Union {}|شد وصل + حار + بحريني + {0q}|1/2 بوصة;3/4 بوصة;1 بوصة
+PLM|كوع فاتح PPR حار {}|PPR Hot 45° Elbow {}|كوع فاتح + حراري + {0}|25 مم;32 مم
+PLM|سدة PPR حار {}|PPR Hot Cap {}|سده + حراري + {0}|25 مم;32 مم
+PLM|كوع سن داخلي PPR حار 25 مم × 1/2 بوصة|PPR Hot Female Elbow 25 mm × 1/2 inch|كوع سنه (?:داخلي ?)?(?=\d) + حراري + 25 ?في نص
+PLM|كوع سن داخلي PPR حار 25 مم × 3/4 بوصة|PPR Hot Female Elbow 25 mm × 3/4 inch|كوع سنه (?:داخلي ?)?(?=\d) + حراري + 25 ?في ثلاث
+PLM|كوع سن داخلي PPR حار 32 مم × 1 بوصة|PPR Hot Female Elbow 32 mm × 1 inch|كوع سنه (?:داخلي ?)?(?=\d) + حراري + 32 ?في ?1
+PLM|ماكينة لحام مواسير حراري|PPR Pipe Welding Machine|ماكينه لحام مواسير
+PLM|كوع فاتح صرف UPVC {}|UPVC Drain 45° Elbow {}|كوع فاتح + بحريني + {0}|1-1/2 بوصة;2 بوصة;3 بوصة;4 بوصة
+PLM|كوع صرف UPVC {}|UPVC Drain Elbow {}|كوع زاويه + (?:بحريني\|ضغط) + {0}|1-1/2 بوصة;2 بوصة;3 بوصة;4 بوصة;6 بوصة
+PLM|تي صرف UPVC {}|UPVC Drain Tee {}|قسام عادي + بحريني + {0}|1-1/2 بوصة;2 بوصة;3 بوصة;4 بوصة
+PLM|واي صرف UPVC {}|UPVC Drain Wye {}|قسام واي + {0}|1-1/2 بوصة;2 بوصة;4 بوصة
+PLM|جلبة صرف UPVC {}|UPVC Drain Coupling {}|جلبه + (?:بحريني\|ضغط) + {0}|1-1/2 بوصة;2 بوصة;3 بوصة;4 بوصة;6 بوصة
+PLM|سدة صرف UPVC {}|UPVC Drain Cap {}|سده + (?:ثقيل\|ضغط\|114) + {0}|2 بوصة;3 بوصة;4 بوصة
+PLM|ماسورة صرف UPVC {}|UPVC Drain Pipe {}|ماسوره + بحريني + {0}|1-1/2 بوصة;2 بوصة;3 بوصة;4 بوصة;6 بوصة
+PLM|محبس إيطالي {}|Italian Ball Valve {}|محبس هوا. + {0}|1/2 بوصة;3/4 بوصة;1 بوصة;1-1/4 بوصة;1-1/2 بوصة;2 بوصة;3 بوصة
+PLM|محبس سحب (سكر غاز) دونا {}|Dona Gate Valve {}|سكر غاز + دونا + {0}|1/2 بوصة;3/4 بوصة;1 بوصة;1-1/4 بوصة;1-1/2 بوصة;2 بوصة;3 بوصة;4 بوصة
+PLM|سكر زاوية 1/2 بوصة {}|Angle Valve 1/2 inch, {}|محبس زاويه + {0}|كروم;أسود
+PLM|محبس غسالة 1/2×3/4 بوصة مع فلتر|Washing Machine Valve 1/2×3/4 inch with Filter|محبس ما. (?:ل)?ل?غساله\|محبس ماء للغساله
+PLM|شيك ولف (رداد) نحاس {}|Brass Check Valve {}|رداد نحاس + {0}|1/2 بوصة;3/4 بوصة;1 بوصة;2 بوصة;3 بوصة
+PLM|عوامة خزان نحاس {}|Brass Float Valve {}|عوام[ها] + {0}|1/2 بوصة;3/4 بوصة;1 بوصة;1-1/4 بوصة;1-1/2 بوصة;2 بوصة
+PLM|عوامة خزان كهربائية سلك {}|Electric Float Switch, {} Cable|عوامه + كهربا + {0}|2 متر;3 متر;5 متر
+PLM|قفيز ربط لي حديد {}|Steel Hose Clamp {}|قفيز لي + {0}|1/2 بوصة;3/4 بوصة;1 بوصة;1-1/4 بوصة;1-1/2 بوصة;2 بوصة;3 بوصة;4 بوصة
+PLM|لي سخان {}|Braided Heater Hose {}|لي سخان + اسباني + {0}|30 سم;40 سم;50 سم;60 سم;80 سم;100 سم;120 سم
+PLM|لي ماء العايد {} طول {}|Al Ayed Water Hose {}, {}|لي ما. + العايد + {0} + {1}|1/2 بوصة;3/4 بوصة;1 بوصة|25 متر;50 متر
+PLM|لي غاز 8 مم أسود|Gas Hose 8 mm, Black|لي غاز + اسود
+PLM|بكرة لي ماء {} العايد|Al Ayed Hose Reel {}|بكره ما. بلاستيك + {0}|15 متر;25 متر;40 متر
+PLM|سخان مياه الخزف السعودي {}|Saudi Ceramic Water Heater {}|سخان + الخزف + {0}|30 لتر;50 لتر;80 لتر;100 لتر
+PLM|سخان مياه أريستون {}|Ariston Water Heater {}|سخان + اريستون + {0}|15 لتر;30 لتر;50 لتر;80 لتر;100 لتر
+PLM|سخان مياه مركزي {}|Central Water Heater {}|سخان مياه مركزي + {0}|40 جالون;50 جالون;80 جالون;120 جالون
+PLM|مضخة مياه {}|Water Pump {}|مضخه مياه + {0}|1/2 حصان;3/4 حصان;1 حصان
+PLM|غطاس مياه {}|Submersible Water Pump {}|غطاس + {0}|1/2 حصان;1 حصان;1-1/2 حصان;2 حصان
+PLM|مضخة ضغط ذكية سكالا 2 جراندفوس|Grundfos Scala 2 Smart Pump|سكالا
+PLM|غطاس مكيف صحراوي {}|Evaporative Cooler Pump {}|غطاس مكيف + {0}|45 واط;85 واط;130 واط;150 واط
+PLM|صفاية ستيل {}|Steel Floor Drain {}|صفايه + استيل + {0}|10×10 سم;15×15 سم;20×20 سم
+PLM|صفاية ألمنيوم {}|Aluminum Floor Drain {}|صفايه + المن?يوم + {0}|15×15 سم;20×20 سم
+PLM|صفاية بلاستيك {}|Plastic Floor Drain {}|صفايه + بلاستيك + {0}|15×15 سم;20×20 سم
+PLM|غطاء غرفة تفتيش ألمنيوم {}|Aluminum Manhole Cover {}|غطا. غرفه تفتيش + {0}|20×20 سم;30×30 سم;40×40 سم;50×50 سم;60×60 سم;70×70 سم;80×80 سم;90×90 سم;100×100 سم;120×120 سم
+PLM|غطاء غرفة تفتيش فايبر {}|Fiberglass Manhole Cover {}|فتحه ارضيه فايبر، (?:غطا.\|فتحه) {0}|25×25 سم;40×40 سم;60×60 سم;70×70 سم
+PLM|غطاء خزان ألمنيوم {}|Aluminum Tank Cover {}|غطا. خزان + المنيوم + {0}|60×60 سم;70×70 سم;80×80 سم;90×90 سم;100×100 سم
+PLM|غراء مواسير حار نيبرو {}|Nibro CPVC Pipe Glue {}|غرا. مواسير حار + نيبرو + {0}|1 كجم
+PLM|غراء مواسير حار أمريكي {}|American CPVC Pipe Glue {}|غرا. حار امريكي + {0}|1/8 كجم;1/4 كجم;1/2 كجم;1 كجم
+PLM|منظف مواسير {}|Pipe Cleaner Solution {}|منظف (?:مواسير\|c-65) + {0}|1/4 كجم;1/2 كجم;1 كجم
+PLM|تيب سباكة سانتيك ألماني {}|Santik German Plumbing Tape, {}|تيب سباكه سانتيك + {0}|صغير;كبير
+PLM|شمعة فلتر مياه قطنية PP|PP Sediment Filter Cartridge|بولي بروبيلين
+PLM|شمعة فلتر ممبرين 75 جالون|RO Membrane 75 GPD|ممبرين 75
+PLM|طقم شمعات فلتر جامبو ثلاثي|Triple Jumbo Filter Cartridge Set|شمعات + جامبو
+PLM|فلتر مياه RO تحت المغسلة {}|Under-Sink RO Water Filter, {}|جهاز تحليه + {0}|5 مراحل;6 مراحل
+PLM|هراب مجلى {} 3 بوصة|Kitchen Sink Drain, {}, 3 inch|هراب مجل + {0} + 3|مفرد;مزدوج
+PLM|طقم شطاف مع لي ومعلاق {}|Shattaf Set with Hose and Holder, {}|(?:طقم شطاف\|شطاف .*مع لي) + {0}|أبيض;كروم;أسود
+PLM|عدة سيفون كرسي إفرنجي ضغطتين|Dual-Flush Toilet Tank Fittings|عده سيفون + ضغطتين
+PLM|بزبوز نحاس 1/2 بوصة|Brass Bib Tap 1/2 inch|بزبوز + (?:نحاس) + (?:نص\|1/2)
+PLM|عداد ماء {}|Water Meter {}|عداد ما. + {0}|1 بوصة
+# ===== تكييف وتهوية =====
+HVC|مروحة شفط حديد فتحة {}|Metal Exhaust Fan, {} Opening|^ مروحه شفط حديد + فتحه التركيب {0}|20×20 سم;30×30 سم;35×35 سم;45×45 سم;50×50 سم
+HVC|مروحة شفط جدارية فتحة {}|Wall Exhaust Fan, {} Opening|مروحه شفط جداريه + فتحه التركيب {0}|20×20 سم;25×25 سم;30×30 سم;35×35 سم
+HVC|مروحة شفط سقفية فتحة {}|Ceiling Exhaust Fan, {} Opening|مروحه شفط سقفيه + فتحه التركيب {0}|24×24 سم;29×29 سم;30×30 سم;32×32 سم
+HVC|غالق مروحة شفط حديد {}|Exhaust Fan Shutter {}|غالق مروحه + {0}|30 سم;35 سم;40 سم;45 سم;50 سم;60 سم
+HVC|لي مروحة شفط مرن {} طول {}|Flexible Exhaust Duct {}, {}|جرجور مروحه + {0} + {1}|4 بوصة;6 بوصة|3 متر;7 متر
+HVC|قش مكيف صحراوي {} بوصة|Evaporative Cooler Pad {} inch|قش مكيف + {0q}|24×24;24×30;30×30;30×36
+# ===== سلامة =====
+SAF|طفاية حريق بودرة {}|Dry Powder Fire Extinguisher {}|(?:طفايه.*بودره|طفايه حريق|extinguisher) + {0}|1 كجم;2 كجم;3 كجم;4 كجم;6 كجم;10 كجم;25 كجم;50 كجم
+SAF|طفاية حريق CO2 وزن 2 كجم|CO2 Fire Extinguisher 2 kg|طفايه كربون 2
+SAF|كرة إطفاء حريق|Fire Extinguishing Ball|كره اطفا.\|fire suppression ball
+SAF|بخاخ إطفاء حريق 500 مل|Fire Stop Spray 500 ml|بخاخ اطفا. + 500 مل
+SAF|بخاخ إطفاء حريق 1 لتر|Fire Stop Spray 1 L|بخاخ اطفا. + 1000 مل
+SAF|صندوق طفاية حريق 6 كجم حديد أحمر|Fire Extinguisher Cabinet 6 kg, Red Metal|صندوق طفايه
+SAF|قمع مروري عاكس {}|Reflective Traffic Cone {}|قمع + {0}|50 سم;75 سم;100 سم
+SAF|سترة عاكسة {}|Reflective Vest, {}|ستره بجيوب {0}|أصفر;برتقالي;أزرق;أبيض
+SAF|خوذة سلامة {}|Safety Helmet, {}|خوذه + {0}|أصفر;أبيض;أزرق;أحمر;أخضر
+SAF|نظارة سلامة {}|Safety Glasses, {}|نظاره حمايه + {0}|شفاف;أسود
+SAF|سماعة حماية الأذن|Ear Defenders|سماعه (?:حمايه\|كاتمه)
+SAF|سدادات أذن|Ear Plugs|سدادا?ت? ?(?:ال)?اذن\|ear plugs
+SAF|قفازات لحام أحمر|Welding Gloves, Red|قفازات لحام
+SAF|قناع لحام|Welding Mask|قناع لحام
+SAF|نظارة لحام|Welding Goggles|نظاره لحام
+SAF|حزام أمان عاكس|Reflective Safety Belt|reflective safety belt
+SAF|أفرول عمال {}|Worker Coverall, {}|افرول + {0}|رمادي;بيج;أزرق
+SAF|معطف واقي من المطر|Raincoat|واقي من المطر
+SAF|حذاء مطاطي مقاوم للماء|Rubber Safety Boots|حذا. ربر
+SAF|شريط تحذيري أحمر وأبيض {}|Barrier Tape, Red and White, {}|شريط تحذيري + {0}|2 بوصة;3 بوصة
+SAF|شريط عاكس لاصق 2 بوصة {}|Reflective Adhesive Tape 2 inch, {}|شريط لاصق عاكس + {0}|أحمر وأبيض;أصفر وأسود
+SAF|شريط مانع انزلاق {}|Anti-Slip Tape, {}|مانع للانزلاق + {0}|أسود;أصفر وأسود
+SAF|سلسلة بلاستيك تحذيرية {}|Plastic Warning Chain, {}|سلسله بلاستيك + {0}|أحمر وأبيض;أصفر وأسود
+SAF|سياج شبك تحذيري برتقالي 50 متر|Orange Safety Mesh Fence 50 m|سياج + برتقالي
+SAF|حقيبة إسعافات أولية {}|First Aid Kit, {}|حقيبه اسعافات + (?:صغير.*كبير) + (?#{0})|صغيرة;وسط;كبيرة
+SAF|صندوق إسعافات أولية حديد {}|Metal First Aid Cabinet, {}|صندوق اسعافات + {0}|صغير;كبير
+SAF|غسول عيون طوارئ|Emergency Eyewash Solution|غسول للعين
+SAF|كاشف غاز|Gas Detector|كاشف غاز
+SAF|عمود مواقف بلاستيك بقاعدة|Plastic Bollard with Base|عا?مود بلاستيكي
+SAF|مصد كفرات مطاط 183 سم|Rubber Wheel Stopper 183 cm|wheel stopper
+SAF|زاوية حماية أعمدة مطاط 80 سم|Rubber Column Corner Guard 80 cm|زاويه حمايه ربل
+SAF|لوحة إرشادية: {}|Safety Sign: {}|لوحه + {0}|ممنوع التدخين;مخرج طوارئ;ممنوع الدخول;خطر الكهرباء;ممنوع الوقوف;طفاية الحريق;مغسلة يدين;إسعافات أولية;موقف سيارات;ممنوع التصوير;ممنوع رمي النفايات;استخدام الدرج;غسيل العيون;ممنوع الأكل والشرب;مياه صالحة للشرب;الموقع مراقب بالكاميرات;ممر مشاة;أعمال جارية;مواد قابلة للاشتعال
+# ===== عدد وأبواب ودهانات =====
+TLS|سلم ألمنيوم {}|Aluminum Ladder, {}|سلم مزدوج + سلم {0q}|3 درجات;4 درجات;5 درجات;6 درجات;7 درجات;8 درجات
+TLS|شريط قياس (متر) 5 متر|Measuring Tape 5 m|شريط قياس
+TLS|متر قياس ليزر 100 متر|Laser Distance Meter 100 m|متر ليزر
+TLS|ميزان ماء 50 سم|Spirit Level 50 cm|ميزان ما. + 50
+TLS|فاحص أفياش كهرباء|Socket Tester|فاحص افياش
+TLS|كشاف يد LED|LED Flashlight|كشاف led يدوي
+TLS|كشاف رأس LED|LED Headlamp|كشاف راس
+TLS|عتلة خلع 30 سم|Pry Bar 30 cm|عتله خلع
+TLS|دباسة يدوية معدنية|Manual Staple Gun|دباسه يدويه
+TLS|مسدس شمع|Hot Glue Gun|مسدس شمع
+TLS|مشرط ستانلي 99|Stanley 99 Utility Knife|ستانلي + 99
+TLS|مقص مواسير بلاستيك|Plastic Pipe Cutter|مقص مواسير
+TLS|شنيور لاسلكي 18 فولت 13 مم|Cordless Drill 18 V, 13 mm|دريل لاسلكي 13
+TLS|دريل هيلتي 26 مم 800 واط|Rotary Hammer Drill 26 mm, 800 W|دريل + 26 ?مم
+TLS|كاليبر قياس السماكة|Digital Caliper|كليبر
+TLS|حزام ربط بضائع 6 متر|Ratchet Tie-Down Strap 6 m|حزام ربط
+DRA|قفل معلق يال {}|Yale Padlock {}|قفل معلق.*يال + {0}|20 مم;30 مم;40 مم;50 مم;60 مم;70 مم
+DRA|قلب باب كمبيوتر {}|Computer Key Door Cylinder {}|قلب كالون + {0}|6 سم;7 سم
+DRA|كيلون باب خشب {}|Wooden Door Lock {}|كالون + خشب + {0}|40 مم;45 مم
+DRA|كيلون باب حديد خارجي 60 مم|Steel Exterior Door Lock 60 mm|كالون باب حديد خارجي 60
+DRA|كيلون باب حديد كهربائي يال {}|Yale Electric Steel Door Lock, {}|كالون باب حديد + كهربا + {0}|يمين;يسار
+DRA|صداد باب لاصق جدار {}|Wall-Mounted Adhesive Door Stopper, {}|رداد باب لاصق + {0}|رمادي;أبيض;أسود
+DRA|ترباس دفن {} {}|Flush Bolt {}, {}|ترباس دفن + {0} + {1}|20 سم;25 سم;40 سم;60 سم|فضي;أسود
+DRA|مانع أتربة أسفل الباب ألمنيوم|Aluminum Door Bottom Seal|مانع اتربه
+DRA|مقبض مساعد حمام ستيل {}|Steel Bathroom Grab Bar {}|مقبض حمام + {0}|30 سم;40 سم;50 سم
+CIV|غطاء صيانة سقف جبس {}|Gypsum Ceiling Access Panel {}|غطا. صيانه الاسقف + {0}|20×20 سم;30×30 سم;40×40 سم;50×50 سم;60×60 سم;70×70 سم;80×80 سم;100×100 سم
+CIV|خابور جدار {}|Wall Plug {}|خابور + {0}|6 مم;8 مم;10 مم;12 مم;14 مم
+CIV|غراء بلاط سيراميك سافيتو فيتونيت|Saveto Vetonit Ceramic Tile Adhesive|غرا. بلاط السيراميك فيتونيت
+CIV|ترويبة بلاط سافيتو فيتونيت 10 كجم {}|Saveto Vetonit Tile Grout 10 kg, {}|ترويبه + 10 + {0}|أبيض;رمادي
+CIV|غراء فاصل تمدد PU سافيتو {}|Saveto PU Expansion Joint Sealant, {}|pu ?780 + {0}|بيج;أبيض;رمادي
+CIV|سيليكون باتكس {}|Pattex Silicone, {}|بات[يك]+س + {0}|أبيض;أسود;شفاف
+CIV|غراء تلامس باتكس {}|Pattex Contact Adhesive {}|غرا. + باتكس + {0}|250 مل;650 مل;2.5 لتر
+CIV|غراء سوبر جلو باتكس|Pattex Super Glue|سوبر جلو
+CIV|شبك لياسة 20 سم|Plaster Mesh 20 cm|شبك تليي?س + (?:فايبر\|فيبر) + 20
+CIV|شراع بلاستيك أزرق {} ياردة|Blue Tarpaulin {} yd|شراع بلاستيك + {0q}|4×4;4×6;6×8;8×10;10×10;10×15;15×15;20×20
+CIV|بخاخ فوم عازل {}|Expanding Foam Spray, {}|بخاخ فوم + {0}|صغير;كبير
+CIV|شريط لاصق دكت رمادي 2 بوصة|Grey Duct Tape 2 inch|شريط لاصق دكت رمادي
+CIV|عازل أسمنتي سيكا توب سيل 107|Sika TopSeal 107 Cementitious Waterproofing|توب سيل
+PNT|بخاخ بوية {}|Spray Paint, {}|بخاخ بوي + {0}|أبيض;أسود;أحمر;أزرق;أخضر
+PNT|سكين معجون 10 بوصة|Putty Knife 10 inch|سكرايبر + 10
+PNT|رولة دهان خارجي|Exterior Paint Roller|رول بويه خارجي
+PNT|شريط لاصق دهانات أبرو 2 بوصة|Abro Masking Tape 2 inch|تيب ورق 2
+FNB|مياه بيرين {}|Berain Water {}|berain + {0n}|200 مل;330 مل;600 مل;1.5 لتر
+FNB|مياه صفا {}|Safa Water {}|water safa + {0n}|330 مل;600 مل;1.5 لتر
+FNB|مياه أوسكا {}|Oska Water {}|oska water + {0n}|200 مل;330 مل;600 مل;1.5 لتر
+
+PLM|سدة صرف UPVC 1-1/2 بوصة|UPVC Drain Cap 1-1/2 inch|سده + 1 1/2 + ثقيل
+CHM|سائل غسيل صحون فيري أصلي 1.5 لتر|Fairy Dishwashing Liquid, Original, 1.5 L|فيري + 1,5 ?لتر + اصلي
+CHM|منظف زجاج داك {}|DAC Glass Cleaner {}|داك منظف زجاج + {0}|400 مل;650 مل;4 لتر
+CHM|مطهر ديتول {}|Dettol Disinfectant {}|مطهر ديتول + {0}|250 مل;750 مل;1.8 لتر;2 لتر;3 لتر;4 لتر
+CHM|معطر جو فريدا {} 460 مل|Freeda Air Freshener, {}, 460 ml|@JS + sensations + {0}|مانجو;عود
+CON|كوب ورقي مزدوج {}|Double-Wall Paper Cup {}|اكواب ورقيه مموجه طبقتين + {0}|4 أونص;7 أونص;8 أونص;12 أونص
+CON|ملعقة أكل بلاستيك|Plastic Tablespoon|ملا?ع?قه? + بلاستيك
+CON|شوكة بلاستيك|Plastic Fork|شوكه
+CON|سكين بلاستيك|Plastic Knife|سكاكين بلاستيك
+LGT|كشاف LED خارجي {} {}|LED Floodlight {}, {}|كشاف خارجي متحرك + {0} + {1}|400 واط|أبيض;أصفر

@@ -26,7 +26,10 @@ for c,b in BY.items():
     else:
         alt,why=S['dele'][c]; a=owner[alt][0] if alt else None
         mp.append([c,b['name'],a['code'] if a else '',a['ar'] if a else '','حُذف: '+why])
-added=[[r['code'],r['ar'],r['cat'],r['why'] or 'اخترتَ إضافته'] for r in final if not r['codes']]
+added=[[r['code'],r['ar'],r['cat']] for r in final if not r['codes']]
+# دليل كل مضاف يبقى داخلياً (ليس في ملف التسليم)
+with open('evidence.csv','w',encoding='utf-8-sig',newline='') as f:
+    k=csv.writer(f); k.writerow(['name','why','url']); k.writerows([r['ar'],r['why'] or 'اخترتَ إضافته',r.get('url','')] for r in final if not r['codes'])
 dl=[[m[0],m[1],m[4][6:],m[2],m[3]] for m in mp if m[4].startswith('حُذف')]
 cats=[[catno[c],c,PFX[c],sum(r['cat']==c for r in final)] for c in catno]
 SH=[('الأصناف',['كود الصنف','اسم الصنف','الاسم الإنجليزي','رقم الفئة','الفئة'],items,[13,52,52,10,28]),
@@ -34,7 +37,7 @@ SH=[('الأصناف',['كود الصنف','اسم الصنف','الاسم ال�
     ('الفئات',['رقم الفئة','الفئة','رمز الكود','عدد الأصناف'],cats,[10,30,12,13]),
     ('الكود القديم والجديد',['الكود القديم','الاسم القديم','الكود الجديد','الاسم الجديد','ماذا حدث'],mp,[18,52,24,52,26]),
     ('المحذوف',['الكود القديم','الاسم القديم','السبب','البديل','اسم البديل'],dl,[18,52,26,14,46]),
-    ('المضاف',['الكود','الاسم','الفئة','السبب'],added,[13,46,28,24])]
+    ('المضاف',['الكود','الاسم','الفئة'],added,[13,56,28])]
 w=Workbook(); w.remove(w.active)
 for t,h,d,wd in SH:
     s=w.create_sheet(t); s.sheet_view.rightToLeft=True; s.append(h)

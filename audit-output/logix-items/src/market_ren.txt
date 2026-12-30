@@ -1,0 +1,84 @@
+# الاسم الموحّد في بيانات المصدر|الاسم الفعلي في السوق|English
+# --- أروماتك: الزيت يُباع بالجرام، والاسم الرسمي للعطر من موقع الشركة
+زيت عطري أروماتيك هارموني 500 مل|زيت عطري أروماتك هارموني 500 جم|Aromatic Fragrance Oil, Harmony, 500 g
+زيت عطري أروماتيك أتراكشن 500 مل|زيت عطري أروماتك أتراكشن 500 جم|Aromatic Fragrance Oil, Attraction, 500 g
+زيت عطري أروماتيك سيجنتشر 500 مل|زيت عطري أروماتك سيجنتشر 500 جم|Aromatic Fragrance Oil, Signature, 500 g
+زيت عطري أروماتيك فيس مون 500 مل|زيت عطري أروماتك فيس مون 500 جم|Aromatic Fragrance Oil, Face Moon, 500 g
+زيت عطري أروماتيك هيلتون 500 مل|زيت عطري أروماتك وايت فلاور 500 جم|Aromatic Fragrance Oil, White Flower, 500 g
+زيت عطري أروماتيك أليكانتي 500 مل|زيت عطري أروماتك أليكانتي 500 جم|Aromatic Fragrance Oil, Alicante, 500 g
+زيت عطري أروماتيك إليجنت 1 لتر|زيت عطري أروماتك إليقنت 1000 جم|Aromatic Fragrance Oil, Elegant, 1000 g
+زيت عطري أروماتيك لاكجري 1 لتر|زيت عطري أروماتك لكجري 1000 جم|Aromatic Fragrance Oil, Luxury, 1000 g
+# --- بلا رائحة أو لون في المصدر: أُعطي الصنف الأساسي المباع
+منظف أرضيات كلوركس 3 لتر|مطهر كلوركس لافندر 3 لتر|Clorox Disinfectant, Lavender, 3 L
+كريم تنظيف جيف 500 مل|كريم تنظيف جيف أصلي 500 مل|Jif Cream Cleaner, Original, 500 ml
+منظف مرحاض هاربيك 500 مل|منظف مرحاض هاربيك أصلي 495 مل|Harpic Toilet Cleaner, Original, 495 ml
+منظف مرحاض هاربيك 750 مل|منظف مرحاض هاربيك أصلي 750 مل|Harpic Toilet Cleaner, Original, 750 ml
+أقراص مرحاض هاربيك 50 جرام|أقراص مرحاض هاربيك أزرق 50 جرام|Harpic Toilet Block, Blue, 50 g
+صابون يدين سائل ديتول 200 مل|صابون يدين سائل ديتول أصلي 200 مل|Dettol Liquid Hand Soap, Original, 200 ml
+صابون يدين سائل موبي 450 مل|صابون يدين سائل موبي ورد 450 مل|Mobi Liquid Hand Soap, Rose, 450 ml
+صابون يدين سائل موبي 3 لتر|صابون يدين سائل موبي ورد 3 لتر|Mobi Liquid Hand Soap, Rose, 3 L
+صابون يدين سائل موبي 20 لتر|صابون يدين سائل موبي ورد 20 لتر|Mobi Liquid Hand Soap, Rose, 20 L
+صابون يدين سائل روزيت 5 لتر|صابون يدين سائل روزيت ورد 5 لتر|Rosette Liquid Hand Soap, Rose, 5 L
+معطر جو لامونت 250 مل|معطر جو لامونت لافندر 250 مل|Lamont Air Freshener, Lavender, 250 ml
+معطر مرحاض فورسان 125 مل|معطر حمام فورسان أبيض 125 مل|Forsan Toilet Freshener, White, 125 ml
+معطر جو فورسان 125 مل|معطر حمام فورسان أخضر 125 مل|Forsan Toilet Freshener, Green, 125 ml
+مزيل دهون زماك|مزيل دهون زماك ليمون 650 مل|Zmak Degreaser, Lemon, 650 ml
+منظف سجاد دكتور بيكمان|منظف سجاد دكتور بيكمان 650 مل|Dr Beckmann Carpet Cleaner 650 ml
+مطهر درامر 4 لتر|مطهر درامر صنوبر 4 لتر|Drammer Disinfectant, Pine, 4 L
+# --- أدوات
+ممسحة زجاج 25 سم|ممسحة زجاج ألمنيوم 25 سم|Aluminum Window Squeegee 25 cm
+ممسحة زجاج 35 سم|ممسحة زجاج ألمنيوم 35 سم|Aluminum Window Squeegee 35 cm
+ممسحة زجاج 45 سم|ممسحة زجاج ألمنيوم 45 سم|Aluminum Window Squeegee 45 cm
+حاوية نفايات بلاستيك بعجلات 240 لتر|حاوية نفايات بلاستيك بعجلات 240 لتر أخضر|Plastic Wheeled Waste Bin 240 L, Green
+# --- كهرباء: رقم السلك الأمريكي هو نفسه مقاس المليمتر
+سلك كابلات الرياض THHN رقم 14 أحمر|سلك نحاس مفرد كابلات الرياض 2.5 مم² أحمر|Riyadh Cables Single Copper Wire 2.5 mm², Red
+سلك كابلات الرياض THHN رقم 12 أحمر|سلك نحاس مفرد كابلات الرياض 4 مم² أحمر|Riyadh Cables Single Copper Wire 4 mm², Red
+سلك كابلات الرياض THHN رقم 10 أحمر|سلك نحاس مفرد كابلات الرياض 6 مم² أحمر|Riyadh Cables Single Copper Wire 6 mm², Red
+شطرطون كهرباء M3 تايواني|شطرطون كهرباء 3M أسود|3M Electrical Tape, Black
+تايمر كهربائي|تايمر كهربائي ياباني|Japanese Electric Timer
+مفتاح سخان الفنار بيانو أسود 20 أمبير|مفتاح سخان الفنار ماسة بيانو أسود 20 أمبير|Alfanar Masa Piano Water Heater Switch 20 A, Black
+مفتاح ثلاثي الفنار بيانو أسود|مفتاح ثلاثي الفنار ماسة بيانو أسود|Alfanar Masa Piano Triple Switch, Black
+مفتاح مزدوج الفنار بيانو أسود|مفتاح مزدوج الفنار ماسة بيانو أسود|Alfanar Masa Piano Double Switch, Black
+مفتاح مكيف الفنار أسود 45 أمبير|مفتاح مكيف الفنار ماسة بيانو أسود 45 أمبير|Alfanar Masa Piano AC Switch 45 A, Black
+مفتاح سخان بيلانكو أبيض 20 أمبير 7×7 سم|مفتاح سخان لجراند بيلانكو أبيض 20 أمبير|Legrand Belanko Water Heater Switch 20 A, White
+مفتاح مزدوج بيلانكو أبيض 16 أمبير 7×7 سم|مفتاح مزدوج لجراند بيلانكو أبيض|Legrand Belanko Double Switch, White
+مفتاح مفرد بيلانكو أبيض 16 أمبير 7×7 سم|مفتاح مفرد لجراند بيلانكو أبيض|Legrand Belanko Single Switch, White
+مفتاح مكيف بيلانكو أبيض 45 أمبير 7×14 سم|مفتاح مكيف لجراند بيلانكو أبيض 45 أمبير 7×14 سم|Legrand Belanko AC Switch 45 A, White, 7×14 cm
+فيش بيلانكو أبيض مع مفتاح 13 أمبير 7×7 سم|فيش مع مفتاح لجراند بيلانكو أبيض 13 أمبير|Legrand Belanko Switched Socket 13 A, White
+فيش كهرباء الفنار 13 أمبير|فيش الفنار ألفا أبيض 13 أمبير|Alfanar Alpha 13 A Socket, White
+# --- إنارة
+كشاف LED هامر أصفر 50 واط|كشاف LED خارجي 50 واط أصفر|LED Floodlight 50 W, Yellow
+لوحة إنارة LED داخلية 60×60 سم|بنل LED 60×60 سم أبيض|LED Panel 60×60 cm, White
+سبوت LED مقاس 20 سم|سبوت LED 20 سم أبيض|LED Downlight 20 cm, White
+# --- سباكة
+سكر زاوية نحاس كروم|سكر زاوية 1/2 بوصة كروم|Angle Valve 1/2 inch, Chrome
+سكر زاوية 1/2 بوصة|سكر زاوية 1/2 بوصة كروم|Angle Valve 1/2 inch, Chrome
+عوامة نحاس|عوامة خزان نحاس 1/2 بوصة|Brass Float Valve 1/2 inch
+عوامة خزان|عوامة خزان نحاس 3/4 بوصة|Brass Float Valve 3/4 inch
+قفيز ربط لي|قفيز ربط لي حديد 1/2 بوصة|Steel Hose Clamp 1/2 inch
+قفيز خرطوم|قفيز ربط لي حديد 3/4 بوصة|Steel Hose Clamp 3/4 inch
+لي ماء العائد 1 بوصة|لي ماء العايد 1 بوصة طول 25 متر|Al Ayed Water Hose 1 inch, 25 m
+دينمو مياه|مضخة مياه 1/2 حصان|Water Pump 1/2 HP
+شمعة فلتر بيضاء|شمعة فلتر مياه قطنية PP|PP Sediment Filter Cartridge
+شطاف مع كامل ملحقاته|طقم شطاف مع لي ومعلاق كروم|Shattaf Set with Hose and Holder, Chrome
+# --- تكييف
+مروحة شفط حديد مربعة تات-202 مقاس 50 سم|مروحة شفط حديد فتحة 50×50 سم|Metal Exhaust Fan, 50×50 cm Opening
+مروحة شفط 50 سم|مروحة شفط حديد فتحة 50×50 سم|Metal Exhaust Fan, 50×50 cm Opening
+مروحة شفط حديد 60×60 سم|مروحة شفط حديد فتحة 60×60 سم|Metal Exhaust Fan, 60×60 cm Opening
+مروحة شفط 15 سم|مروحة شفط جدارية فتحة 15×15 سم|Wall Exhaust Fan, 15×15 cm Opening
+# --- سلامة وعدد وبناء
+حقيبة إسعافات أولية|حقيبة إسعافات أولية وسط|First Aid Kit, Medium
+مقص مواسير|مقص مواسير بلاستيك|Plastic Pipe Cutter
+شريط لاصق رمادي 2 بوصة|شريط لاصق دكت رمادي 2 بوصة|Grey Duct Tape 2 inch
+أسيد مجاري|أسيد مجاري البراق|Al Barraq Drain Acid
+جل أرضيات العملاق 1 كجم|جل أرضيات العملاق صنوبر 1 كجم|Al Emlaq Floor Gel, Pine, 1 kg
+جل أرضيات العملاق أخضر 2 كجم|جل أرضيات العملاق صنوبر 2 كجم|Al Emlaq Floor Gel, Pine, 2 kg
+لي مجدول إسباني ميلان 60 سم|لي سخان إسباني ميلان 60 سم|Milan Spanish Heater Hose 60 cm
+لي حراري إسباني 60 سم|لي سخان إسباني ميلان 60 سم|Milan Spanish Heater Hose 60 cm
+كشاف طوارئ|كشاف إنارة طوارئ KHIND|KHIND Emergency Light
+لمبة سقف LED COB 30 واط أصفر|سبوت LED 20 سم أصفر|LED Downlight 20 cm, Yellow
+لمبة سقف LED COB 7 واط أصفر|سبوت LED 7 سم أصفر|LED Downlight 7 cm, Yellow
+حبر طابعة Brother DCP-L3560CDW أحمر ماجنتا|حبر طابعة Brother TN-279 (طابعة DCP-L3560CDW) أحمر ماجنتا|Brother TN-279 Toner (DCP-L3560CDW), Magenta
+حبر طابعة Brother DCP-L3560CDW أزرق سيان|حبر طابعة Brother TN-279 (طابعة DCP-L3560CDW) أزرق سيان|Brother TN-279 Toner (DCP-L3560CDW), Cyan
+حبر طابعة Brother DCP-L3560CDW أسود|حبر طابعة Brother TN-279 (طابعة DCP-L3560CDW) أسود|Brother TN-279 Toner (DCP-L3560CDW), Black
+حبر طابعة Brother DCP-L3560CDW أصفر|حبر طابعة Brother TN-279 (طابعة DCP-L3560CDW) أصفر|Brother TN-279 Toner (DCP-L3560CDW), Yellow
