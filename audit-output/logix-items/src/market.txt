@@ -253,7 +253,6 @@ BIN|سلة نفايات بلاستيك بغطاء متحرك {}|Swing-Lid Plasti
 BIN|سلة نفايات بلاستيك بغطاء دفع {}|Push-Lid Plastic Bin {}|بغطا. دفع + {0}|25 لتر;40 لتر;60 لتر;100 لتر
 BIN|سلة نفايات ستيل بدواسة {}|Steel Pedal Bin {}|سله مهملات استيل بدعسه + {0}|5 لتر;7 لتر;12 لتر;20 لتر;30 لتر
 BIN|سلة نفايات مربعة {} {}|Square Waste Bin {}, {}|سله مهملات مربع + {0} + {1}|15 لتر;25 لتر|أخضر;رمادي;أزرق
-BIN|سلة فرز نفايات ستيل {} خانات|Steel Recycling Bin, {} Compartments|استيل + التدوير + {0} خانات|3;4
 # ===== مستهلكات =====
 CON|كيس نفايات {} {}|Trash Bag {}, {}|(?:كيس\|اكياس\|نفايات) + {0}|5 جالون|أسود;أبيض;أزرق;شفاف;أصفر طبي
 CON|كوب ورقي {}|Paper Cup {}|(?:كاس\|كوب\|اكواب) + (?:ورق) + {0}|2.5 أونص;4 أونص;7 أونص;8 أونص;9 أونص;16 أونص
@@ -360,7 +359,7 @@ LGT|كشاف شمسي {} {}|Solar Floodlight {}, {}|كشاف + (?:شمسي\|شم
 LGT|كشاف حديقة غرس {} أصفر|Garden Spike Light {}, Warm White|كشاف حديقه غرس + {0} + اصفر|5 واط;10 واط;15 واط;20 واط
 LGT|كشاف دفن أرضي {} أصفر|In-Ground Light {}, Warm White|كشاف دفن + {0} + اصفر|5 واط;12 واط;20 واط;30 واط;40 واط
 LGT|شريط LED {} 220 فولت|LED Strip 220 V, {}|شريط ليد + 50 ?متر + {0}|أبيض;أصفر;كريمي
-LGT|عمود كشاف شارع {}|Street Light Arm {}|عا?مود كشاف شارع + {0}|20 سم;50 سم
+LGT|ذراع كشاف شارع {}|Street Light Arm {}|عا?مود كشاف شارع + {0}|20 سم;50 سم
 # ===== سباكة =====
 PLM|ماسورة CPVC حار بحريني {}|Bahrain CPVC Hot Pipe {}|ماسوره + ضغط 80 + {0q}|1/2 بوصة;3/4 بوصة;1 بوصة
 PLM|كوع CPVC حار بحريني {}|Bahrain CPVC Hot Elbow {}|كوع زاويه + حار + بحريني + {0q}|1/2 بوصة;3/4 بوصة;1 بوصة
@@ -385,7 +384,7 @@ PLM|سدة صرف UPVC {}|UPVC Drain Cap {}|سده + (?:ثقيل\|ضغط\|114) +
 PLM|ماسورة صرف UPVC {}|UPVC Drain Pipe {}|ماسوره + بحريني + {0}|1-1/2 بوصة;2 بوصة;3 بوصة;4 بوصة;6 بوصة
 PLM|محبس إيطالي {}|Italian Ball Valve {}|محبس هوا. + {0}|1/2 بوصة;3/4 بوصة;1 بوصة;1-1/4 بوصة;1-1/2 بوصة;2 بوصة;3 بوصة
 PLM|محبس سحب (سكر غاز) دونا {}|Dona Gate Valve {}|سكر غاز + دونا + {0}|1/2 بوصة;3/4 بوصة;1 بوصة;1-1/4 بوصة;1-1/2 بوصة;2 بوصة;3 بوصة;4 بوصة
-PLM|سكر زاوية 1/2 بوصة {}|Angle Valve 1/2 inch, {}|محبس زاويه + {0}|كروم;أسود
+PLM|محبس زاوية {} 1/2 بوصة|{} Angle Valve 1/2 inch|محبس زاويه + {0}|كروم;أسود
 PLM|محبس غسالة 1/2×3/4 بوصة مع فلتر|Washing Machine Valve 1/2×3/4 inch with Filter|محبس ما. (?:ل)?ل?غساله\|محبس ماء للغساله
 PLM|شيك ولف (رداد) نحاس {}|Brass Check Valve {}|رداد نحاس + {0}|1/2 بوصة;3/4 بوصة;1 بوصة;2 بوصة;3 بوصة
 PLM|عوامة خزان نحاس {}|Brass Float Valve {}|عوام[ها] + {0}|1/2 بوصة;3/4 بوصة;1 بوصة;1-1/4 بوصة;1-1/2 بوصة;2 بوصة
@@ -476,7 +475,6 @@ TLS|دباسة يدوية معدنية|Manual Staple Gun|دباسه يدويه
 TLS|مسدس شمع|Hot Glue Gun|مسدس شمع
 TLS|مشرط ستانلي 99|Stanley 99 Utility Knife|ستانلي + 99
 TLS|مقص مواسير بلاستيك|Plastic Pipe Cutter|مقص مواسير
-TLS|شنيور لاسلكي 18 فولت 13 مم|Cordless Drill 18 V, 13 mm|دريل لاسلكي 13
 TLS|دريل هيلتي 26 مم 800 واط|Rotary Hammer Drill 26 mm, 800 W|دريل + 26 ?مم
 TLS|كاليبر قياس السماكة|Digital Caliper|كليبر
 TLS|حزام ربط بضائع 6 متر|Ratchet Tie-Down Strap 6 m|حزام ربط
@@ -771,7 +769,6 @@ CON|صحن فلين دائري {}|Round Foam Plate, {}|صحن فلين دائر�
 CON|صحن فلين مستطيل {}|Rectangular Foam Tray, {}|صحن فلين مستطيل + {0}|سادة;مقسم
 CON|صحن ورقي أبيض {}|White Paper Plate {}|صح[ون]+ ورق + {0n} ?انش|7 بوصة;9 بوصة
 CON|صحن ورقي دائري 23 سم {}|Round Paper Plate 23 cm, {}|صحن ورق دائري مقاس 23سم لون {0}|أحمر;ذهبي;وردي
-CON|علبة طعام بلاستيك دائرية للصوص بغطاء|Round Plastic Sauce Cup with Lid|علب بلاستيك دائريه للصوص
 CON|علبة طعام بلاستيك مستطيلة أسود بغطاء {}|Black Rectangular Plastic Container with Lid, {}|{0n} انز اسود|24 أونص;58 أونص
 CON|علبة طعام شفاف بغطاء 1/2 كجم|Clear Food Container with Lid 1/2 kg|علب تمر نص كيلو
 CON|علبة طعام شفاف بغطاء 1 كجم|Clear Food Container with Lid 1 kg|علب تمر 1 كيلو
@@ -862,7 +859,6 @@ SAF|عمود مواقف حديد 1 متر|Steel Parking Bollard 1 m|عامود �
 SAF|حاجز موقف سيارة إلكتروني|Electronic Parking Barrier|حاجز مواقف سيارات الكتروني
 SAF|قفازات ضد القطع|Cut-Resistant Gloves|قفازات ضد القطع
 SAF|شريط عاكس لاصق 5 متر|Reflective Tape 5 m|تيب عاكس 5م
-TLS|مصباح يدوي|Hand Torch|مصباح يدوي
 TLS|زرادية 8 بوصة|Pliers 8 inch|زراديه 8 انش
 TLS|طقم مفاتيح ربط 40 قطعة|Wrench Set, 40-Piece|مجموعه مفاتيح 40
 TLS|طقم مفاتيح ربط 6 قطع|Wrench Set, 6-Piece|طقم مفاتيح 6
@@ -1289,7 +1285,7 @@ PLM|سماعة دش كروم مع لي وقاعدة|Hand Shower Set with Hose an
 PLM|لي سماعة دش {}|Shower Hose {}|لي سماعه + {0}|150 سم;200 سم
 PLM|لي شطاف {} {}|Bidet Hose {}, {}|لي شطاف + {1} + {0}|120 سم|أسود;فضي
 PLM|لي شطاف حلزوني {}|Coiled Bidet Hose, {}|لي شطاف حلزوني + {0}|أبيض;أسود;رمادي
-PLM|رأس شطاف {}|Bidet Spray Head, {}|راس شطاف + {0}|كروم;أسود;فضي
+PLM|رأس شطاف {}|Bidet Spray Head, {}|راس شطاف + {0}|كروم;أسود
 PLM|كوع شطاف كروم {}|Bidet Wall Outlet, Chrome, {}|كوع شطاف {0}|دائري;مربع
 PLM|هراب مغسلة أوتوماتيك 1-1/4 بوصة {}|Automatic Basin Waste 1-1/4 inch, {}|راس هراب.*(?:اتوماتيك\|اوتوماتيك) + {0}|كروم;أسود;ذهبي;برونز
 PLM|هراب مغسلة كاسة {}|Basin Bottle Trap, {}|هراب مغسله كاسه + {0}|كروم;أسود;ذهبي
@@ -1333,7 +1329,6 @@ PLM|غطاء غرفة تفتيش زهر دائري {}|Round Cast Iron Manhole Co
 PLM|غطاء غرفة تفتيش زهر مربع {}|Square Cast Iron Manhole Cover {}|غطاء زهر حديد مربع + {0}|40×40 سم;50×50 سم;60×60 سم;70×70 سم
 PLM|غطاء غرفة تفتيش بلاستيك {} {}|Plastic Manhole Cover {}, {}|غطاء بلاستيك مسمار + {1} + {0}|30 سم;40 سم;50 سم;60 سم;70 سم|أحمر;بيج;رمادي
 PLM|شبك حماية خزان مجلفن {}|Galvanized Tank Safety Grille {}|شبك حمايه خزان + {0}|40×40 سم;50×50 سم;60×60 سم;70×70 سم
-PLM|فتحة صيانة جبس مخفية {}|Gypsum Access Panel {}|فتحه صيانه جبس + {0n}|40x40;50x50;60x60
 # --- سخانات ومضخات وخزانات
 PLM|سخان مياه {} {}|{} Water Heater {}|سخان (?:مياه\|ماء)? ?{1} + {0}|الوطني;بينو;أكواهت;الجزيرة|30 لتر;50 لتر
 PLM|سخان مياه {} {}|{} Water Heater {}|سخان (?:مياه\|ماء)? ?{1} + {0}|أكواهت|80 لتر;100 لتر
@@ -1341,14 +1336,13 @@ PLM|سخان مياه هيت ماستر 80 لتر|Heat Master Water Heater 80 L|
 PLM|سخان مياه فوري {}|{} Instant Water Heater|سخان.*فوري.* {0}|أريستون;سمارتا;كلاجي;ميديا
 PLM|سخان مياه مركزي دافيوم {}|Davium Central Water Heater {}|دافيوم + {0}|150 لتر;210 لتر;320 لتر;420 لتر
 PLM|بلف أمان سخان|Water Heater Safety Valve|بلف سخان
-PLM|مضخة مياه بيدرولو CPM620 حصان|Pedrollo CPM620 Water Pump 1 HP|بيدرولو cpm
+PLM|مضخة مياه بيدرولو CPM620|Pedrollo CPM620 Water Pump 1 HP|بيدرولو cpm
 PLM|مضخة مياه ذكية زيقور|Zegor Smart Water Pump|مضخه مياه زيقور
 PLM|مضخة ضغط ذكية تريو 3/4 حصان|Trio Smart Pressure Pump 3/4 HP|مضخه تريو
 PLM|أوتوماتيك مضخة {} 1.5 بار|{} Pump Pressure Controller 1.5 bar|اوتوماتيك مضخه + {0}|زيقور;سمنان;أكواسيت
 PLM|أوتوماتيك مضخة بيدرولو إيزي برس|Pedrollo Easy Press Pump Controller|easy press
 PLM|رداد (شفاط) دينمو نحاس مع شبك {}|Brass Foot Valve with Strainer {}|شفاط + {0}|1 بوصة;4 بوصة
 PLM|خزان مياه سيارات {} الوطني بيج|Al Watani Vehicle Water Tank {}, Beige|خزان (?:سياره\|ماء).*{0}|40 لتر;80 لتر;95 لتر;110 لتر;115 لتر;120 لتر;130 لتر
-PLM|جهاز قياس أملاح المياه TDS|TDS Water Meter|جهاز قياس املاح
 # --- فلاتر
 PLM|جهاز تحلية مياه 7 مراحل {}|{} 7-Stage RO Water Filter|تحليه + 7 مراحل + {0}|أكوا تاور;سمنان;تايواني
 PLM|جهاز تحلية مياه مطاعم {} جالون|Commercial RO System {} GPD|جهاز تحليه المياه للمطاعم + {0n}|200;400
@@ -1378,7 +1372,7 @@ PLM|مسدس ماء ضغط عالي مع صبانة|High-Pressure Water Gun with
 PLM|رشاش ري حديقة هنتر 1/2 بوصة {}|Hunter Sprinkler 1/2 inch, {}|هنتر 1/2 + {0}|قصير;طويل
 PLM|رشاش ري هنتر PGP بمقاس 3/4 بوصة|Hunter PGP Rotor Sprinkler 3/4 inch|pgp
 PLM|منظم ري أكوالين {}|Aqualin Irrigation Timer, {}|منظم ري.*{0}|مفرد;بلوتوث;واي فاي;4 خط
-PLM|محبس لي ري {}|Drip Pipe Valve {}|محبس لي كبس زراعي + {0n}|1/2;3/4;1
+PLM|محبس لي ري {} بوصة|Drip Pipe Valve {} inch|محبس لي كبس زراعي + {0n}|1/2;3/4;1
 PLM|نقاط ري تنقيط|Drip Irrigation Emitter|نقاط لي
 PLM|كوع لي ري {}|Drip Pipe Elbow {}|كوع لي عادي كبس {0}|1/2 بوصة;3/4 بوصة;1 بوصة
 PLM|وصلة لي ري {}|Drip Pipe Coupling {}|وصله لي {0}\w* ربط|1/2 بوصة;3/4 بوصة;1 بوصة
@@ -1434,7 +1428,7 @@ ELE|طبلون كهرباء باناسونيك {} 100 أمبير|Panasonic Distr
 ELE|طبلون كهرباء باناسونيك 36 خط 150 أمبير|Panasonic Distribution Board, 36 Way, 150A|طبلون 36 خط قاطع 150 امبير - باناسونيك
 ELE|طبلون كهرباء الفنار 6 خط 80 أمبير|Alfanar Distribution Board, 6 Way, 80A|طبلون الفنار 6 خط
 ELE|مفتاح طبلون الفنار 32 أمبير كبس|Alfanar Plug-in Breaker 32A|مفتاح طبلون 32 كبس
-ELE|ماسورة كهرباء حديد باناسونيك {}|Panasonic Steel Conduit {}|ماسوره (?:كهرباء )?حديد (?:مقاس )?{0n}.*باناسونيك|1/2;3/4;1
+ELE|ماسورة كهرباء حديد باناسونيك {} بوصة|Panasonic Steel Conduit {} inch|ماسوره (?:كهرباء )?حديد (?:مقاس )?{0n}.*باناسونيك|1/2;3/4;1
 ELE|لي كهرباء حلزوني PVC {} العايد|Alayed PVC Flexible Conduit {}|لي حلزوني pvc.*{0}|1/2 بوصة;3/4 بوصة;1 بوصة
 ELE|لي كهرباء حديد مرن {}|Flexible Metal Conduit {}|لي جرجور حديد مرن {0}|1/2 بوصة;3/4 بوصة;1 بوصة
 ELE|علبة تجميع كهرباء بلاستيك مقاومة للماء {}|Waterproof Plastic Junction Box {}|قسام كهرباء بلاستيك مقاوم + {0}|10×10 سم;15×15 سم;20×20 سم
@@ -1577,7 +1571,7 @@ BIN|حاوية فرز نفايات ستانلس {} فتحات|Stainless Recyclin
 BIN|سلة نفايات ستانلس جدارية|Wall-Mounted Stainless Waste Bin|سله المهملات ستانلس ستيل جداريه
 BIN|سلة نفايات جدارية أسود|Wall-Mounted Waste Bin, Black|سله مهملات - جداريه
 BIN|حاوية نفايات ستانلس مع طفاية سجائر|Stainless Waste Bin with Ashtray|حاويه نفايات ستانلس مع طفايه
-BIN|حاوية نفايات ستانلس بغطاء دوار سم|Stainless Swing-Top Waste Bin 60 cm|بغطاء دوار
+BIN|حاوية نفايات ستانلس بغطاء دوار 60 سم|Stainless Swing-Top Waste Bin 60 cm|بغطاء دوار
 CHM|مزيل دهون فرابر فورتي + 750 مل|Fra-Ber Forty Degreaser 750 ml|فورتي + 750
 CHM|مزيل دهون فرابر {}|Fra-Ber Degreaser {}|مذيب شحوم.*{0}|4.5 لتر;25 كجم
 CHM|مزيل دهون مطابخ فرابر 5 كجم|Fra-Ber Kitchen Degreaser 5 kg|منظف لازاله الشحوم والزيوت للمطابخ
@@ -2222,7 +2216,7 @@ STN|ورق تصوير بريما {}|Prima Copy Paper {}|prima paper {0n}|A3;A4
 STN|ورق تصوير روكو A3|Roco Copy Paper A3|roco copy paper premium a3
 STN|ورق مقوى بريستول A4 سماكة {}|Bristol Paper A4 {}|bristol {0n} ?gsm\|bristol paper a4 simba {0n}|180 جرام;220 جرام
 STN|ورق ملون فلوريسنت A4|Fluorescent Paper A4|fluoroscent.*\|fluorescent paper
-STN|ورق كمبيوتر متصل 9.5×11 بوصة {} نسخ|Continuous Computer Paper 9.5×11 inch, {} Ply|computer paper size 9 5 x 11 {0n} ply|1;2;3;4
+STN|ورق كمبيوتر متصل 9.5×11 بوصة {} نسخة|Continuous Computer Paper 9.5×11 inch, {} Ply|computer paper size 9 5 x 11 {0n} ply|1;2;3;4
 STN|رول ورق حراري كاشير {}|Thermal Paper Roll {}|{0q}|57×40 مم;80×70 مم;80×60 مم;110×57 مم
 STN|ملصقات باركود حراري رول 20×30 مم|Thermal Barcode Labels Roll 20×30 mm|roll barcode.*2030mm
 STN|ملصقات باركود حراري رول 38×28 مم|Thermal Barcode Labels Roll 38×28 mm|roll barcode.*3828mm
@@ -2232,7 +2226,7 @@ STN|ملصقات باركود حراري رول 50×25 مم|Thermal Barcode Labe
 STN|ملصقات باركود حراري رول 100×50 مم|Thermal Barcode Labels Roll 100×50 mm|roll barcode.*10050mm
 STN|ملصقات باركود حراري رول 100×100 مم|Thermal Barcode Labels Roll 100×100 mm|roll barcode.*100100mm
 STN|ملصقات باركود حراري رول 100×150 مم|Thermal Barcode Labels Roll 100×150 mm|roll barcode.*100150mm
-STN|ملصقات A4 طباعة {} ملصق|A4 Printable Labels, {} per Sheet|riklabel.*(?:\D){0n} label|1;4;6;8;14;16;20;24;33;44;56;65
+STN|ملصقات A4 طباعة تقسيم {}|A4 Printable Labels, {} per Sheet|riklabel.*(?:\D){0n} label|1;4;6;8;14;16;20;24;33;44;56;65
 STN|ظرف {} أبيض|White Envelope {}|envelope.*110 x 225|DL مقاس 11×22 سم
 STN|ظرف مانيلا بني {}|Manila Envelope {}|envelope pcoket 120 gsm {0n}|A3;A4;A5
 STN|ظرف فقاعات 13×17.5 سم|Bubble Envelope 13×17.5 cm|bubble envelope.*130 x 175
@@ -2254,7 +2248,8 @@ STN|لوحة إعلانات قماش 60×90 سم|Fabric Bulletin Board 60×90 cm
 STN|لوحة إعلانات قماش 90×120 سم|Fabric Bulletin Board 90×120 cm|bulletin board 90x120 ?cm fabric
 STN|حامل سبورة بعجلات|Whiteboard Stand with Wheels|whiteboard holder with wheels\|whiteboard holder
 STN|منظم مكتب شبك معدني|Metal Mesh Desk Organizer|metal mesh desk
-STN|درج أوراق مكتبي بلاستيك {}|Plastic Desk Tray, {}|desk tray.*{0n} t|2 أدوار;3 أدوار
+STN|درج أوراق مكتبي بلاستيك دورين|Plastic Desk Tray, 2 Tiers|desk tray.*2 t
+STN|درج أوراق مكتبي بلاستيك 3 أدوار|Plastic Desk Tray, 3 Tiers|desk tray.*3 t
 STN|حامل مجلات بلاستيك|Plastic Magazine Rack|magazine catalog rack
 STN|مقلمة مكتب شبك|Mesh Pen Cup|pen cup mesh
 STN|آلة حاسبة كاسيو {}|Casio Calculator {}|calculator casio {0q}|DJ-120D;DS-1B;DS-2B;MJ-100D;FX-82ES;FX-95AR
@@ -2275,7 +2270,7 @@ STN|عدسة مكبرة يد 3 بوصة|Handheld Magnifier 3 inch|magnifier
 STN|إسفنجة عد نقود|Money Counting Sponge|sponge cup
 ITD|هارد خارجي WD {} تيرابايت|WD External Hard Drive {} TB|wd my passport.*{0n}tb|1;2;4;5
 ITD|فلاش ميموري USB سعة 16 جيجا|USB Flash Drive 16 GB|usb flash drive
-ITD|سويتش شبكة TP-Link {} منافذ جيجا|TP-Link Gigabit Switch, {} Ports|tp link {0n} port gigabit|5;8;16;24
+ITD|سويتش شبكة TP-Link {} منافذ جيجا|TP-Link Gigabit Switch, {} Ports|tp link {0n} port gigabit|5;8
 ITD|سويتش شبكة TP-Link 8 منافذ جيجا PoE|TP-Link Gigabit PoE Switch, 8 Ports|8 port gigabit.*poe
 ITD|راوتر TP-Link Archer {}|TP-Link Archer {} Router|archer {0n}|C6;C64;C80;AX12;AX23;AX53;AX55;AX73
 ITD|نقطة وصول واي فاي سقفية TP-Link EAP225|TP-Link EAP225 Ceiling Access Point|ceiling mount access point
@@ -2290,7 +2285,7 @@ ITD|لوحة ماوس|Mouse Pad|mouse pad
 ITD|كيبل طابعة USB طول 5 متر|USB Printer Cable 5 m|printer cable usb
 ITD|كيبل شبكة جاهز CAT6 طول 20 متر|CAT6 Patch Cord 20 m|cat 6 network cable 20
 ITD|كيبل VGA طول 15 متر|VGA Cable 15 m|vga cable
-FUR|خزانة ملفات معدن {} أدراج|Metal Filing Cabinet, {} Drawers|filing cabinet {0n} drawers|2;3;4
+FUR|خزانة ملفات معدن {} أدراج|Metal Filing Cabinet, {} Drawers|filing cabinet {0n} drawers|3;4
 FUR|كرسي مكتب شبك {}|Mesh Office Chair, {}|chair mesh {0}|ظهر عالي;ظهر وسط
 FUR|مكتب موظف 120×60 سم|Employee Desk 120×60 cm|desk jff size 1200w x 600d
 FUR|مكتب موظف 140×80 سم مع أدراج|Employee Desk 140×80 cm with Drawers|desk jff.*w140 x d80
@@ -2585,15 +2580,13 @@ CHM|صابون يدين سائل جونسون {} 300 مل|Johnson's Liquid Hand 
 CHM|صابون يدين سائل جونسون {} 500 مل|Johnson's Liquid Hand Soap, {}, 500 ml|@بنده + johnson + hand wash + {0} + 500 ml|نعناع;زهر اللوز
 PST|مبيد حشرات زاحفة بخاخ بايجون {}|Baygon Crawling Insect Spray {}|@بنده + baygon roach + {0}|300 مل;400 مل
 PST|مبيد حشري بخاخ بايجون 400 مل|Baygon Insect Spray 400 ml|@بنده + baygon insec
-PST|مبيد حشري بودرة بايجون 250 جرام|Baygon Insect Powder 250 g|@بنده + baygon powder
 PST|مبيد حشرات زاحفة بخاخ ريد 400 مل|Raid Crawling Insect Spray 400 ml|@بنده + raid cockroach
 PST|مبيد حشري بخاخ ريد بدون رائحة 400 مل|Raid Odorless Insect Spray 400 ml|@بنده + raid + odorless + 400 ml
 PST|مبيد ناموس وذباب بخاخ ريد برو 300 مل|Raid Pro Mosquito and Fly Spray 300 ml|@بنده + raid pro
 PST|جهاز طارد ناموس كهربائي ريد مع عبوة|Raid Electric Mosquito Repellent with Refill|@بنده + raid mosquito + diffuser
 PST|عبوة طارد ناموس ريد {} ليلة|Raid Mosquito Repellent Refill, {} Nights|@بنده + raid mosquito repellent refill for {0}|30;60
 PST|عبوة طارد ناموس بيف باف 30 ليلة|Pif Paf Mosquito Repellent Refill, 30 Nights|@بنده + pif paf mosquito electric
-PST|جهاز طارد ناموس كهربائي ARS|ARS Electric Mosquito Repellent|@بنده + ars electric
-PST|عبوة طارد ناموس ARS {} يوم|ARS Mosquito Repellent Refill, {} Days|@بنده + ars + {0} days|60;90
+PST|عبوة طارد ناموس أرس {} يوم|ARS Mosquito Repellent Refill, {} Days|@بنده + ars + {0} days|60;90
 CLN|قفازات مطاط سكوتش برايت مقاس {}|Scotch-Brite Rubber Gloves, Size {}|@بنده + scotch brite durable glove + {0}|S;M;L
 CON|مناديل ماكسي رول كلينكس {} متر|Kleenex Maxi Roll Tissue {} m|@بنده + kleenex kitchen maxi + {0}m|150;250;350
 CON|مناديل ماكسي رول سانيتا {} متر|Sanita Maxi Roll Tissue {} m|@بنده + sanita kitchen maxi + {0}m|250;350
@@ -2912,7 +2905,7 @@ HVC|طقم فلير لتوسيع مواسير النحاس|Copper Tube Flaring T
 HVC|قطاعة مواسير نحاس|Copper Tube Cutter|قصاصه مواسير
 HVC|ثناية مواسير نحاس|Copper Tube Bender|ثناي[ها].*مواسير
 HVC|كاشف تسرب فريون إلكتروني|Electronic Refrigerant Leak Detector|(?:كاشف تسريب الفريون\|جهاز فحص تسريب)
-HVC|غاز تبريد {}|Refrigerant {}|فريون.*{0}|R600a
+HVC|فريون {}|Refrigerant {}|فريون.*{0}|R600a
 HVC|زيت كمبروسر تبريد {} سعة 4 لتر|Refrigeration Compressor Oil {} 4 L|زيت تبريد كمبروسر + {0}|3GS;4GS
 HVC|سيخ لحام فضة|Silver Brazing Rod|اسياخ لحام فضه
 HVC|لحام ألمنيوم سريع|Aluminum Brazing Rod|لحام المنيوم
@@ -2956,7 +2949,7 @@ TLS|إزميل خشب {}|Wood Chisel {}|ازميل ?خشب.*{0n}|10 مم;12 مم
 TLS|إزميل تكسير يدوي {}|Cold Chisel {}|ازميل تكسير.*{0n}|16 مم;18 مم;19 مم
 TLS|إزميل هيلتي SDS بلس {} 14×250 مم|SDS-Plus Chisel {} 14×250 mm|ازميل هل?تي.*14 ?x ?250 + {0}|بوز;عريض
 TLS|إزميل هيلتي SDS ماكس {} 18×400 مم|SDS-Max Chisel {} 18×400 mm|ازميل sds max + {0}|بوز;عريض
-TLS|ريشة هيلتي {} طول 160 مم|SDS Drill Bit {}, 160 mm|(?:ريشه (?:دريل\|هلتي).*\b{0n}.?.?x ?160\|ريشه هلتي {0n}\*160)|6 مم;8 مم;10 مم;12 مم
+TLS|ريشة دريل هيلتي {} طول 160 مم|SDS Drill Bit {}, 160 mm|(?:ريشه (?:دريل\|هلتي).*\b{0n}.?.?x ?160\|ريشه هلتي {0n}\*160)|6 مم;8 مم;10 مم;12 مم
 TLS|ريشة دريل حديد {}|HSS Metal Drill Bit {}|ريشه بولاد.*\b{0n}|2 مم;11 مم;13 مم
 TLS|ريشة دريل خشب {}|Wood Drill Bit {}|ريشه خشب.*\b{0n}|12 مم;14 مم;16 مم;18 مم
 TLS|ريشة كور خرسانة {}|Core Drill Bit {}|ريشه كور.*\b{0n}|102 مم;107 مم;112 مم
@@ -3064,13 +3057,6 @@ CIV|خيش معالجة خرسانة|Concrete Curing Burlap|خيش
 CIV|مشمع نايلون بناء {}|Construction Polyethylene Sheet {}|مشمع نايلون.*{0n}|150 ميكرون;200 ميكرون;300 ميكرون
 CIV|مشمع عازل رطوبة|Waterproofing Membrane|مشمع عازل
 CIV|فوم بولي يوريثان 500 مل|Polyurethane Foam 500 ml|بخاخ رغوه البولي
-CIV|غطاء خزان {}|Tank Manhole Cover {}|غطاء خزان + {0}|60×60 سم;70×70 سم;80×80 سم;90×90 سم;100×100 سم
-CIV|رداد باب هيدروليك|Hydraulic Door Closer|(?:دفاش\|رداد) باب
-CIV|ستوبر باب|Door Stopper|(?:ستوب باب\|فرمله باب)
-CIV|كالون باب {}|Door Lock Body {}|ك[اي]لون باب.*{0n}|45 مم;60 مم;55 مم
-CIV|سلندر باب {}|Door Lock Cylinder {}|(?:سلندر\|قلب) باب.*{0n}|6 سم;7 سم;8 سم;10 سم
-CIV|مسكة باب ستانلس|Stainless Door Handle|مسكه باب
-CIV|قفل معدني {}|Padlock {}|(?:طقم اقفال\|اقفال عده).*{0n}|32 مم;38 مم;40 مم
 CIV|زاوية حماية جدار مطاط {}|Rubber Wall Corner Guard {}|(?:زاويه (?:جدار\|حائط\|حمايه)).*{0n}|100 سم;120 سم
 # --- السلامة
 SAF|خوذة سلامة {}|Safety Helmet, {}|خوذه.*{0}|رمادي;برتقالي
@@ -3094,13 +3080,12 @@ SAF|عمود مروري مرن {}|Flexible Traffic Post {}|(?:عمود مرور�
 SAF|قمع مروري عاكس 90 سم|Reflective Traffic Cone 90 cm|قمع عاكس.*90
 SAF|حاجز تنظيم صفوف بحزام|Retractable Belt Stanchion|(?:حاجز تنظيم\|حواجز تنظيم)
 SAF|حاجز أكورديون قابل للطي|Expandable Accordion Barrier|حاجز اكورديون
-SAF|مصد مواقف مطاط {}|Rubber Wheel Stop {}|مصد ربل.*{0n} ?سم|50 سم;60 سم;90 سم
+SAF|مصد كفرات مطاط {}|Rubber Wheel Stop {}|مصد ربل.*{0n} ?سم|50 سم;60 سم;90 سم
 SAF|مطب حماية كابلات أرضي|Cable Protector Ramp|(?:مطبات كيابل\|مطب كيبل)
 SAF|شريط عاكس لاصق {}|Reflective Tape {}|شريط عاكس.*{0n} ?بوصه|1 بوصة;3 بوصة;4 بوصة
 SAF|شريط فسفوري مضيء|Photoluminescent Tape|شريط فسفوري
 SAF|شريط تعليم أرضيات|Floor Marking Tape|شريط ارضيه
 SAF|طقم احتواء انسكابات 30 جالون|Spill Kit 30 Gallon|سبيل كيت
-SAF|كشاف طوارئ LED|LED Emergency Light|(?:كشاف طوارئ\|اناره طوارئ)
 SAF|طفاية حريق فوم {}|Foam Fire Extinguisher {}|طفايه حريق.*{0n} لتر|6 لتر
 SAF|صندوق حريق ببكرة خرطوم 80 سم|Fire Hose Reel Cabinet 80 cm|صندوق اطفاء حريق بكره
 SAF|رشاش حريق (سبرنكلر) 1/2 بوصة|Fire Sprinkler Head 1/2 inch|رشاش حريق.*1/2
@@ -3116,7 +3101,6 @@ SAF|وصلة دفاع مدني (سيامي)|Fire Department Connection|وصله 
 SAF|كرسي إخلاء طوارئ|Emergency Evacuation Chair|كرسي اخلاء
 SAF|نقالة إسعاف بلاستيك|Plastic Spine Board Stretcher|نقاله بلاستيك
 SAF|سماعة مكبر صوت يدوي|Megaphone|مكبر الصوت\|مكبر صوت يدوي
-SAF|جهاز اتصال لاسلكي|Two-Way Radio|جهاز اتصال
 SAF|جهاز كشف معادن يدوي|Handheld Metal Detector|جهاز تفتيش\|كاشف المعادن
 SAF|مؤشر اتجاه الرياح|Windsock|اتجاه الرياح
 SAF|باب طوارئ حديد|Steel Emergency Exit Door|باب طوارئ
@@ -3126,3 +3110,8 @@ SAF|حاجز مروري حديد قابل للطي {}|Folding Steel Traffic Barr
 SAF|جهاز غسيل عيون جداري|Wall-Mounted Eyewash Station|جهاز غسيل عيون جداري
 SAF|حذاء مطاط (بوت) مقاس {}|Rubber Boots, Size {}|(?:بوت\|جزمه) ربل.*{0n}|40;41;42;43;44;45;46
 TLS|سلم حديد درجتين|Steel Ladder, 2 Steps|سلم حديد 2 ?steps
+
+FUR|خزانة ملفات معدن درجين|Metal Filing Cabinet, 2 Drawers|filing cabinet 2 drawers
+ITD|سويتش شبكة TP-Link {} منفذ جيجا|TP-Link Gigabit Switch, {} Ports|tp link {0n} port gigabit|16;24
+DRA|كيلون باب 55 مم|Mortise Lock 55 mm|كيلون باب.*55
+DRA|قلب باب {}|Door Lock Cylinder {}|(?:سلندر\|قلب) باب.*{0n} سم|8 سم;10 سم

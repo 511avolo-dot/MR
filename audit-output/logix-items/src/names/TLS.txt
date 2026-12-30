@@ -48,8 +48,7 @@ SPR-060|كفر عربة تحميل ثابت 5 بوصة|Trolley Caster, Fixed, 5 
 SPR-066|مبرد ألواح جبس|Gypsum Board Rasp
 SPR-082|شريط قياس (متر)|Measuring Tape
 SPR-083|مسامير وبراغي متنوعة|Assorted Screws & Bolts
-SPR-063|مسطرين حديد لوازم بمقبض خشب 7 بوصة|Lawazim Steel Trowel, Wooden Handle, 7 inch
-SPR-036|مسطرين وسط|Trowel, Medium
+SPR-063,SPR-036|مسطرين حديد لوازم بمقبض خشب 7 بوصة|Lawazim Steel Trowel, Wooden Handle, 7 inch
 SPR-040|مطرقة بيد طويلة 4 كجم|Sledgehammer 4 kg
 SPR-071|مطرقة صغيرة|Hammer, Small
 SPR-070|مفك عادي ثقيل وسط|Heavy-Duty Flat Screwdriver, Medium
