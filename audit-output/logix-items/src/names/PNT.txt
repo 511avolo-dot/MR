@@ -4,7 +4,7 @@ PIN-017|تنر بارد برميل|Cold Thinner, Barrel
 PIN-038,PIN-021|تنر حار إيطالي 17 لتر|Italian Hot Thinner 17 L
 PIN-037|تنر 1/2 كجم|Thinner 1/2 kg
 PIN-041,PIN-024|سلقون حديد رمادي روافد برميل|Rawafed Grey Steel Primer, Barrel
-PIN-045|دهان إيزي كوت أبيض مطفي 18 لتر|Easycoat Paint, White Matt, 18 L
+PIN-045|دهان جوتن إيزي كوت أبيض مطفي 18 لتر|Jotun Easycoat Paint, White Matt, 18 L
 PIN-002|دهان أرصفة جوتن أبيض|Jotun Curb Paint, White
 PIN-003|دهان أرصفة جوتن أسود|Jotun Curb Paint, Black
 PIN-051|دهان بلاستيك داخلي|Interior Emulsion Paint

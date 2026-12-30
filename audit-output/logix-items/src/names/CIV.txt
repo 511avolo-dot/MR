@@ -23,10 +23,11 @@ CIV-043|خابور جدار فيشر 6 مم|Fischer Wall Plug 6 mm
 CIV-040|خابور جبس|Gypsum Wall Plug
 CIV-020|زاوية لياسة ثقيلة 7×7 طول 3 متر|Heavy Plaster Corner Bead 7×7, 3 m
 CIV-010|سكة جانبية حديد|Steel Side Rail
-CIV-025,CIV-047,CIV-035|سيليكون ألماني GP شفاف|GP German Silicone, Clear
+CIV-047|سيليكون محايد WACKER WN Weatherseal شفاف 600 مل|WACKER WN Weatherseal Neutral Silicone, Clear, 600 ml
+CIV-025,CIV-035|سيليكون ألماني GP شفاف|GP German Silicone, Clear
 CIV-009|سيليكون ألماني أبيض|German Silicone, White
 CIV-008|سيليكون ألماني أسود|German Silicone, Black
-PIN-016|شبك تمديد صوفي|Wool Mesh
+@mesh|PIN-016
 PIN-015|شبك جبس|Gypsum Mesh
 CIV-018|شبك لياسة 15 سم|Plaster Mesh 15 cm
 CIV-019|شبك لياسة ألماني|German Plaster Mesh

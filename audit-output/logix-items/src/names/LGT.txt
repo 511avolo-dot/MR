@@ -1,5 +1,6 @@
 LGT-014|كشاف LED هامر أصفر 50 واط|Hummer LED Floodlight, Yellow, 50 W
-LGT-048,LGT-027|كشاف LED خارجي 50 واط|Outdoor LED Floodlight 50 W
+LGT-048|كشاف LED خارجي 50 واط|Outdoor LED Floodlight 50 W
+LGT-027|كشاف LED أبيض مطفي 15.5 واط 3000K موديل BR6233|LED Spotlight, Matt White, 15.5 W, 3000K, BR6233
 LGT-034|كشاف LED خارجي أسود 200 واط|Outdoor LED Floodlight, Black, 200 W
 LGT-009|كشاف LED خارجي نيون لايت أبيض 200 واط|Neon Light Outdoor LED Floodlight, White, 200 W
 LGT-035|كشاف LED أخضر مقاوم للماء 100 واط|Waterproof LED Floodlight, Green, 100 W
@@ -41,8 +42,8 @@ LGT-026|لمبة LED ديكور دائرية الواحة 24 واط 20 سم|Al W
 LGT-012|لمبة أصبع غرز|Plug-In Finger Lamp
 LGT-011|لمبة فيليبس 20 واط|Philips Lamp 20 W
 LGT-010|لمبة فيليبس 40 واط|Philips Lamp 40 W
-LGT-029|قرار لمبة فيليبس 20 واط|Philips Lamp Base 20 W
-LGT-028|زجاج لمبة فيليبس 40 واط|Philips Lamp Glass 40 W
+LGT-029|بادئ لمبة (ستارتر) فيليبس 20 واط|Philips Lamp Starter 20 W
+LGT-028|بادئ لمبة (ستارتر) فيليبس 40 واط|Philips Lamp Starter 40 W
 LGT-022|لمبة نجف LED صغيرة|LED Chandelier Bulb, Small
 LGT-020|لمبة نجف كبيرة|Chandelier Bulb, Large
 LGT-049|محول LED (درايفر)|LED Driver

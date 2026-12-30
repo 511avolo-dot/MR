@@ -11,231 +11,234 @@ CHM-0009,بخاخ مزيل صدأ WD-40,WD-40 Rust Remover Spray,1,مواد ال
 CHM-0010,بودرة تنظيف فيم 414 جرام,Vim Cleaning Powder 414 g,1,مواد التنظيف الكيماوية
 CHM-0011,جل أرضيات العملاق 1 كجم,Al-Emlaq Floor Gel 1 kg,1,مواد التنظيف الكيماوية
 CHM-0012,جل أرضيات العملاق أخضر 2 كجم,"Al-Emlaq Floor Gel, Green, 2 kg",1,مواد التنظيف الكيماوية
-CHM-0013,زيت عطري أروماتيك أتراكشن 500 مل,"Aromatic Fragrance Oil, Attraction, 500 ml",1,مواد التنظيف الكيماوية
-CHM-0014,زيت عطري أروماتيك أليكانتي 500 مل,"Aromatic Fragrance Oil, Alicante, 500 ml",1,مواد التنظيف الكيماوية
-CHM-0015,زيت عطري أروماتيك سيجنتشر 500 مل,"Aromatic Fragrance Oil, Signature, 500 ml",1,مواد التنظيف الكيماوية
-CHM-0016,زيت عطري أروماتيك فيس مون,"Aromatic Fragrance Oil, Face Moon",1,مواد التنظيف الكيماوية
-CHM-0017,زيت عطري أروماتيك هارموني 500 مل,"Aromatic Fragrance Oil, Harmony, 500 ml",1,مواد التنظيف الكيماوية
-CHM-0018,زيت عطري أروماتيك هيلتون 500 مل,"Aromatic Fragrance Oil, Hilton, 500 ml",1,مواد التنظيف الكيماوية
-CHM-0019,زيت عطري لمعطر جو مركزي 1 لتر,Fragrance Oil for Central Air Freshener 1 L,1,مواد التنظيف الكيماوية
-CHM-0020,سائل غسيل صحون فيري 450 مل,Fairy Dishwashing Liquid 450 ml,1,مواد التنظيف الكيماوية
-CHM-0021,سائل غسيل صحون فيري 500 مل,Fairy Dishwashing Liquid 500 ml,1,مواد التنظيف الكيماوية
-CHM-0022,سائل غسيل صحون فيري أصلي 1 لتر,"Fairy Dishwashing Liquid, Original, 1 L",1,مواد التنظيف الكيماوية
-CHM-0023,سائل غسيل صحون فيري بلس 900 مل,Fairy Plus Dishwashing Liquid 900 ml,1,مواد التنظيف الكيماوية
-CHM-0024,سائل غسيل صحون فيري ليمون 1 لتر,"Fairy Dishwashing Liquid, Lemon, 1 L",1,مواد التنظيف الكيماوية
-CHM-0025,سائل غسيل صحون فيري ليمون 2.2 لتر,"Fairy Dishwashing Liquid, Lemon, 2.2 L",1,مواد التنظيف الكيماوية
-CHM-0026,سائل غسيل صحون فيري ليمون 400 مل,"Fairy Dishwashing Liquid, Lemon, 400 ml",1,مواد التنظيف الكيماوية
-CHM-0027,شامبو سجاد جسرين 5 لتر,Jasreen Carpet Shampoo 5 L,1,مواد التنظيف الكيماوية
-CHM-0028,شامبو سجاد فاميلي ترين 2518,Family Train Carpet Shampoo 2518,1,مواد التنظيف الكيماوية
-CHM-0029,شامبو سجاد موبي 1 لتر,Mobi Carpet Shampoo 1 L,1,مواد التنظيف الكيماوية
-CHM-0030,شامبو سجاد موبي 3 لتر,Mobi Carpet Shampoo 3 L,1,مواد التنظيف الكيماوية
-CHM-0031,شامبو سجاد موبي 4 لتر,Mobi Carpet Shampoo 4 L,1,مواد التنظيف الكيماوية
-CHM-0032,شامبو سجاد موبي 5 لتر,Mobi Carpet Shampoo 5 L,1,مواد التنظيف الكيماوية
-CHM-0033,شمع أرضيات كويك واكس 4 لتر,Quick Wax Floor Wax 4 L,1,مواد التنظيف الكيماوية
-CHM-0034,صابون أريال 100 جرام,Ariel Detergent 100 g,1,مواد التنظيف الكيماوية
-CHM-0035,صابون تايد 9 كجم,Tide Detergent 9 kg,1,مواد التنظيف الكيماوية
-CHM-0036,صابون تايد 100 جرام,Tide Detergent 100 g,1,مواد التنظيف الكيماوية
-CHM-0037,صابون تايد 110 جرام,Tide Detergent 110 g,1,مواد التنظيف الكيماوية
-CHM-0038,صابون تايد 260 جرام,Tide Detergent 260 g,1,مواد التنظيف الكيماوية
-CHM-0039,صابون دوف أصلي 125 جرام,Dove Original Soap Bar 125 g,1,مواد التنظيف الكيماوية
-CHM-0040,صابون سائل 4 لتر,Liquid Soap 4 L,1,مواد التنظيف الكيماوية
-CHM-0041,صابون سائل أرضيات دلتا,Delta Floor Liquid Soap,1,مواد التنظيف الكيماوية
-CHM-0042,صابون سائل كلين بلس 5 لتر,Clean Plus Liquid Soap 5 L,1,مواد التنظيف الكيماوية
-CHM-0043,صابون سائل موبي 4 لتر,Mobi Liquid Soap 4 L,1,مواد التنظيف الكيماوية
-CHM-0044,صابون يدين ديتول 200 مل,Dettol Hand Wash 200 ml,1,مواد التنظيف الكيماوية
-CHM-0045,صابون يدين رغوة 1 لتر للجهاز,Foam Hand Soap 1 L for Dispenser,1,مواد التنظيف الكيماوية
-CHM-0046,صابون يدين رغوة 4 لتر,Foam Hand Soap 4 L,1,مواد التنظيف الكيماوية
-CHM-0047,صابون يدين رغوة 5 لتر,Foam Hand Soap 5 L,1,مواد التنظيف الكيماوية
-CHM-0048,صابون يدين رغوة 20 لتر,Foam Hand Soap 20 L,1,مواد التنظيف الكيماوية
-CHM-0049,صابون يدين رغوة 900 مل,Foam Hand Soap 900 ml,1,مواد التنظيف الكيماوية
-CHM-0050,صابون يدين رغوة أور 5 لتر,Oor Foam Hand Soap 5 L,1,مواد التنظيف الكيماوية
-CHM-0051,صابون يدين رغوة دافا 1 لتر,Dava Foam Hand Soap 1 L,1,مواد التنظيف الكيماوية
-CHM-0052,صابون يدين رغوة دافا 4 لتر,Dava Foam Hand Soap 4 L,1,مواد التنظيف الكيماوية
-CHM-0053,صابون يدين رغوة كلين بلس 5 لتر,Clean Plus Foam Hand Soap 5 L,1,مواد التنظيف الكيماوية
-CHM-0054,صابون يدين روزيت 5 لتر,Rosette Hand Soap 5 L,1,مواد التنظيف الكيماوية
-CHM-0055,صابون يدين فيرلي العملاق 500 مل,Fairly Al-Emlaq Hand Soap 500 ml,1,مواد التنظيف الكيماوية
-CHM-0056,صابون يدين لاكسي 500 مل,Laxy Hand Soap 500 ml,1,مواد التنظيف الكيماوية
-CHM-0057,صابون يدين لايف بوي 500 مل,Lifebuoy Hand Wash 500 ml,1,مواد التنظيف الكيماوية
-CHM-0058,صابون يدين لايف بوي انتعاش البرودة 180 مل,"Lifebuoy Hand Wash, Cool Fresh, 180 ml",1,مواد التنظيف الكيماوية
-CHM-0059,صابون يدين لوكس 250 مل,Lux Hand Wash 250 ml,1,مواد التنظيف الكيماوية
-CHM-0060,صابون يدين لوكس أصلي 500 مل,"Lux Hand Wash, Original, 500 ml",1,مواد التنظيف الكيماوية
-CHM-0061,صابون يدين لوكس أوركيد 500 مل,"Lux Hand Wash, Orchid, 500 ml",1,مواد التنظيف الكيماوية
-CHM-0062,صابون يدين لوكس لافندر 500 مل,"Lux Hand Wash, Lavender, 500 ml",1,مواد التنظيف الكيماوية
-CHM-0063,صابون يدين لوكس مصري 500 مل,Lux Egyptian Hand Wash 500 ml,1,مواد التنظيف الكيماوية
-CHM-0064,صابون يدين لوكس وردي 250 مل,"Lux Hand Wash, Pink, 250 ml",1,مواد التنظيف الكيماوية
-CHM-0065,صابون يدين لوكس ياسمين 500 مل,"Lux Hand Wash, Jasmine, 500 ml",1,مواد التنظيف الكيماوية
-CHM-0066,صابون يدين موبي 3 لتر,Mobi Hand Soap 3 L,1,مواد التنظيف الكيماوية
-CHM-0067,صابون يدين موبي 20 لتر,Mobi Hand Soap 20 L,1,مواد التنظيف الكيماوية
-CHM-0068,صابون يدين موبي 450 مل,Mobi Hand Soap 450 ml,1,مواد التنظيف الكيماوية
-CHM-0069,صابون يدين موبي 500 مل,Mobi Hand Soap 500 ml,1,مواد التنظيف الكيماوية
-CHM-0070,عبوة تعبئة معطر فريدا إيرماتيك 250 مل,Freeda Airmatic Freshener Refill 250 ml,1,مواد التنظيف الكيماوية
-CHM-0071,كريم تنظيف أحواض جيف,Jif Sink Cream Cleaner,1,مواد التنظيف الكيماوية
-CHM-0072,كولونيا 114 آيس كول 250 مل,114 Ice Cool Cologne 250 ml,1,مواد التنظيف الكيماوية
-CHM-0073,مبيض كلوركس 1.89 لتر,Clorox Bleach 1.89 L,1,مواد التنظيف الكيماوية
-CHM-0074,مبيض كلوركس 3.78 لتر,Clorox Bleach 3.78 L,1,مواد التنظيف الكيماوية
-CHM-0075,مبيض كلوركس 30 لتر,Clorox Bleach 30 L,1,مواد التنظيف الكيماوية
-CHM-0076,مبيض كلوركس 470 مل,Clorox Bleach 470 ml,1,مواد التنظيف الكيماوية
-CHM-0077,مبيض كلوركس 950 مل,Clorox Bleach 950 ml,1,مواد التنظيف الكيماوية
-CHM-0078,محلول تعبئة لجهاز تعقيم اليدين SPI-Gel,SPI-Gel Hand Sanitizer Refill,1,مواد التنظيف الكيماوية
-CHM-0079,مزيل انسدادات درانو ماكس جل,Drano Max Gel Drain Opener,1,مواد التنظيف الكيماوية
-CHM-0080,مزيل بقع سجاد وكنب داستي,Dasty Carpet & Sofa Stain Remover,1,مواد التنظيف الكيماوية
-CHM-0081,مزيل ترسبات Lime Scale مقاس 3.78 لتر,Lime Scale Remover 3.78 L,1,مواد التنظيف الكيماوية
-CHM-0082,مزيل دهون زماك,Zamak Degreaser,1,مواد التنظيف الكيماوية
-CHM-0083,مزيل دهون ناري 650 مل,Nari Degreaser 650 ml,1,مواد التنظيف الكيماوية
-CHM-0084,مزيل شمع أرضيات ريم واكس 4 لتر,Rem Wax Floor Wax Remover 4 L,1,مواد التنظيف الكيماوية
-CHM-0085,مزيل صدأ 400 مل,Rust Remover 400 ml,1,مواد التنظيف الكيماوية
-CHM-0086,مزيل صدأ 800 مل,Rust Remover 800 ml,1,مواد التنظيف الكيماوية
-CHM-0087,مسحوق غسيل إكسترا أبيض 25 كجم,"Extra Washing Powder, White, 25 kg",1,مواد التنظيف الكيماوية
-CHM-0088,مطهر أرضيات جنتو 4 لتر,Gento Floor Disinfectant 4 L,1,مواد التنظيف الكيماوية
-CHM-0089,مطهر أرضيات جنتو صنوبر 3 لتر,"Gento Floor Disinfectant, Pine, 3 L",1,مواد التنظيف الكيماوية
-CHM-0090,مطهر أرضيات جنتو عطور فرنسية 3 لتر,"Gento Floor Disinfectant, French Perfume, 3 L",1,مواد التنظيف الكيماوية
-CHM-0091,مطهر أرضيات جنتو لافندر 3 لتر,"Gento Floor Disinfectant, Lavender, 3 L",1,مواد التنظيف الكيماوية
-CHM-0092,مطهر أرضيات جنتو ورد 3 لتر,"Gento Floor Disinfectant, Rose, 3 L",1,مواد التنظيف الكيماوية
-CHM-0093,مطهر أرضيات داك أزهار 3 لتر,"DAC Floor Disinfectant, Flowers, 3 L",1,مواد التنظيف الكيماوية
-CHM-0094,مطهر أرضيات داك صنوبر 3 لتر,"DAC Floor Disinfectant, Pine, 3 L",1,مواد التنظيف الكيماوية
-CHM-0095,مطهر أرضيات داك لافندر 3 لتر,"DAC Floor Disinfectant, Lavender, 3 L",1,مواد التنظيف الكيماوية
-CHM-0096,مطهر أرضيات داك ورد 3 لتر,"DAC Floor Disinfectant, Rose, 3 L",1,مواد التنظيف الكيماوية
-CHM-0097,مطهر أرضيات سرت 3 لتر,Sirt Floor Disinfectant 3 L,1,مواد التنظيف الكيماوية
-CHM-0098,مطهر أرضيات ماسة العملاق 3 لتر,Masat Al-Emlaq Floor Disinfectant 3 L,1,مواد التنظيف الكيماوية
-CHM-0099,مطهر السيف 4 لتر,Al-Saif Disinfectant 4 L,1,مواد التنظيف الكيماوية
-CHM-0100,مطهر السيف 500 مل,Al-Saif Disinfectant 500 ml,1,مواد التنظيف الكيماوية
-CHM-0101,مطهر حمامات داك 101 مقاس 950 مل,DAC 101 Bathroom Disinfectant 950 ml,1,مواد التنظيف الكيماوية
-CHM-0102,مطهر حمامات ديتول محلي 3.78 لتر,Local Dettol-Type Bathroom Disinfectant 3.78 L,1,مواد التنظيف الكيماوية
-CHM-0103,مطهر دايفرسي مايكروسبت 40 مقاس 25 لتر,Diversey Microsept 40 Disinfectant 25 L,1,مواد التنظيف الكيماوية
-CHM-0104,مطهر درامر 4 لتر,Drummer Disinfectant 4 L,1,مواد التنظيف الكيماوية
-CHM-0105,مطهر ديتول أصلي 1 لتر,Dettol Original Disinfectant 1 L,1,مواد التنظيف الكيماوية
-CHM-0106,مطهر ديتول أصلي 500 مل,Dettol Original Disinfectant 500 ml,1,مواد التنظيف الكيماوية
-CHM-0107,مطهر ديتول صنوبر 900 مل,"Dettol Disinfectant, Pine, 900 ml",1,مواد التنظيف الكيماوية
-CHM-0108,مطهر ديتول متعدد الأغراض MPC مقاس 900 مل,Dettol MPC Multi-Purpose Cleaner 900 ml,1,مواد التنظيف الكيماوية
-CHM-0109,مطهر موبي 3 لتر,Mobi Disinfectant 3 L,1,مواد التنظيف الكيماوية
-CHM-0110,معطر أروماتيك إليجنت 1 لتر,"Aromatic Air Fragrance, Elegant, 1 L",1,مواد التنظيف الكيماوية
-CHM-0111,معطر أروماتيك لاكجري 1 لتر,"Aromatic Air Fragrance, Luxury, 1 L",1,مواد التنظيف الكيماوية
-CHM-0112,معطر جو الرحاب 300 مل,Al-Rehab Air Freshener 300 ml,1,مواد التنظيف الكيماوية
-CHM-0113,معطر جو الرحاب أوتوماتيك 260 مل,Al-Rehab Automatic Air Freshener 260 ml,1,مواد التنظيف الكيماوية
-CHM-0114,معطر جو الرحاب بخور 300 مل,"Al-Rehab Air Freshener, Bakhoor, 300 ml",1,مواد التنظيف الكيماوية
-CHM-0115,معطر جو أوتوماتيك لافندر,"Automatic Air Freshener, Lavender",1,مواد التنظيف الكيماوية
-CHM-0116,معطر جو أوتوماتيك ليمون,"Automatic Air Freshener, Lemon",1,مواد التنظيف الكيماوية
-CHM-0117,معطر جو إيرويك أوتوماتيك 250 مل,Air Wick Automatic Air Freshener 250 ml,1,مواد التنظيف الكيماوية
-CHM-0118,معطر جو بنافع ألما 500 مل,Banafa Alma Air Freshener 500 ml,1,مواد التنظيف الكيماوية
-CHM-0119,معطر جو توت,"Air Freshener, Berry",1,مواد التنظيف الكيماوية
-CHM-0120,معطر جو خوخ,"Air Freshener, Peach",1,مواد التنظيف الكيماوية
-CHM-0121,معطر جو رحال أبيض,"Rahhal Air Freshener, White",1,مواد التنظيف الكيماوية
-CHM-0122,معطر جو رحال أسود,"Rahhal Air Freshener, Black",1,مواد التنظيف الكيماوية
-CHM-0123,معطر جو زهور,"Air Freshener, Floral",1,مواد التنظيف الكيماوية
-CHM-0124,معطر جو فريدا سبورت 460 مل,"Freeda Air Freshener, Sport, 460 ml",1,مواد التنظيف الكيماوية
-CHM-0125,معطر جو فريدا شيكادي 460 مل,"Freeda Air Freshener, Chickadee, 460 ml",1,مواد التنظيف الكيماوية
-CHM-0126,معطر جو فريدا صنوبر 460 مل,"Freeda Air Freshener, Pine, 460 ml",1,مواد التنظيف الكيماوية
-CHM-0127,معطر جو فريدا فراولة 460 مل,"Freeda Air Freshener, Strawberry, 460 ml",1,مواد التنظيف الكيماوية
-CHM-0128,معطر جو فريدا كيوي 460 مل,"Freeda Air Freshener, Kiwi, 460 ml",1,مواد التنظيف الكيماوية
-CHM-0129,معطر جو فريدا ليلي 460 مل,"Freeda Air Freshener, Lily, 460 ml",1,مواد التنظيف الكيماوية
-CHM-0130,معطر جو فلوريت رومانس 250 مل,"Floret Air Freshener, Romance, 250 ml",1,مواد التنظيف الكيماوية
-CHM-0131,معطر جو فلوريت لافندر 250 مل,"Floret Air Freshener, Lavender, 250 ml",1,مواد التنظيف الكيماوية
-CHM-0132,معطر جو فلوريت ليمون 250 مل,"Floret Air Freshener, Lemon, 250 ml",1,مواد التنظيف الكيماوية
-CHM-0133,معطر جو فلوريت ياسمين 250 مل,"Floret Air Freshener, Jasmine, 250 ml",1,مواد التنظيف الكيماوية
-CHM-0134,معطر جو فورسان 125 مل,Forsan Air Freshener 125 ml,1,مواد التنظيف الكيماوية
-CHM-0135,معطر جو كليمانس,Clemence Air Freshener,1,مواد التنظيف الكيماوية
-CHM-0136,معطر جو كوتاج شمام 300 مل,"Cottage Air Freshener, Melon, 300 ml",1,مواد التنظيف الكيماوية
-CHM-0137,معطر جو كوتاج صنوبر 300 مل,"Cottage Air Freshener, Pine, 300 ml",1,مواد التنظيف الكيماوية
-CHM-0138,معطر جو كوتاج فراولة 300 مل,"Cottage Air Freshener, Strawberry, 300 ml",1,مواد التنظيف الكيماوية
-CHM-0139,معطر جو كوتاج لافندر 300 مل,"Cottage Air Freshener, Lavender, 300 ml",1,مواد التنظيف الكيماوية
-CHM-0140,معطر جو كوتاج ليمون 300 مل,"Cottage Air Freshener, Lemon, 300 ml",1,مواد التنظيف الكيماوية
-CHM-0141,معطر جو كوتاج ورد 300 مل,"Cottage Air Freshener, Rose, 300 ml",1,مواد التنظيف الكيماوية
-CHM-0142,معطر جو كوتاج ياسمين 300 مل,"Cottage Air Freshener, Jasmine, 300 ml",1,مواد التنظيف الكيماوية
-CHM-0143,معطر جو لامونت 250 مل,Lamonte Air Freshener 250 ml,1,مواد التنظيف الكيماوية
-CHM-0144,معطر جو ليمون كبير,"Air Freshener, Lemon, Large",1,مواد التنظيف الكيماوية
-CHM-0145,معطر جو موبي شمام 300 مل,"Mobi Air Freshener, Melon, 300 ml",1,مواد التنظيف الكيماوية
-CHM-0146,معطر جو موبي صنوبر 300 مل,"Mobi Air Freshener, Pine, 300 ml",1,مواد التنظيف الكيماوية
-CHM-0147,معطر جو موبي فراولة 300 مل,"Mobi Air Freshener, Strawberry, 300 ml",1,مواد التنظيف الكيماوية
-CHM-0148,معطر جو موبي لافندر 300 مل,"Mobi Air Freshener, Lavender, 300 ml",1,مواد التنظيف الكيماوية
-CHM-0149,معطر جو موبي ليمون 300 مل,"Mobi Air Freshener, Lemon, 300 ml",1,مواد التنظيف الكيماوية
-CHM-0150,معطر جو موبي ورد 300 مل,"Mobi Air Freshener, Rose, 300 ml",1,مواد التنظيف الكيماوية
-CHM-0151,معطر جو موبي ياسمين 300 مل,"Mobi Air Freshener, Jasmine, 300 ml",1,مواد التنظيف الكيماوية
-CHM-0152,معطر حمام وردة 160 جرام,Warda Bathroom Freshener 160 g,1,مواد التنظيف الكيماوية
-CHM-0153,معطر حمام وردة باسلامة وسط,"Basalamah Warda Bathroom Freshener, Medium",1,مواد التنظيف الكيماوية
-CHM-0154,معطر سجاد إيرويك فريدا,Air Wick Freeda Carpet Freshener,1,مواد التنظيف الكيماوية
-CHM-0155,معطر سجاد زهور,"Carpet Freshener, Floral",1,مواد التنظيف الكيماوية
-CHM-0156,معطر فورسان ديلوكس 125 مل,Forsan Deluxe Freshener 125 ml,1,مواد التنظيف الكيماوية
-CHM-0157,معطر مرحاض أزرق 50 جرام,"Toilet Freshener, Blue, 50 g",1,مواد التنظيف الكيماوية
-CHM-0158,معطر مرحاض فورسان 125 مل,Forsan Toilet Freshener 125 ml,1,مواد التنظيف الكيماوية
-CHM-0159,معطر مرحاض معلق داخل الكرسي,Hanging Toilet Bowl Freshener,1,مواد التنظيف الكيماوية
-CHM-0160,معطر يد أصلي كبير 250 مل,"Hand Freshener, Large, 250 ml",1,مواد التنظيف الكيماوية
-CHM-0161,معقم D PRO 3 PLUS مقاس 3.78 لتر,D PRO 3 PLUS Sanitizer 3.78 L,1,مواد التنظيف الكيماوية
-CHM-0162,معقم أسطح كلورهيكسيدين 5 لتر,Chlorhexidine Surface Sanitizer 5 L,1,مواد التنظيف الكيماوية
-CHM-0163,معقم ومطهر كلين بلس ورد 5 لتر,"Clean Plus Disinfectant, Rose, 5 L",1,مواد التنظيف الكيماوية
-CHM-0164,معقم يدين 500 مل,Hand Sanitizer 500 ml,1,مواد التنظيف الكيماوية
-CHM-0165,معقم يدين دافا 1 لتر,Dava Hand Sanitizer 1 L,1,مواد التنظيف الكيماوية
-CHM-0166,معقم يدين هاندي 500 مل,Handy Hand Sanitizer 500 ml,1,مواد التنظيف الكيماوية
-CHM-0167,ملمع أثاث بليدج 300 مل,Pledge Furniture Polish 300 ml,1,مواد التنظيف الكيماوية
-CHM-0168,ملمع أثاث موبي 300 مل,Mobi Furniture Polish 300 ml,1,مواد التنظيف الكيماوية
-CHM-0169,ملمع أرضيات جنتو لافندر 3 لتر,"Gento Floor Polish, Lavender, 3 L",1,مواد التنظيف الكيماوية
-CHM-0170,ملمع أرضيات زاهر لافندر 30 لتر,"Zahr Floor Polish, Lavender, 30 L",1,مواد التنظيف الكيماوية
-CHM-0171,ملمع أوراق نبات إير جوي 400 مل,Air Joy Plant Leaf Shine 400 ml,1,مواد التنظيف الكيماوية
-CHM-0172,ملمع أوراق نبات موبي 400 مل,Mobi Plant Leaf Shine 400 ml,1,مواد التنظيف الكيماوية
-CHM-0173,ملمع خشب وألمنيوم,Wood & Aluminium Polish,1,مواد التنظيف الكيماوية
-CHM-0174,ملمع ستيل سيركلز 400 مل,Circles Stainless Steel Polish 400 ml,1,مواد التنظيف الكيماوية
-CHM-0175,ملمع ستيل موبي 300 مل,Mobi Stainless Steel Polish 300 ml,1,مواد التنظيف الكيماوية
-CHM-0176,ملمع ستيل موبي 400 مل,Mobi Stainless Steel Polish 400 ml,1,مواد التنظيف الكيماوية
-CHM-0177,ملمع معادن موبي 400 مل,Mobi Metal Polish 400 ml,1,مواد التنظيف الكيماوية
-CHM-0178,ملمع مقابض ستيل موبي 450 مل,Mobi Steel Handle Polish 450 ml,1,مواد التنظيف الكيماوية
-CHM-0179,ملمع نحاس,Copper Polish,1,مواد التنظيف الكيماوية
-CHM-0180,منظف أرضيات 4 لتر,Floor Cleaner 4 L,1,مواد التنظيف الكيماوية
-CHM-0181,منظف أرضيات جرين سيل 3.78 لتر,Green Seal Floor Cleaner 3.78 L,1,مواد التنظيف الكيماوية
-CHM-0182,منظف أرضيات كلوركس 3 لتر,Clorox Floor Cleaner 3 L,1,مواد التنظيف الكيماوية
-CHM-0183,منظف أرضيات كلين بلس 5 لتر,Clean Plus Floor Cleaner 5 L,1,مواد التنظيف الكيماوية
-CHM-0184,منظف أرضيات وان تاتش,One Touch Floor Cleaner,1,مواد التنظيف الكيماوية
-CHM-0185,منظف أفران بريكا 500 مل,Brica Oven Cleaner 500 ml,1,مواد التنظيف الكيماوية
-CHM-0186,منظف أفران موبي 750 مل,Mobi Oven Cleaner 750 ml,1,مواد التنظيف الكيماوية
-CHM-0187,منظف حمامات جرين سيل 3.78 لتر,Green Seal Bathroom Cleaner 3.78 L,1,مواد التنظيف الكيماوية
-CHM-0188,منظف داستي كلاسيك,Dasty Classic Cleaner,1,مواد التنظيف الكيماوية
-CHM-0189,منظف زجاج 400 مل,Glass Cleaner 400 ml,1,مواد التنظيف الكيماوية
-CHM-0190,منظف زجاج 650 مل,Glass Cleaner 650 ml,1,مواد التنظيف الكيماوية
-CHM-0191,منظف زجاج أسيل 650 مل,Aseel Glass Cleaner 650 ml,1,مواد التنظيف الكيماوية
-CHM-0192,منظف زجاج الندى 650 مل,Al-Nada Glass Cleaner 650 ml,1,مواد التنظيف الكيماوية
-CHM-0193,منظف زجاج بخاخ 250 مل,Glass Cleaner Spray 250 ml,1,مواد التنظيف الكيماوية
-CHM-0194,منظف زجاج بريق 630 مل,Bareeq Glass Cleaner 630 ml,1,مواد التنظيف الكيماوية
-CHM-0195,منظف زجاج جرين سيل 3.78 لتر,Green Seal Glass Cleaner 3.78 L,1,مواد التنظيف الكيماوية
-CHM-0196,منظف زجاج داك 400 مل,DAC Glass Cleaner 400 ml,1,مواد التنظيف الكيماوية
-CHM-0197,منظف زجاج داك 500 مل,DAC Glass Cleaner 500 ml,1,مواد التنظيف الكيماوية
-CHM-0198,منظف زجاج داك 650 مل,DAC Glass Cleaner 650 ml,1,مواد التنظيف الكيماوية
-CHM-0199,منظف زجاج داك 750 مل,DAC Glass Cleaner 750 ml,1,مواد التنظيف الكيماوية
-CHM-0200,منظف زجاج دكتور سانتكس 650 مل,Dr. Santex Glass Cleaner 650 ml,1,مواد التنظيف الكيماوية
-CHM-0201,منظف زجاج ديكسي 600 مل,Dixie Glass Cleaner 600 ml,1,مواد التنظيف الكيماوية
-CHM-0202,منظف زجاج للتعبئة 1 جالون,Glass Cleaner Refill 1 gal,1,مواد التنظيف الكيماوية
-CHM-0203,منظف زجاج ويندولين 600 مل,Windolene Glass Cleaner 600 ml,1,مواد التنظيف الكيماوية
-CHM-0204,منظف سجاد أومينو مع فرشاة 300 مل,Omino Carpet Cleaner with Brush 300 ml,1,مواد التنظيف الكيماوية
-CHM-0205,منظف سجاد جرين سيل 3.78 لتر,Green Seal Carpet Cleaner 3.78 L,1,مواد التنظيف الكيماوية
-CHM-0206,منظف سجاد دكتور بيكمان,Dr. Beckmann Carpet Cleaner,1,مواد التنظيف الكيماوية
-CHM-0207,منظف سجاد موبي مع فرشاة,Mobi Carpet Cleaner with Brush,1,مواد التنظيف الكيماوية
-CHM-0208,منظف سجاد وكنب أومينو رغوي,Omino Foam Carpet & Sofa Cleaner,1,مواد التنظيف الكيماوية
-CHM-0209,منظف شامل داستي أصفر 1 لتر,"Dasty All-Purpose Cleaner, Yellow, 1 L",1,مواد التنظيف الكيماوية
-CHM-0210,منظف شامل ديفينس 1 لتر,Defense All-Purpose Cleaner 1 L,1,مواد التنظيف الكيماوية
-CHM-0211,منظف صناعي SG Crystal مقاس 3.78 لتر,SG Crystal Industrial Cleaner 3.78 L,1,مواد التنظيف الكيماوية
-CHM-0212,منظف عام كلوركس 470 مل,Clorox General Cleaner 470 ml,1,مواد التنظيف الكيماوية
-CHM-0213,منظف متعدد الأغراض دافا 4 لتر,Dava Multi-Purpose Cleaner 4 L,1,مواد التنظيف الكيماوية
-CHM-0214,منظف متعدد الأغراض لوجيك 1 لتر,Logic Multi-Purpose Cleaner 1 L,1,مواد التنظيف الكيماوية
-CHM-0215,منظف متعدد الأغراض موبي,Mobi Multi-Purpose Cleaner,1,مواد التنظيف الكيماوية
-CHM-0216,منظف مرحاض جيف,Jif Toilet Cleaner,1,مواد التنظيف الكيماوية
-CHM-0217,منظف مرحاض ساربكس فلاش 1080 جرام,Sarbex Flash Toilet Cleaner 1080 g,1,مواد التنظيف الكيماوية
-CHM-0218,منظف مرحاض فلاش 800 مل,Flash Toilet Cleaner 800 ml,1,مواد التنظيف الكيماوية
-CHM-0219,منظف مرحاض فلاش أمريكي 946 مل,Flash American Toilet Cleaner 946 ml,1,مواد التنظيف الكيماوية
-CHM-0220,منظف مرحاض فلاش سعودي 1 لتر,Flash Saudi Toilet Cleaner 1 L,1,مواد التنظيف الكيماوية
-CHM-0221,منظف مرحاض كلوركس 709 مل,Clorox Toilet Cleaner 709 ml,1,مواد التنظيف الكيماوية
-CHM-0222,منظف مرحاض هاربيك 500 مل,Harpic Toilet Cleaner 500 ml,1,مواد التنظيف الكيماوية
-CHM-0223,منظف مرحاض هاربيك 750 مل,Harpic Toilet Cleaner 750 ml,1,مواد التنظيف الكيماوية
-CHM-0224,منظف مرحاض هاربيك باور بلس 500 مل,Harpic Power Plus Toilet Cleaner 500 ml,1,مواد التنظيف الكيماوية
-CHM-0225,منظف مطبخ داستي أصفر,"Dasty Kitchen Cleaner, Yellow",1,مواد التنظيف الكيماوية
-CHM-0226,منظف مطبخ وأفران موبي 400 مل,Mobi Kitchen & Oven Cleaner 400 ml,1,مواد التنظيف الكيماوية
-CHM-0227,منظف ملابس سائل برسيل 950 مل,Persil Liquid Detergent 950 ml,1,مواد التنظيف الكيماوية
-CHM-0228,منظف ومطهر أرضيات داك 4 لتر,DAC Floor Cleaner & Disinfectant 4 L,1,مواد التنظيف الكيماوية
-CHM-0229,نفتالين أقراص حمام ريكس 160 جرام,Rex Naphthalene Toilet Tablets 160 g,1,مواد التنظيف الكيماوية
-CHM-0230,نفتالين أقراص مغاسل ريكس 100 جرام,Rex Naphthalene Sink Tablets 100 g,1,مواد التنظيف الكيماوية
-CHM-0231,نفتالين الوعل أبيض,"Al-Waal Naphthalene, White",1,مواد التنظيف الكيماوية
-CHM-0232,نفتالين الوعل ملون,"Al-Waal Naphthalene, Coloured",1,مواد التنظيف الكيماوية
-CHM-0233,نفتالين حبوب,Naphthalene Granules,1,مواد التنظيف الكيماوية
-CHM-0234,نفتالين دائري معلق للحمام,Round Hanging Naphthalene Block,1,مواد التنظيف الكيماوية
-CHM-0235,نفتالين كرات بيضاء 225 جرام,White Naphthalene Balls 225 g,1,مواد التنظيف الكيماوية
-CHM-0236,نفتالين كواليتي أبيض 100 جرام,"Quality Naphthalene, White, 100 g",1,مواد التنظيف الكيماوية
-CHM-0237,نفتالين كواليتي ملون 100 جرام,"Quality Naphthalene, Coloured, 100 g",1,مواد التنظيف الكيماوية
+CHM-0013,زيت عطري أروماتيك أتراكشن 1 لتر,"Aromatic Fragrance Oil, Attraction, 1 L",1,مواد التنظيف الكيماوية
+CHM-0014,زيت عطري أروماتيك أتراكشن 500 مل,"Aromatic Fragrance Oil, Attraction, 500 ml",1,مواد التنظيف الكيماوية
+CHM-0015,زيت عطري أروماتيك أليكانتي 500 مل,"Aromatic Fragrance Oil, Alicante, 500 ml",1,مواد التنظيف الكيماوية
+CHM-0016,زيت عطري أروماتيك سيجنتشر 1 لتر,"Aromatic Fragrance Oil, Signature, 1 L",1,مواد التنظيف الكيماوية
+CHM-0017,زيت عطري أروماتيك سيجنتشر 500 مل,"Aromatic Fragrance Oil, Signature, 500 ml",1,مواد التنظيف الكيماوية
+CHM-0018,زيت عطري أروماتيك فيس مون 1 لتر,"Aromatic Fragrance Oil, Face Moon, 1 L",1,مواد التنظيف الكيماوية
+CHM-0019,زيت عطري أروماتيك هارموني 500 مل,"Aromatic Fragrance Oil, Harmony, 500 ml",1,مواد التنظيف الكيماوية
+CHM-0020,زيت عطري أروماتيك هيلتون 500 مل,"Aromatic Fragrance Oil, Hilton, 500 ml",1,مواد التنظيف الكيماوية
+CHM-0021,زيت عطري لمعطر جو مركزي 1 لتر,Fragrance Oil for Central Air Freshener 1 L,1,مواد التنظيف الكيماوية
+CHM-0022,سائل غسيل صحون فيري 450 مل,Fairy Dishwashing Liquid 450 ml,1,مواد التنظيف الكيماوية
+CHM-0023,سائل غسيل صحون فيري 500 مل,Fairy Dishwashing Liquid 500 ml,1,مواد التنظيف الكيماوية
+CHM-0024,سائل غسيل صحون فيري أصلي 1 لتر,"Fairy Dishwashing Liquid, Original, 1 L",1,مواد التنظيف الكيماوية
+CHM-0025,سائل غسيل صحون فيري بلس 900 مل,Fairy Plus Dishwashing Liquid 900 ml,1,مواد التنظيف الكيماوية
+CHM-0026,سائل غسيل صحون فيري ليمون 1 لتر,"Fairy Dishwashing Liquid, Lemon, 1 L",1,مواد التنظيف الكيماوية
+CHM-0027,سائل غسيل صحون فيري ليمون 2.2 لتر,"Fairy Dishwashing Liquid, Lemon, 2.2 L",1,مواد التنظيف الكيماوية
+CHM-0028,سائل غسيل صحون فيري ليمون 400 مل,"Fairy Dishwashing Liquid, Lemon, 400 ml",1,مواد التنظيف الكيماوية
+CHM-0029,شامبو سجاد جسرين 5 لتر,Jasreen Carpet Shampoo 5 L,1,مواد التنظيف الكيماوية
+CHM-0030,شامبو سجاد فاميلي ترين 2518,Family Train Carpet Shampoo 2518,1,مواد التنظيف الكيماوية
+CHM-0031,شامبو سجاد موبي 1 لتر,Mobi Carpet Shampoo 1 L,1,مواد التنظيف الكيماوية
+CHM-0032,شامبو سجاد موبي 3 لتر,Mobi Carpet Shampoo 3 L,1,مواد التنظيف الكيماوية
+CHM-0033,شامبو سجاد موبي 4 لتر,Mobi Carpet Shampoo 4 L,1,مواد التنظيف الكيماوية
+CHM-0034,شامبو سجاد موبي 5 لتر,Mobi Carpet Shampoo 5 L,1,مواد التنظيف الكيماوية
+CHM-0035,شمع أرضيات كويك واكس 4 لتر,Quick Wax Floor Wax 4 L,1,مواد التنظيف الكيماوية
+CHM-0036,صابون أريال 100 جرام,Ariel Detergent 100 g,1,مواد التنظيف الكيماوية
+CHM-0037,صابون تايد 9 كجم,Tide Detergent 9 kg,1,مواد التنظيف الكيماوية
+CHM-0038,صابون تايد 100 جرام,Tide Detergent 100 g,1,مواد التنظيف الكيماوية
+CHM-0039,صابون تايد 110 جرام,Tide Detergent 110 g,1,مواد التنظيف الكيماوية
+CHM-0040,صابون تايد 240 جرام,Tide Detergent 240 g,1,مواد التنظيف الكيماوية
+CHM-0041,صابون تايد 260 جرام,Tide Detergent 260 g,1,مواد التنظيف الكيماوية
+CHM-0042,صابون دوف أصلي 125 جرام,Dove Original Soap Bar 125 g,1,مواد التنظيف الكيماوية
+CHM-0043,صابون سائل 4 لتر,Liquid Soap 4 L,1,مواد التنظيف الكيماوية
+CHM-0044,صابون سائل أرضيات دلتا,Delta Floor Liquid Soap,1,مواد التنظيف الكيماوية
+CHM-0045,صابون سائل كلين بلس 5 لتر,Clean Plus Liquid Soap 5 L,1,مواد التنظيف الكيماوية
+CHM-0046,صابون سائل موبي 4 لتر,Mobi Liquid Soap 4 L,1,مواد التنظيف الكيماوية
+CHM-0047,صابون يدين ديتول 200 مل,Dettol Hand Wash 200 ml,1,مواد التنظيف الكيماوية
+CHM-0048,صابون يدين رغوة 1 لتر للجهاز,Foam Hand Soap 1 L for Dispenser,1,مواد التنظيف الكيماوية
+CHM-0049,صابون يدين رغوة 4 لتر,Foam Hand Soap 4 L,1,مواد التنظيف الكيماوية
+CHM-0050,صابون يدين رغوة 5 لتر,Foam Hand Soap 5 L,1,مواد التنظيف الكيماوية
+CHM-0051,صابون يدين رغوة 20 لتر,Foam Hand Soap 20 L,1,مواد التنظيف الكيماوية
+CHM-0052,صابون يدين رغوة 900 مل,Foam Hand Soap 900 ml,1,مواد التنظيف الكيماوية
+CHM-0053,صابون يدين رغوة أور 5 لتر,Oor Foam Hand Soap 5 L,1,مواد التنظيف الكيماوية
+CHM-0054,صابون يدين رغوة دافا 1 لتر,Dava Foam Hand Soap 1 L,1,مواد التنظيف الكيماوية
+CHM-0055,صابون يدين رغوة دافا 4 لتر,Dava Foam Hand Soap 4 L,1,مواد التنظيف الكيماوية
+CHM-0056,صابون يدين رغوة كلين بلس 5 لتر,Clean Plus Foam Hand Soap 5 L,1,مواد التنظيف الكيماوية
+CHM-0057,صابون يدين روزيت 5 لتر,Rosette Hand Soap 5 L,1,مواد التنظيف الكيماوية
+CHM-0058,صابون يدين فيرلي العملاق 500 مل,Fairly Al-Emlaq Hand Soap 500 ml,1,مواد التنظيف الكيماوية
+CHM-0059,صابون يدين لاكسي 500 مل,Laxy Hand Soap 500 ml,1,مواد التنظيف الكيماوية
+CHM-0060,صابون يدين لايف بوي 500 مل,Lifebuoy Hand Wash 500 ml,1,مواد التنظيف الكيماوية
+CHM-0061,صابون يدين لايف بوي انتعاش البرودة 180 مل,"Lifebuoy Hand Wash, Cool Fresh, 180 ml",1,مواد التنظيف الكيماوية
+CHM-0062,صابون يدين لوكس 250 مل,Lux Hand Wash 250 ml,1,مواد التنظيف الكيماوية
+CHM-0063,صابون يدين لوكس أصلي 500 مل,"Lux Hand Wash, Original, 500 ml",1,مواد التنظيف الكيماوية
+CHM-0064,صابون يدين لوكس أوركيد 500 مل,"Lux Hand Wash, Orchid, 500 ml",1,مواد التنظيف الكيماوية
+CHM-0065,صابون يدين لوكس لافندر 500 مل,"Lux Hand Wash, Lavender, 500 ml",1,مواد التنظيف الكيماوية
+CHM-0066,صابون يدين لوكس مصري 500 مل,Lux Egyptian Hand Wash 500 ml,1,مواد التنظيف الكيماوية
+CHM-0067,صابون يدين لوكس وردي 250 مل,"Lux Hand Wash, Pink, 250 ml",1,مواد التنظيف الكيماوية
+CHM-0068,صابون يدين لوكس ياسمين 500 مل,"Lux Hand Wash, Jasmine, 500 ml",1,مواد التنظيف الكيماوية
+CHM-0069,صابون يدين موبي 3 لتر,Mobi Hand Soap 3 L,1,مواد التنظيف الكيماوية
+CHM-0070,صابون يدين موبي 20 لتر,Mobi Hand Soap 20 L,1,مواد التنظيف الكيماوية
+CHM-0071,صابون يدين موبي 450 مل,Mobi Hand Soap 450 ml,1,مواد التنظيف الكيماوية
+CHM-0072,صابون يدين موبي 500 مل,Mobi Hand Soap 500 ml,1,مواد التنظيف الكيماوية
+CHM-0073,عبوة تعبئة معطر فريدا إيرماتيك 250 مل,Freeda Airmatic Freshener Refill 250 ml,1,مواد التنظيف الكيماوية
+CHM-0074,كريم تنظيف أحواض جيف,Jif Sink Cream Cleaner,1,مواد التنظيف الكيماوية
+CHM-0075,كولونيا 114 آيس كول 250 مل,114 Ice Cool Cologne 250 ml,1,مواد التنظيف الكيماوية
+CHM-0076,مبيض كلوركس 1.89 لتر,Clorox Bleach 1.89 L,1,مواد التنظيف الكيماوية
+CHM-0077,مبيض كلوركس 3.78 لتر,Clorox Bleach 3.78 L,1,مواد التنظيف الكيماوية
+CHM-0078,مبيض كلوركس 30 لتر,Clorox Bleach 30 L,1,مواد التنظيف الكيماوية
+CHM-0079,مبيض كلوركس 470 مل,Clorox Bleach 470 ml,1,مواد التنظيف الكيماوية
+CHM-0080,مبيض كلوركس 950 مل,Clorox Bleach 950 ml,1,مواد التنظيف الكيماوية
+CHM-0081,محلول تعبئة لجهاز تعقيم اليدين SPI-Gel,SPI-Gel Hand Sanitizer Refill,1,مواد التنظيف الكيماوية
+CHM-0082,مزيل انسدادات درانو ماكس جل 2.36 لتر,Drano Max Gel Drain Opener 2.36 L,1,مواد التنظيف الكيماوية
+CHM-0083,مزيل بقع سجاد وكنب داستي 1 لتر,Dasty Carpet & Sofa Stain Remover 1 L,1,مواد التنظيف الكيماوية
+CHM-0084,مزيل ترسبات Lime Scale مقاس 3.78 لتر,Lime Scale Remover 3.78 L,1,مواد التنظيف الكيماوية
+CHM-0085,مزيل دهون زماك,Zamak Degreaser,1,مواد التنظيف الكيماوية
+CHM-0086,مزيل دهون ناري 650 مل,Nari Degreaser 650 ml,1,مواد التنظيف الكيماوية
+CHM-0087,مزيل شمع أرضيات ريم واكس 4 لتر,Rem Wax Floor Wax Remover 4 L,1,مواد التنظيف الكيماوية
+CHM-0088,مزيل صدأ 400 مل,Rust Remover 400 ml,1,مواد التنظيف الكيماوية
+CHM-0089,مزيل صدأ 800 مل,Rust Remover 800 ml,1,مواد التنظيف الكيماوية
+CHM-0090,مسحوق غسيل إكسترا أبيض 25 كجم,"Extra Washing Powder, White, 25 kg",1,مواد التنظيف الكيماوية
+CHM-0091,مطهر أرضيات جنتو 4 لتر,Gento Floor Disinfectant 4 L,1,مواد التنظيف الكيماوية
+CHM-0092,مطهر أرضيات جنتو صنوبر 3 لتر,"Gento Floor Disinfectant, Pine, 3 L",1,مواد التنظيف الكيماوية
+CHM-0093,مطهر أرضيات جنتو عطور فرنسية 3 لتر,"Gento Floor Disinfectant, French Perfume, 3 L",1,مواد التنظيف الكيماوية
+CHM-0094,مطهر أرضيات جنتو لافندر 3 لتر,"Gento Floor Disinfectant, Lavender, 3 L",1,مواد التنظيف الكيماوية
+CHM-0095,مطهر أرضيات جنتو ورد 3 لتر,"Gento Floor Disinfectant, Rose, 3 L",1,مواد التنظيف الكيماوية
+CHM-0096,مطهر أرضيات داك أزهار 3 لتر,"DAC Floor Disinfectant, Flowers, 3 L",1,مواد التنظيف الكيماوية
+CHM-0097,مطهر أرضيات داك صنوبر 3 لتر,"DAC Floor Disinfectant, Pine, 3 L",1,مواد التنظيف الكيماوية
+CHM-0098,مطهر أرضيات داك لافندر 3 لتر,"DAC Floor Disinfectant, Lavender, 3 L",1,مواد التنظيف الكيماوية
+CHM-0099,مطهر أرضيات داك ورد 3 لتر,"DAC Floor Disinfectant, Rose, 3 L",1,مواد التنظيف الكيماوية
+CHM-0100,مطهر أرضيات سرت 3 لتر,Sirt Floor Disinfectant 3 L,1,مواد التنظيف الكيماوية
+CHM-0101,مطهر أرضيات ماسة العملاق 3 لتر,Masat Al-Emlaq Floor Disinfectant 3 L,1,مواد التنظيف الكيماوية
+CHM-0102,مطهر السيف 4 لتر,Al-Saif Disinfectant 4 L,1,مواد التنظيف الكيماوية
+CHM-0103,مطهر السيف 500 مل,Al-Saif Disinfectant 500 ml,1,مواد التنظيف الكيماوية
+CHM-0104,مطهر حمامات داك 101 مقاس 950 مل,DAC 101 Bathroom Disinfectant 950 ml,1,مواد التنظيف الكيماوية
+CHM-0105,مطهر حمامات ديتول محلي 3.78 لتر,Local Dettol-Type Bathroom Disinfectant 3.78 L,1,مواد التنظيف الكيماوية
+CHM-0106,مطهر دايفرسي مايكروسبت 40 مقاس 25 لتر,Diversey Microsept 40 Disinfectant 25 L,1,مواد التنظيف الكيماوية
+CHM-0107,مطهر درامر 4 لتر,Drummer Disinfectant 4 L,1,مواد التنظيف الكيماوية
+CHM-0108,مطهر ديتول أصلي 1 لتر,Dettol Original Disinfectant 1 L,1,مواد التنظيف الكيماوية
+CHM-0109,مطهر ديتول أصلي 500 مل,Dettol Original Disinfectant 500 ml,1,مواد التنظيف الكيماوية
+CHM-0110,مطهر ديتول صنوبر 900 مل,"Dettol Disinfectant, Pine, 900 ml",1,مواد التنظيف الكيماوية
+CHM-0111,مطهر ديتول متعدد الأغراض MPC مقاس 900 مل,Dettol MPC Multi-Purpose Cleaner 900 ml,1,مواد التنظيف الكيماوية
+CHM-0112,مطهر موبي 3 لتر,Mobi Disinfectant 3 L,1,مواد التنظيف الكيماوية
+CHM-0113,معطر أروماتيك إليجنت 1 لتر,"Aromatic Air Fragrance, Elegant, 1 L",1,مواد التنظيف الكيماوية
+CHM-0114,معطر أروماتيك لاكجري 1 لتر,"Aromatic Air Fragrance, Luxury, 1 L",1,مواد التنظيف الكيماوية
+CHM-0115,معطر جو الرحاب 300 مل,Al-Rehab Air Freshener 300 ml,1,مواد التنظيف الكيماوية
+CHM-0116,معطر جو الرحاب أوتوماتيك 260 مل,Al-Rehab Automatic Air Freshener 260 ml,1,مواد التنظيف الكيماوية
+CHM-0117,معطر جو الرحاب بخور 300 مل,"Al-Rehab Air Freshener, Bakhoor, 300 ml",1,مواد التنظيف الكيماوية
+CHM-0118,معطر جو أوتوماتيك لافندر,"Automatic Air Freshener, Lavender",1,مواد التنظيف الكيماوية
+CHM-0119,معطر جو أوتوماتيك ليمون,"Automatic Air Freshener, Lemon",1,مواد التنظيف الكيماوية
+CHM-0120,معطر جو إيرويك أوتوماتيك 250 مل,Air Wick Automatic Air Freshener 250 ml,1,مواد التنظيف الكيماوية
+CHM-0121,معطر جو بنافع ألما 500 مل,Banafa Alma Air Freshener 500 ml,1,مواد التنظيف الكيماوية
+CHM-0122,معطر جو توت,"Air Freshener, Berry",1,مواد التنظيف الكيماوية
+CHM-0123,معطر جو خوخ,"Air Freshener, Peach",1,مواد التنظيف الكيماوية
+CHM-0124,معطر جو رحال أبيض,"Rahhal Air Freshener, White",1,مواد التنظيف الكيماوية
+CHM-0125,معطر جو رحال أسود,"Rahhal Air Freshener, Black",1,مواد التنظيف الكيماوية
+CHM-0126,معطر جو زهور,"Air Freshener, Floral",1,مواد التنظيف الكيماوية
+CHM-0127,معطر جو فريدا سبورت 460 مل,"Freeda Air Freshener, Sport, 460 ml",1,مواد التنظيف الكيماوية
+CHM-0128,معطر جو فريدا شيكادي 460 مل,"Freeda Air Freshener, Shikadi, 460 ml",1,مواد التنظيف الكيماوية
+CHM-0129,معطر جو فريدا صنوبر 460 مل,"Freeda Air Freshener, Pine, 460 ml",1,مواد التنظيف الكيماوية
+CHM-0130,معطر جو فريدا فراولة 460 مل,"Freeda Air Freshener, Strawberry, 460 ml",1,مواد التنظيف الكيماوية
+CHM-0131,معطر جو فريدا كيوي 460 مل,"Freeda Air Freshener, Kiwi, 460 ml",1,مواد التنظيف الكيماوية
+CHM-0132,معطر جو فريدا ليلي 460 مل,"Freeda Air Freshener, Lily, 460 ml",1,مواد التنظيف الكيماوية
+CHM-0133,معطر جو فلوريت رومانس 250 مل,"Floret Air Freshener, Romance, 250 ml",1,مواد التنظيف الكيماوية
+CHM-0134,معطر جو فلوريت لافندر 250 مل,"Floret Air Freshener, Lavender, 250 ml",1,مواد التنظيف الكيماوية
+CHM-0135,معطر جو فلوريت ليمون 250 مل,"Floret Air Freshener, Lemon, 250 ml",1,مواد التنظيف الكيماوية
+CHM-0136,معطر جو فلوريت ياسمين 250 مل,"Floret Air Freshener, Jasmine, 250 ml",1,مواد التنظيف الكيماوية
+CHM-0137,معطر جو فورسان 125 مل,Forsan Air Freshener 125 ml,1,مواد التنظيف الكيماوية
+CHM-0138,معطر جو كليمانس,Clemence Air Freshener,1,مواد التنظيف الكيماوية
+CHM-0139,معطر جو كوتاج شمام 300 مل,"Cottage Air Freshener, Melon, 300 ml",1,مواد التنظيف الكيماوية
+CHM-0140,معطر جو كوتاج صنوبر 300 مل,"Cottage Air Freshener, Pine, 300 ml",1,مواد التنظيف الكيماوية
+CHM-0141,معطر جو كوتاج فراولة 300 مل,"Cottage Air Freshener, Strawberry, 300 ml",1,مواد التنظيف الكيماوية
+CHM-0142,معطر جو كوتاج لافندر 300 مل,"Cottage Air Freshener, Lavender, 300 ml",1,مواد التنظيف الكيماوية
+CHM-0143,معطر جو كوتاج ليمون 300 مل,"Cottage Air Freshener, Lemon, 300 ml",1,مواد التنظيف الكيماوية
+CHM-0144,معطر جو كوتاج ورد 300 مل,"Cottage Air Freshener, Rose, 300 ml",1,مواد التنظيف الكيماوية
+CHM-0145,معطر جو كوتاج ياسمين 300 مل,"Cottage Air Freshener, Jasmine, 300 ml",1,مواد التنظيف الكيماوية
+CHM-0146,معطر جو لامونت 250 مل,Lamonte Air Freshener 250 ml,1,مواد التنظيف الكيماوية
+CHM-0147,معطر جو ليمون كبير,"Air Freshener, Lemon, Large",1,مواد التنظيف الكيماوية
+CHM-0148,معطر جو موبي شمام 300 مل,"Mobi Air Freshener, Melon, 300 ml",1,مواد التنظيف الكيماوية
+CHM-0149,معطر جو موبي صنوبر 300 مل,"Mobi Air Freshener, Pine, 300 ml",1,مواد التنظيف الكيماوية
+CHM-0150,معطر جو موبي فراولة 300 مل,"Mobi Air Freshener, Strawberry, 300 ml",1,مواد التنظيف الكيماوية
+CHM-0151,معطر جو موبي لافندر 300 مل,"Mobi Air Freshener, Lavender, 300 ml",1,مواد التنظيف الكيماوية
+CHM-0152,معطر جو موبي ليمون 300 مل,"Mobi Air Freshener, Lemon, 300 ml",1,مواد التنظيف الكيماوية
+CHM-0153,معطر جو موبي ورد 300 مل,"Mobi Air Freshener, Rose, 300 ml",1,مواد التنظيف الكيماوية
+CHM-0154,معطر جو موبي ياسمين 300 مل,"Mobi Air Freshener, Jasmine, 300 ml",1,مواد التنظيف الكيماوية
+CHM-0155,معطر حمام وردة 160 جرام,Warda Bathroom Freshener 160 g,1,مواد التنظيف الكيماوية
+CHM-0156,معطر حمام وردة باسلامة وسط,"Basalamah Warda Bathroom Freshener, Medium",1,مواد التنظيف الكيماوية
+CHM-0157,معطر سجاد إيرويك فريدا,Air Wick Freeda Carpet Freshener,1,مواد التنظيف الكيماوية
+CHM-0158,معطر سجاد زهور,"Carpet Freshener, Floral",1,مواد التنظيف الكيماوية
+CHM-0159,معطر فورسان ديلوكس 125 مل,Forsan Deluxe Freshener 125 ml,1,مواد التنظيف الكيماوية
+CHM-0160,معطر مرحاض أزرق 50 جرام,"Toilet Freshener, Blue, 50 g",1,مواد التنظيف الكيماوية
+CHM-0161,معطر مرحاض فورسان 125 مل,Forsan Toilet Freshener 125 ml,1,مواد التنظيف الكيماوية
+CHM-0162,معطر مرحاض معلق داخل الكرسي,Hanging Toilet Bowl Freshener,1,مواد التنظيف الكيماوية
+CHM-0163,معطر يد أصلي كبير 250 مل,"Hand Freshener, Large, 250 ml",1,مواد التنظيف الكيماوية
+CHM-0164,معقم D PRO 3 PLUS مقاس 3.78 لتر,D PRO 3 PLUS Sanitizer 3.78 L,1,مواد التنظيف الكيماوية
+CHM-0165,معقم أسطح كلورهيكسيدين 5 لتر,Chlorhexidine Surface Sanitizer 5 L,1,مواد التنظيف الكيماوية
+CHM-0166,معقم ومطهر كلين بلس ورد 5 لتر,"Clean Plus Disinfectant, Rose, 5 L",1,مواد التنظيف الكيماوية
+CHM-0167,معقم يدين 500 مل,Hand Sanitizer 500 ml,1,مواد التنظيف الكيماوية
+CHM-0168,معقم يدين دافا 1 لتر,Dava Hand Sanitizer 1 L,1,مواد التنظيف الكيماوية
+CHM-0169,معقم يدين هاندي 500 مل,Handy Hand Sanitizer 500 ml,1,مواد التنظيف الكيماوية
+CHM-0170,ملمع أثاث بليدج 300 مل,Pledge Furniture Polish 300 ml,1,مواد التنظيف الكيماوية
+CHM-0171,ملمع أثاث موبي 300 مل,Mobi Furniture Polish 300 ml,1,مواد التنظيف الكيماوية
+CHM-0172,ملمع أرضيات جنتو لافندر 3 لتر,"Gento Floor Polish, Lavender, 3 L",1,مواد التنظيف الكيماوية
+CHM-0173,ملمع أرضيات زاهر لافندر 30 لتر,"Zahr Floor Polish, Lavender, 30 L",1,مواد التنظيف الكيماوية
+CHM-0174,ملمع أوراق نبات إير جوي 400 مل,Air Joy Plant Leaf Shine 400 ml,1,مواد التنظيف الكيماوية
+CHM-0175,ملمع أوراق نبات موبي 400 مل,Mobi Plant Leaf Shine 400 ml,1,مواد التنظيف الكيماوية
+CHM-0176,ملمع خشب وألمنيوم,Wood & Aluminium Polish,1,مواد التنظيف الكيماوية
+CHM-0177,ملمع ستيل سيركلز 400 مل,Circles Stainless Steel Polish 400 ml,1,مواد التنظيف الكيماوية
+CHM-0178,ملمع ستيل موبي 300 مل,Mobi Stainless Steel Polish 300 ml,1,مواد التنظيف الكيماوية
+CHM-0179,ملمع ستيل موبي 400 مل,Mobi Stainless Steel Polish 400 ml,1,مواد التنظيف الكيماوية
+CHM-0180,ملمع معادن موبي 400 مل,Mobi Metal Polish 400 ml,1,مواد التنظيف الكيماوية
+CHM-0181,ملمع مقابض ستيل موبي 450 مل,Mobi Steel Handle Polish 450 ml,1,مواد التنظيف الكيماوية
+CHM-0182,ملمع نحاس,Copper Polish,1,مواد التنظيف الكيماوية
+CHM-0183,منظف أرضيات 4 لتر,Floor Cleaner 4 L,1,مواد التنظيف الكيماوية
+CHM-0184,منظف أرضيات جرين سيل 3.78 لتر,Green Seal Floor Cleaner 3.78 L,1,مواد التنظيف الكيماوية
+CHM-0185,منظف أرضيات كلوركس 3 لتر,Clorox Floor Cleaner 3 L,1,مواد التنظيف الكيماوية
+CHM-0186,منظف أرضيات كلين بلس 5 لتر,Clean Plus Floor Cleaner 5 L,1,مواد التنظيف الكيماوية
+CHM-0187,منظف أرضيات وان تاتش,One Touch Floor Cleaner,1,مواد التنظيف الكيماوية
+CHM-0188,منظف أفران بريكا 500 مل,Brica Oven Cleaner 500 ml,1,مواد التنظيف الكيماوية
+CHM-0189,منظف أفران موبي 750 مل,Mobi Oven Cleaner 750 ml,1,مواد التنظيف الكيماوية
+CHM-0190,منظف حمامات جرين سيل 3.78 لتر,Green Seal Bathroom Cleaner 3.78 L,1,مواد التنظيف الكيماوية
+CHM-0191,منظف داستي كلاسيك,Dasty Classic Cleaner,1,مواد التنظيف الكيماوية
+CHM-0192,منظف زجاج 400 مل,Glass Cleaner 400 ml,1,مواد التنظيف الكيماوية
+CHM-0193,منظف زجاج 650 مل,Glass Cleaner 650 ml,1,مواد التنظيف الكيماوية
+CHM-0194,منظف زجاج أسيل 650 مل,Aseel Glass Cleaner 650 ml,1,مواد التنظيف الكيماوية
+CHM-0195,منظف زجاج الندى 650 مل,Al-Nada Glass Cleaner 650 ml,1,مواد التنظيف الكيماوية
+CHM-0196,منظف زجاج بخاخ 250 مل,Glass Cleaner Spray 250 ml,1,مواد التنظيف الكيماوية
+CHM-0197,منظف زجاج بريق 630 مل,Bareeq Glass Cleaner 630 ml,1,مواد التنظيف الكيماوية
+CHM-0198,منظف زجاج جرين سيل 3.78 لتر,Green Seal Glass Cleaner 3.78 L,1,مواد التنظيف الكيماوية
+CHM-0199,منظف زجاج داك 400 مل,DAC Glass Cleaner 400 ml,1,مواد التنظيف الكيماوية
+CHM-0200,منظف زجاج داك 500 مل,DAC Glass Cleaner 500 ml,1,مواد التنظيف الكيماوية
+CHM-0201,منظف زجاج داك 650 مل,DAC Glass Cleaner 650 ml,1,مواد التنظيف الكيماوية
+CHM-0202,منظف زجاج داك 750 مل,DAC Glass Cleaner 750 ml,1,مواد التنظيف الكيماوية
+CHM-0203,منظف زجاج دكتور سانتكس 650 مل,Dr. Santex Glass Cleaner 650 ml,1,مواد التنظيف الكيماوية
+CHM-0204,منظف زجاج ديكسي 600 مل,Dixie Glass Cleaner 600 ml,1,مواد التنظيف الكيماوية
+CHM-0205,منظف زجاج للتعبئة 1 جالون,Glass Cleaner Refill 1 gal,1,مواد التنظيف الكيماوية
+CHM-0206,منظف زجاج ويندولين 600 مل,Windolene Glass Cleaner 600 ml,1,مواد التنظيف الكيماوية
+CHM-0207,منظف سجاد أومينو مع فرشاة 300 مل,Omino Carpet Cleaner with Brush 300 ml,1,مواد التنظيف الكيماوية
+CHM-0208,منظف سجاد جرين سيل 3.78 لتر,Green Seal Carpet Cleaner 3.78 L,1,مواد التنظيف الكيماوية
+CHM-0209,منظف سجاد دكتور بيكمان,Dr. Beckmann Carpet Cleaner,1,مواد التنظيف الكيماوية
+CHM-0210,منظف سجاد موبي مع فرشاة,Mobi Carpet Cleaner with Brush,1,مواد التنظيف الكيماوية
+CHM-0211,منظف سجاد وكنب أومينو رغوي 300 مل,Omino Foam Carpet & Sofa Cleaner 300 ml,1,مواد التنظيف الكيماوية
+CHM-0212,منظف شامل داستي أصفر 1 لتر,"Dasty All-Purpose Cleaner, Yellow, 1 L",1,مواد التنظيف الكيماوية
+CHM-0213,منظف شامل ديفينس 1 لتر,Defense All-Purpose Cleaner 1 L,1,مواد التنظيف الكيماوية
+CHM-0214,منظف صناعي SG Crystal مقاس 3.78 لتر,SG Crystal Industrial Cleaner 3.78 L,1,مواد التنظيف الكيماوية
+CHM-0215,منظف عام كلوركس 470 مل,Clorox General Cleaner 470 ml,1,مواد التنظيف الكيماوية
+CHM-0216,منظف متعدد الأغراض دافا 4 لتر,Dava Multi-Purpose Cleaner 4 L,1,مواد التنظيف الكيماوية
+CHM-0217,منظف متعدد الأغراض لوجيك 1 لتر,Logic Multi-Purpose Cleaner 1 L,1,مواد التنظيف الكيماوية
+CHM-0218,منظف متعدد الأغراض موبي,Mobi Multi-Purpose Cleaner,1,مواد التنظيف الكيماوية
+CHM-0219,منظف مرحاض جيف,Jif Toilet Cleaner,1,مواد التنظيف الكيماوية
+CHM-0220,منظف مرحاض ساربكس فلاش 1080 جرام,Sarbex Flash Toilet Cleaner 1080 g,1,مواد التنظيف الكيماوية
+CHM-0221,منظف مرحاض فلاش 800 مل,Flash Toilet Cleaner 800 ml,1,مواد التنظيف الكيماوية
+CHM-0222,منظف مرحاض فلاش أمريكي 946 مل,Flash American Toilet Cleaner 946 ml,1,مواد التنظيف الكيماوية
+CHM-0223,منظف مرحاض فلاش سعودي 1 لتر,Flash Saudi Toilet Cleaner 1 L,1,مواد التنظيف الكيماوية
+CHM-0224,منظف مرحاض كلوركس 709 مل,Clorox Toilet Cleaner 709 ml,1,مواد التنظيف الكيماوية
+CHM-0225,منظف مرحاض هاربيك 500 مل,Harpic Toilet Cleaner 500 ml,1,مواد التنظيف الكيماوية
+CHM-0226,منظف مرحاض هاربيك 750 مل,Harpic Toilet Cleaner 750 ml,1,مواد التنظيف الكيماوية
+CHM-0227,منظف مرحاض هاربيك باور بلس 500 مل,Harpic Power Plus Toilet Cleaner 500 ml,1,مواد التنظيف الكيماوية
+CHM-0228,منظف مطبخ داستي أصفر 1 لتر,"Dasty Kitchen Cleaner, Yellow, 1 L",1,مواد التنظيف الكيماوية
+CHM-0229,منظف مطبخ وأفران موبي 400 مل,Mobi Kitchen & Oven Cleaner 400 ml,1,مواد التنظيف الكيماوية
+CHM-0230,منظف ملابس سائل برسيل 950 مل,Persil Liquid Detergent 950 ml,1,مواد التنظيف الكيماوية
+CHM-0231,منظف ومطهر أرضيات داك 4 لتر,DAC Floor Cleaner & Disinfectant 4 L,1,مواد التنظيف الكيماوية
+CHM-0232,نفتالين أقراص حمام ريكس 160 جرام,Rex Naphthalene Toilet Tablets 160 g,1,مواد التنظيف الكيماوية
+CHM-0233,نفتالين أقراص مغاسل ريكس 100 جرام,Rex Naphthalene Sink Tablets 100 g,1,مواد التنظيف الكيماوية
+CHM-0234,نفتالين الوعل أبيض,"Al-Waal Naphthalene, White",1,مواد التنظيف الكيماوية
+CHM-0235,نفتالين الوعل ملون,"Al-Waal Naphthalene, Coloured",1,مواد التنظيف الكيماوية
+CHM-0236,نفتالين حبوب,Naphthalene Granules,1,مواد التنظيف الكيماوية
+CHM-0237,نفتالين دائري معلق للحمام,Round Hanging Naphthalene Block,1,مواد التنظيف الكيماوية
+CHM-0238,نفتالين كرات بيضاء 225 جرام,White Naphthalene Balls 225 g,1,مواد التنظيف الكيماوية
+CHM-0239,نفتالين كواليتي أبيض 100 جرام,"Quality Naphthalene, White, 100 g",1,مواد التنظيف الكيماوية
+CHM-0240,نفتالين كواليتي ملون 100 جرام,"Quality Naphthalene, Coloured, 100 g",1,مواد التنظيف الكيماوية
 CLN-0001,أداة تلميع شمع بمقبض ألمنيوم,Wax Applicator with Aluminium Handle,2,أدوات التنظيف
 CLN-0002,أداة توزيع المياه على الزجاج 45 سم,Window Water Applicator 45 cm,2,أدوات التنظيف
 CLN-0003,أداة غسيل زجاج ومرايا 10-16 سم,Glass & Mirror Washer 10-16 cm,2,أدوات التنظيف
@@ -264,94 +267,94 @@ CLN-0025,جهاز صابون يدين أوتوماتيكي,Automatic Hand Soap D
 CLN-0026,جهاز معطر جو كهربائي,Electric Air Freshener Dispenser,2,أدوات التنظيف
 CLN-0027,جهاز معطر جو كهربائي كبير,"Electric Air Freshener Dispenser, Large",2,أدوات التنظيف
 CLN-0028,جهاز معطر جو مركزي,Central Air Freshener Device,2,أدوات التنظيف
-CLN-0029,حامل مناديل رول كبير,Large Roll Tissue Holder,2,أدوات التنظيف
-CLN-0030,حامل مناديل كروم,Chrome Tissue Holder,2,أدوات التنظيف
-CLN-0031,دلو بعصارة TTS أصفر 30 لتر,"TTS Bucket with Wringer, Yellow, 30 L",2,أدوات التنظيف
-CLN-0032,رأس بديل لفرشاة المرحاض,Replacement Toilet Brush Head,2,أدوات التنظيف
-CLN-0033,رأس ممسحة قطن 24 أونص,Cotton Mop Head 24 oz,2,أدوات التنظيف
-CLN-0034,رأس ممسحة قطن 400 جرام,Cotton Mop Head 400 g,2,أدوات التنظيف
-CLN-0035,رأس ممسحة قطن شعر,Yarn Cotton Mop Head,2,أدوات التنظيف
-CLN-0036,ربلة لمساحة الزجاج,Squeegee Rubber Blade,2,أدوات التنظيف
-CLN-0037,سكين تنظيف الجدران والزجاج,Wall & Glass Scraper,2,أدوات التنظيف
-CLN-0038,سلك تنظيف ريكس,Rex Steel Scourer,2,أدوات التنظيف
-CLN-0039,سلك تنظيف صحون ستيل,Stainless Steel Dish Scourer,2,أدوات التنظيف
-CLN-0040,سلك مع إسفنج 2 في 1,2-in-1 Scourer with Sponge,2,أدوات التنظيف
-CLN-0041,سلك مع إسفنج موج,Mooj Scouring Pad with Sponge,2,أدوات التنظيف
-CLN-0042,شفاط مرحاض بلاستيك بعصا خشب,Plastic Plunger with Wooden Handle,2,أدوات التنظيف
-CLN-0043,صنفرة تلميع أرضيات بيضاء,"Floor Polishing Pad, White",2,أدوات التنظيف
-CLN-0044,صنفرة تلميع أرضيات سوداء,"Floor Polishing Pad, Black",2,أدوات التنظيف
-CLN-0045,طقم أدوات تنظيف الزجاج,Glass Cleaning Tool Set,2,أدوات التنظيف
-CLN-0046,عبوة بخاخ فارغة 750 مل,Empty Spray Bottle 750 ml,2,أدوات التنظيف
-CLN-0047,عربة تحميل معدنية بأربع عجلات ومطاط حماية,Metal Four-Wheel Cart with Rubber Bumpers,2,أدوات التنظيف
-CLN-0048,عربة دلاء مزدوجة TTS Nickita مقاس 50 لتر إيطالي,TTS Nickita Italian Double Bucket Trolley 50 L,2,أدوات التنظيف
-CLN-0049,عربة دلاء مزدوجة صيني,Chinese Double Bucket Trolley,2,أدوات التنظيف
-CLN-0050,عربة دلاء مزدوجة كروم إيطالي,Italian Chrome Double Bucket Trolley,2,أدوات التنظيف
-CLN-0051,عربة دلاء مزدوجة كروم تركي,Turkish Chrome Double Bucket Trolley,2,أدوات التنظيف
-CLN-0052,عربة دلو صغيرة صفراء 18 لتر,"Small Bucket Trolley, Yellow, 18 L",2,أدوات التنظيف
-CLN-0053,عربة دلو صغيرة مع عصارة 20 لتر,Small Bucket Trolley with Wringer 20 L,2,أدوات التنظيف
-CLN-0054,عربة دلو مفرد أصفر AF08079,"Single Bucket Trolley, Yellow, AF08079",2,أدوات التنظيف
-CLN-0055,عربة دلو مفردة كروم تركي,Turkish Chrome Single Bucket Trolley,2,أدوات التنظيف
-CLN-0056,عربة دلو مفردة كروم حديد,Steel Chrome Single Bucket Trolley,2,أدوات التنظيف
-CLN-0057,عربة نظافة متعددة الوظائف,Multi-Function Janitorial Cart,2,أدوات التنظيف
-CLN-0058,عربة نظافة متكاملة 91 سم,Complete Janitorial Cart 91 cm,2,أدوات التنظيف
-CLN-0059,عصا تلسكوبية 4 متر,Telescopic Pole 4 m,2,أدوات التنظيف
-CLN-0060,عصا خشب للمكنسة,Wooden Broom Stick,2,أدوات التنظيف
-CLN-0061,عصا خشبية أدهى,Adha Wooden Stick,2,أدوات التنظيف
-CLN-0062,عصا مكنسة بدون سن,"Broom Stick, Unthreaded",2,أدوات التنظيف
-CLN-0063,عصا مكنسة بسن,"Broom Stick, Threaded",2,أدوات التنظيف
-CLN-0064,عصا ممسحة 9 متر,Squeegee Pole 9 m,2,أدوات التنظيف
-CLN-0065,علاقة جدارية لأدوات التنظيف T807,Wall Rack for Cleaning Tools T807,2,أدوات التنظيف
-CLN-0066,فرشاة برايت,Bright Brush,2,أدوات التنظيف
-CLN-0067,فرشاة تنظيف حمامات 91 سم,Bathroom Cleaning Brush 91 cm,2,أدوات التنظيف
-CLN-0068,فرشاة حمراء خشنة لتنظيف المواقف,Red Coarse Brush for Parking Areas,2,أدوات التنظيف
-CLN-0069,فرشاة سجاد,Carpet Brush,2,أدوات التنظيف
-CLN-0070,فرشاة صغيرة لأحواض المغاسل,Small Sink Brush,2,أدوات التنظيف
-CLN-0071,فرشاة كنس ناعمة سوداء بعصا 30 سم,"Soft Sweeping Brush with Stick, Black, 30 cm",2,أدوات التنظيف
-CLN-0072,فرشاة مرحاض بقاعدة,Toilet Brush with Holder,2,أدوات التنظيف
-CLN-0073,فرشاة مرحاض بقاعدة الثعلب,Fox Toilet Brush with Holder,2,أدوات التنظيف
-CLN-0074,فرشاة مرحاض بلاستيك برأس قابل للتبديل,Plastic Toilet Brush with Replaceable Head,2,أدوات التنظيف
-CLN-0075,فرشاة مرحاض ستانلس برأس قابل للتبديل,Stainless Toilet Brush with Replaceable Head,2,أدوات التنظيف
-CLN-0076,فرشاة مرحاض نيبكو,Nipco Toilet Brush,2,أدوات التنظيف
-CLN-0077,فرشاة نفاثة Jet Brush,Jet Brush,2,أدوات التنظيف
-CLN-0078,فرشاة يد ناعمة,Soft Hand Brush,2,أدوات التنظيف
-CLN-0079,فرشاة يد ناعمة بمقبض 30 سم,Soft Hand Brush with Handle 30 cm,2,أدوات التنظيف
-CLN-0080,فرشاة يدوية خشنة بمقبض,Coarse Hand Brush with Handle,2,أدوات التنظيف
-CLN-0081,فوطة تمسيح أرضيات 40×40 سم,Floor Cloth 40×40 cm,2,أدوات التنظيف
-CLN-0082,فوطة قطنية للأرضيات,Cotton Floor Cloth,2,أدوات التنظيف
-CLN-0083,فوطة قماش تمسيح ZTC,ZTC Wiping Cloth,2,أدوات التنظيف
-CLN-0084,قرص جلي Americo مقاس 17 بوصة,Americo Floor Pad 17 inch,2,أدوات التنظيف
-CLN-0085,قطن ناعم للتنظيف,Soft Cleaning Cotton,2,أدوات التنظيف
-CLN-0086,قماش أبو صباح 7777 هندي,Abu Sabah 7777 Indian Cloth,2,أدوات التنظيف
-CLN-0087,قماش بديل لممسحة جافة مسطحة,Flat Dry Mop Refill,2,أدوات التنظيف
-CLN-0088,قماش تنظيف أبيض رول 20 ياردة,White Cleaning Cloth Roll 20 yd,2,أدوات التنظيف
-CLN-0089,قماش تنظيف أبيض رول 22 ياردة,White Cleaning Cloth Roll 22 yd,2,أدوات التنظيف
-CLN-0090,قماش تنظيف أبيض رول 40 ياردة,White Cleaning Cloth Roll 40 yd,2,أدوات التنظيف
-CLN-0091,قماش تنظيف أحمر,Red Cleaning Cloth,2,أدوات التنظيف
-CLN-0092,قماش تنظيف فلوريت,Floret Cleaning Cloth,2,أدوات التنظيف
-CLN-0093,قماش تنظيف مكاتب رول 25 ياردة,Office Cleaning Cloth Roll 25 yd,2,أدوات التنظيف
-CLN-0094,قماش قطن أبو شيبة 7777 رول 40 ياردة,Abu Shaiba 7777 Cotton Cloth Roll 40 yd,2,أدوات التنظيف
-CLN-0095,قماش مايكروفايبر 30×30 سم,Microfiber Cloth 30×30 cm,2,أدوات التنظيف
-CLN-0096,قماش مايكروفايبر 30×40 سم,Microfiber Cloth 30×40 cm,2,أدوات التنظيف
-CLN-0097,قماش مايكروفايبر 38×40 سم,Microfiber Cloth 38×40 cm,2,أدوات التنظيف
-CLN-0098,قماش مايكروفايبر 40×40 سم أبيض,"Microfiber Cloth 40×40 cm, White",2,أدوات التنظيف
-CLN-0099,قماش مايكروفايبر 40×40 سم أحمر,"Microfiber Cloth 40×40 cm, Red",2,أدوات التنظيف
-CLN-0100,قماش مايكروفايبر 40×40 سم أخضر,"Microfiber Cloth 40×40 cm, Green",2,أدوات التنظيف
-CLN-0101,قماش مايكروفايبر 40×40 سم أزرق,"Microfiber Cloth 40×40 cm, Blue",2,أدوات التنظيف
-CLN-0102,قماش مايكروفايبر 40×40 سم أصفر,"Microfiber Cloth 40×40 cm, Yellow",2,أدوات التنظيف
-CLN-0103,قماش مايكروفايبر تكسو 50×70 سم,Tixo Microfiber Cloth 50×70 cm,2,أدوات التنظيف
-CLN-0104,قماش مايكروفايبر ريكسو 40×60 سم,Rexo Microfiber Cloth 40×60 cm,2,أدوات التنظيف
-CLN-0105,قماش مايكروفايبر مضاد لتطاير الوبر,Lint-Free Microfiber Cloth,2,أدوات التنظيف
-CLN-0106,كليبس موب بلاستيك,Plastic Mop Clip,2,أدوات التنظيف
-CLN-0107,لافتة أرضية مبللة,Wet Floor Sign,2,أدوات التنظيف
-CLN-0108,لافتة تنظيف جارٍ,Cleaning in Progress Sign,2,أدوات التنظيف
-CLN-0109,لباد جلي أبيض 17 بوصة,"Floor Pad, White, 17 inch",2,أدوات التنظيف
-CLN-0110,لباد جلي أحمر 17 بوصة,"Floor Pad, Red, 17 inch",2,أدوات التنظيف
-CLN-0111,ليف أخضر,Green Scouring Pad,2,أدوات التنظيف
-CLN-0112,مساحة أرضيات 55 سم,Floor Squeegee 55 cm,2,أدوات التنظيف
-CLN-0113,مساحة أرضيات 75 سم,Floor Squeegee 75 cm,2,أدوات التنظيف
-CLN-0114,مساحة أرضيات بلجيكية 35 سم,Belgian Floor Squeegee 35 cm,2,أدوات التنظيف
-CLN-0115,مساحة أرضيات بلجيكية 75 سم,Belgian Floor Squeegee 75 cm,2,أدوات التنظيف
-CLN-0116,مساحة أرضيات عريضة نيبكو 75 سم,Nipco Wide Floor Squeegee 75 cm,2,أدوات التنظيف
+CLN-0029,حامل مناديل كروم,Chrome Tissue Holder,2,أدوات التنظيف
+CLN-0030,دلو بعصارة TTS أصفر 30 لتر,"TTS Bucket with Wringer, Yellow, 30 L",2,أدوات التنظيف
+CLN-0031,رأس بديل لفرشاة المرحاض,Replacement Toilet Brush Head,2,أدوات التنظيف
+CLN-0032,رأس ممسحة قطن 24 أونص,Cotton Mop Head 24 oz,2,أدوات التنظيف
+CLN-0033,رأس ممسحة قطن 400 جرام,Cotton Mop Head 400 g,2,أدوات التنظيف
+CLN-0034,رأس ممسحة قطن شعر,Yarn Cotton Mop Head,2,أدوات التنظيف
+CLN-0035,ربلة لمساحة الزجاج,Squeegee Rubber Blade,2,أدوات التنظيف
+CLN-0036,سكين تنظيف الجدران والزجاج,Wall & Glass Scraper,2,أدوات التنظيف
+CLN-0037,سلك تنظيف ريكس,Rex Steel Scourer,2,أدوات التنظيف
+CLN-0038,سلك تنظيف صحون ستيل,Stainless Steel Dish Scourer,2,أدوات التنظيف
+CLN-0039,سلك مع إسفنج 2 في 1,2-in-1 Scourer with Sponge,2,أدوات التنظيف
+CLN-0040,سلك مع إسفنج موج,Mooj Scouring Pad with Sponge,2,أدوات التنظيف
+CLN-0041,شفاط مرحاض بلاستيك بعصا خشب,Plastic Plunger with Wooden Handle,2,أدوات التنظيف
+CLN-0042,صنفرة تلميع أرضيات بيضاء,"Floor Polishing Pad, White",2,أدوات التنظيف
+CLN-0043,صنفرة تلميع أرضيات سوداء,"Floor Polishing Pad, Black",2,أدوات التنظيف
+CLN-0044,طقم أدوات تنظيف الزجاج,Glass Cleaning Tool Set,2,أدوات التنظيف
+CLN-0045,عبوة بخاخ فارغة 750 مل,Empty Spray Bottle 750 ml,2,أدوات التنظيف
+CLN-0046,عربة تحميل معدنية بأربع عجلات ومطاط حماية,Metal Four-Wheel Cart with Rubber Bumpers,2,أدوات التنظيف
+CLN-0047,عربة دلاء مزدوجة TTS Nickita مقاس 50 لتر إيطالي,TTS Nickita Italian Double Bucket Trolley 50 L,2,أدوات التنظيف
+CLN-0048,عربة دلاء مزدوجة صيني,Chinese Double Bucket Trolley,2,أدوات التنظيف
+CLN-0049,عربة دلاء مزدوجة كروم إيطالي,Italian Chrome Double Bucket Trolley,2,أدوات التنظيف
+CLN-0050,عربة دلاء مزدوجة كروم تركي,Turkish Chrome Double Bucket Trolley,2,أدوات التنظيف
+CLN-0051,عربة دلو صغيرة صفراء 18 لتر,"Small Bucket Trolley, Yellow, 18 L",2,أدوات التنظيف
+CLN-0052,عربة دلو صغيرة مع عصارة 20 لتر,Small Bucket Trolley with Wringer 20 L,2,أدوات التنظيف
+CLN-0053,عربة دلو مفرد أصفر AF08079,"Single Bucket Trolley, Yellow, AF08079",2,أدوات التنظيف
+CLN-0054,عربة دلو مفردة كروم تركي,Turkish Chrome Single Bucket Trolley,2,أدوات التنظيف
+CLN-0055,عربة دلو مفردة كروم حديد,Steel Chrome Single Bucket Trolley,2,أدوات التنظيف
+CLN-0056,عربة نظافة متعددة الوظائف,Multi-Function Janitorial Cart,2,أدوات التنظيف
+CLN-0057,عربة نظافة متكاملة 91 سم,Complete Janitorial Cart 91 cm,2,أدوات التنظيف
+CLN-0058,عصا تلسكوبية 4 متر,Telescopic Pole 4 m,2,أدوات التنظيف
+CLN-0059,عصا خشبية أدهى,Adha Wooden Stick,2,أدوات التنظيف
+CLN-0060,عصا مكنسة خشب بدون سن,"Wooden Broom Stick, Unthreaded",2,أدوات التنظيف
+CLN-0061,عصا مكنسة خشب بسن,"Wooden Broom Stick, Threaded",2,أدوات التنظيف
+CLN-0062,عصا ممسحة 9 متر,Squeegee Pole 9 m,2,أدوات التنظيف
+CLN-0063,علاقة جدارية لأدوات التنظيف T807,Wall Rack for Cleaning Tools T807,2,أدوات التنظيف
+CLN-0064,فرشاة برايت,Bright Brush,2,أدوات التنظيف
+CLN-0065,فرشاة تنظيف حمامات 20×5 سم,Bathroom Cleaning Brush 20×5 cm,2,أدوات التنظيف
+CLN-0066,فرشاة تنظيف حمامات 91 سم,Bathroom Cleaning Brush 91 cm,2,أدوات التنظيف
+CLN-0067,فرشاة حمراء خشنة لتنظيف المواقف,Red Coarse Brush for Parking Areas,2,أدوات التنظيف
+CLN-0068,فرشاة سجاد,Carpet Brush,2,أدوات التنظيف
+CLN-0069,فرشاة صغيرة لأحواض المغاسل,Small Sink Brush,2,أدوات التنظيف
+CLN-0070,فرشاة كنس ناعمة سوداء بعصا 30 سم,"Soft Sweeping Brush with Stick, Black, 30 cm",2,أدوات التنظيف
+CLN-0071,فرشاة مرحاض بقاعدة,Toilet Brush with Holder,2,أدوات التنظيف
+CLN-0072,فرشاة مرحاض بقاعدة الثعلب,Fox Toilet Brush with Holder,2,أدوات التنظيف
+CLN-0073,فرشاة مرحاض بلاستيك برأس قابل للتبديل,Plastic Toilet Brush with Replaceable Head,2,أدوات التنظيف
+CLN-0074,فرشاة مرحاض ستانلس برأس قابل للتبديل,Stainless Toilet Brush with Replaceable Head,2,أدوات التنظيف
+CLN-0075,فرشاة مرحاض نيبكو,Nipco Toilet Brush,2,أدوات التنظيف
+CLN-0076,فرشاة نفاثة Jet Brush,Jet Brush,2,أدوات التنظيف
+CLN-0077,فرشاة يد ناعمة,Soft Hand Brush,2,أدوات التنظيف
+CLN-0078,فرشاة يد ناعمة بمقبض 30 سم,Soft Hand Brush with Handle 30 cm,2,أدوات التنظيف
+CLN-0079,فرشاة يدوية خشنة بمقبض,Coarse Hand Brush with Handle,2,أدوات التنظيف
+CLN-0080,فوطة تمسيح أرضيات 40×40 سم,Floor Cloth 40×40 cm,2,أدوات التنظيف
+CLN-0081,فوطة قطنية للأرضيات,Cotton Floor Cloth,2,أدوات التنظيف
+CLN-0082,فوطة قماش تمسيح ZTC,ZTC Wiping Cloth,2,أدوات التنظيف
+CLN-0083,قرص جلي Americo مقاس 17 بوصة,Americo Floor Pad 17 inch,2,أدوات التنظيف
+CLN-0084,قطن ناعم للتنظيف,Soft Cleaning Cotton,2,أدوات التنظيف
+CLN-0085,قماش أبو صباح 7777 هندي,Abu Sabah 7777 Indian Cloth,2,أدوات التنظيف
+CLN-0086,قماش بديل لممسحة جافة مسطحة,Flat Dry Mop Refill,2,أدوات التنظيف
+CLN-0087,قماش تنظيف أبيض رول 20 ياردة,White Cleaning Cloth Roll 20 yd,2,أدوات التنظيف
+CLN-0088,قماش تنظيف أبيض رول 22 ياردة,White Cleaning Cloth Roll 22 yd,2,أدوات التنظيف
+CLN-0089,قماش تنظيف أبيض رول 40 ياردة,White Cleaning Cloth Roll 40 yd,2,أدوات التنظيف
+CLN-0090,قماش تنظيف أحمر,Red Cleaning Cloth,2,أدوات التنظيف
+CLN-0091,قماش تنظيف فلوريت,Floret Cleaning Cloth,2,أدوات التنظيف
+CLN-0092,قماش تنظيف مكاتب رول 25 ياردة,Office Cleaning Cloth Roll 25 yd,2,أدوات التنظيف
+CLN-0093,قماش قطن أبو شيبة 7777 رول 40 ياردة,Abu Shaiba 7777 Cotton Cloth Roll 40 yd,2,أدوات التنظيف
+CLN-0094,قماش مايكروفايبر 30×30 سم,Microfiber Cloth 30×30 cm,2,أدوات التنظيف
+CLN-0095,قماش مايكروفايبر 30×40 سم,Microfiber Cloth 30×40 cm,2,أدوات التنظيف
+CLN-0096,قماش مايكروفايبر 38×40 سم,Microfiber Cloth 38×40 cm,2,أدوات التنظيف
+CLN-0097,قماش مايكروفايبر 40×40 سم أبيض,"Microfiber Cloth 40×40 cm, White",2,أدوات التنظيف
+CLN-0098,قماش مايكروفايبر 40×40 سم أحمر,"Microfiber Cloth 40×40 cm, Red",2,أدوات التنظيف
+CLN-0099,قماش مايكروفايبر 40×40 سم أخضر,"Microfiber Cloth 40×40 cm, Green",2,أدوات التنظيف
+CLN-0100,قماش مايكروفايبر 40×40 سم أزرق,"Microfiber Cloth 40×40 cm, Blue",2,أدوات التنظيف
+CLN-0101,قماش مايكروفايبر 40×40 سم أصفر,"Microfiber Cloth 40×40 cm, Yellow",2,أدوات التنظيف
+CLN-0102,قماش مايكروفايبر تكسو 50×70 سم,Tixo Microfiber Cloth 50×70 cm,2,أدوات التنظيف
+CLN-0103,قماش مايكروفايبر ريكسو 40×60 سم,Rexo Microfiber Cloth 40×60 cm,2,أدوات التنظيف
+CLN-0104,قماش مايكروفايبر مضاد لتطاير الوبر,Lint-Free Microfiber Cloth,2,أدوات التنظيف
+CLN-0105,كليبس موب بلاستيك,Plastic Mop Clip,2,أدوات التنظيف
+CLN-0106,لافتة أرضية مبللة,Wet Floor Sign,2,أدوات التنظيف
+CLN-0107,لافتة تنظيف جارٍ,Cleaning in Progress Sign,2,أدوات التنظيف
+CLN-0108,لباد جلي أبيض 17 بوصة,"Floor Pad, White, 17 inch",2,أدوات التنظيف
+CLN-0109,لباد جلي أحمر 17 بوصة,"Floor Pad, Red, 17 inch",2,أدوات التنظيف
+CLN-0110,ليف أخضر,Green Scouring Pad,2,أدوات التنظيف
+CLN-0111,مساحة أرضيات 55 سم,Floor Squeegee 55 cm,2,أدوات التنظيف
+CLN-0112,مساحة أرضيات 75 سم,Floor Squeegee 75 cm,2,أدوات التنظيف
+CLN-0113,مساحة أرضيات بلجيكية 35 سم,Belgian Floor Squeegee 35 cm,2,أدوات التنظيف
+CLN-0114,مساحة أرضيات بلجيكية 75 سم,Belgian Floor Squeegee 75 cm,2,أدوات التنظيف
+CLN-0115,مساحة أرضيات عريضة نيبكو 75 سم,Nipco Wide Floor Squeegee 75 cm,2,أدوات التنظيف
+CLN-0116,مساحة بلاستيك 45 سم,Plastic Squeegee 45 cm,2,أدوات التنظيف
 CLN-0117,مساحة بلاستيك نيبكو,Nipco Plastic Squeegee,2,أدوات التنظيف
 CLN-0118,مساحة خشب وبلاستيك 35 سم,Wood & Plastic Squeegee 35 cm,2,أدوات التنظيف
 CLN-0119,مساحة خشب وبلاستيك 55 سم,Wood & Plastic Squeegee 55 cm,2,أدوات التنظيف
@@ -403,48 +406,51 @@ CLN-0164,ممسحة فتالة كبيرة,"String Mop, Large",2,أدوات ال�
 CLN-0165,ممسحة قطن الشبح,Al-Shabah Cotton Mop,2,أدوات التنظيف
 CLN-0166,ممسحة قطن ألمنيوم ريكس صغيرة 40 سم,"Rex Aluminium Cotton Mop, Small, 40 cm",2,أدوات التنظيف
 CLN-0167,ممسحة قطن بعصا كبيرة,"Cotton Mop with Stick, Large",2,أدوات التنظيف
-CLN-0168,ممسحة قطن تايواني كبيرة,"Taiwanese Cotton Mop, Large",2,أدوات التنظيف
-CLN-0169,ممسحة قطن دكسا 400 جرام,Dexa Cotton Mop 400 g,2,أدوات التنظيف
-CLN-0170,ممسحة قطن ديدو كبيرة TB-30,"Dido Cotton Mop, Large, TB-30",2,أدوات التنظيف
-CLN-0171,ممسحة قطن راف بعصا حديد 400 جرام,Raf Cotton Mop with Metal Stick 400 g,2,أدوات التنظيف
-CLN-0172,ممسحة قطن ريكس 310 جرام,Rex Cotton Mop 310 g,2,أدوات التنظيف
-CLN-0173,ممسحة قطن ريكسو تايواني,Rexo Taiwanese Cotton Mop,2,أدوات التنظيف
-CLN-0174,ممسحة قطن سوبر ماكس,Super Max Cotton Mop,2,أدوات التنظيف
-CLN-0175,ممسحة قطن سيراميك 40 سم,Ceramic Cotton Mop 40 cm,2,أدوات التنظيف
-CLN-0176,ممسحة قطن سيراميك 60 سم,Ceramic Cotton Mop 60 cm,2,أدوات التنظيف
-CLN-0177,ممسحة كاتشر,Catcher Mop,2,أدوات التنظيف
-CLN-0178,منشفة مايكروفايبر جلد غزال 30×40 سم,Chamois Microfiber Towel 30×40 cm,2,أدوات التنظيف
-CLN-0179,منشفة مايكروفايبر راف 400 جرام,Raf Microfiber Towel 400 g,2,أدوات التنظيف
-CLN-0180,منشفة مطبخ ناعمة,Soft Kitchen Towel,2,أدوات التنظيف
-CLN-0181,منفضة ريش كبيرة,"Feather Duster, Large",2,أدوات التنظيف
-CLN-0182,موزع صابون رغوة يدوي 500 مل,Manual Foam Soap Dispenser 500 ml,2,أدوات التنظيف
-CLN-0183,موزع صابون سائل بلاستيك,Plastic Liquid Soap Dispenser,2,أدوات التنظيف
-CLN-0184,موزع صابون سائل يدوي Qtech أبيض 1 لتر,"Qtech Manual Liquid Soap Dispenser, White, 1 L",2,أدوات التنظيف
-CLN-0185,موزع صابون يدوي تيلا 1 لتر,Tella Manual Soap Dispenser 1 L,2,أدوات التنظيف
-CLN-0186,موزع عطر Diffuser Aroma A1 V3.1,Aroma Diffuser A1 V3.1,2,أدوات التنظيف
-CLN-0187,موزع عطر Diffuser Aroma AE106,Aroma Diffuser AE106,2,أدوات التنظيف
-CLN-0188,موزع عطر Diffuser Aroma K401 أسود,"Aroma Diffuser K401, Black",2,أدوات التنظيف
-CLN-0189,موزع عطر Diffuser Aroma S-80B أبيض,"Aroma Diffuser S-80B, White",2,أدوات التنظيف
-CLN-0190,موزع عطر Diffuser Aroma S-80B أسود,"Aroma Diffuser S-80B, Black",2,أدوات التنظيف
-CLN-0191,موزع عطر Diffuser Aroma S-500 أبيض,"Aroma Diffuser S-500, White",2,أدوات التنظيف
-CLN-0192,موزع عطر Diffuser Aroma S-1000 أبيض,"Aroma Diffuser S-1000, White",2,أدوات التنظيف
-CLN-0193,موزع عطر Diffuser Aroma S-1000 أسود,"Aroma Diffuser S-1000, Black",2,أدوات التنظيف
-CLN-0194,موزع عطر Diffuser Aroma SE005,Aroma Diffuser SE005,2,أدوات التنظيف
-CLN-0195,موزع عطر Diffuser Aroma SE6400,Aroma Diffuser SE6400,2,أدوات التنظيف
-CLN-0196,موزع معقم دورة مياه أبيض LED/WK,"Toilet Sanitizer Dispenser, White, LED/WK",2,أدوات التنظيف
-CLN-0197,موزع معقم سائل بلاستيك,Plastic Liquid Sanitizer Dispenser,2,أدوات التنظيف
-CLN-0198,موزع مناديل أبيض OG1,"Tissue Dispenser, White, OG1",2,أدوات التنظيف
-CLN-0199,موزع مناديل أسود OG1B,"Tissue Dispenser, Black, OG1B",2,أدوات التنظيف
-CLN-0200,موزع مناديل أسود شفاف OG1TB,"Tissue Dispenser, Transparent Black, OG1TB",2,أدوات التنظيف
-CLN-0201,موزع مناديل أوتوكت ألماني أبيض,"German Autocut Tissue Dispenser, White",2,أدوات التنظيف
-CLN-0202,موزع مناديل أوتوكت ألماني أسود,"German Autocut Tissue Dispenser, Black",2,أدوات التنظيف
-CLN-0203,موزع مناديل أوتوكت بحساس,Sensor Autocut Tissue Dispenser,2,أدوات التنظيف
-CLN-0204,موزع مناديل أوتوماتيك Qtech أبيض,"Qtech Automatic Tissue Dispenser, White",2,أدوات التنظيف
-CLN-0205,موزع مناديل حمام مصغر أبيض MJ1W,"Mini Toilet Tissue Dispenser, White, MJ1W",2,أدوات التنظيف
-CLN-0206,موزع مناديل سي فولد أبيض,"C-Fold Tissue Dispenser, White",2,أدوات التنظيف
-CLN-0207,موزع مناديل سي فولد أسود,"C-Fold Tissue Dispenser, Black",2,أدوات التنظيف
-CLN-0208,موزع مناديل شفاف أبيض,Transparent White Tissue Dispenser,2,أدوات التنظيف
-CLN-0209,وعاء صابون سائل ستانلس ستيل 300 مل,Stainless Steel Liquid Soap Container 300 ml,2,أدوات التنظيف
+CLN-0168,ممسحة قطن بيضاء KC مقاس 400 جرام,"KC Cotton Mop, White, 400 g",2,أدوات التنظيف
+CLN-0169,ممسحة قطن تايواني كبيرة,"Taiwanese Cotton Mop, Large",2,أدوات التنظيف
+CLN-0170,ممسحة قطن دكسا 6002 مقاس 400 جرام,Dexa 6002 Cotton Mop 400 g,2,أدوات التنظيف
+CLN-0171,ممسحة قطن دكسا 7011 مقاس 400 جرام,Dexa 7011 Cotton Mop 400 g,2,أدوات التنظيف
+CLN-0172,ممسحة قطن ديدو كبيرة TB-30,"Dido Cotton Mop, Large, TB-30",2,أدوات التنظيف
+CLN-0173,ممسحة قطن راف بعصا حديد 400 جرام,Raf Cotton Mop with Metal Stick 400 g,2,أدوات التنظيف
+CLN-0174,ممسحة قطن ريكس 310 جرام,Rex Cotton Mop 310 g,2,أدوات التنظيف
+CLN-0175,ممسحة قطن ريكسو تايواني,Rexo Taiwanese Cotton Mop,2,أدوات التنظيف
+CLN-0176,ممسحة قطن سوبر ماكس,Super Max Cotton Mop,2,أدوات التنظيف
+CLN-0177,ممسحة قطن سيراميك 40 سم,Ceramic Cotton Mop 40 cm,2,أدوات التنظيف
+CLN-0178,ممسحة قطن سيراميك 60 سم,Ceramic Cotton Mop 60 cm,2,أدوات التنظيف
+CLN-0179,ممسحة كاتشر,Catcher Mop,2,أدوات التنظيف
+CLN-0180,منشفة مايكروفايبر جلد غزال 30×40 سم,Chamois Microfiber Towel 30×40 cm,2,أدوات التنظيف
+CLN-0181,منشفة مايكروفايبر راف 400 جرام,Raf Microfiber Towel 400 g,2,أدوات التنظيف
+CLN-0182,منشفة مطبخ ناعمة,Soft Kitchen Towel,2,أدوات التنظيف
+CLN-0183,منفضة ريش كبيرة,"Feather Duster, Large",2,أدوات التنظيف
+CLN-0184,موزع صابون رغوة يدوي 500 مل,Manual Foam Soap Dispenser 500 ml,2,أدوات التنظيف
+CLN-0185,موزع صابون سائل بلاستيك,Plastic Liquid Soap Dispenser,2,أدوات التنظيف
+CLN-0186,موزع صابون سائل يدوي Qtech أبيض 1 لتر,"Qtech Manual Liquid Soap Dispenser, White, 1 L",2,أدوات التنظيف
+CLN-0187,موزع صابون يدوي تيلا 1 لتر,Tella Manual Soap Dispenser 1 L,2,أدوات التنظيف
+CLN-0188,موزع عطر Diffuser Aroma A1 V3.1,Aroma Diffuser A1 V3.1,2,أدوات التنظيف
+CLN-0189,موزع عطر Diffuser Aroma AE106,Aroma Diffuser AE106,2,أدوات التنظيف
+CLN-0190,موزع عطر Diffuser Aroma K401 أسود,"Aroma Diffuser K401, Black",2,أدوات التنظيف
+CLN-0191,موزع عطر Diffuser Aroma S-80B أبيض,"Aroma Diffuser S-80B, White",2,أدوات التنظيف
+CLN-0192,موزع عطر Diffuser Aroma S-80B أسود,"Aroma Diffuser S-80B, Black",2,أدوات التنظيف
+CLN-0193,موزع عطر Diffuser Aroma S-500 أبيض,"Aroma Diffuser S-500, White",2,أدوات التنظيف
+CLN-0194,موزع عطر Diffuser Aroma S-1000 أبيض,"Aroma Diffuser S-1000, White",2,أدوات التنظيف
+CLN-0195,موزع عطر Diffuser Aroma S-1000 أسود,"Aroma Diffuser S-1000, Black",2,أدوات التنظيف
+CLN-0196,موزع عطر Diffuser Aroma SE005,Aroma Diffuser SE005,2,أدوات التنظيف
+CLN-0197,موزع عطر Diffuser Aroma SE6400,Aroma Diffuser SE6400,2,أدوات التنظيف
+CLN-0198,موزع معقم دورة مياه أبيض LED/WK,"Toilet Sanitizer Dispenser, White, LED/WK",2,أدوات التنظيف
+CLN-0199,موزع معقم سائل بلاستيك,Plastic Liquid Sanitizer Dispenser,2,أدوات التنظيف
+CLN-0200,موزع مناديل أبيض OG1,"Tissue Dispenser, White, OG1",2,أدوات التنظيف
+CLN-0201,موزع مناديل أسود OG1B,"Tissue Dispenser, Black, OG1B",2,أدوات التنظيف
+CLN-0202,موزع مناديل أسود شفاف OG1TB,"Tissue Dispenser, Transparent Black, OG1TB",2,أدوات التنظيف
+CLN-0203,موزع مناديل أوتوكت ألماني أبيض,"German Autocut Tissue Dispenser, White",2,أدوات التنظيف
+CLN-0204,موزع مناديل أوتوكت ألماني أسود,"German Autocut Tissue Dispenser, Black",2,أدوات التنظيف
+CLN-0205,موزع مناديل أوتوكت بحساس أسود,"Sensor Autocut Tissue Dispenser, Black",2,أدوات التنظيف
+CLN-0206,موزع مناديل أوتوماتيك Qtech أبيض,"Qtech Automatic Tissue Dispenser, White",2,أدوات التنظيف
+CLN-0207,موزع مناديل حمام مصغر أبيض MJ1W,"Mini Toilet Tissue Dispenser, White, MJ1W",2,أدوات التنظيف
+CLN-0208,موزع مناديل رول كبير سحب مركزي,Centre-Pull Large Roll Tissue Dispenser,2,أدوات التنظيف
+CLN-0209,موزع مناديل سي فولد أبيض,"C-Fold Tissue Dispenser, White",2,أدوات التنظيف
+CLN-0210,موزع مناديل سي فولد أسود,"C-Fold Tissue Dispenser, Black",2,أدوات التنظيف
+CLN-0211,موزع مناديل شفاف أبيض,Transparent White Tissue Dispenser,2,أدوات التنظيف
+CLN-0212,وعاء صابون سائل ستانلس ستيل 300 مل,Stainless Steel Liquid Soap Container 300 ml,2,أدوات التنظيف
 CON-0001,صحن بلاستيك الإناء الذهبي مقاس 7,Golden Vessel Plastic Plate Size 7,3,مستهلكات
 CON-0002,صحن ورقي كرافت TR1,Kraft Paper Plate TR1,3,مستهلكات
 CON-0003,غطاء رأس,Disposable Head Cover,3,مستهلكات
@@ -522,7 +528,7 @@ CON-0074,كيس نفايات 120 جالون أسود,"Trash Bag 120 gal, Black",
 CON-0075,كيس نفايات 120 جالون أصفر طبي,"Trash Bag 120 gal, Yellow Medical",3,مستهلكات
 CON-0076,كيس نفايات 120 جالون شفاف,"Trash Bag 120 gal, Clear",3,مستهلكات
 CON-0077,كيس نفايات ASL/YES 10 جالون,ASL/YES Trash Bag 10 gal,3,مستهلكات
-CON-0078,كيس نفايات ATQ 10 جالون,ATQ Trash Bag 10 gal,3,مستهلكات
+CON-0078,كيس نفايات ATQ 10 جالون أزرق,"ATQ Trash Bag 10 gal, Blue",3,مستهلكات
 CON-0079,كيس نفايات HMC 120 جالون,HMC Trash Bag 120 gal,3,مستهلكات
 CON-0080,كيس نفايات SPF 50 جالون,SPF Trash Bag 50 gal,3,مستهلكات
 CON-0081,كيس نفايات YES 20 جالون,YES Trash Bag 20 gal,3,مستهلكات
@@ -543,85 +549,89 @@ CON-0095,كيس نفايات بلال 70 جالون,Bilal Trash Bag 70 gal,3,م�
 CON-0096,كيس نفايات بلدية الصقر 70 جالون,Al Saqr Trash Bag 70 gal,3,مستهلكات
 CON-0097,كيس نفايات ثقة 50 جالون,Thiqa Trash Bag 50 gal,3,مستهلكات
 CON-0098,كيس نفايات ثقة 70 جالون,Thiqa Trash Bag 70 gal,3,مستهلكات
-CON-0099,كيس نفايات سابك 70 جالون,SABIC Trash Bag 70 gal,3,مستهلكات
-CON-0100,كيس نفايات سميك سابك 50 جالون,SABIC Heavy-Duty Trash Bag 50 gal,3,مستهلكات
-CON-0101,كيس نفايات شمس 30 جالون,Shams Trash Bag 30 gal,3,مستهلكات
-CON-0102,كيس نفايات عوافي 10 جالون,Awafi Trash Bag 10 gal,3,مستهلكات
-CON-0103,كيس نفايات لؤلؤة 10 جالون,Lulua Trash Bag 10 gal,3,مستهلكات
-CON-0104,كيس نفايات لؤلؤة 30 جالون,Lulua Trash Bag 30 gal,3,مستهلكات
-CON-0105,كيس نفايات لونق لايف 10 جالون أزرق,"Long Life Trash Bag 10 gal, Blue",3,مستهلكات
-CON-0106,كيس نفايات ملون 50×60 سم مقاس 15 لتر,"Trash Bag, Coloured, 50×60 cm, 15 L",3,مستهلكات
-CON-0107,محراك خشب صغير 140 مم,Wooden Stirrer 140 mm,3,مستهلكات
-CON-0108,ملعقة شاي بلاستيك سوداء صغيرة,"Plastic Tea Spoon, Black, Small",3,مستهلكات
-CON-0109,مناديل إنترفولد,Interfold Tissues,3,مستهلكات
-CON-0110,مناديل إنترفولد حلا,Hala Interfold Tissues,3,مستهلكات
-CON-0111,مناديل إنترفولد خضراء,"Interfold Tissues, Green",3,مستهلكات
-CON-0112,مناديل إنترفولد زرقاء,"Interfold Tissues, Blue",3,مستهلكات
-CON-0113,مناديل إنترفولد سانيتا,Sanita Interfold Tissues,3,مستهلكات
-CON-0114,مناديل إنترفولد سانيتا سوبر تاول,Sanita Super Towel Interfold Tissues,3,مستهلكات
-CON-0115,مناديل إنترفولد سايا,Saya Interfold Tissues,3,مستهلكات
-CON-0116,مناديل إنترفولد فاين,Fine Interfold Tissues,3,مستهلكات
-CON-0117,مناديل أوتوكت رول,Autocut Roll,3,مستهلكات
-CON-0118,مناديل أوتوكت رول بوابة,Bawaba Autocut Roll,3,مستهلكات
-CON-0119,مناديل أوتوكت رول جولدن بوينو,Golden Bueno Autocut Roll,3,مستهلكات
-CON-0120,مناديل أوتوكت رول سندس,Sondos Autocut Roll,3,مستهلكات
-CON-0121,مناديل أوتوكت رول كلينكس,Kleenex Autocut Roll,3,مستهلكات
-CON-0122,مناديل أوتوكت رول هلا,Hala Autocut Roll,3,مستهلكات
-CON-0123,مناديل أوتوكت رول وايبر,Wiper Autocut Roll,3,مستهلكات
-CON-0124,مناديل تمسيح كلينكس زرقاء,"Kleenex Wiping Tissues, Blue",3,مستهلكات
-CON-0125,مناديل حمام رول,Toilet Roll,3,مستهلكات
-CON-0126,مناديل حمام رول أوكتاد أركان الأندلس 3 طبقات,"Oktad Arkan Al-Andalus Toilet Roll, 3-Ply",3,مستهلكات
-CON-0127,مناديل حمام رول جلانس,Glance Toilet Roll,3,مستهلكات
-CON-0128,مناديل حمام رول ديمة 4 طبقات,"Deema Toilet Roll, 4-Ply",3,مستهلكات
-CON-0129,مناديل حمام رول زهرة,Zahra Toilet Roll,3,مستهلكات
-CON-0130,مناديل حمام رول ساندي,Sandy Toilet Roll,3,مستهلكات
-CON-0131,مناديل حمام رول سنا,Sana Toilet Roll,3,مستهلكات
-CON-0132,مناديل حمام رول سيتي,City Toilet Roll,3,مستهلكات
-CON-0133,مناديل حمام رول فاين,Fine Toilet Roll,3,مستهلكات
-CON-0134,مناديل حمام رول فاين كومفورت,Fine Comfort Toilet Roll,3,مستهلكات
-CON-0135,مناديل حمام رول لنا,Lana Toilet Roll,3,مستهلكات
-CON-0136,مناديل حمام رول مشوار,Mishwar Toilet Roll,3,مستهلكات
-CON-0137,مناديل حمام رول ممتعة,Mumtia Toilet Roll,3,مستهلكات
-CON-0138,مناديل حمام مربعة,Square Toilet Tissues,3,مستهلكات
-CON-0139,مناديل حمام مربعة فاين,Fine Square Toilet Tissues,3,مستهلكات
-CON-0140,مناديل حمام مربعة كلينكس,Kleenex Square Toilet Tissues,3,مستهلكات
-CON-0141,مناديل رول سحاب فاين,Fine Centre-Pull Roll,3,مستهلكات
-CON-0142,مناديل سفرة ساندويتش برو SRV,Sandwich Pro SRV Napkins,3,مستهلكات
-CON-0143,مناديل سي فولد بوابة هومي,Bawabat Homey C-Fold Tissues,3,مستهلكات
-CON-0144,مناديل سي فولد سيتي,City C-Fold Tissues,3,مستهلكات
-CON-0145,مناديل سي فولد فاين,Fine C-Fold Tissues,3,مستهلكات
-CON-0146,مناديل علبة,Boxed Tissues,3,مستهلكات
-CON-0147,مناديل علبة بشعار الجهة,Boxed Tissues with Client Logo,3,مستهلكات
-CON-0148,مناديل علبة جود,Joud Boxed Tissues,3,مستهلكات
-CON-0149,مناديل علبة سانيتا,Sanita Boxed Tissues,3,مستهلكات
-CON-0150,مناديل علبة سيفين,Seven Boxed Tissues,3,مستهلكات
-CON-0151,مناديل علبة فاين,Fine Boxed Tissues,3,مستهلكات
-CON-0152,مناديل علبة كبيرة 200 منديل,"Boxed Tissues, Large, 200 Sheets",3,مستهلكات
-CON-0153,مناديل علبة كلينكس,Kleenex Boxed Tissues,3,مستهلكات
-CON-0154,مناديل علبة كينزا,Kenza Boxed Tissues,3,مستهلكات
-CON-0155,مناديل علبة مشوار,Mishwar Boxed Tissues,3,مستهلكات
-CON-0156,مناديل ماكسي رول 300 متر,Maxi Roll 300 m,3,مستهلكات
-CON-0157,مناديل ماكسي رول 350 متر,Maxi Roll 350 m,3,مستهلكات
-CON-0158,مناديل ماكسي رول القحطاني 500 جرام,Al Qahtani Maxi Roll 500 g,3,مستهلكات
-CON-0159,مناديل ماكسي رول جود 350 متر,Joud Maxi Roll 350 m,3,مستهلكات
-CON-0160,مناديل ماكسي رول حلا 300 متر,Hala Maxi Roll 300 m,3,مستهلكات
-CON-0161,مناديل ماكسي رول ساندي 300 متر,Sandy Maxi Roll 300 m,3,مستهلكات
-CON-0162,مناديل ماكسي رول ساندي 350 متر,Sandy Maxi Roll 350 m,3,مستهلكات
-CON-0163,مناديل ماكسي رول سانيتا 300 متر,Sanita Maxi Roll 300 m,3,مستهلكات
-CON-0164,مناديل ماكسي رول سانيتا 350 متر,Sanita Maxi Roll 350 m,3,مستهلكات
-CON-0165,مناديل ماكسي رول سيتي 350 متر,City Maxi Roll 350 m,3,مستهلكات
-CON-0166,مناديل ماكسي رول فاين 300 متر,Fine Maxi Roll 300 m,3,مستهلكات
-CON-0167,مناديل ماكسي رول فاين 350 متر,Fine Maxi Roll 350 m,3,مستهلكات
-CON-0168,مناديل ماكسي رول كلينكس 350 متر,Kleenex Maxi Roll 350 m,3,مستهلكات
-CON-0169,مناديل ماكسي رول لوليت رويال 300 متر,Lolit Royal Maxi Roll 300 m,3,مستهلكات
-CON-0170,مناديل ماكسي رول مسايا 300 متر,Masaya Maxi Roll 300 m,3,مستهلكات
-CON-0171,مناديل ماكسي رول مشوار 300 متر,Mishwar Maxi Roll 300 m,3,مستهلكات
-CON-0172,مناديل ماكسي رول نجد 300 متر,Najd Maxi Roll 300 m,3,مستهلكات
-CON-0173,مناديل مطبخ رول,Kitchen Roll,3,مستهلكات
-CON-0174,مناديل مطبخ رول سيتي,City Kitchen Roll,3,مستهلكات
-CON-0175,منشفة استخدام مرة واحدة,Disposable Towel,3,مستهلكات
-CON-0176,ورق زبدة For You مقاس 20×30 سم,For You Baking Paper 20×30 cm,3,مستهلكات
-CON-0177,وعاء ألمنيوم عميق الخليج,Al Khaleej Deep Aluminium Container,3,مستهلكات
+CON-0099,كيس نفايات رافكو 10 جالون,Rafco Trash Bag 10 gal,3,مستهلكات
+CON-0100,كيس نفايات رافكو 20 جالون,Rafco Trash Bag 20 gal,3,مستهلكات
+CON-0101,كيس نفايات رافكو 30 جالون,Rafco Trash Bag 30 gal,3,مستهلكات
+CON-0102,كيس نفايات سابك 70 جالون,SABIC Trash Bag 70 gal,3,مستهلكات
+CON-0103,كيس نفايات سميك سابك 50 جالون,SABIC Heavy-Duty Trash Bag 50 gal,3,مستهلكات
+CON-0104,كيس نفايات شمس 30 جالون,Shams Trash Bag 30 gal,3,مستهلكات
+CON-0105,كيس نفايات عوافي 10 جالون,Awafi Trash Bag 10 gal,3,مستهلكات
+CON-0106,كيس نفايات لؤلؤة 10 جالون,Lulua Trash Bag 10 gal,3,مستهلكات
+CON-0107,كيس نفايات لؤلؤة 30 جالون,Lulua Trash Bag 30 gal,3,مستهلكات
+CON-0108,كيس نفايات لونق لايف 10 جالون أزرق,"Long Life Trash Bag 10 gal, Blue",3,مستهلكات
+CON-0109,كيس نفايات ملون 50×60 سم مقاس 15 لتر,"Trash Bag, Coloured, 50×60 cm, 15 L",3,مستهلكات
+CON-0110,محراك خشب صغير 140 مم,Wooden Stirrer 140 mm,3,مستهلكات
+CON-0111,ملعقة شاي بلاستيك سوداء صغيرة,"Plastic Tea Spoon, Black, Small",3,مستهلكات
+CON-0112,مناديل إنترفولد,Interfold Tissues,3,مستهلكات
+CON-0113,مناديل إنترفولد حلا,Hala Interfold Tissues,3,مستهلكات
+CON-0114,مناديل إنترفولد خضراء,"Interfold Tissues, Green",3,مستهلكات
+CON-0115,مناديل إنترفولد زرقاء,"Interfold Tissues, Blue",3,مستهلكات
+CON-0116,مناديل إنترفولد سانيتا,Sanita Interfold Tissues,3,مستهلكات
+CON-0117,مناديل إنترفولد سانيتا سوبر تاول,Sanita Super Towel Interfold Tissues,3,مستهلكات
+CON-0118,مناديل إنترفولد سايا,Saya Interfold Tissues,3,مستهلكات
+CON-0119,مناديل إنترفولد فاين,Fine Interfold Tissues,3,مستهلكات
+CON-0120,مناديل أوتوكت رول,Autocut Roll,3,مستهلكات
+CON-0121,مناديل أوتوكت رول بوابة,Bawaba Autocut Roll,3,مستهلكات
+CON-0122,مناديل أوتوكت رول جولدن بوينو,Golden Bueno Autocut Roll,3,مستهلكات
+CON-0123,مناديل أوتوكت رول سندس,Sondos Autocut Roll,3,مستهلكات
+CON-0124,مناديل أوتوكت رول كلينكس,Kleenex Autocut Roll,3,مستهلكات
+CON-0125,مناديل أوتوكت رول هلا,Hala Autocut Roll,3,مستهلكات
+CON-0126,مناديل أوتوكت رول وايبر,Wiper Autocut Roll,3,مستهلكات
+CON-0127,مناديل تمسيح كلينكس زرقاء,"Kleenex Wiping Tissues, Blue",3,مستهلكات
+CON-0128,مناديل حمام رول,Toilet Roll,3,مستهلكات
+CON-0129,مناديل حمام رول أوكتاد أركان الأندلس 3 طبقات,"Oktad Arkan Al-Andalus Toilet Roll, 3-Ply",3,مستهلكات
+CON-0130,مناديل حمام رول جلانس,Glance Toilet Roll,3,مستهلكات
+CON-0131,مناديل حمام رول ديمة 4 طبقات,"Deema Toilet Roll, 4-Ply",3,مستهلكات
+CON-0132,مناديل حمام رول زهرة,Zahra Toilet Roll,3,مستهلكات
+CON-0133,مناديل حمام رول ساندي,Sandy Toilet Roll,3,مستهلكات
+CON-0134,مناديل حمام رول سنا,Sana Toilet Roll,3,مستهلكات
+CON-0135,مناديل حمام رول سيتي,City Toilet Roll,3,مستهلكات
+CON-0136,مناديل حمام رول فاين,Fine Toilet Roll,3,مستهلكات
+CON-0137,مناديل حمام رول فاين كومفورت,Fine Comfort Toilet Roll,3,مستهلكات
+CON-0138,مناديل حمام رول لنا,Lana Toilet Roll,3,مستهلكات
+CON-0139,مناديل حمام رول مشوار,Mishwar Toilet Roll,3,مستهلكات
+CON-0140,مناديل حمام رول ممتعة,Mumtia Toilet Roll,3,مستهلكات
+CON-0141,مناديل حمام مربعة,Square Toilet Tissues,3,مستهلكات
+CON-0142,مناديل حمام مربعة SPC PRO,SPC PRO Square Toilet Tissues,3,مستهلكات
+CON-0143,مناديل حمام مربعة فاين,Fine Square Toilet Tissues,3,مستهلكات
+CON-0144,مناديل حمام مربعة كلينكس,Kleenex Square Toilet Tissues,3,مستهلكات
+CON-0145,مناديل رول سحاب فاين,Fine Centre-Pull Roll,3,مستهلكات
+CON-0146,مناديل سفرة ساندويتش برو SRV,Sandwich Pro SRV Napkins,3,مستهلكات
+CON-0147,مناديل سي فولد بوابة هومي,Bawabat Homey C-Fold Tissues,3,مستهلكات
+CON-0148,مناديل سي فولد سيتي,City C-Fold Tissues,3,مستهلكات
+CON-0149,مناديل سي فولد فاين,Fine C-Fold Tissues,3,مستهلكات
+CON-0150,مناديل علبة,Boxed Tissues,3,مستهلكات
+CON-0151,مناديل علبة بشعار الجهة,Boxed Tissues with Client Logo,3,مستهلكات
+CON-0152,مناديل علبة جود,Joud Boxed Tissues,3,مستهلكات
+CON-0153,مناديل علبة سانيتا,Sanita Boxed Tissues,3,مستهلكات
+CON-0154,مناديل علبة سيفين,Seven Boxed Tissues,3,مستهلكات
+CON-0155,مناديل علبة فاين,Fine Boxed Tissues,3,مستهلكات
+CON-0156,مناديل علبة كبيرة 200 منديل,"Boxed Tissues, Large, 200 Sheets",3,مستهلكات
+CON-0157,مناديل علبة كلينكس,Kleenex Boxed Tissues,3,مستهلكات
+CON-0158,مناديل علبة كينزا,Kenza Boxed Tissues,3,مستهلكات
+CON-0159,مناديل علبة مشوار,Mishwar Boxed Tissues,3,مستهلكات
+CON-0160,مناديل ماكسي رول 300 متر,Maxi Roll 300 m,3,مستهلكات
+CON-0161,مناديل ماكسي رول 350 متر,Maxi Roll 350 m,3,مستهلكات
+CON-0162,مناديل ماكسي رول القحطاني 500 جرام,Al Qahtani Maxi Roll 500 g,3,مستهلكات
+CON-0163,مناديل ماكسي رول جود 350 متر,Joud Maxi Roll 350 m,3,مستهلكات
+CON-0164,مناديل ماكسي رول حلا 300 متر,Hala Maxi Roll 300 m,3,مستهلكات
+CON-0165,مناديل ماكسي رول ساندي 300 متر,Sandy Maxi Roll 300 m,3,مستهلكات
+CON-0166,مناديل ماكسي رول ساندي 350 متر,Sandy Maxi Roll 350 m,3,مستهلكات
+CON-0167,مناديل ماكسي رول سانيتا 300 متر,Sanita Maxi Roll 300 m,3,مستهلكات
+CON-0168,مناديل ماكسي رول سانيتا 350 متر,Sanita Maxi Roll 350 m,3,مستهلكات
+CON-0169,مناديل ماكسي رول سيتي 350 متر,City Maxi Roll 350 m,3,مستهلكات
+CON-0170,مناديل ماكسي رول فاين 300 متر,Fine Maxi Roll 300 m,3,مستهلكات
+CON-0171,مناديل ماكسي رول فاين 350 متر,Fine Maxi Roll 350 m,3,مستهلكات
+CON-0172,مناديل ماكسي رول كلينكس 350 متر,Kleenex Maxi Roll 350 m,3,مستهلكات
+CON-0173,مناديل ماكسي رول لوليت رويال 300 متر,Lolit Royal Maxi Roll 300 m,3,مستهلكات
+CON-0174,مناديل ماكسي رول مسايا 300 متر,Masaya Maxi Roll 300 m,3,مستهلكات
+CON-0175,مناديل ماكسي رول مشوار 300 متر,Mishwar Maxi Roll 300 m,3,مستهلكات
+CON-0176,مناديل ماكسي رول نجد 300 متر,Najd Maxi Roll 300 m,3,مستهلكات
+CON-0177,مناديل مطبخ رول,Kitchen Roll,3,مستهلكات
+CON-0178,مناديل مطبخ رول سيتي,City Kitchen Roll,3,مستهلكات
+CON-0179,منشفة استخدام مرة واحدة,Disposable Towel,3,مستهلكات
+CON-0180,ورق زبدة For You مقاس 20×30 سم,For You Baking Paper 20×30 cm,3,مستهلكات
+CON-0181,وعاء ألمنيوم عميق الخليج,Al Khaleej Deep Aluminium Container,3,مستهلكات
 PLM-0001,أوتوماتيك دينمو,Automatic Pump Controller,4,سباكة
 PLM-0002,أوتوماتيك دينمو إيطالي,Italian Automatic Pump Controller,4,سباكة
 PLM-0003,أوتوماتيك دينمو كنزوا,Kenzo Automatic Pump Controller,4,سباكة
@@ -716,71 +726,71 @@ PLM-0091,غراء مواسير PVC مقاس 1/8 جالون,PVC Pipe Glue 1/8 gal
 PLM-0092,غراء مواسير حار 714 مقاس 1/4 كجم,"Hot-Pipe Glue 714, 1/4 kg",4,سباكة
 PLM-0093,غراء مواسير صغير,"Pipe Glue, Small",4,سباكة
 PLM-0094,غطاء خزان بلاستيك أبيض وسط,"Plastic Tank Cover, White, Medium",4,سباكة
-PLM-0095,غطاء كرسي حمام,Toilet Seat Cover,4,سباكة
+PLM-0095,غطاء كرسي حمام إفرنجي أبيض,"Western Toilet Seat Cover, White",4,سباكة
 PLM-0096,غطاء كرسي حمام جروهي,Grohe Toilet Seat Cover,4,سباكة
-PLM-0097,فلتر تنقية مياه 7 مراحل,7-Stage Water Purifier,4,سباكة
-PLM-0098,قفيز ربط لي,Hose Clamp,4,سباكة
-PLM-0099,قلب سخان مياه الخزف السعودي,Saudi Ceramics Water Heater Core,4,سباكة
-PLM-0100,كرسي حمام إفرنجي,Western Toilet,4,سباكة
-PLM-0101,كرسي حمام إفرنجي 25 سم,Western Toilet 25 cm,4,سباكة
-PLM-0102,كرسي حمام عربي,Squat Toilet,4,سباكة
-PLM-0103,كرسي حمام معلق جروهي,Grohe Wall-Hung Toilet,4,سباكة
-PLM-0104,كلبس حديد 1 بوصة,Steel Clamp 1 inch,4,سباكة
-PLM-0105,كلبس مسمار ألماني 2 بوصة,German Nail Clip 2 inch,4,سباكة
-PLM-0106,كلبس مسمار لماسورة حار 1 بوصة,Nail Clip for PPR Pipe 1 inch,4,سباكة
-PLM-0107,كوع PPR حار 1 بوصة (32 مم),PPR Elbow 1 inch (32 mm),4,سباكة
-PLM-0108,كوع PPR حار 1-1/2 بوصة (50 مم),PPR Elbow 1-1/2 inch (50 mm),4,سباكة
-PLM-0109,كوع PPR حار 1-1/4 بوصة (40 مم),PPR Elbow 1-1/4 inch (40 mm),4,سباكة
-PLM-0110,كوع PPR حار 1/2 بوصة (20 مم),PPR Elbow 1/2 inch (20 mm),4,سباكة
-PLM-0111,كوع PPR حار 2 بوصة (63 مم),PPR Elbow 2 inch (63 mm),4,سباكة
-PLM-0112,كوع PPR حار 3/4 بوصة (25 مم),PPR Elbow 3/4 inch (25 mm),4,سباكة
-PLM-0113,كوع توصيل لفلتر RO مقاس 1/4 بوصة,RO Filter Elbow Connector 1/4 inch,4,سباكة
-PLM-0114,كوع حديد 1 بوصة,Steel Elbow 1 inch,4,سباكة
-PLM-0115,كوع نحاس سن داخلي,Brass Female-Thread Elbow,4,سباكة
-PLM-0116,لي جرجور مغسلة 1-1/4 بوصة,Washbasin Trap Flexible Pipe 1-1/4 inch,4,سباكة
-PLM-0117,لي حراري إسباني 60 سم,Spanish Heat-Resistant Hose 60 cm,4,سباكة
-PLM-0118,لي خلاط,Mixer Flexible Hose,4,سباكة
-PLM-0119,لي خلاط إسباني ميلان 60 سم,Milan Spanish Mixer Hose 60 cm,4,سباكة
-PLM-0120,لي سخان 50 سم,Water Heater Hose 50 cm,4,سباكة
-PLM-0121,لي سخان 60 سم,Water Heater Hose 60 cm,4,سباكة
-PLM-0122,لي سخان 80 سم,Water Heater Hose 80 cm,4,سباكة
-PLM-0123,لي سخان 100 سم,Water Heater Hose 100 cm,4,سباكة
-PLM-0124,لي ماء العائد 1 بوصة,Return Water Hose 1 inch,4,سباكة
-PLM-0125,لي مجدول إسباني ميلان 60 سم,Milan Spanish Braided Hose 60 cm,4,سباكة
-PLM-0126,لي مغسلة 60 سم,Washbasin Hose 60 cm,4,سباكة
-PLM-0127,ماسورة PPR حار 1 بوصة (32 مم),PPR Pipe 1 inch (32 mm),4,سباكة
-PLM-0128,ماسورة PPR حار 1-1/2 بوصة (50 مم),PPR Pipe 1-1/2 inch (50 mm),4,سباكة
-PLM-0129,ماسورة PPR حار 1-1/4 بوصة (40 مم),PPR Pipe 1-1/4 inch (40 mm),4,سباكة
-PLM-0130,ماسورة PPR حار 1/2 بوصة (20 مم),PPR Pipe 1/2 inch (20 mm),4,سباكة
-PLM-0131,ماسورة PPR حار 2 بوصة (63 مم),PPR Pipe 2 inch (63 mm),4,سباكة
-PLM-0132,ماسورة PPR حار 3/4 بوصة (25 مم),PPR Pipe 3/4 inch (25 mm),4,سباكة
-PLM-0133,ماسورة سيفون ضغط,Pressure Flush Valve Pipe,4,سباكة
-PLM-0134,ماسورة صرف UPVC مقاس 4 بوصة,UPVC Drain Pipe 4 inch,4,سباكة
-PLM-0135,ماسورة صرف ستانلس أسفل المغسلة 24×30 سم,Stainless Under-Sink Drain Pipe 24×30 cm,4,سباكة
-PLM-0136,ماسورة صرف ستانلس للمغسلة,Stainless Washbasin Drain Pipe,4,سباكة
-PLM-0137,ماكينة سيفون كرسي إفرنجي,Western Toilet Flush Mechanism,4,سباكة
-PLM-0138,محبس PPR حار 1 بوصة (32 مم),PPR Valve 1 inch (32 mm),4,سباكة
-PLM-0139,محبس PPR حار 1-1/2 بوصة (50 مم),PPR Valve 1-1/2 inch (50 mm),4,سباكة
-PLM-0140,محبس PPR حار 1-1/4 بوصة (40 مم),PPR Valve 1-1/4 inch (40 mm),4,سباكة
-PLM-0141,محبس PPR حار 1/2 بوصة (20 مم),PPR Valve 1/2 inch (20 mm),4,سباكة
-PLM-0142,محبس PPR حار 2 بوصة (63 مم),PPR Valve 2 inch (63 mm),4,سباكة
-PLM-0143,محبس PPR حار 3/4 بوصة (25 مم),PPR Valve 3/4 inch (25 mm),4,سباكة
-PLM-0144,محبس إيطالي 3/4 بوصة,Italian Valve 3/4 inch,4,سباكة
-PLM-0145,محبس خلط ثرموستاتي زورن ويلكنز ZW1070XL مقاس 1/2 بوصة,Zurn Wilkins ZW1070XL Thermostatic Mixing Valve 1/2 inch,4,سباكة
-PLM-0146,مضخة مياه 1 حصان,Water Pump 1 HP,4,سباكة
-PLM-0147,مضخة مياه 2 بوصة,Water Pump 2 inch,4,سباكة
-PLM-0148,مضخة مياه متحركة 300 GPM,Mobile Water Pump 300 GPM,4,سباكة
-PLM-0149,نبل حديد 1 بوصة,Steel Nipple 1 inch,4,سباكة
-PLM-0150,نقاصة حديد,Steel Reducer,4,سباكة
-PLM-0151,هراب شاور,Shower Waste,4,سباكة
-PLM-0152,هراب كروم نوريكا إيطالي الأفق,Al Ofuq Norica Italian Chrome Pop-Up Waste,4,سباكة
-PLM-0153,هراب مغسلة,Washbasin Waste,4,سباكة
-PLM-0154,هراب مغسلة أوتوماتيك إيطالي,Italian Automatic Washbasin Waste,4,سباكة
-PLM-0155,هوز شطاف بلاستيك إيطالي مع الرأس,Italian Plastic Bidet Hose with Head,4,سباكة
-PLM-0156,هوز هراب 1-1/2 بوصة,Waste Hose 1-1/2 inch,4,سباكة
-PLM-0157,هوز هراب مغسلة 1-1/4 بوصة,Washbasin Waste Hose 1-1/4 inch,4,سباكة
-PLM-0158,وصلة بداية ري زراعي,Irrigation Start Connector,4,سباكة
-PLM-0159,وصلة خرطوم,Hose Coupling,4,سباكة
+PLM-0097,فلتر مياه RO تحت المغسلة 7 مراحل 75 جالون/يوم,"Under-Sink RO Water Filter, 7-Stage, 75 GPD",4,سباكة
+PLM-0098,قفيز خرطوم,Hose Clip,4,سباكة
+PLM-0099,قفيز ربط لي,Hose Clamp,4,سباكة
+PLM-0100,قلب سخان مياه الخزف السعودي,Saudi Ceramics Water Heater Core,4,سباكة
+PLM-0101,كرسي حمام إفرنجي,Western Toilet,4,سباكة
+PLM-0102,كرسي حمام إفرنجي 25 سم,Western Toilet 25 cm,4,سباكة
+PLM-0103,كرسي حمام عربي,Squat Toilet,4,سباكة
+PLM-0104,كرسي حمام معلق جروهي,Grohe Wall-Hung Toilet,4,سباكة
+PLM-0105,كلبس حديد 1 بوصة,Steel Clamp 1 inch,4,سباكة
+PLM-0106,كلبس مسمار ألماني 2 بوصة,German Nail Clip 2 inch,4,سباكة
+PLM-0107,كلبس مسمار لماسورة حار 1 بوصة,Nail Clip for PPR Pipe 1 inch,4,سباكة
+PLM-0108,كوع PPR حار 1 بوصة (32 مم),PPR Elbow 1 inch (32 mm),4,سباكة
+PLM-0109,كوع PPR حار 1-1/2 بوصة (50 مم),PPR Elbow 1-1/2 inch (50 mm),4,سباكة
+PLM-0110,كوع PPR حار 1-1/4 بوصة (40 مم),PPR Elbow 1-1/4 inch (40 mm),4,سباكة
+PLM-0111,كوع PPR حار 1/2 بوصة (20 مم),PPR Elbow 1/2 inch (20 mm),4,سباكة
+PLM-0112,كوع PPR حار 2 بوصة (63 مم),PPR Elbow 2 inch (63 mm),4,سباكة
+PLM-0113,كوع PPR حار 3/4 بوصة (25 مم),PPR Elbow 3/4 inch (25 mm),4,سباكة
+PLM-0114,كوع توصيل لفلتر RO مقاس 1/4 بوصة,RO Filter Elbow Connector 1/4 inch,4,سباكة
+PLM-0115,كوع حديد 1 بوصة,Steel Elbow 1 inch,4,سباكة
+PLM-0116,كوع نحاس سن داخلي,Brass Female-Thread Elbow,4,سباكة
+PLM-0117,لي جرجور مغسلة 1-1/4 بوصة,Washbasin Trap Flexible Pipe 1-1/4 inch,4,سباكة
+PLM-0118,لي حراري إسباني 60 سم,Spanish Heat-Resistant Hose 60 cm,4,سباكة
+PLM-0119,لي خلاط,Mixer Flexible Hose,4,سباكة
+PLM-0120,لي خلاط إسباني ميلان 60 سم,Milan Spanish Mixer Hose 60 cm,4,سباكة
+PLM-0121,لي سخان 50 سم,Water Heater Hose 50 cm,4,سباكة
+PLM-0122,لي سخان 60 سم,Water Heater Hose 60 cm,4,سباكة
+PLM-0123,لي سخان 80 سم,Water Heater Hose 80 cm,4,سباكة
+PLM-0124,لي سخان 100 سم,Water Heater Hose 100 cm,4,سباكة
+PLM-0125,لي ماء العائد 1 بوصة,Return Water Hose 1 inch,4,سباكة
+PLM-0126,لي مجدول إسباني ميلان 60 سم,Milan Spanish Braided Hose 60 cm,4,سباكة
+PLM-0127,لي مغسلة 60 سم,Washbasin Hose 60 cm,4,سباكة
+PLM-0128,ماسورة PPR حار 1 بوصة (32 مم),PPR Pipe 1 inch (32 mm),4,سباكة
+PLM-0129,ماسورة PPR حار 1-1/2 بوصة (50 مم),PPR Pipe 1-1/2 inch (50 mm),4,سباكة
+PLM-0130,ماسورة PPR حار 1-1/4 بوصة (40 مم),PPR Pipe 1-1/4 inch (40 mm),4,سباكة
+PLM-0131,ماسورة PPR حار 1/2 بوصة (20 مم),PPR Pipe 1/2 inch (20 mm),4,سباكة
+PLM-0132,ماسورة PPR حار 2 بوصة (63 مم),PPR Pipe 2 inch (63 mm),4,سباكة
+PLM-0133,ماسورة PPR حار 3/4 بوصة (25 مم),PPR Pipe 3/4 inch (25 mm),4,سباكة
+PLM-0134,ماسورة سيفون ضغط,Pressure Flush Valve Pipe,4,سباكة
+PLM-0135,ماسورة صرف UPVC مقاس 4 بوصة,UPVC Drain Pipe 4 inch,4,سباكة
+PLM-0136,ماسورة صرف ستانلس أسفل المغسلة 24×30 سم,Stainless Under-Sink Drain Pipe 24×30 cm,4,سباكة
+PLM-0137,ماسورة صرف ستانلس للمغسلة,Stainless Washbasin Drain Pipe,4,سباكة
+PLM-0138,ماكينة سيفون كرسي إفرنجي,Western Toilet Flush Mechanism,4,سباكة
+PLM-0139,محبس PPR حار 1 بوصة (32 مم),PPR Valve 1 inch (32 mm),4,سباكة
+PLM-0140,محبس PPR حار 1-1/2 بوصة (50 مم),PPR Valve 1-1/2 inch (50 mm),4,سباكة
+PLM-0141,محبس PPR حار 1-1/4 بوصة (40 مم),PPR Valve 1-1/4 inch (40 mm),4,سباكة
+PLM-0142,محبس PPR حار 1/2 بوصة (20 مم),PPR Valve 1/2 inch (20 mm),4,سباكة
+PLM-0143,محبس PPR حار 2 بوصة (63 مم),PPR Valve 2 inch (63 mm),4,سباكة
+PLM-0144,محبس PPR حار 3/4 بوصة (25 مم),PPR Valve 3/4 inch (25 mm),4,سباكة
+PLM-0145,محبس إيطالي 3/4 بوصة,Italian Valve 3/4 inch,4,سباكة
+PLM-0146,محبس خلط ثرموستاتي زورن ويلكنز ZW1070XL مقاس 1/2 بوصة,Zurn Wilkins ZW1070XL Thermostatic Mixing Valve 1/2 inch,4,سباكة
+PLM-0147,مضخة مياه 1 حصان,Water Pump 1 HP,4,سباكة
+PLM-0148,مضخة مياه 2 بوصة,Water Pump 2 inch,4,سباكة
+PLM-0149,مضخة مياه متحركة 300 GPM,Mobile Water Pump 300 GPM,4,سباكة
+PLM-0150,نبل حديد 1 بوصة,Steel Nipple 1 inch,4,سباكة
+PLM-0151,نقاصة حديد,Steel Reducer,4,سباكة
+PLM-0152,هراب شاور,Shower Waste,4,سباكة
+PLM-0153,هراب كروم نوريكا إيطالي الأفق,Al Ofuq Norica Italian Chrome Pop-Up Waste,4,سباكة
+PLM-0154,هراب مغسلة,Washbasin Waste,4,سباكة
+PLM-0155,هراب مغسلة أوتوماتيك إيطالي,Italian Automatic Washbasin Waste,4,سباكة
+PLM-0156,هوز شطاف بلاستيك إيطالي مع الرأس,Italian Plastic Bidet Hose with Head,4,سباكة
+PLM-0157,هوز هراب 1-1/2 بوصة,Waste Hose 1-1/2 inch,4,سباكة
+PLM-0158,هوز هراب مغسلة 1-1/4 بوصة,Washbasin Waste Hose 1-1/4 inch,4,سباكة
+PLM-0159,وصلة بداية ري زراعي,Irrigation Start Connector,4,سباكة
 PLM-0160,وصلة خزان مياه NB,NB Water Tank Fitting,4,سباكة
 PLM-0161,يونيون PPR حار 1 بوصة (32 مم),PPR Union 1 inch (32 mm),4,سباكة
 PLM-0162,يونيون PPR حار 1-1/2 بوصة (50 مم),PPR Union 1-1/2 inch (50 mm),4,سباكة
@@ -798,28 +808,28 @@ ELE-0007,بطارية 9 فولت,Battery 9 V,5,كهربائي
 ELE-0008,بطارية AA,Battery AA,5,كهربائي
 ELE-0009,بطارية AAA,Battery AAA,5,كهربائي
 ELE-0010,بطارية جهاز الموقف,Parking Device Battery,5,كهربائي
-ELE-0011,بطارية ريموت AAAA دوراسيل,Duracell Remote Battery AAAA,5,كهربائي
-ELE-0012,بطارية ريموت بوابة العسكر,Al-Askar Gate Remote Battery,5,كهربائي
-ELE-0013,بطارية عريضة,Flat Battery,5,كهربائي
-ELE-0014,بليت حديد لجراند موزاييك 2×3,Legrand Mosaic Steel Plate 2×3,5,كهربائي
-ELE-0015,بليت حديد لجراند موزاييك فتحة واحدة,"Legrand Mosaic Steel Plate, 1 Gang",5,كهربائي
-ELE-0016,تايمر كهربائي,Electric Timer,5,كهربائي
-ELE-0017,تايمر كهربائي هاجر 230 فولت,Hager Electric Timer 230 V,5,كهربائي
-ELE-0018,توصيلة الفنار 4 مخارج 3 متر,"Al-Fanar Extension, 4 Outlets, 3 m",5,كهربائي
-ELE-0019,توصيلة بكرة 50 متر,Cable Reel 50 m,5,كهربائي
-ELE-0020,توصيلة بكرة ألماني كوستماخ 50 متر,Kostmach German Cable Reel 50 m,5,كهربائي
-ELE-0021,توصيلة كهرباء 4 مخارج,"Extension, 4 Outlets",5,كهربائي
-ELE-0022,توصيلة كهرباء 5 مخارج 3 متر,"Extension, 5 Outlets, 3 m",5,كهربائي
-ELE-0023,جلبة ماسورة كهرباء إيجا سوداء 25 مم,EGA Black Conduit Socket 25 mm,5,كهربائي
-ELE-0024,جلبة ماسورة كهرباء إيجا سوداء 32 مم,EGA Black Conduit Socket 32 mm,5,كهربائي
-ELE-0025,حساس إضاءة شمسي (فوتوسل),Solar Photocell Switch,5,كهربائي
-ELE-0026,رابط كابلات بلاستيك,Plastic Cable Tie,5,كهربائي
-ELE-0027,رأس فيش 13 أمبير مع فيوز وقاعدة شفافة,13 A Fused Plug with Clear Base,5,كهربائي
-ELE-0028,رأس فيش ثلاثي 13 أمبير,13 A 3-Pin Plug,5,كهربائي
-ELE-0029,رأس فيش ثلاثي الفنار,Al-Fanar 3-Pin Plug Top,5,كهربائي
-ELE-0030,ريليه LG مقاس 24 فولت 6 دبابيس,"LG Relay 24 V, 6-Pin",5,كهربائي
-ELE-0031,ريليه حماية من زيادة الحمل,Overload Relay,5,كهربائي
-ELE-0032,سلك 2×6 مم²,Wire 2×6 mm²,5,كهربائي
+ELE-0011,بطارية دوراسيل AA,Duracell Battery AA,5,كهربائي
+ELE-0012,بطارية دوراسيل AAA,Duracell Battery AAA,5,كهربائي
+ELE-0013,بطارية ريموت بوابة العسكر,Al-Askar Gate Remote Battery,5,كهربائي
+ELE-0014,بطارية عريضة,Flat Battery,5,كهربائي
+ELE-0015,بليت حديد لجراند موزاييك 2×3,Legrand Mosaic Steel Plate 2×3,5,كهربائي
+ELE-0016,بليت حديد لجراند موزاييك فتحة واحدة,"Legrand Mosaic Steel Plate, 1 Gang",5,كهربائي
+ELE-0017,تايمر كهربائي,Electric Timer,5,كهربائي
+ELE-0018,تايمر كهربائي هاجر 230 فولت,Hager Electric Timer 230 V,5,كهربائي
+ELE-0019,توصيلة الفنار 4 مخارج 3 متر,"Al-Fanar Extension, 4 Outlets, 3 m",5,كهربائي
+ELE-0020,توصيلة بكرة 50 متر,Cable Reel 50 m,5,كهربائي
+ELE-0021,توصيلة بكرة ألماني كوستماخ 50 متر,Kostmach German Cable Reel 50 m,5,كهربائي
+ELE-0022,توصيلة كهرباء 4 مخارج,"Extension, 4 Outlets",5,كهربائي
+ELE-0023,توصيلة كهرباء 5 مخارج 3 متر,"Extension, 5 Outlets, 3 m",5,كهربائي
+ELE-0024,جلبة ماسورة كهرباء إيجا سوداء 25 مم,EGA Black Conduit Socket 25 mm,5,كهربائي
+ELE-0025,جلبة ماسورة كهرباء إيجا سوداء 32 مم,EGA Black Conduit Socket 32 mm,5,كهربائي
+ELE-0026,حساس إضاءة شمسي (فوتوسل),Solar Photocell Switch,5,كهربائي
+ELE-0027,رابط كابلات بلاستيك,Plastic Cable Tie,5,كهربائي
+ELE-0028,رأس فيش 13 أمبير مع فيوز وقاعدة شفافة,13 A Fused Plug with Clear Base,5,كهربائي
+ELE-0029,رأس فيش ثلاثي 13 أمبير,13 A 3-Pin Plug,5,كهربائي
+ELE-0030,رأس فيش ثلاثي الفنار,Al-Fanar 3-Pin Plug Top,5,كهربائي
+ELE-0031,ريليه LG مقاس 24 فولت 6 دبابيس,"LG Relay 24 V, 6-Pin",5,كهربائي
+ELE-0032,ريليه حماية من زيادة الحمل,Overload Relay,5,كهربائي
 ELE-0033,سلك كابلات الرياض THHN رقم 6,Riyadh Cables THHN Wire No. 6,5,كهربائي
 ELE-0034,سلك كابلات الرياض THHN رقم 8,Riyadh Cables THHN Wire No. 8,5,كهربائي
 ELE-0035,سلك كابلات الرياض THHN رقم 10,Riyadh Cables THHN Wire No. 10,5,كهربائي
@@ -917,56 +927,55 @@ TLS-0011,رافعة طبليات يدوية هيدروليك BM25M مقاس 2.5 
 TLS-0012,رولمان بلي NTN 6000ZZ,NTN 6000ZZ Bearing,6,عدد وأدوات وقطع غيار
 TLS-0013,ريشة دريل 6 مم,Drill Bit 6 mm,6,عدد وأدوات وقطع غيار
 TLS-0014,ريشة دريل 8 مم,Drill Bit 8 mm,6,عدد وأدوات وقطع غيار
-TLS-0015,ريشة دريل 10 مم,Drill Bit 10 mm,6,عدد وأدوات وقطع غيار
-TLS-0016,ريشة دريل 12 مم,Drill Bit 12 mm,6,عدد وأدوات وقطع غيار
-TLS-0017,ريشة دريل 14 مم,Drill Bit 14 mm,6,عدد وأدوات وقطع غيار
-TLS-0018,ريشة دريل 16 مم,Drill Bit 16 mm,6,عدد وأدوات وقطع غيار
-TLS-0019,ريشة دريل جدار صيني 10 مم,Chinese Masonry Drill Bit 10 mm,6,عدد وأدوات وقطع غيار
-TLS-0020,ريشة دريل هيلتي 13 مم,Hilti Drill Bit 13 mm,6,عدد وأدوات وقطع غيار
-TLS-0021,زرادية,Pliers,6,عدد وأدوات وقطع غيار
-TLS-0022,زرادية قفل منحنية حديد 7 بوصة,"Curved Locking Pliers, Steel, 7 inch",6,عدد وأدوات وقطع غيار
-TLS-0023,سلم 10 درجات,"Ladder, 10 Steps",6,عدد وأدوات وقطع غيار
-TLS-0024,سلم ألمنيوم 3 درجات,"Aluminium Ladder, 3 Steps",6,عدد وأدوات وقطع غيار
-TLS-0025,سلم ألمنيوم 4 درجات,"Aluminium Ladder, 4 Steps",6,عدد وأدوات وقطع غيار
-TLS-0026,سلم ألمنيوم 6 درجات,"Aluminium Ladder, 6 Steps",6,عدد وأدوات وقطع غيار
-TLS-0027,سلم ألمنيوم 8 درجات,"Aluminium Ladder, 8 Steps",6,عدد وأدوات وقطع غيار
-TLS-0028,سلم ألمنيوم حرف A ارتفاع 3 متر,"Aluminium A-Frame Ladder, 3 m",6,عدد وأدوات وقطع غيار
-TLS-0029,سلم ألمنيوم حرف A مقاس 5 درجات,"Aluminium A-Frame Ladder, 5 Steps",6,عدد وأدوات وقطع غيار
-TLS-0030,شريط قياس (متر),Measuring Tape,6,عدد وأدوات وقطع غيار
-TLS-0031,شنطة عدة فني سباكة كاملة,Plumber's Complete Tool Bag,6,عدد وأدوات وقطع غيار
-TLS-0032,شنطة عدة فني كهرباء كاملة,Electrician's Complete Tool Bag,6,عدد وأدوات وقطع غيار
-TLS-0033,شنيور كهربائي,Electric Drill,6,عدد وأدوات وقطع غيار
-TLS-0034,ضاغط هواء يوروماتيك ZA65-300L-K مقاس 300 لتر 3 حصان,"Euromatic Air Compressor ZA65-300L-K, 300 L, 3 HP",6,عدد وأدوات وقطع غيار
-TLS-0035,طقم ريش دريل خشب بوش 3-10 مم,Bosch Wood Drill Bit Set 3-10 mm,6,عدد وأدوات وقطع غيار
-TLS-0036,طقم زراديات كهربائي,Electrician's Pliers Set,6,عدد وأدوات وقطع غيار
-TLS-0037,طقم ساحب رولمان بلي 25-50 مم,Bearing Puller Set 25-50 mm,6,عدد وأدوات وقطع غيار
-TLS-0038,طقم مفاتيح ألن سداسية H1.5-H8,Hex Allen Bit Set H1.5-H8,6,عدد وأدوات وقطع غيار
-TLS-0039,طقم مفاتيح ربط,Spanner Set,6,عدد وأدوات وقطع غيار
-TLS-0040,طقم مفكات كهربائي,Electrician's Screwdriver Set,6,عدد وأدوات وقطع غيار
-TLS-0041,عربة تحميل بضائع,Goods Trolley,6,عدد وأدوات وقطع غيار
-TLS-0042,عربة نقل تكنو,TECNO Trolley,6,عدد وأدوات وقطع غيار
-TLS-0043,عربة يد (برويطة) 90 لتر,Wheelbarrow 90 L,6,عدد وأدوات وقطع غيار
-TLS-0044,عربة يدوية لنقل الأجهزة 300 كجم,Equipment Hand Truck 300 kg,6,عدد وأدوات وقطع غيار
-TLS-0045,قرص جريندر 4.5 بوصة,Grinder Disc 4.5 inch,6,عدد وأدوات وقطع غيار
-TLS-0046,كاشطة كبيرة بمقبض خشب,"Scraper with Wooden Handle, Large",6,عدد وأدوات وقطع غيار
-TLS-0047,كاوية لحام 200 واط,Soldering Iron 200 W,6,عدد وأدوات وقطع غيار
-TLS-0048,كفر عربة تحميل ثابت 5 بوصة,"Trolley Caster, Fixed, 5 inch",6,عدد وأدوات وقطع غيار
-TLS-0049,كفر عربة تحميل متحرك 5 بوصة,"Trolley Caster, Swivel, 5 inch",6,عدد وأدوات وقطع غيار
-TLS-0050,كلامب ميتر لقياس التيار,Clamp Meter,6,عدد وأدوات وقطع غيار
-TLS-0051,مبرد ألواح جبس,Gypsum Board Rasp,6,عدد وأدوات وقطع غيار
-TLS-0052,مسامير وبراغي متنوعة,Assorted Screws & Bolts,6,عدد وأدوات وقطع غيار
-TLS-0053,مسدس سيليكون,Silicone Gun,6,عدد وأدوات وقطع غيار
-TLS-0054,مسدس سيليكون ثقيل أوسكو 10003,OSCO Heavy-Duty Silicone Gun 10003,6,عدد وأدوات وقطع غيار
-TLS-0055,مسطرين حديد لوازم بمقبض خشب 7 بوصة,"Lawazim Steel Trowel, Wooden Handle, 7 inch",6,عدد وأدوات وقطع غيار
-TLS-0056,مسطرين وسط,"Trowel, Medium",6,عدد وأدوات وقطع غيار
-TLS-0057,مطرقة بيد طويلة 4 كجم,Sledgehammer 4 kg,6,عدد وأدوات وقطع غيار
-TLS-0058,مطرقة صغيرة,"Hammer, Small",6,عدد وأدوات وقطع غيار
-TLS-0059,مفك عادي ثقيل وسط,"Heavy-Duty Flat Screwdriver, Medium",6,عدد وأدوات وقطع غيار
-TLS-0060,مقص ألواح معدنية ستانلي MaxSteel 2-14-563,Stanley MaxSteel Aviation Snips 2-14-563,6,عدد وأدوات وقطع غيار
-TLS-0061,مقص مواسير,Pipe Cutter,6,عدد وأدوات وقطع غيار
-TLS-0062,منشار يدوي للخشب لوازم PRO7 مقاس 12 بوصة,Lawazim PRO7 Wood Hand Saw 12 inch,6,عدد وأدوات وقطع غيار
-TLS-0063,منفاخ كهربائي وسط,"Electric Blower, Medium",6,عدد وأدوات وقطع غيار
-TLS-0064,منفاخ هواء لاسلكي إنجكو 20 فولت,Ingco Cordless Air Blower 20 V,6,عدد وأدوات وقطع غيار
+TLS-0015,ريشة دريل 12 مم,Drill Bit 12 mm,6,عدد وأدوات وقطع غيار
+TLS-0016,ريشة دريل 14 مم,Drill Bit 14 mm,6,عدد وأدوات وقطع غيار
+TLS-0017,ريشة دريل 16 مم,Drill Bit 16 mm,6,عدد وأدوات وقطع غيار
+TLS-0018,ريشة دريل جدار صيني 10 مم,Chinese Masonry Drill Bit 10 mm,6,عدد وأدوات وقطع غيار
+TLS-0019,ريشة دريل هيلتي 13 مم,Hilti Drill Bit 13 mm,6,عدد وأدوات وقطع غيار
+TLS-0020,زرادية,Pliers,6,عدد وأدوات وقطع غيار
+TLS-0021,زرادية قفل منحنية حديد 7 بوصة,"Curved Locking Pliers, Steel, 7 inch",6,عدد وأدوات وقطع غيار
+TLS-0022,سلم 10 درجات,"Ladder, 10 Steps",6,عدد وأدوات وقطع غيار
+TLS-0023,سلم ألمنيوم 3 درجات,"Aluminium Ladder, 3 Steps",6,عدد وأدوات وقطع غيار
+TLS-0024,سلم ألمنيوم 4 درجات,"Aluminium Ladder, 4 Steps",6,عدد وأدوات وقطع غيار
+TLS-0025,سلم ألمنيوم 6 درجات,"Aluminium Ladder, 6 Steps",6,عدد وأدوات وقطع غيار
+TLS-0026,سلم ألمنيوم 8 درجات,"Aluminium Ladder, 8 Steps",6,عدد وأدوات وقطع غيار
+TLS-0027,سلم ألمنيوم حرف A ارتفاع 3 متر,"Aluminium A-Frame Ladder, 3 m",6,عدد وأدوات وقطع غيار
+TLS-0028,سلم ألمنيوم حرف A مقاس 5 درجات,"Aluminium A-Frame Ladder, 5 Steps",6,عدد وأدوات وقطع غيار
+TLS-0029,شريط قياس (متر),Measuring Tape,6,عدد وأدوات وقطع غيار
+TLS-0030,شنطة عدة فني سباكة كاملة,Plumber's Complete Tool Bag,6,عدد وأدوات وقطع غيار
+TLS-0031,شنطة عدة فني كهرباء كاملة,Electrician's Complete Tool Bag,6,عدد وأدوات وقطع غيار
+TLS-0032,شنيور كهربائي,Electric Drill,6,عدد وأدوات وقطع غيار
+TLS-0033,ضاغط هواء يوروماتيك ZA65-300L-K مقاس 300 لتر 3 حصان,"Euromatic Air Compressor ZA65-300L-K, 300 L, 3 HP",6,عدد وأدوات وقطع غيار
+TLS-0034,طقم ريش دريل خشب بوش 3-10 مم,Bosch Wood Drill Bit Set 3-10 mm,6,عدد وأدوات وقطع غيار
+TLS-0035,طقم زراديات كهربائي,Electrician's Pliers Set,6,عدد وأدوات وقطع غيار
+TLS-0036,طقم ساحب رولمان بلي 25-50 مم,Bearing Puller Set 25-50 mm,6,عدد وأدوات وقطع غيار
+TLS-0037,طقم مفاتيح ألن سداسية H1.5-H8,Hex Allen Bit Set H1.5-H8,6,عدد وأدوات وقطع غيار
+TLS-0038,طقم مفاتيح ربط,Spanner Set,6,عدد وأدوات وقطع غيار
+TLS-0039,طقم مفكات كهربائي,Electrician's Screwdriver Set,6,عدد وأدوات وقطع غيار
+TLS-0040,عربة تحميل بضائع,Goods Trolley,6,عدد وأدوات وقطع غيار
+TLS-0041,عربة نقل تكنو,TECNO Trolley,6,عدد وأدوات وقطع غيار
+TLS-0042,عربة يد (برويطة) 90 لتر,Wheelbarrow 90 L,6,عدد وأدوات وقطع غيار
+TLS-0043,عربة يدوية لنقل الأجهزة 300 كجم,Equipment Hand Truck 300 kg,6,عدد وأدوات وقطع غيار
+TLS-0044,قرص جريندر 4.5 بوصة,Grinder Disc 4.5 inch,6,عدد وأدوات وقطع غيار
+TLS-0045,كاشطة كبيرة بمقبض خشب,"Scraper with Wooden Handle, Large",6,عدد وأدوات وقطع غيار
+TLS-0046,كاوية لحام 200 واط,Soldering Iron 200 W,6,عدد وأدوات وقطع غيار
+TLS-0047,كفر عربة تحميل ثابت 5 بوصة,"Trolley Caster, Fixed, 5 inch",6,عدد وأدوات وقطع غيار
+TLS-0048,كفر عربة تحميل متحرك 5 بوصة,"Trolley Caster, Swivel, 5 inch",6,عدد وأدوات وقطع غيار
+TLS-0049,كلامب ميتر لقياس التيار,Clamp Meter,6,عدد وأدوات وقطع غيار
+TLS-0050,مبرد ألواح جبس,Gypsum Board Rasp,6,عدد وأدوات وقطع غيار
+TLS-0051,مسامير وبراغي متنوعة,Assorted Screws & Bolts,6,عدد وأدوات وقطع غيار
+TLS-0052,مسدس سيليكون,Silicone Gun,6,عدد وأدوات وقطع غيار
+TLS-0053,مسدس سيليكون ثقيل أوسكو 10003,OSCO Heavy-Duty Silicone Gun 10003,6,عدد وأدوات وقطع غيار
+TLS-0054,مسطرين حديد لوازم بمقبض خشب 7 بوصة,"Lawazim Steel Trowel, Wooden Handle, 7 inch",6,عدد وأدوات وقطع غيار
+TLS-0055,مسطرين وسط,"Trowel, Medium",6,عدد وأدوات وقطع غيار
+TLS-0056,مطرقة بيد طويلة 4 كجم,Sledgehammer 4 kg,6,عدد وأدوات وقطع غيار
+TLS-0057,مطرقة صغيرة,"Hammer, Small",6,عدد وأدوات وقطع غيار
+TLS-0058,مفك عادي ثقيل وسط,"Heavy-Duty Flat Screwdriver, Medium",6,عدد وأدوات وقطع غيار
+TLS-0059,مقص ألواح معدنية ستانلي MaxSteel 2-14-563,Stanley MaxSteel Aviation Snips 2-14-563,6,عدد وأدوات وقطع غيار
+TLS-0060,مقص مواسير,Pipe Cutter,6,عدد وأدوات وقطع غيار
+TLS-0061,منشار يدوي للخشب لوازم PRO7 مقاس 12 بوصة,Lawazim PRO7 Wood Hand Saw 12 inch,6,عدد وأدوات وقطع غيار
+TLS-0062,منفاخ كهربائي وسط,"Electric Blower, Medium",6,عدد وأدوات وقطع غيار
+TLS-0063,منفاخ هواء لاسلكي إنجكو 20 فولت,Ingco Cordless Air Blower 20 V,6,عدد وأدوات وقطع غيار
 PST-0001,بودرة صراصير,Cockroach Powder,7,مبيدات ومكافحة الآفات
 PST-0002,جل صراصير إيكو جل 10 جرام,Eco Gel Cockroach Gel 10 g,7,مبيدات ومكافحة الآفات
 PST-0003,حقنة جل صراصير,Cockroach Gel Syringe,7,مبيدات ومكافحة الآفات
@@ -1050,21 +1059,20 @@ CEQ-0042,مكنسة كهربائية 4400P-51575 مقاس 77 لتر 3300 واط,
 CEQ-0043,مكنسة كهربائية جاف Eurovac 171,Eurovac 171 Dry Vacuum,8,معدات التنظيف
 CEQ-0044,مكنسة كهربائية جاف Fiorentini C42 مقاس 16 لتر,Fiorentini C42 Dry Vacuum 16 L,8,معدات التنظيف
 CEQ-0045,مكنسة كهربائية جاف Qmatic 151 مقاس 15 لتر,Qmatic 151 Dry Vacuum 15 L,8,معدات التنظيف
-CEQ-0046,مكنسة كهربائية رطب وجاف,Wet & Dry Vacuum Cleaner,8,معدات التنظيف
-CEQ-0047,مكنسة كهربائية رطب وجاف 4300L-51573 مقاس 76 لتر,"Wet & Dry Vacuum 4300L-51573, 76 L",8,معدات التنظيف
-CEQ-0048,مكنسة كهربائية رطب وجاف CRS1625,CRS1625 Wet & Dry Vacuum,8,معدات التنظيف
-CEQ-0049,مكنسة كهربائية رطب وجاف CRS1635,CRS1635 Wet & Dry Vacuum,8,معدات التنظيف
-CEQ-0050,مكنسة كهربائية رطب وجاف Eurovac 902,Eurovac 902 Wet & Dry Vacuum,8,معدات التنظيف
-CEQ-0051,مكنسة كهربائية رطب وجاف Fiorentini F39F1 مقاس 60 لتر,Fiorentini F39F1 Wet & Dry Vacuum 60 L,8,معدات التنظيف
-CEQ-0052,مكنسة كهربائية رطب وجاف Fiorentini F46F1 مقاس 60 لتر,Fiorentini F46F1 Wet & Dry Vacuum 60 L,8,معدات التنظيف
-CEQ-0053,مكنسة كهربائية رطب وجاف Fiorentini F46H1 مقاس 60 لتر,Fiorentini F46H1 Wet & Dry Vacuum 60 L,8,معدات التنظيف
-CEQ-0054,مكنسة كهربائية رطب وجاف Fiorentini F99F1 مقاس 75 لتر,Fiorentini F99F1 Wet & Dry Vacuum 75 L,8,معدات التنظيف
-CEQ-0055,مكنسة كهربائية رطب وجاف Ghibli AS60,Ghibli AS60 Wet & Dry Vacuum,8,معدات التنظيف
-CEQ-0056,مكنسة كهربائية رطب وجاف Ghibli AS80,Ghibli AS80 Wet & Dry Vacuum,8,معدات التنظيف
-CEQ-0057,مكنسة كهربائية رطب وجاف Qmatic 602 مقاس 60 لتر,Qmatic 602 Wet & Dry Vacuum 60 L,8,معدات التنظيف
-CEQ-0058,مكنسة كهربائية صناعية Comac A11,Comac A11 Industrial Vacuum,8,معدات التنظيف
-CEQ-0059,مكنسة كهربائية صناعية Comac A58.3 WD,Comac A58.3 WD Industrial Vacuum,8,معدات التنظيف
-CEQ-0060,منفاخ تجفيف سجاد Albariq Qmatic,Albariq Qmatic Carpet Blower,8,معدات التنظيف
+CEQ-0046,مكنسة كهربائية رطب وجاف 4300L-51573 مقاس 76 لتر,"Wet & Dry Vacuum 4300L-51573, 76 L",8,معدات التنظيف
+CEQ-0047,مكنسة كهربائية رطب وجاف CRS1625,CRS1625 Wet & Dry Vacuum,8,معدات التنظيف
+CEQ-0048,مكنسة كهربائية رطب وجاف CRS1635,CRS1635 Wet & Dry Vacuum,8,معدات التنظيف
+CEQ-0049,مكنسة كهربائية رطب وجاف Eurovac 902,Eurovac 902 Wet & Dry Vacuum,8,معدات التنظيف
+CEQ-0050,مكنسة كهربائية رطب وجاف Fiorentini F39F1 مقاس 60 لتر,Fiorentini F39F1 Wet & Dry Vacuum 60 L,8,معدات التنظيف
+CEQ-0051,مكنسة كهربائية رطب وجاف Fiorentini F46F1 مقاس 60 لتر,Fiorentini F46F1 Wet & Dry Vacuum 60 L,8,معدات التنظيف
+CEQ-0052,مكنسة كهربائية رطب وجاف Fiorentini F46H1 مقاس 60 لتر,Fiorentini F46H1 Wet & Dry Vacuum 60 L,8,معدات التنظيف
+CEQ-0053,مكنسة كهربائية رطب وجاف Fiorentini F99F1 مقاس 75 لتر,Fiorentini F99F1 Wet & Dry Vacuum 75 L,8,معدات التنظيف
+CEQ-0054,مكنسة كهربائية رطب وجاف Ghibli AS60,Ghibli AS60 Wet & Dry Vacuum,8,معدات التنظيف
+CEQ-0055,مكنسة كهربائية رطب وجاف Ghibli AS80,Ghibli AS80 Wet & Dry Vacuum,8,معدات التنظيف
+CEQ-0056,مكنسة كهربائية رطب وجاف Qmatic 602 مقاس 60 لتر,Qmatic 602 Wet & Dry Vacuum 60 L,8,معدات التنظيف
+CEQ-0057,مكنسة كهربائية صناعية Comac A11,Comac A11 Industrial Vacuum,8,معدات التنظيف
+CEQ-0058,مكنسة كهربائية صناعية Comac A58.3 WD,Comac A58.3 WD Industrial Vacuum,8,معدات التنظيف
+CEQ-0059,منفاخ تجفيف سجاد Albariq Qmatic,Albariq Qmatic Carpet Blower,8,معدات التنظيف
 HEQ-0001,إطار شاحنة Golden Crown مقاس 12.00R24,Golden Crown Truck Tire 12.00R24,9,المعدات الثقيلة والمركبات
 HEQ-0002,إطار شاحنة Golden Crown مقاس 385,Golden Crown Truck Tire 385,9,المعدات الثقيلة والمركبات
 HEQ-0003,إطار شاحنة أمامي Goodyear مقاس 315/22.5,Goodyear Front Truck Tire 315/22.5,9,المعدات الثقيلة والمركبات
@@ -1210,30 +1218,31 @@ CIV-0022,سكة جانبية حديد,Steel Side Rail,11,مدني وبناء
 CIV-0023,سيليكون ألماني GP شفاف,"GP German Silicone, Clear",11,مدني وبناء
 CIV-0024,سيليكون ألماني أبيض,"German Silicone, White",11,مدني وبناء
 CIV-0025,سيليكون ألماني أسود,"German Silicone, Black",11,مدني وبناء
-CIV-0026,شبك تمديد صوفي,Wool Mesh,11,مدني وبناء
+CIV-0026,سيليكون محايد WACKER WN Weatherseal شفاف 600 مل,"WACKER WN Weatherseal Neutral Silicone, Clear, 600 ml",11,مدني وبناء
 CIV-0027,شبك جبس,Gypsum Mesh,11,مدني وبناء
-CIV-0028,شبك لياسة 15 سم,Plaster Mesh 15 cm,11,مدني وبناء
-CIV-0029,شبك لياسة ألماني,German Plaster Mesh,11,مدني وبناء
-CIV-0030,شريط لاصق رمادي 2 بوصة,Grey Duct Tape 2 inch,11,مدني وبناء
-CIV-0031,شريط لاصق وجهين شفاف,Clear Double-Sided Tape,11,مدني وبناء
-CIV-0032,عازل أسطح مطاطي هيرو برميل,"Hero Elastomeric Roof Waterproofing, Barrel",11,مدني وبناء
-CIV-0033,غراء معدني سوبر من جزأين,"Metal Super Glue, Two-Part",11,مدني وبناء
-CIV-0034,لوح جبس كناوف مقاوم للحريق 3000×1200 مم,Knauf Fire-Resistant Gypsum Board 3000×1200 mm,11,مدني وبناء
-CIV-0035,لياسة أسمنت أبيض جاهزة مقاومة للحريق,Fire-Rated White Cement Plaster,11,مدني وبناء
-CIV-0036,مجرى U كناوف 20×3000 مم سماكة 0.55 مم,"Knauf U-Channel 20×3000 mm, 0.55 mm",11,مدني وبناء
-CIV-0037,مسمار جبس أسود 1 بوصة,Black Drywall Screw 1 inch,11,مدني وبناء
-CIV-0038,مسمار جبس أسود 2 بوصة,Black Drywall Screw 2 inch,11,مدني وبناء
-CIV-0039,مسمار خشبي (عويد),Wooden Dowel,11,مدني وبناء
-CIV-0040,مسمار سكروب 1-1/2 بوصة,Screw Nail 1-1/2 inch,11,مدني وبناء
-CIV-0041,مسمار صلب أزرق 2.5 سم,Blue Steel Nail 2.5 cm,11,مدني وبناء
-CIV-0042,مسمار علبة,Box of Nails,11,مدني وبناء
-CIV-0043,مونة أسمنت سوداء سطل كبير,"Black Mortar, Large Bucket",11,مدني وبناء
-CIV-0044,نايلون أخضر 300 ميكرون,Green Plastic Sheet 300 Micron,11,مدني وبناء
-CIV-0045,نايلون تغليف 200 ميكرون,Plastic Sheet 200 Micron,11,مدني وبناء
-CIV-0046,نعلة فايبر APG-S15P مقاس 15 سم,"Fiber Threshold APG-S15P, 15 cm",11,مدني وبناء
-CIV-0047,وردة حديد,Steel Washer,11,مدني وبناء
-CIV-0048,ورق صنفرة 150,Sandpaper Grit 150,11,مدني وبناء
-CIV-0049,وزرة فايبر APG-S15P مقاس 15 سم,"Fiber Skirting APG-S15P, 15 cm",11,مدني وبناء
+CIV-0028,شبك صنفرة,Abrasive Sanding Mesh,11,مدني وبناء
+CIV-0029,شبك لياسة 15 سم,Plaster Mesh 15 cm,11,مدني وبناء
+CIV-0030,شبك لياسة ألماني,German Plaster Mesh,11,مدني وبناء
+CIV-0031,شريط لاصق رمادي 2 بوصة,Grey Duct Tape 2 inch,11,مدني وبناء
+CIV-0032,شريط لاصق وجهين شفاف,Clear Double-Sided Tape,11,مدني وبناء
+CIV-0033,عازل أسطح مطاطي هيرو برميل,"Hero Elastomeric Roof Waterproofing, Barrel",11,مدني وبناء
+CIV-0034,غراء معدني سوبر من جزأين,"Metal Super Glue, Two-Part",11,مدني وبناء
+CIV-0035,لوح جبس كناوف مقاوم للحريق 3000×1200 مم,Knauf Fire-Resistant Gypsum Board 3000×1200 mm,11,مدني وبناء
+CIV-0036,لياسة أسمنت أبيض جاهزة مقاومة للحريق,Fire-Rated White Cement Plaster,11,مدني وبناء
+CIV-0037,مجرى U كناوف 20×3000 مم سماكة 0.55 مم,"Knauf U-Channel 20×3000 mm, 0.55 mm",11,مدني وبناء
+CIV-0038,مسمار جبس أسود 1 بوصة,Black Drywall Screw 1 inch,11,مدني وبناء
+CIV-0039,مسمار جبس أسود 2 بوصة,Black Drywall Screw 2 inch,11,مدني وبناء
+CIV-0040,مسمار خشبي (عويد),Wooden Dowel,11,مدني وبناء
+CIV-0041,مسمار سكروب 1-1/2 بوصة,Screw Nail 1-1/2 inch,11,مدني وبناء
+CIV-0042,مسمار صلب أزرق 2.5 سم,Blue Steel Nail 2.5 cm,11,مدني وبناء
+CIV-0043,مسمار علبة,Box of Nails,11,مدني وبناء
+CIV-0044,مونة أسمنت سوداء سطل كبير,"Black Mortar, Large Bucket",11,مدني وبناء
+CIV-0045,نايلون أخضر 300 ميكرون,Green Plastic Sheet 300 Micron,11,مدني وبناء
+CIV-0046,نايلون تغليف 200 ميكرون,Plastic Sheet 200 Micron,11,مدني وبناء
+CIV-0047,نعلة فايبر APG-S15P مقاس 15 سم,"Fiber Threshold APG-S15P, 15 cm",11,مدني وبناء
+CIV-0048,وردة حديد,Steel Washer,11,مدني وبناء
+CIV-0049,ورق صنفرة 150,Sandpaper Grit 150,11,مدني وبناء
+CIV-0050,وزرة فايبر APG-S15P مقاس 15 سم,"Fiber Skirting APG-S15P, 15 cm",11,مدني وبناء
 LGT-0001,إضاءة جدارية LED مقاس 220 فولت,LED Wall Light 220 V,12,إضاءة
 LGT-0002,إضاءة ديكور خارجية,Outdoor Decorative Light,12,إضاءة
 LGT-0003,إضاءة ديكور داخلية,Indoor Decorative Light,12,إضاءة
@@ -1243,45 +1252,46 @@ LGT-0006,إنارة LED نوركو S20 مقاس 10 واط,Norco S20 LED Light 10
 LGT-0007,إنارة LED نوركو TL105 قابلة للتعديل,"Norco TL105 LED Light, Adjustable",12,إضاءة
 LGT-0008,أنبوب LED مقاس 60 سم,LED Tube 60 cm,12,إضاءة
 LGT-0009,أنبوب LED مقاس 120 سم,LED Tube 120 cm,12,إضاءة
-LGT-0010,زجاج لمبة فيليبس 40 واط,Philips Lamp Glass 40 W,12,إضاءة
-LGT-0011,سبوت LED إسقاطي 220 فولت,LED Downlight 220 V,12,إضاءة
-LGT-0012,سبوت LED مقاس 20 سم,LED Spotlight 20 cm,12,إضاءة
-LGT-0013,سبوت سقف غاطس أركوس DOT FIX مقاس 11 واط,ARKOS DOT FIX Recessed Downlight 11 W,12,إضاءة
-LGT-0014,سبوت لايت ثلاثي,Triple Spotlight,12,إضاءة
-LGT-0015,سبوت لايت ثنائي,Double Spotlight,12,إضاءة
-LGT-0016,شريط LED زينة داخلي 220 فولت,Indoor LED Strip 220 V,12,إضاءة
-LGT-0017,شريط LED مخفي,Concealed LED Strip,12,إضاءة
-LGT-0018,قرار لمبة فيليبس 20 واط,Philips Lamp Base 20 W,12,إضاءة
-LGT-0019,كشاف LED أخضر مقاوم للماء 100 واط,"Waterproof LED Floodlight, Green, 100 W",12,إضاءة
-LGT-0020,كشاف LED أصفر مقاوم للماء 100 واط,"Waterproof LED Floodlight, Yellow, 100 W",12,إضاءة
-LGT-0021,كشاف LED خارجي 50 واط,Outdoor LED Floodlight 50 W,12,إضاءة
-LGT-0022,كشاف LED خارجي أسود 200 واط,"Outdoor LED Floodlight, Black, 200 W",12,إضاءة
-LGT-0023,كشاف LED خارجي نيون لايت أبيض 200 واط,"Neon Light Outdoor LED Floodlight, White, 200 W",12,إضاءة
-LGT-0024,كشاف LED ملون RGB مقاوم للماء 100 واط,"Waterproof LED Floodlight, RGB, 100 W",12,إضاءة
-LGT-0025,كشاف LED هامر أصفر 50 واط,"Hummer LED Floodlight, Yellow, 50 W",12,إضاءة
-LGT-0026,كشاف حدائق صغير PUK Hydrojet مقاس 2 واط,PUK Hydrojet Garden Spike Light 2 W,12,إضاءة
-LGT-0027,كشاف طوارئ,Emergency Light,12,إضاءة
-LGT-0028,كشاف مسار LED نوركو MTL أسود 10 واط,"Norco MTL LED Track Spotlight, Black, 10 W",12,إضاءة
-LGT-0029,لمبة LED ديكور دائرية الواحة 24 واط 20 سم,"Al Waha Round LED Light 24 W, 20 cm",12,إضاءة
-LGT-0030,لمبة LED كروية أبيض 12 واط,"LED Globe Bulb, White, 12 W",12,إضاءة
-LGT-0031,لمبة LED لومر 30 واط 20 سم,"LUMER LED Lamp 30 W, 20 cm",12,إضاءة
-LGT-0032,لمبة LED مقاس 9 واط,LED Bulb 9 W,12,إضاءة
-LGT-0033,لمبة LED مقاس 18 واط,LED Bulb 18 W,12,إضاءة
-LGT-0034,لمبة أصبع غرز,Plug-In Finger Lamp,12,إضاءة
-LGT-0035,لمبة أنبوب أبيض 30 واط,"Tube Lamp, White, 30 W",12,إضاءة
-LGT-0036,لمبة أنبوب أبيض 80 واط,"Tube Lamp, White, 80 W",12,إضاءة
-LGT-0037,لمبة أنبوب فيليبس 120 سم,Philips Tube Lamp 120 cm,12,إضاءة
-LGT-0038,لمبة سقف LED COB أصفر دافئ 7 واط 3 بوصة,"LED COB Downlight, Warm White, 7 W, 3 inch",12,إضاءة
-LGT-0039,لمبة سقف LED COB أصفر دافئ 30 واط,"LED COB Downlight, Warm White, 30 W",12,إضاءة
-LGT-0040,لمبة فيليبس 20 واط,Philips Lamp 20 W,12,إضاءة
-LGT-0041,لمبة فيليبس 40 واط,Philips Lamp 40 W,12,إضاءة
-LGT-0042,لمبة نجف LED صغيرة,"LED Chandelier Bulb, Small",12,إضاءة
-LGT-0043,لمبة نجف كبيرة,"Chandelier Bulb, Large",12,إضاءة
-LGT-0044,لوحة إنارة LED خارجية 12 بوصة,Outdoor LED Panel 12 inch,12,إضاءة
-LGT-0045,لوحة إنارة LED داخلية 60×60 سم,Indoor LED Panel 60×60 cm,12,إضاءة
-LGT-0046,محول LED (درايفر),LED Driver,12,إضاءة
-LGT-0047,هولدر سبوت لايت,Spotlight Holder,12,إضاءة
-LGT-0048,وصلة مسار إضاءة هوفمايستر DALI,Hoffmeister DALI Track Coupler,12,إضاءة
+LGT-0010,بادئ لمبة (ستارتر) فيليبس 20 واط,Philips Lamp Starter 20 W,12,إضاءة
+LGT-0011,بادئ لمبة (ستارتر) فيليبس 40 واط,Philips Lamp Starter 40 W,12,إضاءة
+LGT-0012,سبوت LED إسقاطي 220 فولت,LED Downlight 220 V,12,إضاءة
+LGT-0013,سبوت LED مقاس 20 سم,LED Spotlight 20 cm,12,إضاءة
+LGT-0014,سبوت سقف غاطس أركوس DOT FIX مقاس 11 واط,ARKOS DOT FIX Recessed Downlight 11 W,12,إضاءة
+LGT-0015,سبوت لايت ثلاثي,Triple Spotlight,12,إضاءة
+LGT-0016,سبوت لايت ثنائي,Double Spotlight,12,إضاءة
+LGT-0017,شريط LED زينة داخلي 220 فولت,Indoor LED Strip 220 V,12,إضاءة
+LGT-0018,شريط LED مخفي,Concealed LED Strip,12,إضاءة
+LGT-0019,كشاف LED أبيض مطفي 15.5 واط 3000K موديل BR6233,"LED Spotlight, Matt White, 15.5 W, 3000K, BR6233",12,إضاءة
+LGT-0020,كشاف LED أخضر مقاوم للماء 100 واط,"Waterproof LED Floodlight, Green, 100 W",12,إضاءة
+LGT-0021,كشاف LED أصفر مقاوم للماء 100 واط,"Waterproof LED Floodlight, Yellow, 100 W",12,إضاءة
+LGT-0022,كشاف LED خارجي 50 واط,Outdoor LED Floodlight 50 W,12,إضاءة
+LGT-0023,كشاف LED خارجي أسود 200 واط,"Outdoor LED Floodlight, Black, 200 W",12,إضاءة
+LGT-0024,كشاف LED خارجي نيون لايت أبيض 200 واط,"Neon Light Outdoor LED Floodlight, White, 200 W",12,إضاءة
+LGT-0025,كشاف LED ملون RGB مقاوم للماء 100 واط,"Waterproof LED Floodlight, RGB, 100 W",12,إضاءة
+LGT-0026,كشاف LED هامر أصفر 50 واط,"Hummer LED Floodlight, Yellow, 50 W",12,إضاءة
+LGT-0027,كشاف حدائق صغير PUK Hydrojet مقاس 2 واط,PUK Hydrojet Garden Spike Light 2 W,12,إضاءة
+LGT-0028,كشاف طوارئ,Emergency Light,12,إضاءة
+LGT-0029,كشاف مسار LED نوركو MTL أسود 10 واط,"Norco MTL LED Track Spotlight, Black, 10 W",12,إضاءة
+LGT-0030,لمبة LED ديكور دائرية الواحة 24 واط 20 سم,"Al Waha Round LED Light 24 W, 20 cm",12,إضاءة
+LGT-0031,لمبة LED كروية أبيض 12 واط,"LED Globe Bulb, White, 12 W",12,إضاءة
+LGT-0032,لمبة LED لومر 30 واط 20 سم,"LUMER LED Lamp 30 W, 20 cm",12,إضاءة
+LGT-0033,لمبة LED مقاس 9 واط,LED Bulb 9 W,12,إضاءة
+LGT-0034,لمبة LED مقاس 18 واط,LED Bulb 18 W,12,إضاءة
+LGT-0035,لمبة أصبع غرز,Plug-In Finger Lamp,12,إضاءة
+LGT-0036,لمبة أنبوب أبيض 30 واط,"Tube Lamp, White, 30 W",12,إضاءة
+LGT-0037,لمبة أنبوب أبيض 80 واط,"Tube Lamp, White, 80 W",12,إضاءة
+LGT-0038,لمبة أنبوب فيليبس 120 سم,Philips Tube Lamp 120 cm,12,إضاءة
+LGT-0039,لمبة سقف LED COB أصفر دافئ 7 واط 3 بوصة,"LED COB Downlight, Warm White, 7 W, 3 inch",12,إضاءة
+LGT-0040,لمبة سقف LED COB أصفر دافئ 30 واط,"LED COB Downlight, Warm White, 30 W",12,إضاءة
+LGT-0041,لمبة فيليبس 20 واط,Philips Lamp 20 W,12,إضاءة
+LGT-0042,لمبة فيليبس 40 واط,Philips Lamp 40 W,12,إضاءة
+LGT-0043,لمبة نجف LED صغيرة,"LED Chandelier Bulb, Small",12,إضاءة
+LGT-0044,لمبة نجف كبيرة,"Chandelier Bulb, Large",12,إضاءة
+LGT-0045,لوحة إنارة LED خارجية 12 بوصة,Outdoor LED Panel 12 inch,12,إضاءة
+LGT-0046,لوحة إنارة LED داخلية 60×60 سم,Indoor LED Panel 60×60 cm,12,إضاءة
+LGT-0047,محول LED (درايفر),LED Driver,12,إضاءة
+LGT-0048,هولدر سبوت لايت,Spotlight Holder,12,إضاءة
+LGT-0049,وصلة مسار إضاءة هوفمايستر DALI,Hoffmeister DALI Track Coupler,12,إضاءة
 FNB-0001,تفاح سكري الشربتلي كرتون كبير,"Sharbatly Sukkari Apples, Large Carton",13,أغذية ومشروبات
 FNB-0002,تمر خلاص القصيم 8 كجم,Khalas Qassim Dates 8 kg,13,أغذية ومشروبات
 FNB-0003,تمر خلاص القصيم 500 جرام,Khalas Qassim Dates 500 g,13,أغذية ومشروبات
@@ -1315,14 +1325,13 @@ FNB-0030,ليمون أخضر صغير,Small Green Lemons,13,أغذية ومشر�
 FNB-0031,مبيض قهوة كوفي ميت 400 جرام,Coffee-Mate Creamer 400 g,13,أغذية ومشروبات
 FNB-0032,موز الشربتلي كرتون كبير,"Sharbatly Bananas, Large Carton",13,أغذية ومشروبات
 FNB-0033,مياه سكاي 330 مل,Sky Water 330 ml,13,أغذية ومشروبات
-FNB-0034,مياه شرب 330 مل,Drinking Water 330 ml,13,أغذية ومشروبات
-FNB-0035,مياه نوفا 330 مل,Nova Water 330 ml,13,أغذية ومشروبات
-FNB-0036,مياه نوفا زجاج 250 مل,"Nova Water, Glass, 250 ml",13,أغذية ومشروبات
-FNB-0037,مياه نوفا فوارة 250 مل,Nova Sparkling Water 250 ml,13,أغذية ومشروبات
-FNB-0038,نعناع كبير,"Mint, Large",13,أغذية ومشروبات
-FNB-0039,هيل عربي,Arabic Cardamom,13,أغذية ومشروبات
-FNB-0040,هيل هندي أبو طيارة 7 مم 10 كجم,"Abu Tayyara Indian Cardamom 7 mm, 10 kg",13,أغذية ومشروبات
-FNB-0041,هيل هندي ريحانة 250 جرام,Rehana Indian Cardamom 250 g,13,أغذية ومشروبات
+FNB-0034,مياه نوفا 330 مل,Nova Water 330 ml,13,أغذية ومشروبات
+FNB-0035,مياه نوفا زجاج 250 مل,"Nova Water, Glass, 250 ml",13,أغذية ومشروبات
+FNB-0036,مياه نوفا فوارة 250 مل,Nova Sparkling Water 250 ml,13,أغذية ومشروبات
+FNB-0037,نعناع كبير,"Mint, Large",13,أغذية ومشروبات
+FNB-0038,هيل عربي,Arabic Cardamom,13,أغذية ومشروبات
+FNB-0039,هيل هندي أبو طيارة 7 مم 10 كجم,"Abu Tayyara Indian Cardamom 7 mm, 10 kg",13,أغذية ومشروبات
+FNB-0040,هيل هندي ريحانة 250 جرام,Rehana Indian Cardamom 250 g,13,أغذية ومشروبات
 HVC-0001,ثرموستات مكيف,AC Thermostat,14,تبريد وتكييف
 HVC-0002,ساعة فريون R410 أصلي,"R410 Manifold Gauge Set, Original",14,تبريد وتكييف
 HVC-0003,ساعة فريون R410 صيني,"R410 Manifold Gauge Set, Chinese",14,تبريد وتكييف
@@ -1344,30 +1353,32 @@ HVC-0018,فلتر ألمنيوم 59×54 سم,Aluminium Filter 59×54 cm,14,تب�
 HVC-0019,فلتر ألمنيوم كيس 59×49 سم,Aluminium Bag Filter 59×49 cm,14,تبريد وتكييف
 HVC-0020,فلتر ألمنيوم كيس 68×47.5 سم,Aluminium Bag Filter 68×47.5 cm,14,تبريد وتكييف
 HVC-0021,كباستور تشغيل مكيف,AC Run Capacitor,14,تبريد وتكييف
-HVC-0022,كمبروسر سكرول ZR310 ثلاثي الفاز 220 فولت,"Scroll Compressor ZR310, 3 Ph, 220 V",14,تبريد وتكييف
-HVC-0023,ماسورة نحاس تكييف,AC Copper Pipe,14,تبريد وتكييف
-HVC-0024,مروحة تهوية سقف 3000 CFM,Ceiling Ventilation Fan 3000 CFM,14,تبريد وتكييف
-HVC-0025,مروحة تهوية سقف دفع مباشر 800 CFM,Direct-Drive Ceiling Fan 800 CFM,14,تبريد وتكييف
-HVC-0026,مروحة شفط 50 سم,Exhaust Fan 50 cm,14,تبريد وتكييف
-HVC-0027,مروحة شفط حديد,Steel Exhaust Fan,14,تبريد وتكييف
-HVC-0028,مروحة شفط حديد مربعة تات-202 مقاس 50 سم,"Square Steel Exhaust Fan TAT-202, 50 cm",14,تبريد وتكييف
-HVC-0029,مروحة شفط دائرية 15 سم,Round Exhaust Fan 15 cm,14,تبريد وتكييف
-HVC-0030,مروحة محورية 630 مم 3 فاز,"Axial Fan 630 mm, 3 Ph",14,تبريد وتكييف
-HVC-0031,مروحة هواء نقي 3000 CFM,Fresh Air Fan 3000 CFM,14,تبريد وتكييف
-HVC-0032,مضخة سحب (فاكيوم) تكييف,HVAC Vacuum Pump,14,تبريد وتكييف
-HVC-0033,منظف كويل مكيفات,AC Coil Cleaner,14,تبريد وتكييف
-HVC-0034,موتور مروحة محورية 630 واط,Axial Fan Motor 630 W,14,تبريد وتكييف
-HVC-0035,موتور مروحة مكثف,Condenser Fan Motor,14,تبريد وتكييف
-HVC-0036,وحدة تحكم تشيلر أوتوماتيك 4 وحدات,"Automatic Chiller Controller, 4 Units",14,تبريد وتكييف
-HVC-0037,وحدة مناولة هواء AHU,Air Handling Unit (AHU),14,تبريد وتكييف
+HVC-0022,كمبروسر روتاري Highly ASH193DG مقاس 2 طن فريون R410,"Highly ASH193DG Rotary Compressor, 2 Ton, R410",14,تبريد وتكييف
+HVC-0023,كمبروسر سكرول كوبلاند ZR310KCE ثلاثي الفاز 220 فولت,"Copeland Scroll Compressor ZR310KCE, 3 Ph, 220 V",14,تبريد وتكييف
+HVC-0024,ماسورة نحاس تكييف,AC Copper Pipe,14,تبريد وتكييف
+HVC-0025,مروحة تهوية سقف 3000 CFM,Ceiling Ventilation Fan 3000 CFM,14,تبريد وتكييف
+HVC-0026,مروحة تهوية سقف دفع مباشر 800 CFM,Direct-Drive Ceiling Fan 800 CFM,14,تبريد وتكييف
+HVC-0027,مروحة شفط 50 سم,Exhaust Fan 50 cm,14,تبريد وتكييف
+HVC-0028,مروحة شفط حديد,Steel Exhaust Fan,14,تبريد وتكييف
+HVC-0029,مروحة شفط حديد 60×60 سم 220 فولت,"Steel Exhaust Fan 60×60 cm, 220 V",14,تبريد وتكييف
+HVC-0030,مروحة شفط حديد مربعة تات-202 مقاس 50 سم,"Square Steel Exhaust Fan TAT-202, 50 cm",14,تبريد وتكييف
+HVC-0031,مروحة شفط دائرية 15 سم,Round Exhaust Fan 15 cm,14,تبريد وتكييف
+HVC-0032,مروحة محورية 630 مم 3 فاز,"Axial Fan 630 mm, 3 Ph",14,تبريد وتكييف
+HVC-0033,مروحة هواء نقي 3000 CFM,Fresh Air Fan 3000 CFM,14,تبريد وتكييف
+HVC-0034,مضخة سحب (فاكيوم) تكييف,HVAC Vacuum Pump,14,تبريد وتكييف
+HVC-0035,منظف كويل مكيفات,AC Coil Cleaner,14,تبريد وتكييف
+HVC-0036,موتور مروحة محورية 630 واط,Axial Fan Motor 630 W,14,تبريد وتكييف
+HVC-0037,موتور مروحة مكثف,Condenser Fan Motor,14,تبريد وتكييف
+HVC-0038,وحدة تحكم تشيلر أوتوماتيك 4 وحدات,"Automatic Chiller Controller, 4 Units",14,تبريد وتكييف
+HVC-0039,وحدة مناولة هواء AHU,Air Handling Unit (AHU),14,تبريد وتكييف
 PNT-0001,أساس داخلي,Interior Primer,15,دهانات وبويات
 PNT-0002,تنر 1/2 كجم,Thinner 1/2 kg,15,دهانات وبويات
 PNT-0003,تنر بارد برميل,"Cold Thinner, Barrel",15,دهانات وبويات
 PNT-0004,تنر حار إيطالي 17 لتر,Italian Hot Thinner 17 L,15,دهانات وبويات
 PNT-0005,دهان أرصفة جوتن أبيض,"Jotun Curb Paint, White",15,دهانات وبويات
 PNT-0006,دهان أرصفة جوتن أسود,"Jotun Curb Paint, Black",15,دهانات وبويات
-PNT-0007,دهان إيزي كوت أبيض مطفي 18 لتر,"Easycoat Paint, White Matt, 18 L",15,دهانات وبويات
-PNT-0008,دهان بلاستيك داخلي,Interior Emulsion Paint,15,دهانات وبويات
+PNT-0007,دهان بلاستيك داخلي,Interior Emulsion Paint,15,دهانات وبويات
+PNT-0008,دهان جوتن إيزي كوت أبيض مطفي 18 لتر,"Jotun Easycoat Paint, White Matt, 18 L",15,دهانات وبويات
 PNT-0009,دهان زيتي جوتن أبيض مطفي,"Jotun Oil Paint, White Matt",15,دهانات وبويات
 PNT-0010,دهان زيتي خارجي جوتن لون 5983,"Jotun Exterior Oil Paint, Colour 5983",15,دهانات وبويات
 PNT-0011,دهان زيتي لامع,Gloss Enamel Paint,15,دهانات وبويات
@@ -1439,24 +1450,23 @@ AGR-0015,دراسينا هاواي كبير,"Dracaena Hawaiian, Large",17,زرا
 AGR-0016,رشاش ري,Sprinkler,17,زراعة وتشجير
 AGR-0017,رمل زراعي,Garden Sand,17,زراعة وتشجير
 AGR-0018,زرع رواع,Rawa Plant,17,زراعة وتشجير
-AGR-0019,زنبق السلام,Peace Lily,17,زراعة وتشجير
+AGR-0019,زنبق السلام (سباثيفيلوم),Peace Lily (Spathiphyllum),17,زراعة وتشجير
 AGR-0020,زهور حولية,Annual Flowers,17,زراعة وتشجير
-AGR-0021,سباثيفيلوم,Spathiphyllum,17,زراعة وتشجير
-AGR-0022,سماد عضوي نافكال,Nafcal Organic Fertilizer,17,زراعة وتشجير
-AGR-0023,سماد مركب ألماني,German Compound Fertilizer,17,زراعة وتشجير
-AGR-0024,سماد نباتات داخلية,Indoor Plant Fertilizer,17,زراعة وتشجير
-AGR-0025,سماد ورقي بودرة,Foliar Fertilizer Powder,17,زراعة وتشجير
-AGR-0026,شذاب,Rue Plant,17,زراعة وتشجير
-AGR-0027,طقم أدوات زراعية,Gardening Tool Set,17,زراعة وتشجير
-AGR-0028,كنا مشكلة,Mixed Canna,17,زراعة وتشجير
-AGR-0029,لوز حساوي كبير,"Al-Hasa Almond Tree, Large",17,زراعة وتشجير
-AGR-0030,محبس ري,Irrigation Valve,17,زراعة وتشجير
-AGR-0031,محسن تربة,Soil Conditioner,17,زراعة وتشجير
-AGR-0032,مدادات أرضية,Ground Cover Creepers,17,زراعة وتشجير
-AGR-0033,ملمع نباتات داخلية 250 مل,Indoor Plant Leaf Shine 250 ml,17,زراعة وتشجير
-AGR-0034,نبات الكف كبير,"Kaf Palm Plant, Large",17,زراعة وتشجير
-AGR-0035,نبات داخلي ارتفاع 1 متر مع التربة,Indoor Plant 1 m High with Soil,17,زراعة وتشجير
-AGR-0036,نقاط ري,Drip Emitter,17,زراعة وتشجير
+AGR-0021,سماد عضوي نافكال,Nafcal Organic Fertilizer,17,زراعة وتشجير
+AGR-0022,سماد مركب ألماني,German Compound Fertilizer,17,زراعة وتشجير
+AGR-0023,سماد نباتات داخلية,Indoor Plant Fertilizer,17,زراعة وتشجير
+AGR-0024,سماد ورقي بودرة,Foliar Fertilizer Powder,17,زراعة وتشجير
+AGR-0025,شذاب,Rue Plant,17,زراعة وتشجير
+AGR-0026,طقم أدوات زراعية,Gardening Tool Set,17,زراعة وتشجير
+AGR-0027,كنا مشكلة,Mixed Canna,17,زراعة وتشجير
+AGR-0028,لوز حساوي كبير,"Al-Hasa Almond Tree, Large",17,زراعة وتشجير
+AGR-0029,محبس ري,Irrigation Valve,17,زراعة وتشجير
+AGR-0030,محسن تربة,Soil Conditioner,17,زراعة وتشجير
+AGR-0031,مدادات أرضية,Ground Cover Creepers,17,زراعة وتشجير
+AGR-0032,ملمع نباتات داخلية 250 مل,Indoor Plant Leaf Shine 250 ml,17,زراعة وتشجير
+AGR-0033,نبات الكف كبير,"Kaf Palm Plant, Large",17,زراعة وتشجير
+AGR-0034,نبات داخلي ارتفاع 1 متر مع التربة,Indoor Plant 1 m High with Soil,17,زراعة وتشجير
+AGR-0035,نقاط ري,Drip Emitter,17,زراعة وتشجير
 SVC-0001,أجور صيانة عامة,General Maintenance Charges,18,خدمات
 SVC-0002,أجور عمالة وتركيب,Labour & Installation,18,خدمات
 SVC-0003,إعادة لف دينمو,Pump Motor Rewinding,18,خدمات
@@ -1542,24 +1552,27 @@ FUR-0015,موتور ستارة سومفي ألتوس 506S6,Somfy Altus 506S6 Bli
 SAF-0001,بطارية لوحة إنذار حريق 7 أمبير,Fire Alarm Panel Battery 7 Ah,21,الأمن والسلامة
 SAF-0002,بطانية إخماد حريق 1.2×1.2 متر,Fire Blanket 1.2×1.2 m,21,الأمن والسلامة
 SAF-0003,حاجز متحرك بقاعدة ستانلس 304,Movable Barrier with SS-304 Base,21,الأمن والسلامة
-SAF-0004,حاجز مواقف آلي KEM ذراع 4 متر,"KEM Parking Barrier, 4 m Arm",21,الأمن والسلامة
-SAF-0005,حاجز مواقف آلي KEM ذراع 4 متر مع قارئ كروت,"KEM Parking Barrier, 4 m Arm, with Card Reader",21,الأمن والسلامة
+SAF-0004,حاجز مواقف آلي كيم CAME ذراع 4 متر,"CAME Parking Barrier, 4 m Arm",21,الأمن والسلامة
+SAF-0005,حاجز مواقف آلي كيم CAME ذراع 4 متر مع قارئ كروت,"CAME Parking Barrier, 4 m Arm, with Card Reader",21,الأمن والسلامة
 SAF-0006,حذاء سلامة,Safety Shoes,21,الأمن والسلامة
 SAF-0007,حقيبة إسعافات أولية,First Aid Kit,21,الأمن والسلامة
 SAF-0008,خوذة سلامة,Safety Helmet,21,الأمن والسلامة
-SAF-0009,سترة عاكسة,Reflective Vest,21,الأمن والسلامة
-SAF-0010,سرينة إنذار خارجية مع فلاشر,Outdoor Siren with Flasher,21,الأمن والسلامة
-SAF-0011,طفاية حريق CO2 مقاس 6 كجم,CO2 Fire Extinguisher 6 kg,21,الأمن والسلامة
-SAF-0012,طفاية حريق بودرة 6 كجم,Powder Fire Extinguisher 6 kg,21,الأمن والسلامة
-SAF-0013,قارئ كروت مواقف,Parking Card Reader,21,الأمن والسلامة
-SAF-0014,قفازات حماية Safety Plus,Safety Plus Protective Gloves,21,الأمن والسلامة
-SAF-0015,قفازات عمل جلد,Leather Work Gloves,21,الأمن والسلامة
-SAF-0016,قفازات عمل مبطنة ملونة,"Lined Work Gloves, Coloured",21,الأمن والسلامة
-SAF-0017,كاشف دخان,Smoke Detector,21,الأمن والسلامة
-SAF-0018,كاشف دخان زيتا معنون مع القاعدة,Zeta Addressable Smoke Detector with Base,21,الأمن والسلامة
-SAF-0019,كشاف إنارة طوارئ KHIND,KHIND Emergency Light,21,الأمن والسلامة
-SAF-0020,لوحة مخرج طوارئ مضيئة KHIND,KHIND Illuminated Exit Sign,21,الأمن والسلامة
-SAF-0021,نظارة سلامة,Safety Goggles,21,الأمن والسلامة
+SAF-0009,ريموت حاجز مواقف CAME,CAME Parking Barrier Remote,21,الأمن والسلامة
+SAF-0010,سترة عاكسة,Reflective Vest,21,الأمن والسلامة
+SAF-0011,سرينة إنذار خارجية مع فلاشر,Outdoor Siren with Flasher,21,الأمن والسلامة
+SAF-0012,طفاية حريق CO2 مقاس 6 كجم,CO2 Fire Extinguisher 6 kg,21,الأمن والسلامة
+SAF-0013,طفاية حريق بودرة 6 كجم,Powder Fire Extinguisher 6 kg,21,الأمن والسلامة
+SAF-0014,طقم قطع غيار حاجز مواقف آلي,Automatic Parking Barrier Spare Parts Kit,21,الأمن والسلامة
+SAF-0015,قارئ كروت حاجز مواقف CAME,CAME Parking Barrier Card Reader,21,الأمن والسلامة
+SAF-0016,قفازات حماية Safety Plus,Safety Plus Protective Gloves,21,الأمن والسلامة
+SAF-0017,قفازات عمل جلد,Leather Work Gloves,21,الأمن والسلامة
+SAF-0018,قفازات عمل مبطنة ملونة,"Lined Work Gloves, Coloured",21,الأمن والسلامة
+SAF-0019,كاشف دخان,Smoke Detector,21,الأمن والسلامة
+SAF-0020,كاشف دخان زيتا معنون مع القاعدة,Zeta Addressable Smoke Detector with Base,21,الأمن والسلامة
+SAF-0021,كرت دخول لقارئ مواقف CAME,CAME Parking Access Card,21,الأمن والسلامة
+SAF-0022,كشاف إنارة طوارئ KHIND,KHIND Emergency Light,21,الأمن والسلامة
+SAF-0023,لوحة مخرج طوارئ مضيئة KHIND,KHIND Illuminated Exit Sign,21,الأمن والسلامة
+SAF-0024,نظارة سلامة,Safety Goggles,21,الأمن والسلامة
 BIN-0001,حاوية نفايات SULO Citybac بعجلات 120 لتر,SULO Citybac Wheeled Container 120 L,22,سلال وحاويات القمامة
 BIN-0002,حاوية نفايات بدواسة المتحدة 68 لتر,Al Muttahida Pedal Bin 68 L,22,سلال وحاويات القمامة
 BIN-0003,حاوية نفايات بلاستيك بدواسة 70 لتر,Plastic Pedal Bin 70 L,22,سلال وحاويات القمامة

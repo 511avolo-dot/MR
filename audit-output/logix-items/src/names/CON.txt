@@ -1,47 +1,50 @@
 BAG|CON-030,CON-145|8|||
-BAG|CON-314,CON-343,CON-095,CON-058,CON-112,CON-115,CON-182,CON-043,CON-288,CON-047,CON-135,CON-225|10|||
+BAG|CON-314,CON-343,CON-095,CON-058,CON-182,CON-043,CON-288,CON-047,CON-225|10|||
 BAG|CON-276,CON-188|10|أزرق|لونق لايف|Long Life
 BAG|CON-220,CON-218|10|أبيض||
-BAG|CON-069,CON-280,CON-324,CON-179|10|أزرق||
+BAG|CON-069,CON-280,CON-324,CON-179,CON-122|10|أزرق||
 BAG|CON-103,CON-264|10||ASL/YES|ASL/YES
 BAG|CON-129,CON-241|10||الجزيرة|Al Jazirah
-BAG|CON-258,CON-122|10|أزرق|المها|Al Maha
-BAG|CON-240|10||الشامل باك|Al Shamel Pack
+BAG|CON-258|10|أزرق|المها|Al Maha
+BAG|CON-240,CON-112|10||الشامل باك|Al Shamel Pack
 BAG|CON-099|10||الفوارس|Al Fawares
 BAG|CON-348|10|أزرق|المنير|Al Muneer
 BAG|CON-127|10||عوافي|Awafi
-BAG|CON-091|10||ATQ|ATQ
+BAG|CON-091|10|أزرق|ATQ|ATQ
 BAG|CLN-Q0092|10||المثالي|Al Methali
 BAG|CON-168,CON-297|10||باوزير|Bawazeer
-BAG|CON-249|10||لؤلؤة|Lulua
-BAG|CON-136,CON-048|20|||
+BAG|CON-249,CON-115|10||لؤلؤة|Lulua
+BAG|CON-048|20|||
 BAG|CON-105,CON-266|20||YES|YES
-BAG|CON-056,2902,CON-116,CON-289,CON-137,CON-226,CON-344,CON-096,CON-245|30|||
+BAG|CON-056,2902,CON-289,CON-226,CON-344,CON-096,CON-245|30|||
 BAG|CON-101|30||المها|Al Maha
 BAG|CON-130,CON-242|30||الجزيرة|Al Jazirah
 BAG|CON-261|30||شمس|Shams
-BAG|CON-250|30||لؤلؤة|Lulua
+BAG|CON-250,CON-116|30||لؤلؤة|Lulua
 BAG|CON-362|30||إيناء|Inaa
 BAG|CON-219|50|أبيض||
-BAG|CON-037,CON-081,CON-052,CON-167,CON-178,CON-296,CON-315,CON-323,CON-281,CON-365,CON-092,CON-285|50|||
+BAG|CON-037,CON-081,CON-052,CON-167,CON-178,CON-296,CON-315,CON-323,CON-281,CON-365,CON-285|50|||
 BAG|CON-345,CON-097|50||SPF|SPF
 BAG|CON-100|50||المها|Al Maha
 BAG|CON-338|50||ثقة|Thiqa
-BAG|CON-110,CON-202,CON-227|55|||
-BAG|CON-239|55||العرجاني|Al Arjani
+BAG|CON-202,CON-227|55|||
+BAG|CON-239,CON-110|55||العرجاني|Al Arjani
 BAG|CON-083,CON-298,CON-042,CON-151,CON-229|70|||
 BAG|CON-107,CON-268|70||بلال|Bilal
 BAG|CON-236|70||الفوارس|Al Fawares
-BAG|CON-251,CON-357|70||بلدية الصقر|Al Saqr
+BAG|CON-251,CON-357,CON-117|70||بلدية الصقر|Al Saqr
 BAG|CON-337|70||ثقة|Thiqa
 BAG|CLN-Q0091|70||سابك|SABIC
+BAG|CON-135|10||رافكو|Rafco
+BAG|CON-136|20||رافكو|Rafco
+BAG|CON-137|30||رافكو|Rafco
 BAG|CON-059|90|||
 BAG|CON-132,CON-332|120||HMC|HMC
-CON-144,CON-024,CON-306|كيس نفايات سميك سابك 50 جالون|SABIC Heavy-Duty Trash Bag 50 gal
+CON-144,CON-024,CON-306,CON-092|كيس نفايات سميك سابك 50 جالون|SABIC Heavy-Duty Trash Bag 50 gal
 CON-172|كيس نفايات ملون 50×60 سم مقاس 15 لتر|Trash Bag, Coloured, 50×60 cm, 15 L
-CON-174,CON-117|كيس بلدية أسود كبير|Municipal Trash Bag, Black, Large
+CON-174|كيس بلدية أسود كبير|Municipal Trash Bag, Black, Large
 CON-292|كيس بلدية صغير|Municipal Trash Bag, Small
-X|CON-243|CON-058
+X|CON-243|CON-135
 TIS|CON-031,CON-045|مناديل إنترفولد|Interfold Tissues||حلا|Hala
 TIS|CON-025|مناديل إنترفولد|Interfold Tissues||فاين|Fine
 TIS|CON-233,CON-121,CON-153,CON-217,CON-311,CON-361,CON-272,CON-160,CON-283,CON-184|مناديل إنترفولد|Interfold Tissues||سانيتا|Sanita
@@ -67,7 +70,8 @@ TIS|CON-364,CON-026,CON-367,CON-293|مناديل حمام رول|Toilet Roll|||
 TIS|CON-104,CON-265|مناديل حمام رول 4 طبقات|Toilet Roll, 4-Ply||ديمة|Deema
 TIS|CON-237|مناديل حمام رول 3 طبقات|Toilet Roll, 3-Ply||أوكتاد أركان الأندلس|Oktad Arkan Al-Andalus
 TIS|CON-035|مناديل حمام مربعة|Square Toilet Tissues||فاين|Fine
-TIS|CON-270,CON-320|مناديل حمام مربعة|Square Toilet Tissues||كلينكس|Kleenex
+TIS|CON-270|مناديل حمام مربعة|Square Toilet Tissues||كلينكس|Kleenex
+TIS|CON-320,CON-360|مناديل حمام مربعة|Square Toilet Tissues||SPC PRO|SPC PRO
 TIS|CON-327|مناديل حمام مربعة|Square Toilet Tissues|||
 TIS|CON-126|مناديل ماكسي رول 300 متر|Maxi Roll 300 m||ساندي|Sandy
 TIS|CON-090,CON-041|مناديل ماكسي رول 300 متر|Maxi Roll 300 m||سانيتا|Sanita
@@ -77,32 +81,32 @@ TIS|CON-262|مناديل ماكسي رول 300 متر|Maxi Roll 300 m||مساي�
 TIS|CON-238,CON-029|مناديل ماكسي رول 300 متر|Maxi Roll 300 m||حلا|Hala
 TIS|CON-038|مناديل ماكسي رول 300 متر|Maxi Roll 300 m||نجد|Najd
 TIS|CON-023|مناديل ماكسي رول 300 متر|Maxi Roll 300 m||مشوار|Mishwar
-TIS|CON-159,CON-316,CON-360,CLNM-578|مناديل ماكسي رول 300 متر|Maxi Roll 300 m|||
+TIS|CON-159,CON-316,CLNM-578|مناديل ماكسي رول 300 متر|Maxi Roll 300 m|||
 TIS|CON-302|مناديل ماكسي رول 350 متر|Maxi Roll 350 m||ساندي|Sandy
 TIS|CON-275|مناديل ماكسي رول 350 متر|Maxi Roll 350 m||سانيتا|Sanita
 TIS|CON-321|مناديل ماكسي رول 350 متر|Maxi Roll 350 m||فاين|Fine
 TIS|CON-198|مناديل ماكسي رول 350 متر|Maxi Roll 350 m||جود|Joud
 TIS|CON-079|مناديل ماكسي رول 350 متر|Maxi Roll 350 m||سيتي|City
 TIS|CON-060,CON-322|مناديل ماكسي رول 350 متر|Maxi Roll 350 m||كلينكس|Kleenex
-TIS|CON-200,CON-119,CON-294|مناديل ماكسي رول 350 متر|Maxi Roll 350 m|||
+TIS|CON-200,CON-294|مناديل ماكسي رول 350 متر|Maxi Roll 350 m|||
 TIS|CON-154|مناديل ماكسي رول 500 جرام|Maxi Roll 500 g||القحطاني|Al Qahtani
 TIS|CON-067,CON-216|مناديل أوتوكت رول|Autocut Roll||كلينكس|Kleenex
 TIS|CON-170|مناديل أوتوكت رول|Autocut Roll||سندس|Sondos
 TIS|CON-131|مناديل أوتوكت رول|Autocut Roll||جولدن بوينو|Golden Bueno
 TIS|CON-087|مناديل أوتوكت رول|Autocut Roll||هلا|Hala
 TIS|CON-098|مناديل أوتوكت رول|Autocut Roll||وايبر|Wiper
-TIS|CON-253|مناديل أوتوكت رول|Autocut Roll||بوابة|Bawaba
+TIS|CON-253,CON-119|مناديل أوتوكت رول|Autocut Roll||بوابة|Bawaba
 TIS|CON-279,CON-230|مناديل أوتوكت رول|Autocut Roll|||
 TIS|CON-071|مناديل رول سحاب|Centre-Pull Roll||فاين|Fine
 TIS|CON-295|مناديل مطبخ رول|Kitchen Roll|||
 TIS|CON-204|مناديل مطبخ رول|Kitchen Roll||سيتي|City
-TIS|CON-192,CON-053,CON-124,CON-108,CON-232,CON-246,CON-247,CON-061,CLN-Q0087|مناديل علبة|Boxed Tissues||فاين|Fine
+TIS|CON-192,CON-053,CON-124,CON-108,CON-232,CON-246,CON-247,CON-061,CLN-Q0087,CON-113,CON-186|مناديل علبة|Boxed Tissues||فاين|Fine
 TIS|CON-267,CON-028|مناديل علبة|Boxed Tissues||مشوار|Mishwar
-TIS|CON-034,CON-033,CON-149,CON-171,CON-222,CON-260,CON-340,CON-133,CON-161,CON-173,CON-271,CON-078,CON-186|مناديل علبة|Boxed Tissues||كلينكس|Kleenex
+TIS|CON-034,CON-033,CON-149,CON-171,CON-222,CON-260,CON-340,CON-133,CON-161,CON-173,CON-271,CON-078|مناديل علبة|Boxed Tissues||كلينكس|Kleenex
 TIS|CON-197|مناديل علبة|Boxed Tissues||جود|Joud
 TIS|CON-076,CON-176,CON-194|مناديل علبة|Boxed Tissues||سانيتا|Sanita
 TIS|CON-255|مناديل علبة|Boxed Tissues||كينزا|Kenza
-TIS|CON-113,CON-313|مناديل علبة|Boxed Tissues|||
+TIS|CON-313|مناديل علبة|Boxed Tissues|||
 TIS|CON-111|مناديل علبة|Boxed Tissues||سيفين|Seven
 CON-366|مناديل علبة كبيرة 200 منديل|Boxed Tissues, Large, 200 Sheets
 CON-228|مناديل علبة بشعار الجهة|Boxed Tissues with Client Logo
@@ -110,7 +114,7 @@ CON-284|مناديل تمسيح كلينكس زرقاء|Kleenex Wiping Tissues, 
 CON-269|مناديل سفرة ساندويتش برو SRV|Sandwich Pro SRV Napkins
 CON-195|منشفة استخدام مرة واحدة|Disposable Towel
 CON-065,CON-299|غطاء ورقي لمقعد المرحاض|Paper Toilet Seat Cover
-X|CON-015|CON-113
+X|CON-015|CON-313
 CON-077|كوب ورقي دبل 9 أونص|Double-Wall Paper Cup 9 oz
 CON-158|كوب ورقي ويتي 8 أونص|Witi Paper Cup 8 oz
 CON-Q0004|صحن ورقي كرافت TR1|Kraft Paper Plate TR1
@@ -121,8 +125,8 @@ CON-016|ورق زبدة For You مقاس 20×30 سم|For You Baking Paper 20×30
 CON-017|وعاء ألمنيوم عميق الخليج|Al Khaleej Deep Aluminium Container
 CON-189|غطاء رأس|Disposable Head Cover
 CON-196|فرشاة أسنان استخدام مرة واحدة|Disposable Toothbrush
-CON-066,CON-166|كمامة بيضاء|Face Mask, White
-CON-300,CON-049,CON-157,CON-274|كمامة طبية زرقاء|Medical Face Mask, Blue
+CON-166|كمامة بيضاء|Face Mask, White
+CON-300,CON-049,CON-157,CON-274,CON-066|كمامة طبية زرقاء|Medical Face Mask, Blue
 @gloves|x
 CON-156|قفازات مطاط يودو|Yodo Rubber Gloves
 CON-207,CON-215,CON-282,CON-036|قفازات قماش|Cloth Gloves

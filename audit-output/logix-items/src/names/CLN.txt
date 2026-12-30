@@ -28,7 +28,7 @@ CLN-016|جهاز صابون يدين أوتوماتيكي|Automatic Hand Soap Di
 CLN-224|جهاز معطر جو مركزي|Central Air Freshener Device
 CLN-201,CLNM-572,CLN-223|جهاز معطر جو كهربائي|Electric Air Freshener Dispenser
 CLN-202|جهاز معطر جو كهربائي كبير|Electric Air Freshener Dispenser, Large
-CLN-111|حامل مناديل رول كبير|Large Roll Tissue Holder
+CLN-111|موزع مناديل رول كبير سحب مركزي|Centre-Pull Large Roll Tissue Dispenser
 FUR-007|حامل مناديل كروم|Chrome Tissue Holder
 CLN-Q0005|دلو بعصارة TTS أصفر 30 لتر|TTS Bucket with Wringer, Yellow, 30 L
 CLN-114|ربلة لمساحة الزجاج|Squeegee Rubber Blade
@@ -59,18 +59,18 @@ G006|عربة نظافة متعددة الوظائف|Multi-Function Janitorial C
 CLN-160|عربة نظافة متكاملة 91 سم|Complete Janitorial Cart 91 cm
 CLN-Q0071|عصا تلسكوبية 4 متر|Telescopic Pole 4 m
 G002|عصا ممسحة 9 متر|Squeegee Pole 9 m
-CLN-200|عصا خشب للمكنسة|Wooden Broom Stick
 CLN-046|عصا خشبية أدهى|Adha Wooden Stick
-CLN-110|عصا مكنسة بدون سن|Broom Stick, Unthreaded
-CLN-109|عصا مكنسة بسن|Broom Stick, Threaded
+CLN-110|عصا مكنسة خشب بدون سن|Wooden Broom Stick, Unthreaded
+CLN-109|عصا مكنسة خشب بسن|Wooden Broom Stick, Threaded
 CLN-Q0070|علاقة جدارية لأدوات التنظيف T807|Wall Rack for Cleaning Tools T807
-CLN-010,CLN-Q0053|فرشاة مرحاض بقاعدة|Toilet Brush with Holder
+CLN-010,CLN-Q0053,CLN-105|فرشاة مرحاض بقاعدة|Toilet Brush with Holder
 CLN-015|فرشاة مرحاض نيبكو|Nipco Toilet Brush
 CLN-139|فرشاة مرحاض بقاعدة الثعلب|Fox Toilet Brush with Holder
 CLN-Q0079|فرشاة مرحاض بلاستيك برأس قابل للتبديل|Plastic Toilet Brush with Replaceable Head
 CLN-Q0078|فرشاة مرحاض ستانلس برأس قابل للتبديل|Stainless Toilet Brush with Replaceable Head
 CLN-Q0077|رأس بديل لفرشاة المرحاض|Replacement Toilet Brush Head
-CLN-161,CLN-123,CLN-105|فرشاة تنظيف حمامات 91 سم|Bathroom Cleaning Brush 91 cm
+CLN-161|فرشاة تنظيف حمامات 91 سم|Bathroom Cleaning Brush 91 cm
+CLN-123|فرشاة تنظيف حمامات 20×5 سم|Bathroom Cleaning Brush 20×5 cm
 CLN-045|فرشاة برايت|Bright Brush
 CLN-037,CLN-013|فرشاة يدوية خشنة بمقبض|Coarse Hand Brush with Handle
 CLN-209|فرشاة كنس ناعمة سوداء بعصا 30 سم|Soft Sweeping Brush with Stick, Black, 30 cm
@@ -95,9 +95,9 @@ CLN-203|قماش تنظيف أحمر|Red Cleaning Cloth
 CLN-133,CLN-084,CLN-002|قماش قطن أبو شيبة 7777 رول 40 ياردة|Abu Shaiba 7777 Cotton Cloth Roll 40 yd
 CLN-018|قماش أبو صباح 7777 هندي|Abu Sabah 7777 Indian Cloth
 CLN-119|قماش تنظيف فلوريت|Floret Cleaning Cloth
-@micro_plain|CLN-008,CLN-099,CLN-165,CLN-135,CLN-062,CLN-195,CLN-193,CLN-103,CLNM-396,CLN-066,CLN-140,CLN-104,CLN-172,CLN-179,CLN-040,CLN-026,CLN-033,CLN-023,CLN-117,CLN-164,CLN-068,CLN-061,CLN-197,CLN-076,CLN-152
+@micro_plain|CLN-008,CLN-099,CLN-165,CLN-135,CLN-062,CLN-195,CLN-193,CLN-103,CLNM-396,CLN-066,CLN-140,CLN-104,CLN-172,CLN-179,CLN-040,CLN-026,CLN-033,CLN-023,CLN-117,CLN-164,CLN-068
 @micro_rexo|CLN-074,CLN-143,CLN-187,CLN-028,CLN-169,CLN-048,CLN-191,CLN-147
-CLN-014,CLN-127|قماش مايكروفايبر 30×30 سم|Microfiber Cloth 30×30 cm
+CLN-014,CLN-127,CLN-061|قماش مايكروفايبر 30×30 سم|Microfiber Cloth 30×30 cm
 CLN-036|قماش مايكروفايبر 30×40 سم|Microfiber Cloth 30×40 cm
 CLN-Q0041|قماش مايكروفايبر 38×40 سم|Microfiber Cloth 38×40 cm
 CLN-060|قماش مايكروفايبر ريكسو 40×60 سم|Rexo Microfiber Cloth 40×60 cm
@@ -114,6 +114,7 @@ CLN-210|موزع صابون سائل بلاستيك|Plastic Liquid Soap Dispense
 CLN-211|موزع معقم سائل بلاستيك|Plastic Liquid Sanitizer Dispenser
 CLN-155|مساحة أرضيات 55 سم|Floor Squeegee 55 cm
 CLN-156|مساحة أرضيات 75 سم|Floor Squeegee 75 cm
+CLN-044|مساحة بلاستيك 45 سم|Plastic Squeegee 45 cm
 CLN-090|مساحة بلاستيك نيبكو|Nipco Plastic Squeegee
 CLN-089|مساحة أرضيات عريضة نيبكو 75 سم|Nipco Wide Floor Squeegee 75 cm
 CLN-217|مساحة ماء مطاط بعصا 35 سم|Rubber Water Squeegee with Stick 35 cm
@@ -123,7 +124,7 @@ CLN-050|مساحة أرضيات بلجيكية 75 سم|Belgian Floor Squeegee 75
 CLN-Q0083|مساحة خشب وبلاستيك 35 سم|Wood & Plastic Squeegee 35 cm
 CLN-Q0073|مساحة خشب وبلاستيك 55 سم|Wood & Plastic Squeegee 55 cm
 CLN-Q0080|مساحة خشب ومعدن 35 سم|Wood & Metal Squeegee 35 cm
-CLN-Q0081,CLN-044|مساحة خشب ومعدن 45 سم|Wood & Metal Squeegee 45 cm
+CLN-Q0081|مساحة خشب ومعدن 45 سم|Wood & Metal Squeegee 45 cm
 CLN-Q0085|مساحة خشب ومعدن 55 سم|Wood & Metal Squeegee 55 cm
 CLN-Q0065|مساحة خشب ومعدن 75 سم|Wood & Metal Squeegee 75 cm
 CLN-097,CLN-065|ممسحة قطن ألمنيوم ريكس صغيرة 40 سم|Rex Aluminium Cotton Mop, Small, 40 cm
@@ -135,10 +136,11 @@ CLN-007|ممسحة قطن سوبر ماكس|Super Max Cotton Mop
 CLN-145,CLN-078|ممسحة قطن ريكس 310 جرام|Rex Cotton Mop 310 g
 @dexa|x
 CLN-102|ممسحة قطن ديدو كبيرة TB-30|Dido Cotton Mop, Large, TB-30
-CLN-106,CLN-043,CLN-009,CLN-047,CLN-011,CLN-122|ممسحة قطن بعصا كبيرة|Cotton Mop with Stick, Large
+CLN-106,CLN-043,CLN-009,CLN-011|ممسحة قطن بعصا كبيرة|Cotton Mop with Stick, Large
 CLN-158|ممسحة تكسو كبيرة|Tixo Mop, Large
 CLN-171,CLN-113|ممسحة فتالة كبيرة|String Mop, Large
-CLN-154|ممسحة أرضيات وسط 50 بوصة|Floor Mop, Medium, 50 inch
+CLN-047|ممسحة قطن بيضاء KC مقاس 400 جرام|KC Cotton Mop, White, 400 g
+CLN-154,CLN-122|ممسحة أرضيات وسط 50 بوصة|Floor Mop, Medium, 50 inch
 CLN-Q0038|ممسحة أرضيات قطن 40 سم|Cotton Floor Mop 40 cm
 CLN-072|ممسحة بات هندي 520 جرام|Bat Indian Mop 520 g
 CLN-204|قماش بديل لممسحة جافة مسطحة|Flat Dry Mop Refill
@@ -193,9 +195,9 @@ CLN-Q0029|موزع عطر Diffuser Aroma S-80B أسود|Aroma Diffuser S-80B, Bl
 CLN-Q0036|موزع عطر Diffuser Aroma SE005|Aroma Diffuser SE005
 CLN-Q0035|موزع عطر Diffuser Aroma SE6400|Aroma Diffuser SE6400
 CLN-Q0049|موزع معقم دورة مياه أبيض LED/WK|Toilet Sanitizer Dispenser, White, LED/WK
-CLN-Q0047,CLN-221,CLN-181|موزع مناديل أوتوكت ألماني أبيض|German Autocut Tissue Dispenser, White
+CLN-Q0047,CLN-221|موزع مناديل أوتوكت ألماني أبيض|German Autocut Tissue Dispenser, White
 CLN-Q0048|موزع مناديل أوتوكت ألماني أسود|German Autocut Tissue Dispenser, Black
-CLN-Q0050|موزع مناديل أوتوكت بحساس|Sensor Autocut Tissue Dispenser
+CLN-Q0050,CLN-181|موزع مناديل أوتوكت بحساس أسود|Sensor Autocut Tissue Dispenser, Black
 CLN-Q0026|موزع مناديل حمام مصغر أبيض MJ1W|Mini Toilet Tissue Dispenser, White, MJ1W
 CLN-Q0018|موزع مناديل أوتوماتيك Qtech أبيض|Qtech Automatic Tissue Dispenser, White
 CLN-Q0086|موزع مناديل سي فولد أبيض|C-Fold Tissue Dispenser, White
@@ -208,6 +210,8 @@ CLN-Q0011|وعاء صابون سائل ستانلس ستيل 300 مل|Stainless 
 #CHM
 CLN-096|أقراص حمام فينيك كواليتي 200 جرام|Quality Phenyl Toilet Tablets 200 g
 #CLN
+X|CLN-200|CLN-109
+X|CLN-197,CLN-076,CLN-152|CLN-008
 X|CLN-205|CLN-185
 X|CLN-054|CLN-010
 X|CLN-Q0016|CLN-Q0052

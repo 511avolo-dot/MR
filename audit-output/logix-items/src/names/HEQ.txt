@@ -11,7 +11,8 @@ CE-012|فلتر فاصل ماء WF2075|Water Separator Filter WF2075
 CE-013|فلتر فاصل ماء WF2076|Water Separator Filter WF2076
 CE-007|فلتر هواء AF25963|Air Filter AF25963
 CE-008|فلتر هواء AF26483|Air Filter AF26483
-CE-010,CE-011|فلتر وقود FF5026|Fuel Filter FF5026
+CE-010|فلتر وقود FF5026|Fuel Filter FF5026
+@ff502|CE-011
 SPR-001|سن حجري لحفار R480 رقم 66NB-31310RC|R480 Bucket Tooth 66NB-31310RC
 SPR-002|خابور سن حفار R480 رقم 66NB-31340|R480 Tooth Pin 66NB-31340
 SPR-003|وردة سن حفار R480 رقم 66NB-31350|R480 Tooth Retainer 66NB-31350

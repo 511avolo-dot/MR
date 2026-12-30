@@ -31,8 +31,7 @@ FAB-Q0019|شوفان هناء 1 كجم|Hana Oats 1 kg
 FAB-Q0026|قرنفل إندونيسي 10 كجم|Indonesian Cloves 10 kg
 FAB-Q0018|كورن فليكس 1 كجم|Corn Flakes 1 kg
 FAB-Q0020|مبيض قهوة كوفي ميت 400 جرام|Coffee-Mate Creamer 400 g
-FAB-003|مياه سكاي 330 مل|Sky Water 330 ml
-FAB-010|مياه شرب 330 مل|Drinking Water 330 ml
+FAB-003,FAB-010|مياه سكاي 330 مل|Sky Water 330 ml
 FAB-001|مياه نوفا 330 مل|Nova Water 330 ml
 FAB-002,FAB-004|مياه نوفا زجاج 250 مل|Nova Water, Glass, 250 ml
 FAB-005,FAB-019|مياه نوفا فوارة 250 مل|Nova Sparkling Water 250 ml

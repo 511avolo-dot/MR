@@ -18,7 +18,8 @@ HVAC-Q0010|فلتر ألمنيوم 49.5×39 سم|Aluminium Filter 49.5×39 cm
 HVAC-Q0009|فلتر ألمنيوم 52×44.5 سم|Aluminium Filter 52×44.5 cm
 HVAC-Q0011|فلتر ألمنيوم 59×54 سم|Aluminium Filter 59×54 cm
 HVAC-Q0005|سيخ لحام نحاس هاريس|Harris Copper Brazing Rod
-HVAC-001,HVAC-018|كمبروسر سكرول ZR310 ثلاثي الفاز 220 فولت|Scroll Compressor ZR310, 3 Ph, 220 V
+HVAC-001,HVAC-018,HVAC-019|كمبروسر سكرول كوبلاند ZR310KCE ثلاثي الفاز 220 فولت|Copeland Scroll Compressor ZR310KCE, 3 Ph, 220 V
+HVAC-008|كمبروسر روتاري Highly ASH193DG مقاس 2 طن فريون R410|Highly ASH193DG Rotary Compressor, 2 Ton, R410
 HVAC-029|ماسورة نحاس تكييف|AC Copper Pipe
 HVAC-022|وحدة مناولة هواء AHU|Air Handling Unit (AHU)
 HVAC-003|مروحة تهوية سقف 3000 CFM|Ceiling Ventilation Fan 3000 CFM
@@ -35,8 +36,5 @@ HVAC-027|كباستور تشغيل مكيف|AC Run Capacitor
 HVAC-033|منظف كويل مكيفات|AC Coil Cleaner
 HVAC-032|ثرموستات مكيف|AC Thermostat
 HVAC-Q0014|وحدة تحكم تشيلر أوتوماتيك 4 وحدات|Automatic Chiller Controller, 4 Units
-%proj
-HVAC-020|مراوح تهوية مبنى المحجوزات|Ventilation Fans, Confiscated Goods Warehouse
-%
-X|HVAC-008,HVAC-019|HVAC-001
+HVAC-020|مروحة شفط حديد 60×60 سم 220 فولت|Steel Exhaust Fan 60×60 cm, 220 V
 X|HVAC-028|HVAC-Q0009

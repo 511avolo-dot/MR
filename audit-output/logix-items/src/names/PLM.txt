@@ -2,7 +2,7 @@
 PLM-042|شمعة فلتر كربون CTO|CTO Carbon Filter Cartridge
 PLM-041|شمعة فلتر رمل UDF تاتو|Tato UDF Sand Filter Cartridge
 PLM-043|شمعة فلتر بيضاء|White Filter Cartridge
-PLM-045|فلتر تنقية مياه 7 مراحل|7-Stage Water Purifier
+PLM-045|فلتر مياه RO تحت المغسلة 7 مراحل 75 جالون/يوم|Under-Sink RO Water Filter, 7-Stage, 75 GPD
 PLM-126|كوع توصيل لفلتر RO مقاس 1/4 بوصة|RO Filter Elbow Connector 1/4 inch
 PLM-040|وصلة خزان مياه NB|NB Water Tank Fitting
 PLM-143|أوتوماتيك دينمو|Automatic Pump Controller
@@ -89,7 +89,7 @@ PLM-004|عدة سيفون الخزف السعودي|Saudi Ceramics Flush Valve K
 PLM-016|ماسورة سيفون ضغط|Pressure Flush Valve Pipe
 PLM-050|ماكينة سيفون كرسي إفرنجي|Western Toilet Flush Mechanism
 PLM-039|قفيز ربط لي|Hose Clamp
-PLM-131|وصلة خرطوم|Hose Coupling
+PLM-131|قفيز خرطوم|Hose Clip
 PLM-011,PLM-007|شطاف بلاستيك أبيض فيرولي|Ferroli Plastic Bidet Spray, White
 PLM-129|شطاف كروم مربع كامل ديكدال|Decdal Square Chrome Bidet Spray Set
 PLM-117|شطاف جروهي موديل كانا|Grohe Kana Bidet Spray
@@ -108,7 +108,7 @@ PLM-056|كرسي حمام إفرنجي 25 سم|Western Toilet 25 cm
 PLM-001|كرسي حمام معلق جروهي|Grohe Wall-Hung Toilet
 PLM-120|كرسي حمام إفرنجي|Western Toilet
 PLM-139|كرسي حمام عربي|Squat Toilet
-PLM-124|غطاء كرسي حمام|Toilet Seat Cover
+PLM-124|غطاء كرسي حمام إفرنجي أبيض|Western Toilet Seat Cover, White
 PLM-130|غطاء كرسي حمام جروهي|Grohe Toilet Seat Cover
 PLM-151|لي خلاط|Mixer Flexible Hose
 PLM-026|لي خلاط إسباني ميلان 60 سم|Milan Spanish Mixer Hose 60 cm

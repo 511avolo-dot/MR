@@ -1,4 +1,5 @@
-ELE-069|بطارية ريموت AAAA دوراسيل|Duracell Remote Battery AAAA
+ELE-069|بطارية دوراسيل AA|Duracell Battery AA
+ELE-069|بطارية دوراسيل AAA|Duracell Battery AAA
 ELE-070,ELE-067,ELE-100|بطارية AA|Battery AA
 ELE-121,ELE-068|بطارية AAA|Battery AAA
 ELE-120|بطارية 9 فولت|Battery 9 V

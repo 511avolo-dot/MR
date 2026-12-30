@@ -40,7 +40,6 @@ CE-Q0021,EQP-022|كناسة صناعية Powerboss Atlas ديزل|Powerboss Atla
 CE-Q0016,EQP-019|كناسة راكبة FIMAP FSR7 بطارية|FIMAP FSR7 Ride-On Sweeper, Battery
 92-10-046|مكنسة كهربائية 4400P-51575 مقاس 77 لتر 3300 واط|Vacuum Cleaner 4400P-51575, 77 L, 3300 W
 CE-Q0044|مكنسة كهربائية رطب وجاف 4300L-51573 مقاس 76 لتر|Wet & Dry Vacuum 4300L-51573, 76 L
-EQP-023|مكنسة كهربائية رطب وجاف|Wet & Dry Vacuum Cleaner
 CE-Q0007,CE-Q0039|مكنسة كهربائية جاف Eurovac 171|Eurovac 171 Dry Vacuum
 CE-Q0045|مكنسة كهربائية جاف Fiorentini C42 مقاس 16 لتر|Fiorentini C42 Dry Vacuum 16 L
 CE-Q0040|مكنسة كهربائية جاف Qmatic 151 مقاس 15 لتر|Qmatic 151 Dry Vacuum 15 L
@@ -58,7 +57,7 @@ CE-Q0004|مكنسة كهربائية صناعية Comac A11|Comac A11 Industrial
 CE-Q0005|مكنسة كهربائية صناعية Comac A58.3 WD|Comac A58.3 WD Industrial Vacuum
 CE-Q0006|منفاخ تجفيف سجاد Albariq Qmatic|Albariq Qmatic Carpet Blower
 X|EQP-024|CE-Q0002
-X|EQP-029|EQP-023
+X|EQP-029,EQP-023|CE-Q0022
 X|EQP-025|CE-Q0008
 X|EQP-026|CE-Q0010
 X|EQP-027,EQP-028|CE-Q0027

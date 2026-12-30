@@ -20,7 +20,6 @@ SPR-052|ريشة دريل 8 مم|Drill Bit 8 mm
 SPR-053|ريشة دريل 12 مم|Drill Bit 12 mm
 SPR-054|ريشة دريل 16 مم|Drill Bit 16 mm
 @a_drill|ريشة دريل 6 مم|Drill Bit 6 mm
-@a_drill|ريشة دريل 10 مم|Drill Bit 10 mm
 @a_drill|ريشة دريل 14 مم|Drill Bit 14 mm
 SPR-057|قرص جريندر 4.5 بوصة|Grinder Disc 4.5 inch
 SPR-076|زرادية|Pliers

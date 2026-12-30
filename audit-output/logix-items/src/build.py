@@ -40,7 +40,7 @@ for f in sorted(glob.glob('names/*.txt')):
         if x[0][0]=='+': add(p,[],x[1],x[2],'لون ناقص من السلسلة'); continue
         if x[0][0]=='@':
             k=x[0][1:]
-            if k=='s_dac': split_opts(p,k,x[1],x[2],{'ورد':'CLNM-143','لافندر':'CLNM-152','أزهار':'CLNM-382','_':'CLNM-369,CLNM-124,CLNM-195'},0)
+            if k=='s_dac': split_opts(p,k,x[1],x[2],{'ورد':'CLNM-143','لافندر':'CLNM-152','أزهار':'CLNM-382','صنوبر':'CLNM-124','_':'CLNM-369,CLNM-195'},0)
             elif k=='s_dac_x': dele.append((['CLNM-417'],'CLNM-143','اسم ناقص'))
             elif k=='s_lux': split_opts(p,k,x[1],x[2],{'أصلي':'CLNM-387,CLNM-034,CLNM-095,CLNM-303,CLNM-401','ياسمين':'CLNM-Q0015,CLNM-140','لافندر':'CLNM-255','أوركيد':'CLNM-384'},0)
             elif k=='s_cottage': split_opts(p,k,x[1],x[2],{'شمام':'CLNM-Q0018','_':'CLNM-011,CLNM-043,CLNM-185,CLNM-216,CLNM-290,CLNM-342,CLNM-533'},0)
@@ -83,12 +83,22 @@ for f in sorted(glob.glob('names/*.txt')):
                     for z in range(39,47): add(p,x[1].split(','),f'حذاء سلامة مقاس {z}',f'Safety Shoes, Size {z}')
             elif k=='gloves':
                 E_={'فينيل أسود':'Vinyl Gloves, Black','فينيل شفاف':'Vinyl Gloves, Clear','بلاستيك شفاف':'Plastic Gloves, Clear','نتريل أزرق':'Nitrile Gloves, Blue','نتريل أسود':'Nitrile Gloves, Black','لاتكس أبيض':'Latex Gloves, White'}
-                m={'فينيل أسود':{'M':'CON-155,CON-020,CON-328','L':'CON-339'},'فينيل شفاف':{'M':'CON-050,CON-086,CON-089,CON-165'},'بلاستيك شفاف':{'M':'CON-273,CON-214','XL':'CON-183,CON-206'}}
+                m={'فينيل أسود':{'M':'CON-155,CON-020,CON-328','L':'CON-339'},'فينيل شفاف':{'M':'CON-050,CON-086,CON-165','L':'CON-089'},'بلاستيك شفاف':{'M':'CON-273,CON-214','XL':'CON-183,CON-206'}}
                 for t in scents(k):
                     for z in ('M','L','XL'): add(p,m.get(t,{}).get(z,'').split(','),f'قفازات {t} مقاس {z}',E_.get(t,t+' Gloves')+f', {z}',None if z in m.get(t,{}) else 'مقاس قياسي')
                 used={c for r in rows for c in r['codes']}
                 rest=[c for d in m.values() for v in d.values() for c in v.split(',') if c not in used]
                 if rest: dele.append((rest,None,'نوع لم تختره'))
+            elif k=='rust':
+                if A(k)==[0]: add(p,[x[1]],'مزيل صدأ 400 مل','Rust Remover 400 ml')
+                else: add(p,[x[1]],'مزيل صدأ 800 مل','Rust Remover 800 ml')
+            elif k=='mesh':
+                if A(k)==[0]: add(p,[x[1]],'شبك صنفرة','Abrasive Sanding Mesh')
+                elif A(k)==[1]: dele.append(([x[1]],None,'غير مفهوم'))
+                else: add(p,[x[1]],N(k) or 'شبك صنفرة','Mesh')
+            elif k=='ff502':
+                if A(k)==[0]: add(p,[x[1]],'فلتر وقود FF5026','Fuel Filter FF5026')
+                else: m=(re.findall(r'FF ?\d+',N(k).upper()) or ['FF502'])[0].replace(' ',''); add(p,[x[1]],'فلتر وقود '+m,'Fuel Filter '+m)
             elif k.startswith('a_'):
                 if A(k)==[0]: add(p,[],x[1],x[2],'مقاس قياسي ناقص')
             else: raise SystemExit('?'+k)
@@ -138,8 +148,8 @@ for (ar,en),cs in g.items(): add('CON',cs,ar,en)
 # flash
 c=A('flash')[0]
 fl=next(r for r in rows if r['ar'].startswith('منظف مرحاض فلاش '+('سعودي' if c==0 else 'أمريكي')))
-if c<2: fl['codes'].append('CLNM-546')
-else: add('CHM',['CLNM-546'],'منظف مرحاض فلاش منجاز 950 مل','Flash (Manjaz) Toilet Cleaner 950 ml')
+if c<2: fl['codes']+=['CLNM-546','CLNM-100']
+else: add('CHM',['CLNM-546','CLNM-100'],'منظف مرحاض فلاش منجاز 950 مل','Flash (Manjaz) Toilet Cleaner 950 ml')
 if A('tide')==[0]: add('CHM','CLNM-150 CLNM-249 CLNM-205'.split(),'صابون تايد 260 جرام','Tide Detergent 260 g')
 else: add('CHM','CLNM-150 CLNM-249'.split(),'صابون تايد 260 جرام','Tide Detergent 260 g'); add('CHM',['CLNM-205'],'صابون تايد 240 جرام','Tide Detergent 240 g')
 # scope
@@ -154,7 +164,7 @@ h=A('scope_heavy')[0]
 if h in(0,1): drop('vehproj','مرتبط بلوحة أو مشروع')
 if h==1: drop('veh','مركبة أو معدة ثقيلة')
 if A('unclear')==[0]:
-    U=set('GEN-020 IT-042 PLM-114 PEST-079 CLNM-025 SAF-016 SAF-017 PLM-115 AGR-032 ELE-088 CLN-022'.split())
+    U=set('IT-042 PLM-114 PEST-079 CLNM-025 PLM-115 AGR-032 ELE-088 CLN-022 ELE-084'.split())
     rows=[r for r in rows if not (r['codes'] and set(r['codes'])<=U)]; dele.append((sorted(U),None,'غير مفهوم'))
 # نفس الاسم = صنف واحد
 mg={}

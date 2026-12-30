@@ -15,10 +15,9 @@ AGR-011|محسن تربة|Soil Conditioner
 AGR-029|رمل زراعي|Garden Sand
 AGR-016|دراسينا هاواي كبير|Dracaena Hawaiian, Large
 AGR-007|زرع رواع|Rawa Plant
-AGR-015|زنبق السلام|Peace Lily
-AGR-001|سباثيفيلوم|Spathiphyllum
+AGR-001,AGR-015|زنبق السلام (سباثيفيلوم)|Peace Lily (Spathiphyllum)
 AGR-005|زهور حولية|Annual Flowers
-AGR-021,AGR-012|سماد عضوي نافكال|Nafcal Organic Fertilizer
+AGR-021|سماد عضوي نافكال|Nafcal Organic Fertilizer
 AGR-035|سماد نباتات داخلية|Indoor Plant Fertilizer
 AGR-022|سماد ورقي بودرة|Foliar Fertilizer Powder
 AGR-027|سماد مركب ألماني|German Compound Fertilizer
@@ -36,3 +35,4 @@ AGR-033|نقاط ري|Drip Emitter
 AGR-033|رشاش ري|Sprinkler
 AGR-040|طقم أدوات زراعية|Gardening Tool Set
 X|AGR-031,AGR-030|AGR-036
+X|AGR-012|AGR-021
