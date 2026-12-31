@@ -27,7 +27,7 @@ ck('كل «السعودية» لها دليل ورابط',[c for c in (r[0] for 
 STORE=re.compile(r'المنيع|الخنيزان|باسلام|باوزير|القلعة المتقدمة|أوفيس سبلاي|بنده|تميمي|الصلال|مصدر البناء|الحلفاء|أدواتي|أرياف|درب باك|فيوتشر باك|بست باك|المستورد|أجواد|أمنيات')
 ck('لا اسم متجر في الاسم',[r[1] for r in I if STORE.search(r[1])])
 OKP=('شد وصل حديد 1 بوصة',); PK=re.compile(r'شد \d|\bشد\b|كرتون|درزن|دزينة|شدة|باكت|باكيت|\d+ ?(حبة|حبات|كيس شد)')
-ck('لا كمية أو شد في الاسم',[r[1] for r in I if PK.search(r[1]) and not r[1].endswith(OKP) and not r[1].startswith(('شد وصل ','كرتون شحن بني'))])
+ck('لا كمية أو شد في الاسم',[r[1] for r in I if PK.search(r[1]) and not r[1].endswith(OKP) and not r[1].startswith(('شد وصل ','كرتون شحن ','صندوق قهوة كرتون','علبة بيتزا كرتون','علبة كيك كرتون','مصيدة فئران لاصقة كرتون','مكيف صحراوي كرتون سليلوز','صندوق أرشيف كرتون','ملف كرتون','فواصل ملفات كرتون'))])
 ck('لا رموز غريبة أو أرقام هندية',[r[1] for r in I if re.search('[٠-٩۰-۹\uFB50-\uFEFF؟?*]|  ',r[1])])
 ck('الإنجليزي بلا عربي',[r[2] for r in I if re.search('[\u0600-\u06FF]',r[2])])
 ck('كل كود قديم مذكور مرة',set(BY)^{str(r[0]) for r in M} or dup(str(r[0]) for r in M))
@@ -44,7 +44,7 @@ def fam(cols,pre):
         for c in sorted(cols,key=len,reverse=True):
             if n.startswith(pre) and n.endswith(' '+c): d[n[:-len(c)-1]].add(c); break
     return d
-NOBLACK=re.compile(r'Xerox \d{3}R|HP (?:648A|933|971XL|935XL|653A|654A|502A|503A|652A|GT52)\b|Samsung CLT|BT5000|T591|LC73|HP (?:824A|646A|933XL)|Epson 159')  # رقم خرطوشة مستقل لكل لون أو أسوده برقم آخر
+NOBLACK=re.compile(r'Xerox \d{3}R|HP (?:648A|933|971XL|971|935XL|935|653A|654A|502A|503A|652A|GT52)\b|Samsung CLT|BT5000|T591|LC73|HP (?:824A|646A|933XL)|Epson 159')  # رقم خرطوشة مستقل لكل لون أو أسوده برقم آخر
 ck('كل حبر ملوّن بأربعة ألوانه',[k for k,s in fam(INK,'حبر طابعة').items() if s!={'أسود'} and s!=set(INK) and not NOBLACK.search(k)])
 ck('كل طابعة لها حبر أسود',[k for k,s in fam(INK,'حبر طابعة').items() if 'أسود' not in s and not NOBLACK.search(k)])
 for p in ('سلك نحاس مفرد','كيس نفايات','قماش مايكروفايبر'):

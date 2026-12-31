@@ -349,6 +349,7 @@ def apply(rows,sel_any=True):
         for un,w in U: r['ar']=re.sub(rf' مقاس (?=[\d.,/\-]+ (?:{un})(?:\s|$))',f' {w} ',r['ar'])
     return out,miss
 CS=set('أسود أبيض أزرق أحمر أصفر أخضر رمادي شفاف وردي برتقالي بيج بني ذهبي رصاصي لافندر ياسمين ليمون ورد توت خوخ زهور عود'.split())
+GEN={'منظف أرضيات 4 لتر','شامبو ملابس 30 لتر','منعم ملابس وردي 30 لتر'}   # اسم عام يقابله أسماء بماركات
 def anybrand(rows):
     tk=lambda s:set(s.replace('(',' ').replace(')',' ').split())
     base=lambda s:(re.sub(r'\s+',' ',re.sub(r'[\d./×\-]+ ?(?:مل|لتر|جرام|كجم|بوصة|سم|مم²?|واط|أمبير|متر|جيجا)|\b[SMLX]+$','',' '.join(w for w in s.split() if w not in CS)))).strip()
@@ -358,8 +359,8 @@ def anybrand(rows):
     for l in by.values():
         fam=set()
         for r,x in l:
-            if x&(BR-{'2','بوصة'}) or 'أي ماركة' in r['ar']: continue
+            if x&(BR-{'2','بوصة'}) or 'أي ماركة' in r['ar'] or 'فيري' in x: continue
             if any(x<y and (y-x)<=BR and (y-x)&(BR-{'2','بوصة'}) for q,y in l if q is not r): fam.add(base(r['ar']))
         for r,x in l:
-            if base(r['ar']) in fam and 'أي ماركة' not in r['ar']: r['ar']+=' (أي ماركة)'; r['en']+=' (Any Brand)'; n+=1
+            if (base(r['ar']) in fam and 'فيري' not in x or r['ar'] in GEN) and 'أي ماركة' not in r['ar']: r['ar']+=' (أي ماركة)'; r['en']+=' (Any Brand)'; n+=1
     return n

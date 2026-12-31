@@ -98,13 +98,31 @@ def final(rows):
                 r['why']=h[0]; r['url']=h[2]
         out.append(r)
     for p,a,e,h in mk: out.append(dict(p=p,codes=[],ar=a,en=e,why=h[0],tag='',url=h[2]))
+    # مقترحات المراجعين (adds.tsv: فئة، عربي، إنجليزي، متجر أو «ويب»، رابط الدليل، عنوان المنتج) ثم تصحيحاتهم (fixes.tsv: قديم، جديد، إنجليزي)
+    have={r['ar'] for r in out}
+    for l in lines('adds.tsv'):
+        p,a,e,w,u,t=l.split('\t')
+        if a not in have: have.add(a); out.append(dict(p=p,codes=[],ar=a,en=e,why=w,tag='',url=u))
     for r in out: r['ar']=re.sub(r'(?<=\d )جم\b','جرام',r['ar'])   # وحدة واحدة للجرام
     for r in out:   # كتابة واحدة للكلمة
         for a,b in (('ميكرويف','مايكرويف'),('مكينة','ماكينة'),('كوع هواية','كوع تهوية'),('ويندي dvr','ويندي DVR')): r['ar']=re.sub(r'(?<![\u0621-\u064Aّ])(ل?)'+a,r'\1'+b,r['ar'])
         r['en']=r['en'].replace('Fastenpower','FastenPower').replace('dvr-','DVR-') if r['en'] else r['en']
+    FX=dict((x[0],x[1:]) for x in (l.split('\t') for l in lines('fixes.tsv'))); ufx=set(); keep=[]
+    for r in out:
+        n=0
+        while r['ar'] in FX:   # سلسلة تصحيحات قصيرة؛ الدورة خطأ
+            n+=1; assert n<6,('دورة تصحيح',r['ar'])
+            ufx.add(r['ar']); w,e=FX[r['ar']]
+            if w=='-': assert not r['codes'],('حذف صنف له كود قديم يحتاج بديلاً',r['ar']); r=None; break
+            same=w==r['ar']; r['ar'],r['en']=w,e
+            if same: break
+        if r: keep.append(r)
+    out=keep; miss+=[o for o in FX if o not in ufx]
     en={r['ar']:r['en'] for r in out if r['en']}   # تحويل بلا إنجليزي = يأخذ إنجليزي الصنف الهدف، والهدف يجب أن يوجد
     for r in out:
         if not r['en']: assert r['ar'] in en,('هدف غير موجود',r['ar']); r['en']=en[r['ar']]
+    CT=dict(l.split('\t') for l in lines('cats.tsv'))   # فئة صحّحها المدققون
+    for r in out: r['p']=CT.get(r['ar'],r['p'])
     dead=[rx.pattern for rx,_ in EV if rx.pattern not in hitrx]
     return out,dict(ren_miss=miss,market_miss=mm,dropped=drop,dead_rules=dead)
 STD='مقاس أو لون قياسي'
