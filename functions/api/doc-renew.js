@@ -29,6 +29,7 @@
  *    `SUPABASE_SERVICE_ROLE_KEY` (لتحديث الصفّ) + `SUPABASE_ANON_KEY` (تحقّق جلسة
  *    الموظّف) + `RESEND_API_KEY` + `NOTIFY_FROM`/`PUBLIC_ORIGIN` (اختياريان).
  */
+import { callerHasPerm } from './_staff-perm.js';
 import { inspectUpload } from './_file-guard.js';
 
 const REG_RE = /^DG-[A-Z0-9]{4,12}$/;
@@ -581,6 +582,7 @@ async function sendRenewalRequest({ request, env }) {
 
   const staff = await verifyStaff(env, request);
   if (!staff) return json({ error: 'غير مصرّح' }, 401);
+  if (!(await callerHasPerm(env, request, 'can_review_registrations'))) return json({ error: 'مراسلة الموردين تتطلّب صلاحية مراجعة التسجيلات' }, 403);
 
   let body;
   try { body = await request.json(); } catch (_) { return json({ error: 'طلب غير صالح' }, 400); }

@@ -219,7 +219,7 @@ await page.evaluate(async () => {
      يُحسم صراحةً هنا (نفس ما يفعله scoped-staff-screens). */
   try { hideLoginScreen(); } catch (_) {}
   STATE.currentUser = { username: 'mostafa.kishk', displayName: 'مصطفى كشك', role: 'user',
-    permissions: { can_create_pr: true }, scopeSectors: ['الصيانة والتشغيل'] };
+    permissions: { can_view_pr: true, can_create_pr: true }, scopeSectors: ['الصيانة والتشغيل'] };
   STATE.prView = 'list'; await renderPRPortal();
 });
 await page.waitForFunction(() => {

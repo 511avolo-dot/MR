@@ -55,7 +55,7 @@ await page.evaluate(async () => {
     items: [{ id: 1, description: 'صابون سائل', unit: 'حبة', requested_qty: 10 }],
   }, o);
   STATE.currentUser = { username: 'Mahmoud', displayName: 'محمود العامودي', role: 'user',
-    permissions: { can_manage_rfq: true, can_view_amounts: true } };
+    permissions: { can_view_pr: true, can_manage_rfq: true, can_view_amounts: true }, scopeAll: true };
   STATE.departments = [{ id: 'DEP-OPS', name_ar: 'الصيانة والتشغيل', sector: 'الصيانة والتشغيل', active: true }];
   STATE.purchaseRequests = [
     mk(1, { status: 'approved', workflow_state: 'pricing', proc_status: 'in_progress',

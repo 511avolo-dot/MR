@@ -19,8 +19,8 @@ const ep = resolveChromiumExecutable();
 const browser = await chromium.launch(ep ? { headless: true, executablePath: ep } : { headless: true });
 const ADMIN = { username:'abdullah', displayName:'عبدالله', role:'admin', permissions:{} };
 /* موظّف مكتب بلا إدارة موردين ولا مشتريات: لا سلّة ولا مخاطر، وحركة الصنف تبقى. */
-const VIEWER = { username:'viewer', displayName:'مطّلع', role:'user',
-  permissions:{ can_manage_rfq:false, can_manage_items:false, can_manage_suppliers:false, can_review_registrations:false } };
+const VIEWER = { username:'viewer', displayName:'مطّلع', role:'user', scopeAll:true,
+  permissions:{ can_view_dashboard:true, can_view_catalog:true, can_view_amounts:true, can_view_suppliers:true, can_view_po:true, can_manage_rfq:false, can_manage_items:false, can_manage_suppliers:false, can_review_registrations:false } };
 
 async function session(viewport, user) {
   const ctx = await browser.newContext({ viewport, locale: 'ar-SA' });

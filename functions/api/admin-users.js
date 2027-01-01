@@ -58,7 +58,25 @@ const LEGACY_PERMISSIONS = new Set([
   'can_import', 'can_export', 'can_view_audit', 'can_use_ai',
   'can_manage_ai_settings', 'can_manage_cloud', 'can_manage_company', 'can_manage_users',
   'can_create_pr', 'can_upload_docs', 'can_comment', 'can_print_followup', 'can_view_catalog', 'can_use_pricing',
+  'can_view_dashboard', 'can_view_po', 'can_view_pr', 'can_view_sector_pr', 'can_view_suppliers',
+  'can_view_reports', 'can_view_analytics',
 ]);
+// قطاعات النظام (تطابق `PO_ENUMS.sector` في index.html — محروس بتأكيد).
+const SECTORS = ['المقاولات العامة', 'البنية التحتية', 'الإنشاءات', 'الصيانة والتشغيل', 'النقليات', 'الإدارة العامة'];
+/* نطاق المستخدم: «كل القطاعات» مُصرَّحة أو قطاعات مسمّاة. ⚠️ الفراغ **خطأ** لا «وصول
+   كامل»: نافذة الإنشاء كانت لا ترسل القطاع أصلاً، فانفتح النظام كلّه لمدير قطاع
+   (بلاغ المالك 2026-12-31). المدير وحده لا يلزمه نطاق. */
+export function parseScope(role, payload) {
+  if (role === 'admin') return { scope_all: false, scope_sectors: null };
+  const list = payload.scope_sectors;
+  if (list != null && !Array.isArray(list)) return { error: 'صيغة نطاق القطاعات غير صالحة' };
+  const sectors = [...new Set((list || []).map((x) => String(x || '').trim()).filter(Boolean))];
+  if (sectors.some((x) => !SECTORS.includes(x))) return { error: 'نطاق القطاعات يتضمن قطاعاً غير معروف' };
+  if (payload.scope_all === true && sectors.length) return { error: 'اختر «كل القطاعات» أو قطاعات محددة، لا الاثنين' };
+  if (payload.scope_all === true) return { scope_all: true, scope_sectors: null };
+  if (sectors.length) return { scope_all: false, scope_sectors: sectors };
+  return { error: 'حدّد نطاق المستخدم: قطاعاً أو أكثر، أو «كل القطاعات»' };
+}
 function cleanPermissionObject(value, allowed = MODULE_PERMISSIONS) {
   if (value == null) return {};
   if (typeof value !== 'object' || Array.isArray(value)) return null;
@@ -202,7 +220,7 @@ export async function onRequestPost({ request, env }) {
   if (action === 'create') {
     const { username, password, displayName, role, permissions, active, email } = payload;
     if (!username || !password || !displayName) return json({ error: 'حقول ناقصة' }, 400);
-    if (!/^[A-Za-z0-9_]{2,30}$/.test(username)) return json({ error: 'اسم مستخدم غير صالح' }, 400);
+    if (!/^[A-Za-z0-9_.]{2,30}$/.test(username)) return json({ error: 'اسم مستخدم غير صالح' }, 400);
     if (String(password).length < 6) return json({ error: 'كلمة السر 6 أحرف على الأقل' }, 400);
     // البريد الحقيقي (إن أُدخل) أو المشتقّ — يجب أن يكون ضمن نطاق الشركة.
     const realEmail = (email && /^[a-z0-9._%+-]+@aldeyabi\.com$/i.test(String(email).trim()))
@@ -213,6 +231,8 @@ export async function onRequestPost({ request, env }) {
     if (role === 'admin' && !callerIsSystemAdmin) return json({ error: 'إنشاء مدير نظام يتطلّب مدير نظام' }, 403);
     if ((profileKey === 'module_admin' || cleanLegacy.can_manage_users === true || cleanLegacy.pr_manage_users === true)
         && !callerIsModuleAdmin) return json({ error: 'منح إدارة الموديل غير مصرّح' }, 403);
+    const scope = parseScope(role === 'admin' ? 'admin' : 'user', payload);
+    if (scope.error) return json({ error: scope.error }, 400);
     const r = await api.createAuthUser(realEmail, password, { username, role: role === 'admin' ? 'admin' : 'user' });
     if (!r.ok && !/already|exists|registered/i.test(JSON.stringify(r.data))) {
       return json({ error: 'تعذّر إنشاء حساب الدخول: ' + (r.data.msg || r.data.message || '') }, 400);
@@ -223,6 +243,7 @@ export async function onRequestPost({ request, env }) {
       role: role === 'admin' ? 'admin' : 'user',
       permissions: cleanLegacy, active: active !== false,
       pr_profile_key: profileKey, pr_permission_overrides: {},
+      scope_all: scope.scope_all, scope_sectors: scope.scope_sectors,
       department_id: payload.department_id ? String(payload.department_id) : null,
       pr_department_ids: Array.isArray(payload.pr_department_ids)
         ? payload.pr_department_ids.map(String).filter(Boolean).slice(0, 50) : [],
@@ -297,6 +318,13 @@ export async function onRequestPost({ request, env }) {
         return json({ error: 'منح إدارة المستخدمين غير مصرّح' }, 403);
       }
       patch.pr_permission_overrides = p;
+    }
+    if ('scope_all' in payload || 'scope_sectors' in payload) {
+      const target = await api.getProfile(username);
+      const scope = parseScope(target && target.role === 'admin' ? 'admin' : 'user', payload);
+      if (scope.error) return json({ error: scope.error }, 400);
+      patch.scope_all = scope.scope_all;
+      patch.scope_sectors = scope.scope_sectors;
     }
     if ('department_id' in payload) patch.department_id = payload.department_id ? String(payload.department_id) : null;
     if ('pr_department_ids' in payload) {

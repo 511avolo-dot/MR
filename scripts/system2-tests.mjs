@@ -66,7 +66,10 @@ T('لا أصل base64 ضخم مضمَّن أكثر من مرّة', b64dups.lengt
 const permCat  = [...JS.matchAll(/\{\s*key:\s*'(can_[a-z0-9_]+)'/g)].map(m => m[1]);
 const permUsed = new Set([...JS.matchAll(/(?:hasPermission|requirePermission)\(\s*'(can_[a-z0-9_]+)'/g)].map(m => m[1]));
 const permAttr = new Set([...HTML.matchAll(/data-requires-perm="(can_[a-z0-9_]+)"/g)].map(m => m[1]));
-const permAll  = new Set([...permUsed, ...permAttr]);
+// وخريطة الشاشات إنفاذٌ كذلك: مفتاح الشاشة يُفحَص عبر `pageAllowed` لا بنداء مباشر.
+const permScreens = new Set([...(JS.match(/const SCREEN_PERMS = \{[\s\S]*?\n\};/) || [''])[0].matchAll(/'(can_[a-z0-9_]+)'/g)].map(m => m[1]));
+const permStrict  = new Set([...JS.matchAll(/prPermStrict\(\s*'(can_[a-z0-9_]+)'/g)].map(m => m[1]));
+const permAll  = new Set([...permUsed, ...permAttr, ...permScreens, ...permStrict]);
 const permSet  = new Set(permCat);
 T('لا مفتاح صلاحية معرَّف بلا إنفاذ', [...permSet].every(k => permAll.has(k)),
   [...permSet].filter(k => !permAll.has(k)).join('، '));
@@ -120,11 +123,11 @@ T('لا قراءة مباشرة لـpo_links في عرض الارتباطات',
 T('ممرّ الوصولية مربوط بالإقلاع والتنقّل وفتح النوافذ',
   (CODE.match(/a11yWire\(/g) || []).length >= 4);
 
-// مدخلا القائمة الجانبية المُخفيان بقرار المالك (منهجية التسمية · طلبات الشراء):
-// الإخفاء بالـCSS على الرابط وحده — الصفحتان تبقيان، وبطاقة لوحة المهام
-// تظلّ تفتح صفحة الطلبات. إعادة إظهارهما بالخطأ يُفشِل البناء.
-T('مدخلا «منهجية التسمية» و«طلبات الشراء» مُخفيان من القائمة الجانبية',
-  /\.nav-item\[data-page="reference"\][\s\S]{0,80}\.nav-item\[data-page="pr"\]\s*\{[^}]*display\s*:\s*none/.test(HTML));
+// «منهجية التسمية» مخفيّة بقرار المالك (الصفحة باقية). و«طلبات الشراء» شاشةٌ كغيرها:
+// تظهر لمن مُنِح مفتاحها، بلا قاعدة CSS خاصّة بها.
+T('«منهجية التسمية» مخفيّة، و«طلبات الشراء» تتبع صلاحيتها لا قاعدة CSS',
+  /\.nav-item\[data-page="reference"\]\{\s*display:none !important/.test(HTML)
+  && !/\.nav-item\[data-page="pr"\]/.test(HTML.slice(0, HTML.indexOf('</style>', HTML.indexOf('data-scoped-only')))));
 T('صفحة طلبات الشراء تبقى قابلة للوصول من لوحة المهام',
   CODE.includes("navigate('pr')") && HTML.includes('id="page-pr"'));
 
@@ -2514,50 +2517,46 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
   G('٣٠) نطاق موظفي الصيانة والتشغيل');
 
   // ── بنيويّ ──
-  T('مصدر واحد للوجهات المسموحة (SCOPED_PAGES) يخدم القائمتين و navigate',
-    /const SCOPED_PAGES\s*=/.test(CODE)
-    && /function pageAllowed\(/.test(CODE)
+  T('خريطة واحدة للشاشات (SCREEN_PERMS) تخدم القائمتين و navigate',
+    /function pageAllowed\(page\)\{ return screenOpenFor\(page, hasPermission\); \}/.test(CODE)
     && /applyScopedNav[\s\S]{0,700}\.nav-item\[data-page\][\s\S]{0,400}\.mnav-item\[data-mpage\]/.test(CODE)
-    && /function navigate\(page\)\{\s*[\s\S]{0,200}?if\(!pageAllowed\(page\)\)/.test(CODE));
-
-  // ⚠️ كشفه المتصفّح لا الفحص النصّيّ: القاعدة الثابتة لإخفاء «طلبات الشراء»
-  // تحمل !important، فـ`style.display='flex'` السطريّ لا يغلبها والمدخل يبقى
-  // مخفيّاً عن الموظّف الذي هي مسار طلباته. العلاج قاعدة مضادّة بنفس القوّة.
-  T('مدخل الطلبات يُرفع للمُنطَّق وللمشتريات بقاعدة CSS مضادّة لا بـstyle سطريّ',
-    /body\.role-scoped \.nav-item\[data-page="pr"\],[\s\S]{0,400}body\.pr-visible \.nav-item\[data-page="pr"\]\{\s*display:flex !important/.test(HTML)
-    && !/\.nav-item\[data-page="pr"\]'\)\.forEach\(el => \{\s*el\.style\.display/.test(CODE));
-
-  // ⚠️ «شاشتان فقط» أمرٌ صريح من المالك: زرّ ثالث في الشريط السفليّ يعيد
-  // فتح باب أغلقه القرار. التأكيد يمنع عودته.
-  T('الشريط السفليّ يحمل وجهة الطلبات ولا يحمل وجهة ثالثة للمُنطَّق',
+    && /function navigate\(page\)\{\s*[\s\S]{0,200}?if\(!pageAllowed\(page\)\) page = homePage\(\)/.test(CODE));
+  T('ولا شاشة بلا مفتاح: كل وجهة في القوائم وكل قسم صفحة له سطر في الخريطة',
+    (() => {
+      const map = CODE.slice(CODE.indexOf('const SCREEN_PERMS'), CODE.indexOf('const PRICE_SCREENS'));
+      const pages = new Set([...HTML.matchAll(/data-m?page="([a-z-]+)"/g), ...HTML.matchAll(/id="page-([a-z-]+)"/g)].map(m => m[1]));
+      pages.delete('noaccess');
+      return pages.size > 10 && [...pages].every(p => map.includes(`'${p}':`));
+    })());
+  T('الشريط السفليّ يُظهر الطلبات حين يتّسع لها',
     /data-mpage="pr" data-scoped-only/.test(HTML)
-    && !/data-mpage="reports" data-scoped-only/.test(HTML)
-    && /body\.role-scoped \.mnav-item\[data-scoped-only\]\{\s*display:flex/.test(HTML));
+    && /body\.mnav-has-pr \.mnav-item\[data-scoped-only\]\{\s*display:flex/.test(HTML));
 
-  T('السقوط المحلّي لا يصكّ حساباً مُنطَّقاً أبداً',
+  T('السقوط المحلّي لا يصكّ نطاقاً أبداً',
     !/AUTH_BOOTSTRAP_USERS\s*=[\s\S]{0,900}scope/i.test(CODE)
-    && /validScope\s*=\s*profile\s*\?/.test(CODE));
+    && /let validScopeAll = false;/.test(CODE));
+  T('⚠️ بلا ملفّ مستخدم لا دخول (كان يُدخَل بافتراضات الدور = وصول كامل)',
+    /if\(!profile\)\{[\s\S]{0,160}signOut\(\)[\s\S]{0,160}ok:false/.test(CODE)
+    && !/DEFAULT_PERMISSIONS\[validRole\]/.test(CODE));
 
-  T('المُنطَّق يقرأ الأوامر من العرض لا من الجدول',
-    /scoped\s*\?\s*'proc_po_visible'\s*:\s*'proc_purchase_orders'/.test(CODE));
+  T('من لا يرى المبالغ يقرأ الأوامر من العرض، ومن لا يملك شاشتها لا يطلبها',
+    /if\(hasPermission\('can_view_po'\)\)\s*pos = await fetchAll\(canViewAmounts\(\) \? 'proc_purchase_orders' : 'proc_po_visible'/.test(CODE));
+  T('يُطلَب من كل جدول ما يملك المستخدم قراءته وحده',
+    /canReadItems\(\)\s*\? fetchAll\('proc_items'/.test(CODE)
+    && /canReadSuppliers\(\) \? fetchAll\('proc_suppliers'/.test(CODE)
+    && /canReadPrices\(\)\s*\? fetchAll\('proc_history'/.test(CODE));
+  T('والبذرة المضمَّنة بأسعارها لا تُدمَج إلا لمن يملك قراءتها',
+    /items:\s*canReadPrices\(\)\s*\? RAW_SEED\.items/.test(CODE)
+    && /suppliers: canReadSuppliers\(\) \? RAW_SEED\.suppliers/.test(CODE)
+    && !/const SEED = \(typeof DATA/.test(CODE));
+  T('ويُفرَّغ من الذاكرة ما لا يملكه عند الإقلاع وبعد كل تحميل',
+    (CODE.match(/^\s*dropUnpermittedState\(\);/gm) || []).length === 2);
 
-  /* ⚠️ عُدِّل 2026-12-15 (قرار المالك: تصفّح الكتالوج والسجل قراءةً لمن يُمنَح `can_view_catalog`):
-     المُنطَّق **بلا المفتاح** لا يطلب شيئاً منها، **وبالمفتاح** يطلب الكتالوج والسجل — ولا دليل الموردين أبداً. */
-  const LOADBLK = (CODE.match(/const catalogView = [\s\S]{0,700}?:\s*\[\[\],\[\],\[\]\]\)/) || [''])[0];
-  T('المُنطَّق بلا مفتاح الكتالوج لا يطلب الكتالوج ولا الموردين ولا السجل',
-    /catalogView\s*=\s*scoped\s*&&\s*scopedCatalogAccess\(\)/.test(CODE) && /:\s*\[\[\],\[\],\[\]\]\)/.test(LOADBLK));
-  T('وبالمفتاح يطلب الكتالوج والسجل لا دليل الموردين',
-    /catalogView \? await Promise\.all\(\[\s*fetchAll\('proc_items'[^\]]*Promise\.resolve\(\[\]\)/.test(LOADBLK));
-  T('لا دمج بذرة للمُنطَّق إلا لمن يرى الكتالوج بأسعاره (وإلّا وصلته الأسعار من الملف نفسه)',
-    /const SEED\s*=\s*\(typeof DATA[^;]*\(!isScopedUser\(\)\s*\|\|\s*scopedCatalogAccess\(\)\)\)\s*\?\s*DATA/.test(CODE));
-  T('وتصفّح الكتالوج مشروط برؤية المبالغ أيضاً',
-    /function scopedCatalogAccess\(\)\{[\s\S]{0,160}hasPermission\('can_view_catalog'\)\s*&&\s*hasPermission\('can_view_amounts'\)/.test(CODE));
+  T('توحيد المشاريع التلقائيّ لمن يعدّل الأوامر وحده',
+    /if\(hasPermission\('can_edit_po'\)\)\{[\s\S]{0,200}prjAutoUnify\(\)/.test(CODE));
 
-  T('المُنطَّق لا يُشغّل توحيد المشاريع (لا صلاحية كتابة له على الأوامر)',
-    /if\(!isScopedUser\(\)\)\{[\s\S]{0,200}prjAutoUnify\(\)/.test(CODE));
-
-  T('استلام المُنطَّق يمرّ بـRPC لا بـpoSave',
-    /if\(isScopedUser\(\)\)\s*return poReceiveSaveScoped/.test(CODE)
+  T('الاستلام يمرّ بـRPC لمن لا يكتب صفّ الأمر',
+    /if\(!\(hasPermission\('can_edit_po'\) && canViewAmounts\(\)\)\) return poReceiveSaveScoped/.test(CODE)
     && /rpc\('po_record_receipt'/.test(CODE)
     && !/poReceiveSaveScoped[\s\S]{0,1200}poSave\(/.test(CODE));
 
@@ -2593,22 +2592,26 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
     const src = [
       `const STATE = { currentUser:null };`,
       `function toast(){}`,
-      grabConst('PERMISSION_DEFS'), grabConst('PERMISSION_KEYS'), grabConst('DEFAULT_PERMISSIONS'),
+      grabConst('PERM_CAT_SCREENS'), grabConst('PERMISSION_DEFS'), grabConst('PERMISSION_KEYS'), grabConst('DEFAULT_PERMISSIONS'),
       grab('hasPermission'), grab('isAdmin'),
       grab('normScopeSectors'), grab('myScopeSectors'), grab('isScopedUser'), grab('canViewAmounts'),
       grab('effectivePerm'),
-      grabConst('SCOPED_PAGES'), grabConst('SCOPED_CATALOG_PAGES'), grab('scopedCatalogAccess'), grab('scopedPricingAccess'), grab('pageAllowed'),
+      grabConst('SCREEN_PERMS'), grabConst('PRICE_SCREENS'), grabConst('SCREEN_LABELS'), grabConst('HOME_ORDER'), grab('screenOpenFor'), grab('pageAllowed'), grab('homePage'),
+      `function escapeHtml(x){return String(x)}`, grab('userAccessSummary'), grabConst('PO_ENUMS'), grab('userScopePayload'),
+      grab('hasAnyPerm'), grab('canReadItems'), grab('canReadPrices'), grab('canReadSuppliers'), grab('inMyScope'), grab('dropUnpermittedState'),
+      grabConst('PERM_NEEDS'), grabConst('FIELD_PERMISSION_KEYS'), grabConst('PRESET_FIELD'), grabConst('PRESET_BUYER'), grabConst('ROLE_PRESETS'),
       grab('prPermStrict'), grabConst('PR_TEAM_KEYS'), grab('prCanSeeAll'), grab('prIsProcurement'),
       grabConst('fmtPriceRaw'), grabConst('fmtPrice'),
       grab('tafqitSAR'), grab('tafqitSARRaw'),
     ].join('\n\n');
     return new Function(src + `; return {STATE, hasPermission, effectivePerm, normScopeSectors,
       isScopedUser, canViewAmounts, pageAllowed, fmtPrice, tafqitSAR, DEFAULT_PERMISSIONS,
-      prPermStrict, prCanSeeAll, prIsProcurement};`)();
+      prPermStrict, prCanSeeAll, prIsProcurement, homePage, screenOpenFor, SCREEN_PERMS, SCREEN_LABELS, HOME_ORDER, userAccessSummary,
+      userScopePayload, canReadItems, canReadPrices, canReadSuppliers, dropUnpermittedState, PERM_NEEDS, PERMISSION_DEFS, PERMISSION_KEYS, ROLE_PRESETS};`)();
   })();
 
   const asUser = (perms, scope, role) => {
-    P.STATE.currentUser = { username:'u', role: role||'user', permissions: perms||{}, scopeSectors: scope||[] };
+    P.STATE.currentUser = { username:'u', role: role||'user', permissions: perms||{}, scopeSectors: scope||[], scopeAll: !(scope&&scope.length) };
   };
 
   P.STATE.currentUser = null;
@@ -2619,8 +2622,10 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
     && P.normScopeSectors('نصّ تالف').length === 0);
 
   asUser({}, []);
-  T('بلا قطاعات = غير مُنطَّق', P.isScopedUser() === false);
-  asUser({}, ['الصيانة والتشغيل']);
+  T('«كل القطاعات» مُصرَّحة = غير محصور بقطاع', P.isScopedUser() === false);
+  P.STATE.currentUser = { username:'u', role:'user', permissions:{}, scopeSectors:[] };
+  T('⚠️ بلا قطاع وبلا تصريح = محصور بلا قطاع (فشل مغلق — جذر البلاغ)', P.isScopedUser() === true);
+  asUser({can_view_po:true, can_view_pr:true}, ['الصيانة والتشغيل']);
   T('بقطاع = مُنطَّق', P.isScopedUser() === true);
 
   // ⚠️ أمر المالك الصريح: «شاشة أوامر الشراء التي تخصّه وشاشة رفع الطلبات
@@ -2658,26 +2663,25 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
   T('الكتالوج وحده لا يفتح التسعير (المنح صريح)', !P.pageAllowed('pricing'));
   T('مفتاح التسعير في قائمة admin-users (وإلّا فشل حفظ كل مستخدم)',
     /'can_use_pricing'/.test(fs.readFileSync(path.join(ROOT,'functions/api/admin-users.js'),'utf8')));
-  asUser({}, ['الصيانة والتشغيل']);
-  T('مهبط الموظّف شاشة أوامره لا لوحة التحكم',
-    /const SCOPED_HOME\s*=\s*'purchase-orders'/.test(CODE)
-    && /if\(isScopedUser\(\)\)\{[^}]*navigate\(SCOPED_HOME\)/.test(CODE));
-  /* ⚠️ وداخل الشاشة «القائمة» لا «لوحة التحكم»: عرض اللوحة تحليلاتٌ أكثر قيمها
-     محجوبة عنه، فيمرّ على الجوال بسبع بطاقات مؤشّرات قبل أوّل أمر شراء. */
+  asUser({can_view_po:true, can_view_pr:true}, ['الصيانة والتشغيل']);
+  T('كلٌّ يهبط على أوّل شاشة مُنِحها', P.homePage() === 'purchase-orders'
+    && /const home = homePage\(\);/.test(CODE));
+  T('ومن لا شاشة له يُقال له ذلك لا صفحة فارغة',
+    (asUser({}, []), P.homePage() === 'noaccess') && /id="page-noaccess"/.test(HTML));
   T('وعرضه الافتراضيّ قائمة أوامره لا لوحة تحليلات',
-    /if\(isScopedUser\(\)\)\{\s*STATE\.poView\s*=\s*'list'/.test(CODE));
-  asUser({}, []);
-  T('غير المُنطَّق يصل كل وجهة (صفر انحدار)',
-    ['items','suppliers','analytics','ai','registrations'].every(p => P.pageAllowed(p)));
+    /if\(isScopedUser\(\) \|\| !canViewAmounts\(\)\) STATE\.poView = 'list';/.test(CODE));
+  /* ⚠️ جذر بلاغ 2026-12-31: من ليس له قطاع كان يرى كل الشاشات مهما سُحِبت صلاحياته. */
+  T('موظّف بكل القطاعات وبلا صلاحيات لا يفتح شاشة واحدة',
+    Object.keys(P.SCREEN_PERMS).every(p => !P.pageAllowed(p)));
+  T('ومفتاح واحد يفتح شاشته وحدها',
+    (asUser({can_view_suppliers:true}, []), Object.keys(P.SCREEN_PERMS).filter(p => P.pageAllowed(p)).join() === 'suppliers'));
+  T('والأدمن يفتح كل شاشة', (asUser({}, [], 'admin'), Object.keys(P.SCREEN_PERMS).every(p => P.pageAllowed(p))));
 
-  // ⚠️ حارس الانحدار: مستخدم قائم بصلاحيات مكتوبة صراحةً وبلا المفتاح الجديد
-  asUser({ can_create_po:true, can_edit_po:true }, []);
-  T('مستخدم قائم بلا مفتاح المبالغ يبقى يراها (userDefault:true)',
-    P.canViewAmounts() === true && P.fmtPrice(1500) === '1,500');
-  T('نظيره في نموذج الصلاحيات يُرسَم مُحدَّداً لا فارغاً',
-    P.effectivePerm({ can_create_po:true }, 'can_view_amounts', 'user') === true);
-  T('ومفتاح افتراضه false يبقى غير مُحدَّد',
-    P.effectivePerm({ can_create_po:true }, 'can_delete', 'user') === false);
+  asUser({ can_create_po:true }, []);
+  T('المبالغ بمنحٍ صريح لا بافتراض', P.canViewAmounts() === false && P.fmtPrice(1500) === '—');
+  T('والنموذج يعرض المحفوظ كما هو (الغائب غير محدَّد)',
+    P.effectivePerm({ can_create_po:true }, 'can_view_amounts', 'user') === false
+    && P.effectivePerm({ can_create_po:true }, 'can_create_po', 'user') === true);
 
   asUser({ can_view_amounts:false }, ['الصيانة والتشغيل']);
   T('الموظّف المُنطَّق لا يرى رقماً نقديّاً',
@@ -2706,7 +2710,7 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
       .every(k => P.hasPermission(k) === false)
     && P.hasPermission('can_receive_po') === true);
   T('و`prPermStrict` صارت مطابِقة لـ`hasPermission` (لا بوّابتان تتفارقان)',
-    P.DEFAULT_PERMISSIONS.user.can_edit_po === true
+    P.PERMISSION_KEYS.every(k => P.DEFAULT_PERMISSIONS.user[k] === false)
     && ['can_edit_po','can_manage_rfq','can_receive_po','can_view_amounts']
          .every(k => P.prPermStrict(k) === P.hasPermission(k)));
   asUser({ can_manage_rfq:true }, ['الصيانة والتشغيل']);
@@ -2714,19 +2718,10 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
   asUser({ can_approve_l1:true }, ['الصيانة والتشغيل']);
   T('ومعتمِد قطاعٍ مُنطَّق يبقى يرى طلبات قطاعه',
     P.prCanSeeAll() === true && P.prIsProcurement() === false);
-  // عدم انحدار: موظّف المكتب بلا مفتاح صريح يبقى «مشتريات» كما اليوم حرفيّاً
-  asUser({ can_create_po:true, can_edit_po:true }, []);
-  T('وموظّف المكتب غير المُنطَّق يبقى «مشتريات» (صفر انحدار)',
-    P.prIsProcurement() === true && P.prCanSeeAll() === true);
-  /* ⚠️ الحارس الأهمّ في هذا القسم: الصرامة **للمُنطَّق وحده**. صفوف موظّفي
-     المكتب القائمين لا تحمل أكثر المفاتيح، فلو تسرّبت الصرامة إليهم فقدوا
-     أدواتهم كلّها في لحظة نشر. */
+  asUser({ can_manage_rfq:true }, []);
+  T('وموظّف المكتب الممنوح «مشتريات» كما هو', P.prIsProcurement() === true && P.prCanSeeAll() === true);
   asUser({}, []);
-  T('وصفٌّ بلا أي مفتاح يبقى على افتراضيّ الدور ما دام غير مُنطَّق',
-    ['can_edit_po','can_create_po','can_import','can_export','can_use_ai',
-     'can_manage_suppliers','can_view_amounts'].every(k => P.hasPermission(k) === true)
-    && P.hasPermission('can_receive_po') === false
-    && P.hasPermission('can_delete_po') === false);
+  T('وصفٌّ بلا أي مفتاح = لا شيء، بقطاع أو بلا قطاع', P.PERMISSION_KEYS.every(k => P.hasPermission(k) === false));
 
   /* ⚠️ والمنع الصريح يبقى أقوى من كل شيء: `false` مكتوبة تُحترَم للطرفين. */
   asUser({ can_edit_po:false }, []);
@@ -2740,7 +2735,7 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
   /* ⚠️ يقرأ HTML لا CODE: الأخير جافاسكربت بلا CSS ولا ترميز، فتأكيدٌ عليه
      يمرّ فراغاً (وقع فعلاً في أوّل صياغة لهذا القسم). */
   T('الزرّان العائمان (الذكاء والجرس) مخفيّان عن الموظّف المُنطَّق',
-    /body\.role-scoped\s+\.ai-fab\s*,\s*body\.role-scoped\s+#wf-bell\s*\{[^}]*display:\s*none/.test(HTML));
+    /body:not\(\.perm-can_use_ai\) \.ai-fab\s*,[\s\S]{0,80}body\.role-scoped\s+#wf-bell\s*\{[^}]*display:\s*none/.test(HTML));
 
   /* عنوان مجموعة بلا وجهة تحته = ضجيج. الشريط مسطّح فلا حاوية تُخفى معها. */
   T('عناوين مجموعات الشريط الجانبي الفارغة تُخفى',
@@ -2764,7 +2759,7 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
     && /\$\{\(canRecv &&[^}]*poReceiveOpen/.test(CODE)
     && !/\$\{\(canEdit && !PO_TERMINAL\.includes\(po\.status\) && Array\.isArray\(po\.items\)/.test(CODE));
   T('وزرّا نقل المرحلة والإلغاء صارا خلف صلاحية التعديل',
-    /\$\{\(canEdit && _nextStage\)\?/.test(CODE)
+    /\$\{\(_nextStage && hasPermission\(poStatusPerm\(po\.status,_nextStage\)\)\)\?/.test(CODE)
     && /\$\{\(canEdit && !PO_TERMINAL\.includes\(po\.status\)\)\?[\s\S]{0,240}?'ملغى'/.test(CODE));
 
   /* شريط الفجوات على قائمةٍ مُصفّاة بطبيعتها = إنذار كاذب: أرقام القطاعات
@@ -3140,12 +3135,13 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
   /* الحقول الحوكمية مفروضة نصّاً في الخادم — لا تُقرأ من جسم الطلب إطلاقاً.
      ⚠️ و`active: true` الآن بقرار المالك: المراجعة تمّت لحظة الدعوة بالاسم. */
   T('الدور وملف الصلاحيات والإدارة والحالة مفروضة خادميّاً لا من العميل',
-    /role: 'user', permissions: \{\}, active: true,/.test(SINV)
+    /role: 'user', active: true,\s*\n\s*permissions: Object\.fromEntries\(\(INVITE_PERMISSIONS\[profileKey\] \|\| FIELD\)/.test(SINV)
     && /pr_profile_key: profileKey, pr_permission_overrides: \{\}/.test(SINV)
     && /department_id: departmentId \|\| null/.test(SINV)
     && /INVITE_PROFILES\.has\(String\(p\.pk\)\)/.test(SINV));
   T('Staff invitation keeps the signed sector as its data scope',
-    /scope_sectors: sector \? \[sector\] : \[\]/.test(SINV));
+    /scope_all: ALL_SECTOR_PROFILES\.has\(profileKey\),/.test(SINV)
+    && /scope_sectors: !ALL_SECTOR_PROFILES\.has\(profileKey\) && sector \? \[sector\] : null/.test(SINV));
   /* ⚠️ الحارس الأهمّ بعد التحوّل: الرمز صار **الاعتماد**، فلو قرأ الخادم
      البريد أو القطاع من جسم الطلب لاستطاع حاملُ الرابط انتحال بريد غيره أو
      منح نفسه قطاعاً آخر. المسار العامّ لا يقرأ من `body` إلا كلمة المرور والجوال. */
@@ -3480,11 +3476,8 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
 
   T('المفاتيح الأربعة في كتالوج الصلاحيات وموسومة قدرةً ميدانية',
     FIELD_KEYS.every(k => new RegExp(`key:'${k}'[^}]*field:true`).test(CODE)));
-  /* ⚠️ `userDefault:true` ليس تراخياً بل **حارس عدم الانحدار**: صفوف موظفي
-     المكتب لا تحمل المفاتيح الجديدة، فبـfalse كانوا سيفقدون رفع الطلبات
-     والمستندات والتعليق لحظة النشر. والمُنطَّق لا ينتفع بها (الصرامة تسبقها). */
-  T('وافتراضها true فلا يفقد موظّف المكتب قدرةً يملكها اليوم',
-    FIELD_KEYS.every(k => new RegExp(`key:'${k}'[^}]*userDefault:true`).test(CODE)));
+  /* ⚠️ لا افتراضيّ «مسموح» لأي مفتاح (2027-01-01): هو ما فتح النظام لمدير قطاع. */
+  T('ولا مفتاح بقيمة افتراضية «مسموح»', !/userDefault\s*:\s*true/.test(CODE));
   T('والمفتاحان القائمان موسومان ميدانيَّين كذلك',
     /key:'can_receive_po'[^}]*field:true/.test(CODE)
     && /key:'can_view_amounts'[^}]*field:true/.test(CODE));
@@ -3529,7 +3522,7 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
     && /id="po-followup-btn"[\s\S]{0,160}data-requires-perm="can_print_followup"/.test(HTML));
 
   // قوالب الأدوار — الحلّ الذي اختاره المالك لإدارتها
-  T('ثلاثة قوالب أدوار في النموذج تضبط المجموعة بضغطة',
+  T('قوالب الأدوار في النموذج تضبط المجموعة بضغطة',
     /const ROLE_PRESETS = \[/.test(CODE)
     && /key:'field'/.test(CODE) && /key:'supervisor'/.test(CODE) && /key:'viewer'/.test(CODE)
     && /function applyUserFormPreset/.test(CODE)
@@ -3538,8 +3531,8 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
      عمداً — تركُها مُحدَّدة يوهم المدير بقدرة لا يملكها الموظّف على الخادم. */
   T('والقالب يُصفّر ما لا يشمله بدل تركه محدَّداً (لا قدرة موهومة)',
     /applyUserFormPreset[\s\S]{0,400}cb\.checked = on\.has\(cb\.dataset\.perm\)/.test(CODE));
-  T('و«متابعة فقط» بلا أي قدرة كتابة',
-    /key:'viewer'[\s\S]{0,200}on:\[\]/.test(CODE));
+  T('و«متابعة فقط» شاشتان بلا أي قدرة كتابة',
+    /key:'viewer'[\s\S]{0,240}on:\['can_view_po','can_view_pr'\]/.test(CODE));
 
   // سلوكيّ: القالب على مربّعات حقيقية
   {
@@ -3549,8 +3542,9 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
     const run = new Function('BOXES', `
       const document = { querySelectorAll:(s)=> s.includes('data-perm') ? BOXES : [],
                          getElementById:()=>null };
-      ${grabConst('PERMISSION_DEFS')}
-      const PERMISSION_KEYS = PERMISSION_DEFS.map(d => d.key);
+      const ufPermBoxes = () => BOXES, ufScopeSync = () => {}, ufSummary = () => {};
+      ${grabConst('PRESET_FIELD')}
+      ${grabConst('PRESET_BUYER')}
       ${grabConst('ROLE_PRESETS')}
       ${grab('applyUserFormPreset')}
       applyUserFormPreset('field');
@@ -5736,8 +5730,9 @@ G('٤٧) التسعير الذكيّ — بوّابة المواصفات وال�
 
   /* (ع) جدول المرادفات: مفتاح فريد مركّب في المُنصِّب نفسه لا في الهجرة وحدها */
   T('مُنصِّب القاعدة يُنشئ المفتاح الفريد المركّب',
-    /uq_aliases_norm_supplier[\s\S]{0,80}normalized_alias,\s*supplier_key/.test(HTML)
-    && !/normalized_alias TEXT NOT NULL UNIQUE/.test(HTML));
+    /normalized_alias,\s*supplier_key/.test(fs.readFileSync(path.join(ROOT, 'db/system2-item-alias-scope.sql'), 'utf8')));
+  T('⚠️ ولا سكربت SQL في الصفحة العامّة (سياساته المفتوحة تُلغي الصلاحيات، وفيه كلمات مرور أولى)',
+    !/CREATE POLICY|FOR ALL\s+USING \(true\)/.test(HTML) && !/Abdullah0012|Mostafa2003|Mahmoud2025/.test(HTML));
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -7304,7 +7299,7 @@ G('٧٢ — تدقيق الواجهة (م1): أعطال يراها المستخ�
   T('زرّ المساعد العائم مخفيّ على الهاتف', /\.ai-fab\{display:none !important\}/.test(mob));
   T('والمساعد بندٌ في الدرج يفتحه ويُغلق الدرج',
     /class="sa-btn sa-ai" onclick="navDrawer\(false\);document\.getElementById\('ai-fab'\)\?\.click\(\)"/.test(HTML));
-  T('ولا يظهر للموظّف المُنطَّق (كالزرّ العائم)', /body\.role-scoped \.sa-ai\{ display:none !important; \}/.test(HTML));
+  T('ولا يظهر لمن لا يملك مفتاح المساعد (كالزرّ العائم)', /body:not\(\.perm-can_use_ai\) \.sa-ai,/.test(HTML));
   /* رقم مركّب بأوزان مخترعة لا يقول ما الذي يرفعه — وكان يسقط وحده في صفّ ثانٍ. */
   const strip = CODE.slice(CODE.indexOf('const kpis=['), CODE.indexOf('el.innerHTML=kpis.map'));
   T('لا «مؤشّر صحة النظام» في شريط مؤشّرات الأوامر', !/مؤشر صحة النظام/.test(strip) && !/poHealthScore/.test(strip));
@@ -7618,8 +7613,8 @@ G('٧٧ — لوحات حسب الدور (م4): ما ينتظرني · السل�
     /try\{ renderRoleBoards\(\); \}catch/.test(CODE) && /TASKS\.prLoaded = true;/.test(CODE)
     && /if\(STATE\.page==='dashboard'\)\{ try\{ renderRoleBoards\(\); \}catch\(e\)\{\} \}/.test(CODE));
   T('السلّة للمشتريات ومدير الأصناف، والمخاطر لمن يدير الموردين — والباقي مخفيّ',
-    /const seeBasket = prIsProcurement\(\) \|\| hasPermission\('can_manage_items'\)/.test(CODE)
-    && /const seeRisks  = hasPermission\('can_manage_suppliers'\) \|\| hasPermission\('can_review_registrations'\)/.test(CODE)
+    /const seeBasket = \(prIsProcurement\(\) \|\| hasPermission\('can_manage_items'\)\) && pageAllowed\('pr'\)/.test(CODE)
+    && /const seeRisks  = pageAllowed\('suppliers'\) && \(hasPermission\('can_manage_suppliers'\) \|\| hasPermission\('can_review_registrations'\)\)/.test(CODE)
     && /id="dash-basket-card" hidden/.test(HTML) && /id="dash-risks-card" hidden/.test(HTML));
   T('المبالغ في السلّة خلف canViewAmounts (الكميّات تبقى)',
     /const money = canViewAmounts\(\);/.test(CODE) && /\$\{money \? `<span class="pm-now">/.test(CODE));
@@ -7877,6 +7872,105 @@ G('٨١ — أرقام بلا مصدر: التقييم وأداء الموردي
   T('شريط «تعذّر الاتصال» تحت الشريط العلويّ وبخلفية مُصمَتة (لا يتداخل مع حقل البحث)',
     /\.hyd-bar\{position:fixed;top:80px;/.test(HTML) && /\.hyd-bar\.offline\{[^}]*background:linear-gradient\([^}]*\),var\(--surface\)\}/.test(HTML));
   T('بطاقات التقارير بحجم محتواها (لا فراغ تحت البطاقة بلا حقول)', /\.rep-grid\{[^}]*align-items:start/.test(HTML));
+}
+
+/* ═══════════ ٨٤) صلاحيات مؤثِّرة فعلاً — بلاغ المالك 2026-12-31 ═══════════
+   «ضفت مدير النقليات وحدّدت له طلبات الشراء وأوامر قطاعه فقط، ففتح له كل شيء».
+   الجذور: النافذة لا ترسل القطاع · بلا قطاع = وصول كامل · الشاشات لا تتبع الصلاحيات. */
+{
+  G('٨٤) صلاحيات مؤثِّرة: كل شاشة بمفتاح ونطاق صريح');
+  const A = (() => {
+    const src = [
+      `const STATE = { currentUser:null };`, `function escapeHtml(x){return String(x)}`,
+      grabConst('PERM_CAT_SCREENS'), grabConst('PERMISSION_DEFS'), grabConst('PERMISSION_KEYS'), grabConst('PERM_NEEDS'),
+      grabConst('FIELD_PERMISSION_KEYS'), grabConst('PRESET_FIELD'), grabConst('PRESET_BUYER'), grabConst('ROLE_PRESETS'), grabConst('PR_PROFILE_TICKS'),
+      grabConst('PO_ENUMS'), grab('hasPermission'), grab('normScopeSectors'), grab('myScopeSectors'), grab('isScopedUser'), grab('inMyScope'), grab('canViewAmounts'),
+      grabConst('SCREEN_PERMS'), grabConst('PRICE_SCREENS'), grabConst('SCREEN_LABELS'), grabConst('HOME_ORDER'), grab('screenOpenFor'), grab('pageAllowed'), grab('homePage'),
+      grab('userAccessSummary'), grab('userScopePayload'), grab('hasAnyPerm'), grab('canReadItems'), grab('canReadPrices'), grab('canReadSuppliers'), grab('dropUnpermittedState'),
+      grabConst('PR_OVERRIDE_SHADOWED'), grab('prOverridesKept'), grab('permSignature'),
+      grabConst('PO_STATUS_META'), grabConst('PO_STATUS_ALIAS'), grab('poNormalizeStatus'), grab('poStatusStep'), grab('poStatusPerm'),
+    ].join('\n\n');
+    return new Function(src + `; return { STATE, PERMISSION_DEFS, PERMISSION_KEYS, PERM_NEEDS, ROLE_PRESETS, PR_PROFILE_TICKS, SCREEN_PERMS, SCREEN_LABELS,
+      pageAllowed, homePage, screenOpenFor, userAccessSummary, userScopePayload, dropUnpermittedState, prOverridesKept, permSignature, poStatusPerm, hasPermission, inMyScope, PO_ENUMS };`)();
+  })();
+  const on = keys => Object.fromEntries(keys.map(k => [k, true]));
+  const preset = k => A.ROLE_PRESETS.find(p => p.key === k);
+  const screens = (keys) => Object.keys(A.SCREEN_PERMS).filter(p => A.screenOpenFor(p, k => keys.includes(k))).sort().join();
+
+  // ── البلاغ كما وقع: صلاحيات «عرفة» بالضبط ──
+  const arafa = ['can_view_po','can_view_pr','can_view_sector_pr','can_create_pr','can_upload_docs','can_comment','can_print_followup','can_receive_po','can_view_amounts'];
+  A.STATE.currentUser = { username:'x', role:'user', permissions:on(arafa), scopeSectors:['النقليات'] };
+  T('مدير النقليات يرى شاشتين فقط: أوامر الشراء وطلبات الشراء',
+    screens(arafa) === 'pr,purchase-orders' && A.homePage() === 'purchase-orders');
+  Object.assign(A.STATE, { items:[{code:'1',last_price:5}], history:[{code:'1'}], suppliers:[{name:'س'}],
+    purchaseOrders:[{po_number:'1',sector:'النقليات'},{po_number:'2',sector:'الصيانة والتشغيل'},{po_number:'3'}] });
+  A.dropUnpermittedState();
+  T('وما بقي على الجهاز من غير قطاعه وما لا يخصّه يُفرَّغ من الذاكرة',
+    A.STATE.items.length === 0 && A.STATE.history.length === 0 && A.STATE.suppliers.length === 0
+    && A.STATE.purchaseOrders.map(o => o.po_number).join() === '1');
+
+  // ── القوالب ──
+  T('قالب مدير القطاع = شاشتان ونطاق بقطاعات', screens(preset('supervisor').on) === 'pr,purchase-orders' && preset('supervisor').scope === 'sectors');
+  T('وموظّف المشتريات يفتح كل الشاشات، بلا اعتماد ولا حذف ولا إدارة نظام',
+    Object.keys(A.SCREEN_LABELS).every(p => A.screenOpenFor(p, k => preset('buyer').on.includes(k)))
+    && !['can_approve_po','can_delete_po','can_delete','can_manage_users','can_approve_l2'].some(k => preset('buyer').on.includes(k)));
+  T('ولا قالب يمنح فعلاً بلا ما يلزمه (زرّ داخل شاشة لا تُفتَح)',
+    A.ROLE_PRESETS.every(p => p.on.every(k => A.PERMISSION_KEYS.includes(k) && (A.PERM_NEEDS[k]||[]).every(n => p.on.includes(n)))));
+  T('وكل مفاتيح اللوازم والوظائف معرَّفة',
+    [...Object.keys(A.PERM_NEEDS), ...Object.values(A.PERM_NEEDS).flat(), ...Object.values(A.PR_PROFILE_TICKS).flat()].every(k => A.PERMISSION_KEYS.includes(k)));
+  T('وكل مفتاح موسوم شاشةً يفتح شاشة في الخريطة',
+    A.PERMISSION_DEFS.filter(d => d.screen).every(d => Object.values(A.SCREEN_PERMS).some(ks => ks.includes(d.key))));
+
+  // ── النطاق صريح ──
+  T('⚠️ نطاق فارغ = خطأ يُقال للمدير لا وصول كامل', !!A.userScopePayload('user', [], false).error && !!A.userScopePayload('user', null).error);
+  T('والقطاع المختار يُحفَظ كما هو، و«كل القطاعات» تصريحٌ مستقلّ',
+    JSON.stringify(A.userScopePayload('user', ['النقليات'], false)) === '{"scope_all":false,"scope_sectors":["النقليات"]}'
+    && JSON.stringify(A.userScopePayload('user', [], true)) === '{"scope_all":true,"scope_sectors":null}');
+  T('⚠️ نافذة الإنشاء ترسل النطاق للخادم (كانت تُسقِطه صامتاً)',
+    /adminUsersCall\('create', \{[\s\S]{0,600}scope_all: scope\.scope_all, scope_sectors: scope\.scope_sectors/.test(CODE));
+  T('وما حُفِظ يُقرأ من القاعدة ويُقارَن بما اختير في الإنشاء والتعديل',
+    (CODE.match(/await verifySavedUser\(/g) || []).length === 2);
+  const sum = A.userAccessSummary(on(arafa), ['النقليات'], false);
+  T('وملخّص «ماذا سيرى» من دالّة الشاشات نفسها', sum.screens.join() === 'أوامر الشراء,طلبات الشراء' && sum.scope === 'النقليات');
+
+  // ── السحب يسري ──
+  T('تجاوز قديم لا يُبقي ممنوحاً ما سُحِب من المربّعات',
+    JSON.stringify(A.prOverridesKept({pr_view_financials:true, pr_print:true})) === '{"pr_print":true}'
+    && /pr_permission_overrides=prOverridesKept/.test(CODE));
+  const sig = (p, sc, all) => A.permSignature({ role:'user', permissions:on(p), scopeSectors:sc, scopeAll:all });
+  T('وتغيّر الصلاحية أو القطاع يُلتقَط في الجلسة المفتوحة',
+    sig(arafa,['النقليات']) === sig([...arafa].reverse(),['النقليات']) && sig(arafa,['النقليات']) !== sig(arafa.slice(1),['النقليات'])
+    && sig(arafa,['النقليات']) !== sig(arafa,['الإنشاءات']) && sig(arafa,[],true) !== sig(arafa,[],false)
+    && /startPermissionSync\(\);/.test(CODE));
+
+  // ── اعتماد الأمر صلاحية مؤثِّرة ──
+  T('إخراج الأمر من المراجعة يلزمه «اعتماد»، وما بعده «تعديل»، والإلغاء «تعديل»',
+    A.poStatusPerm('قيد المراجعة','اعتماد مدير الشراء') === 'can_approve_po' && A.poStatusPerm('قيد المراجعة','تسليم كامل') === 'can_approve_po'
+    && A.poStatusPerm('اعتماد مدير الشراء','تم التحويل') === 'can_edit_po' && A.poStatusPerm('قيد المراجعة','ملغى') === 'can_edit_po');
+  T('ومن مُنِح التعديل بلا الإنشاء يُحفَظ تعديله (تحديث صريح لا upsert)',
+    /isUpdate \? await _tbl\.update\(payload\)\.eq\('po_number',po\.po_number\) : await _tbl\.insert\(payload\)/.test(CODE));
+  T('والتقرير يتبع الشاشة التي يقرأ بياناتها', /\.filter\(x=>reportAllowed\(x\.d\)\)/.test(CODE) && /if\(!reportAllowed\(def\)\)/.test(CODE));
+
+  // ── الخادم: نفس القاعدة ──
+  const ADM = await import(path.join(ROOT, 'functions/api/admin-users.js'));
+  const INV = await import(path.join(ROOT, 'functions/api/staff-invite.js'));
+  T('الخادم يرفض نطاقاً فارغاً أو قطاعاً مجهولاً أو الاثنين معاً',
+    !!ADM.parseScope('user', {}).error && !!ADM.parseScope('user', {scope_sectors:['وهمي']}).error
+    && !!ADM.parseScope('user', {scope_all:true, scope_sectors:['النقليات']}).error
+    && ADM.parseScope('user', {scope_sectors:['النقليات']}).scope_sectors.join() === 'النقليات' && !ADM.parseScope('admin', {}).error);
+  T('وقطاعات الخادم هي قطاعات الواجهة', A.PO_ENUMS.sector.every(x => !ADM.parseScope('user', {scope_sectors:[x]}).error));
+  const eq = (a, b) => [...a].sort().join() === [...b].sort().join();
+  T('وصلاحيات الدعوة هي قوالب النموذج نفسها (لا مصدران يتفارقان)',
+    eq(INV.INVITE_PERMISSIONS.requester, preset('field').on) && eq(INV.INVITE_PERMISSIONS.maintenance_manager, preset('supervisor').on)
+    && eq(INV.INVITE_PERMISSIONS.procurement_officer, preset('buyer').on) && eq(INV.INVITE_PERMISSIONS.procurement_manager, preset('buyer_manager').on)
+    && Object.values(INV.INVITE_PERMISSIONS).flat().every(k => A.PERMISSION_KEYS.includes(k)));
+  T('ووثائق الموردين ومراسلتهم بصلاحيتها لا بمجرّد الجلسة',
+    ['reg-doc','doc-renew','supplier-invite-link'].every(f => /callerHasPerm\(env, request, 'can_review_registrations'/.test(fs.readFileSync(path.join(ROOT, `functions/api/${f}.js`), 'utf8'))));
+
+  const PSQL = fs.readFileSync(path.join(ROOT, 'db/system2-permissions-effective.sql'), 'utf8');
+  T('SQL: `scope_all` داخل حارس المستخدمين في الهجرة نفسها (وإلّا منحٌ ذاتيّ)', /NEW\.scope_all\s+IS NOT DISTINCT FROM OLD\.scope_all/.test(PSQL));
+  T('SQL: لا سياسة بيانات تسأل «هل هو مُنطَّق؟» وحدها',
+    !/USING \(NOT proc_is_scoped\(\)\)/.test(PSQL) && /CREATE POLICY cat_select ON proc_suppliers/.test(PSQL));
 }
 
 /* ── النتيجة ─────────────────────────────────────────────────── */

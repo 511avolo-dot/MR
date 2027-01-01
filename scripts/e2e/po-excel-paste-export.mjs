@@ -51,8 +51,8 @@ const PO = {
 const SUPPLIER = { name: 'شركة الاعمال الذهبية التجارية', city: 'الرياض', address: 'الرياض',
   tax_id: '310298126400003', contact: 'علي الزينى', mobile: '0554772274', commercial_reg: '', email: '', phone: '' };
 
-const FULL = { can_create_po: true, can_edit_po: true, can_export: true, can_view_amounts: true };
-const NOMONEY = { can_create_po: true, can_edit_po: true, can_export: true, can_view_amounts: false };
+const FULL = { can_view_po: true, can_view_pr: true, can_approve_po: true, can_create_po: true, can_edit_po: true, can_export: true, can_view_amounts: true };
+const NOMONEY = { can_view_po: true, can_view_pr: true, can_create_po: true, can_edit_po: true, can_export: true, can_view_amounts: false };
 
 const ep = resolveChromiumExecutable();
 const browser = await chromium.launch(ep ? { headless: true, executablePath: ep } : { headless: true });
@@ -85,7 +85,7 @@ await page.evaluate(() => {
 async function seed(perms) {
   await page.evaluate(([po, sup, p]) => {
     STATE.currentUser = { username: 'proc.mgr', displayName: 'محمود العامودي', role: 'user',
-      permissions: p, scopeSectors: [] };
+      permissions: p, scopeSectors: [], scopeAll: true };
     STATE.suppliers = [sup];
     STATE.purchaseOrders = [po].map((o) => { const c = JSON.parse(JSON.stringify(o)); recomputePOderived(c); return c; });
     try { applyUserRoleToUI(); } catch (_) {}

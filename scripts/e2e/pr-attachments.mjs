@@ -74,7 +74,7 @@ await page.evaluate(() => {
     auth: { getSession: async () => ({ data: { session: { access_token: 'jwt-test' } } }) },
   } };
   STATE.currentUser = { username: 'field1', displayName: 'موظّف', role: 'user',
-    permissions: { can_upload_docs: true, can_comment: true, can_create_pr: true },
+    permissions: { can_view_pr: true, can_upload_docs: true, can_comment: true, can_create_pr: true },
     scopeSectors: ['الصيانة والتشغيل'] };
   STATE.purchaseRequests = [{
     id: 'PR-DG2026-0006', request_no: 'PR-DG2026-0006', status: 'in_review',

@@ -105,10 +105,30 @@ console.log('▶ purchase-request user administration boundary');
   ok('a module administrator can assign an ordinary module profile');
 }
 {
-  const result = await call({ action: 'create', username: 'newemployee', password: 'Passw0rd!', displayName: 'New Employee', role: 'user', permissions: {}, pr_profile_key: 'requester' }, 'module', { profileWriteFails: true });
+  const result = await call({ action: 'create', username: 'newemployee', password: 'Passw0rd!', displayName: 'New Employee', role: 'user', permissions: {}, pr_profile_key: 'requester', scope_sectors: ['النقليات'] }, 'module', { profileWriteFails: true });
   assert.equal(result.response.status, 400);
   assert.equal(result.calls.some((x) => x.url.includes('/auth/v1/admin/users/new-auth-id') && x.method === 'DELETE'), true);
   ok('a failed profile write compensates by deleting the newly created Auth account');
+}
+{
+  // بلاغ 2026-12-31: القطاع المختار كان يسقط صامتاً فينفتح النظام كلّه.
+  const base = { action: 'create', username: 'a.logistics', password: 'Passw0rd!', displayName: 'مدير النقليات', role: 'user', permissions: { can_view_po: true } };
+  const none = await call(base, 'module');
+  assert.equal(none.response.status, 400);
+  assert.equal(none.calls.some((x) => x.url.endsWith('/auth/v1/admin/users') && x.method === 'POST'), false);
+  const good = await call({ ...base, scope_sectors: ['النقليات'] }, 'module');
+  const row = JSON.parse(good.calls.find((x) => x.url.endsWith('/rest/v1/proc_users') && x.method === 'POST').body);
+  assert.equal(good.response.status, 200);
+  assert.deepEqual([row.scope_all, row.scope_sectors, row.permissions], [false, ['النقليات'], { can_view_po: true }]);
+  ok('creating a user stores the chosen sector, and a missing scope is refused before any account exists');
+}
+{
+  const all = await call({ action: 'setProfile', username: 'employee', permissions: {}, scope_all: true }, 'module');
+  assert.deepEqual(JSON.parse(all.calls.find((x) => x.method === 'PATCH').body), { permissions: {}, scope_all: true, scope_sectors: null });
+  const bad = await call({ action: 'setProfile', username: 'employee', scope_sectors: [] }, 'module');
+  assert.equal(bad.response.status, 400);
+  assert.equal(bad.calls.some((x) => x.method === 'PATCH'), false);
+  ok('editing a user stores an explicit scope and never clears it silently');
 }
 
 console.log(`\nPurchase-request administration: ${passed} checks passed.`);

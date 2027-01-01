@@ -15,7 +15,7 @@
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
 import { resolveChromiumExecutable } from './chromium-path.mjs';
-import { blockSupabase, enterApp } from './app-boot.mjs';
+import { blockSupabase, enterApp, BUYER_PERMS } from './app-boot.mjs';
 
 const OUT = process.env.SHOT_DIR || '/tmp/scoped-staff';
 const URL_ = 'http://127.0.0.1:8812/index.html';
@@ -147,7 +147,7 @@ const LOGIN = `(cfg) => {
      (لا شرطات مائلة خلفية هنا: النصّ داخل قالب نصّيّ يُنهيه أي backtick.) */
   try { hydSettle('ready'); } catch(e) {}
   applyUserRoleToUI(); applyScopedNav();
-  navigate(cfg.page || (isScopedUser() ? SCOPED_HOME : 'dashboard'));
+  navigate(cfg.page || homePage());
 }`;
 
 /* ⚠️ مفاتيح الميدان تُمنَح **صراحةً** — هذه هي حزمة قالب «👷 موظّف ميدانيّ»
@@ -158,14 +158,14 @@ const LOGIN = `(cfg) => {
 const SCOPED_USER = {
   username: 'saleh', displayName: 'صالح الميداني', role: 'user',
   scopeSectors: ['الصيانة والتشغيل'],
-  permissions: { can_receive_po: true, can_view_amounts: false,
+  permissions: { can_view_po: true, can_view_pr: true, can_receive_po: true, can_view_amounts: false,
                  can_create_pr: true, can_upload_docs: true,
                  can_comment: true, can_print_followup: true }
 };
 const OFFICE_USER = {
   username: 'mostafa', displayName: 'مصطفى — المكتب', role: 'user',
-  scopeSectors: [],
-  permissions: { can_create_po: true, can_edit_po: true, can_manage_rfq: true }
+  scopeSectors: [], scopeAll: true,
+  permissions: BUYER_PERMS
 };
 
 /* ⚠️ يقيس **مبلغاً فعليّاً** لا وحدة عملة: عناوين الأعمدة تحمل «القيمة (ر.س)»
@@ -516,7 +516,7 @@ async function session(viewport, tag) {
                 .filter(l => getComputedStyle(l).display !== 'none').length,
       fab: getComputedStyle(document.getElementById('ai-fab')).display };
   });
-  ok('موظّف المكتب: كل مفاتيحه الافتراضية باقية (صفر انحدار)',
+  ok('موظّف المكتب: كل مفاتيحه الممنوحة عاملة',
     offKeep.perms.every(v => v === true), offKeep.perms.join(','));
   ok('وأزرار شاشة الأوامر الأربعة ظاهرة له', offKeep.btns === 4, `${offKeep.btns}/4`);
   ok('وعناوين مجموعاته لم تُخفَ', offKeep.labels >= 4, String(offKeep.labels));

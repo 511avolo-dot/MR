@@ -57,3 +57,12 @@ export async function enterApp(page, { timeout = 20000, stableMs = 600 } = {}) {
     try { document.getElementById('hyd-bar')?.classList.remove('show'); } catch (_) {}
   });
 }
+
+/* صلاحيات الأدوار كما يمنحها نموذج المستخدم (`ROLE_PRESETS` في index.html). المنح صريح:
+   مستخدمٌ بلا مفاتيح لا يفتح شاشة واحدة، فبذرةٌ ناقصة تقيس شاشة «لا شاشات». */
+const on = (...k) => Object.fromEntries(k.map((x) => [x, true]));
+export const FIELD_PERMS = on('can_view_po', 'can_view_pr', 'can_create_pr', 'can_upload_docs', 'can_comment', 'can_print_followup', 'can_receive_po');
+export const BUYER_PERMS = on('can_view_dashboard', 'can_view_po', 'can_view_pr', 'can_view_catalog', 'can_use_pricing', 'can_view_suppliers',
+  'can_review_registrations', 'can_view_reports', 'can_view_analytics', 'can_use_ai', 'can_view_amounts', 'can_create_po', 'can_edit_po',
+  'can_receive_po', 'can_print_followup', 'can_upload_docs', 'can_comment', 'can_manage_rfq', 'can_enter_prices', 'can_manage_items',
+  'can_import', 'can_export', 'can_manage_suppliers');

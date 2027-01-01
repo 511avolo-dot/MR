@@ -33,7 +33,7 @@ await enterApp(page);   // إقلاع حتميّ — انظر app-boot.mjs
 /* شاشة إنشاء الطلب بسحابة مُقلَّدة — لا اتصال بالإنتاج. */
 await page.evaluate(() => {
   STATE.currentUser = { username:'saleh', display_name:'صالح', role:'user',
-    permissions:{ can_receive_po:true, can_view_amounts:false }, scope_sectors:['الصيانة والتشغيل'] };
+    permissions:{ can_view_pr:true, can_create_pr:true, can_receive_po:true, can_view_amounts:false }, scopeSectors:['الصيانة والتشغيل'] };
   try { hideLoginScreen(); } catch (e) {}
   try { hydSettle('ready'); } catch (e) {}
   CLOUD.enabled = true; CLOUD.dataLoaded = true;

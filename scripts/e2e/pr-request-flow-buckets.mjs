@@ -54,7 +54,7 @@ const seed = async (username, displayName, opts = {}) => page.evaluate(async (a)
     items: [{ id: 1, description: 'صابون سائل', unit: 'حبة', requested_qty: 10 }],
   }, o);
   STATE.currentUser = { username: a.username, displayName: a.displayName, role: a.role || 'user',
-    permissions: a.perms || {} };
+    permissions: Object.assign({ can_view_pr: true }, a.perms || {}), scopeAll: true };
   STATE.departments = [{ id: 'DEP-OPS', name_ar: 'الصيانة والتشغيل', sector: 'الصيانة والتشغيل', active: true }];
   STATE.purchaseRequests = [
     // ① مُعاد للاستكمال بسبب مكتوب

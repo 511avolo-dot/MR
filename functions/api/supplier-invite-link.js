@@ -17,6 +17,7 @@
  *    في النموذج أصلاً. (محروس بتأكيد.)
  */
 
+import { callerHasPerm } from './_staff-perm.js';
 import {
   INVITE_AUTO_KEY, inviteRegisteredFn, inviteEmailOf,
   inviteSendsFromAudit, inviteNextStage, supplierInviteEmail,
@@ -343,6 +344,7 @@ export async function onRequestPost({ request, env }) {
 
   const staff = await verifyStaff(env, request);
   if (!staff) return json({ error: 'غير مصرّح' }, 401);
+  if (!(await callerHasPerm(env, request, 'can_review_registrations'))) return json({ error: 'دعوة الموردين تتطلّب صلاحية مراجعة التسجيلات' }, 403);
 
   let body = {};
   try { body = await request.json(); } catch (_) { return json({ error: 'bad_request' }, 400); }

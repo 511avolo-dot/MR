@@ -41,6 +41,7 @@
  *    `SUPABASE_ANON_KEY` (عام، للتحقّق من رموز الجلسات؛ يقبل مفتاح الخدمة بديلاً).
  *    بلا R2 يسقط الرفع للمسار القديم (Supabase Storage) إن كان مفتاح الخدمة مضبوطاً.
  */
+import { callerHasPerm } from './_staff-perm.js';
 import { inspectUpload, fileResponseHeaders } from './_file-guard.js';
 
 const BUCKET = 'supplier-docs';
@@ -206,6 +207,10 @@ export async function onRequestGet({ request, env }) {
   // مصادقة إلزامية: وثائق الموردين تحمل سجلات تجارية ورسائل بنكية.
   const user = await verifyCaller(env, request);
   if (!user) return json({ error: 'غير مصرّح' }, 401);
+
+  if (!(await callerHasPerm(env, request, 'can_review_registrations', 'can_manage_suppliers'))) {
+    return json({ error: 'لا تملك صلاحية الاطّلاع على وثائق الموردين' }, 403);
+  }
 
   // ?meta=1 — الحجم فقط (لقياس السعة) بلا بثّ البايتات
   if (url.searchParams.get('meta') === '1') {
