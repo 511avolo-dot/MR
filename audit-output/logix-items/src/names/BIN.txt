@@ -1,0 +1,26 @@
+BIN-006|حاوية نفايات بلاستيك بعجلات 240 لتر|Wheeled Plastic Waste Container 240 L
+BIN-Q0002|حاوية نفايات SULO Citybac بعجلات 120 لتر|SULO Citybac Wheeled Container 120 L
+BIN-Q0004|حاوية نفايات بلاستيك بدواسة 70 لتر|Plastic Pedal Bin 70 L
+BIN-001|حاوية نفايات بدواسة المتحدة 68 لتر|Al Muttahida Pedal Bin 68 L
+BIN-Q0011|حاوية نفايات بلاستيك بغطاء 65 لتر|Plastic Bin with Lid 65 L
+BIN-Q0008|حاوية نفايات بلاستيك بغطاء 70 جالون|Plastic Bin with Lid 70 gal
+BIN-Q0003|حاوية نفايات حديد 4×3 متر|Steel Waste Skip 4×3 m
+BIN-Q0017|حاوية نفايات خارجية حديد أسود مع طفاية سجائر 42 لتر|Outdoor Steel Bin with Ashtray, Black, 42 L
+BIN-Q0018|حاوية نفايات خارجية خشب وحديد مع طفاية سجائر 40 لتر|Outdoor Wood & Steel Bin with Ashtray 40 L
+EK938813|سلة نفايات ستيل مربعة بغطاء 12 لتر|Square Steel Bin with Lid 12 L
+4154|سلة نفايات ستيل مستطيلة فلوريت 12 لتر|Floret Rectangular Steel Bin 12 L
+8060|سلة نفايات ستيل بغطاء مروحة 30 لتر|Steel Swing-Lid Bin 30 L
+8064|سلة نفايات ستيل بغطاء مروحة 50 لتر|Steel Swing-Lid Bin 50 L
+BIN-004|سلة نفايات ستيل بدواسة 10 لتر|Steel Pedal Bin 10 L
+BIN-005|سلة نفايات ستيل بدواسة 50 لتر|Steel Pedal Bin 50 L
+BIN-Q0016|سلة فرز نفايات قسمين ستانلس MAX-SN109B-2|2-Way Recycling Bin, Stainless, MAX-SN109B-2
+BIN-Q0013|سلة فرز نفايات 3 أقسام حديد أسود MAX-SN206|3-Way Recycling Bin, Black Steel, MAX-SN206
+BIN-Q0014|سلة فرز نفايات 3 أقسام ستانلس MAX-SN109|3-Way Recycling Bin, Stainless, MAX-SN109
+BIN-Q0015|سلة فرز نفايات 4 أقسام ستانلس MAX-SN109|4-Way Recycling Bin, Stainless, MAX-SN109
+BIN-Q0005,BIN-Q0009|سلة نفايات بلاستيك 10 جالون|Plastic Waste Bin 10 gal
+BIN-Q0012|سلة مكتب بلاستيك 10 لتر|Plastic Office Basket 10 L
+BIN-003|سلة مهملات شبك|Mesh Waste Basket
+BIN-002|سلة مهملات حديد وسط IB-510|Steel Waste Basket, Medium, IB-510
+BIN-Q0019|سلة مهملات معدن دوارة أسود MAX-SN26C مقاس 54 لتر|Metal Swing Bin, Black, MAX-SN26C, 54 L
+BIN-Q0001|عربة نفايات Baiyun بعجلات|Baiyun Wheeled Garbage Cart
+X|BIN-Q0010|BIN-Q0011

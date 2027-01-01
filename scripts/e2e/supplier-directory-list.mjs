@@ -28,6 +28,7 @@ async function boot(viewport){
   await enterApp(page);
   await page.evaluate(() => {
     try { localStorage.removeItem('proc_sup_view'); } catch(e) {}
+    STATE.currentUser = { username: 'qa', displayName: 'مدير', role: 'admin', permissions: {} };
     window.__opened = [];
     window.openSupplierDetail = (n) => window.__opened.push(n);
     STATE.history = [];

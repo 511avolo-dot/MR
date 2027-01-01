@@ -162,6 +162,7 @@ function drNet(opts = {}) {
         ? new Response(JSON.stringify({ email: 'staff@aldeyabi.com' }), { status: 200 })
         : new Response('{}', { status: 401 });
     }
+    if (u.includes('/rpc/proc_has_perm')) return new Response(JSON.stringify(opts.noPerm !== true), { status: 200 });
     if (u.includes('/rest/v1/proc_supplier_registrations') && m === 'GET') {
       return new Response(JSON.stringify(opts.noRow ? [] : [opts.row || DR_ROW]), { status: 200 });
     }
@@ -194,6 +195,15 @@ const drT = (name, cond, extra = '') => {
 
     r = await dr.onRequestPost({ request: DR_REQ('', { method: 'POST', body: JSON.stringify({ reg_id: 'DG-ABC123', docs: ['passport'] }) }, STAFF), env: DR_ENV });
     drT('نوع وثيقة خارج القائمة البيضاء يُرفض', r.status === 400, 'HTTP ' + r.status);
+  } finally { net.restore(); }
+}
+
+/* موظّف بجلسة صالحة بلا صلاحية مراجعة التسجيلات: لا يراسل مورّداً */
+{
+  const net = drNet({ noPerm: true });
+  try {
+    const r = await dr.onRequestPost({ request: DR_REQ('', { method: 'POST', body: JSON.stringify({ reg_id: 'DG-ABC123', docs: ['cr'] }) }, STAFF), env: DR_ENV });
+    drT('جلسة صالحة بلا صلاحية المراجعة ⇒ 403 ولا بريد', r.status === 403 && !net.calls.some(c => c.url.includes('api.resend.com')), 'HTTP ' + r.status);
   } finally { net.restore(); }
 }
 
@@ -917,7 +927,8 @@ const tokenOf = (u) => new URL(u).searchParams.get('t');
       siT('وملف الصلاحيات والإدارة من الرمز بلا صلاحيات خام من العميل',
         row.pr_profile_key === 'requester' && row.department_id === 'DEP-MAINT'
         && JSON.stringify(row.pr_department_ids) === JSON.stringify(['DEP-MAINT'])
-        && JSON.stringify(row.permissions) === '{}');
+        && row.scope_all === false && row.permissions.can_view_po === true
+        && !row.permissions.can_manage_users && !row.permissions.can_view_amounts && !row.permissions.can_view_suppliers);
       siT('والجوال وحده يُقبل من العميل', row.mobile === '0500000000');
       const mail = n.calls.find(c => c.url.includes('api.resend.com'));
       siT('ويصل الداعي إشعار بالإتمام لا «بانتظار التفعيل»',

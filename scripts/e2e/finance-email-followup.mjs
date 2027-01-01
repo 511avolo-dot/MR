@@ -40,11 +40,11 @@ const ORDERS = [
     issue_date: D(2), expected_delivery: D(-30), subtotal: 9999, status_history: [] },
 ];
 
-const PROC = { can_view_amounts: true, can_export: true, can_use_ai: false };
+const PROC = { can_view_dashboard: true, can_view_po: true, can_view_pr: true, can_view_reports: true, can_view_amounts: true, can_export: true, can_use_ai: false };
 /* موظّف مكتب **بلا** رؤية مالية: يصل مركز التقارير فعلاً — فالبطاقة تُختبَر
    بالتصفية لا بتعذّر الوصول. (والمُنطَّق لا يبلغ الشاشة أصلاً — يُختبَر بعده.) */
-const NOMONEY = { can_export: true, can_view_amounts: false };
-const FIELD = { can_create_pr: true, can_receive_po: true, can_print_followup: true, can_view_amounts: false };
+const NOMONEY = { can_view_po: true, can_view_reports: true, can_print_followup: true, can_export: true, can_view_amounts: false };
+const FIELD = { can_view_po: true, can_view_pr: true, can_create_pr: true, can_receive_po: true, can_print_followup: true, can_view_amounts: false };
 
 const ep = resolveChromiumExecutable();
 const browser = await chromium.launch(ep ? { headless: true, executablePath: ep } : { headless: true });
@@ -62,7 +62,7 @@ await enterApp(page);
 async function seed(perms, scoped) {
   await page.evaluate(([orders, p, sc]) => {
     STATE.currentUser = { username: 'proc.mgr', displayName: 'محمود العامودي', role: 'user',
-      permissions: p, scopeSectors: sc ? ['الصيانة والتشغيل'] : [] };
+      permissions: p, scopeSectors: sc ? ['الصيانة والتشغيل'] : [], scopeAll: !sc };
     STATE.purchaseOrders = orders.map((o) => { const c = JSON.parse(JSON.stringify(o)); recomputePOderived(c); return c; });
     try { applyUserRoleToUI(); } catch (_) {}
   }, [ORDERS, perms, !!scoped]);

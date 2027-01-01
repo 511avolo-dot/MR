@@ -1,0 +1,27 @@
+FUR-025,FUR-019|حامل إعلانات M146V|Advertising Stand M146V
+FUR-026,FUR-020|ستاند عرض أسود SBC 5638-016-A4|Display Stand, Black, SBC 5638-016-A4
+FUR-027|حروف زنكور مضاءة من الخلف|Backlit Zinc Letters
+FUR-024|ريموت سومفي سيتو 4 RTS|Somfy Situo 4 RTS Remote
+FUR-023|موتور ستارة سومفي ألتوس 506S6|Somfy Altus 506S6 Blind Motor
+FUR-022|ستارة رول|Roller Blind
+FUR-017|طاولة اجتماعات مع 4 كراسي|Meeting Table with 4 Chairs
+MT707- 120#9309|طاولة اجتماعات 120 سم|Meeting Table 120 cm
+FUR-008|طاولة ديكور رخام River تركي|Turkish River Marble Table
+FUR-006,FUR-011,FUR-021|كرسي مكتبي دوار|Swivel Office Chair
+FUR-010|كرسي مكتبي بظهر شبكي ومسند رأس|Mesh Office Chair with Headrest
+FUR-018|كرسي مكتبي كبير|Office Chair, Large
+B13#BLK|كرسي مكتبي دوار وسط أسود|Swivel Mid-Back Chair, Black
+FUR-009|مرآة إطار ستانلس روز جولد 155×52 سم|Rose Gold Framed Mirror 155×52 cm
+FUR-013,FUR-005,FUR-012|مكتب عمل مزدوج 120 سم|Double Workstation Desk 120 cm
+%proj
+GEN-005|أريكة أمريكية تصنيع 2.35 متر|American Sofa, Custom, 2.35 m
+GEN-004|أريكة أمريكية تصنيع 4 متر|American Sofa, Custom, 4 m
+GEN-002|بوفيه طعام تصنيع 6.5 متر|Food Buffet, Custom, 6.5 m
+GEN-003|بوفيه طعام تصنيع 8.5 متر|Food Buffet, Custom, 8.5 m
+FUR-003|طاولة خدمة دائرية خشب ورخام تصنيع|Round Wood & Marble Table, Custom
+FUR-001|طاولة طعام تصنيع 100×670 سم|Dining Table, Custom, 100×670 cm
+FUR-002|كرسي سفرة تصنيع|Dining Chair, Custom
+FUR-004|كرسي مفرد تصنيع 1 متر|Single Armchair, Custom, 1 m
+CIV-013|مطبخ تصنيع وتركيب 4 متر|Kitchen, Custom, 4 m
+CIV-012|مطبخ تصنيع وتركيب 6×30 متر|Kitchen, Custom, 6×30 m
+%

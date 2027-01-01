@@ -38,6 +38,7 @@ async function boot(viewport, opts = {}){
   await page.waitForFunction(() => typeof window.openSupplierDetail === 'function');
   await enterApp(page);
   await page.evaluate(({ canManage, seeMoney }) => {
+    STATE.currentUser = { username: 'qa', displayName: 'مدير', role: 'admin', permissions: {} };
     const real = window.hasPermission;
     window.hasPermission = (k) => k === 'can_manage_suppliers' ? canManage : k === 'can_view_amounts' ? seeMoney : real(k);
     STATE.suppliers = [

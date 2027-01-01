@@ -1,0 +1,94 @@
+<title>قرارات أصناف لوجيكس</title>
+<meta name="claude:search" content="صفحة قرارات تفاعلية لاعتماد قائمة الأصناف قبل رفعها إلى نظام جديد. كل سؤال بطاقة بأزرار كبيرة، مع اختيار مقترح وخانة ملاحظة، وشريط يعرض عدد ما بقي. نموذج موافقة، استبيان قرارات، مراجعة أصناف.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#bfe3ee,#0d1c24);--card:light-dark(#fbfbf2,#16303b);--ink:light-dark(#13242e,#eef4ee);--soft:light-dark(#4a5f69,#a9bfc7);--line:light-dark(#cfd9d2,#2b4a57);--act:light-dark(#d6127e,#ff5fb0);--on:light-dark(#fff,#1c0612);--done:light-dark(#e4f1f4,#122731)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 'Readex Pro',Tahoma,sans-serif;overflow-x:clip}
+#app{direction:rtl;max-width:820px;margin:auto;padding-block:20px 90px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(28px,6vw,38px);line-height:1.2;margin:0 0 8px;text-wrap:balance}
+h2{font-size:19px;margin:30px 0 10px}
+p{margin:0}.lead{max-width:62ch}
+#bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;background:var(--bg);padding-block:12px;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
+#count{font-weight:700}#save{color:var(--soft);font-size:14px}
+#track{flex:1 1 120px;height:8px;border-radius:4px;background:var(--card);overflow:hidden}#fill{height:100%;background:var(--act);width:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+article{background:var(--card);border-radius:12px;padding:16px;margin-bottom:12px;scroll-margin-top:84px}
+article h3{font-size:18px;line-height:1.45;margin:0 0 4px}
+.why{color:var(--soft);font-size:15px}
+ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--soft)}
+li::before{content:"·";margin-inline-end:6px}
+.opts{display:grid;gap:8px;margin-top:14px}.opts.m{display:flex;flex-wrap:wrap}
+.opts button{border:2px solid var(--line);background:transparent;border-radius:10px;padding:9px 14px;text-align:start;font-weight:500}
+.opts button:hover{border-color:var(--act)}
+.opts button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--on)}
+.opts small{font-weight:400;font-size:13px;opacity:.85;margin-inline-start:6px}
+textarea{width:100%;font:inherit;font-size:16px;color:inherit;background:transparent;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-top:10px;min-height:46px;resize:vertical}
+.ok{margin-top:10px;border:0;border-radius:10px;padding:9px 20px;background:var(--ink);color:var(--card);font-weight:500}
+.done{background:var(--done);padding:12px 16px;display:flex;gap:4px 14px;align-items:center;flex-wrap:wrap}
+.done h3{font-size:15px;font-weight:500;margin:0;flex:1 1 260px}.done b{color:var(--act)}
+.done button,#rest{border:1px solid var(--line);background:transparent;border-radius:10px;padding:6px 14px}
+#rest{background:var(--ink);color:var(--card);border:0;font-weight:500}
+#end{background:var(--card);border-radius:12px;padding:18px;margin-top:26px}
+#note{font-size:15px;color:var(--act)}
+</style>
+<div id="app" lang="ar">
+<h1>قرارات أصناف لوجيكس</h1>
+<p class="lead">اضغط الجواب، ويُحفظ مباشرة. الخيار المكتوب بجانبه «مقترح» هو رأيي. إذا وافقتني على الباقي فاضغط «اعتمد المقترح للباقي».</p>
+<div id="bar"><span id="count">جارٍ التحميل</span><div id="track"><div id="fill"></div></div><span id="save" role="status"></span><button id="rest" type="button">اعتمد المقترح للباقي</button></div>
+<p id="note" hidden></p>
+<main id="list"></main>
+<section id="end" hidden><h2 style="margin-top:0">انتهيت من كل القرارات</h2><p>ارجع إلى المحادثة واكتب «خلصت». أقرأ إجاباتك وأجهّز ملف الأصناف النهائي.</p></section>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id), el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let Q=[],A={},db=null,open=new Set(),chain={},arm=0;
+const has=id=>!!A[id];
+const label=q=>{const a=A[q.id];return (a.c.length?a.c.map(k=>q.o[k]).join('، '):'لا شيء مما سبق')+(a.n?' — '+a.n:'')};
+const stat=()=>{const n=Q.filter(q=>has(q.id)).length;$('count').textContent=n===Q.length?'اكتملت كلها':`بقي ${Q.length-n} من ${Q.length}`;$('fill').style.width=(Q.length?n/Q.length*100:0)+'%';$('end').hidden=n<Q.length||!Q.length;$('rest').hidden=n===Q.length};
+function card(q){
+  const d=has(q.id)&&!open.has(q.id),e=el('article',d?'done':'');e.id='q-'+q.id;
+  e.append(el('h3','',q.t));
+  if(d){e.append(el('b','',label(q)));const b=el('button','','تغيير');b.type='button';b.id='ch-'+q.id;b.onclick=()=>{open.add(q.id);swap(q)};e.append(b);return e}
+  if(q.w)e.append(el('p','why',q.w));
+  if(q.i.length){const u=el('ul');q.i.forEach(i=>u.append(el('li','',i[1])));e.append(u)}
+  let sel=new Set(has(q.id)?A[q.id].c:q.m?q.r:[]);
+  const box=el('div','opts'+(q.m?' m':''));let ta=null;
+  q.o.forEach((o,k)=>{const b=el('button','',o);b.type='button';b.id=`o-${q.id}-${k}`;
+    if(q.r.includes(k)&&!q.m)b.append(el('small','','مقترح'));
+    b.setAttribute('aria-pressed',sel.has(k));
+    b.onclick=()=>{if(q.m){sel.has(k)?sel.delete(k):sel.add(k);b.setAttribute('aria-pressed',sel.has(k))}else answer(q,[k],ta?ta.value.trim():'')};box.append(b)});
+  e.append(box);
+  if(q.ph){ta=el('textarea');ta.id='n-'+q.id;ta.placeholder=q.ph;ta.setAttribute('aria-label','ملاحظة: '+q.t);ta.value=A[q.id]?.n||'';ta.rows=1;e.insertBefore(ta,q.m?null:box)}
+  if(q.m){const b=el('button','ok','احفظ الاختيار');b.type='button';b.id='s-'+q.id;b.onclick=()=>answer(q,[...sel].sort((a,b)=>a-b),ta?ta.value.trim():'');e.append(b)}
+  return e}
+function swap(q){const o=$('q-'+q.id);if(o)o.replaceWith(card(q));stat()}
+function put(id){chain[id]=(chain[id]||Promise.resolve()).then(async()=>{
+  const a=A[id];try{localStorage.setItem('logix-answers',JSON.stringify(A))}catch{}
+  if(!db){$('save').textContent='';return}
+  $('save').textContent='يحفظ';
+  for(let t=0;t<2;t++){try{await db.doc('answers/'+id).set({c:a.c,n:a.n,labels:a.l,at:Date.now()});$('save').textContent='محفوظ';return}catch(x){if(x?.code!=='unavailable'&&x?.code!=='resource_exhausted'||t){warn('تعذّر حفظ آخر إجابة. اضغطها مرة ثانية.');$('save').textContent='';return}await new Promise(r=>setTimeout(r,900))}}
+});return chain[id]}
+const warn=m=>{$('note').textContent=m;$('note').hidden=!m};
+function answer(q,c,n){A[q.id]={c,n,l:c.map(k=>q.o[k])};open.delete(q.id);swap(q);put(q.id);
+  const nx=Q.find(x=>!has(x.id));if(nx)$('q-'+nx.id).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+$('rest').onclick=async()=>{const b=$('rest');if(Date.now()-arm>4000){arm=Date.now();b.textContent='اضغط مرة ثانية للتأكيد';setTimeout(()=>{b.textContent='اعتمد المقترح للباقي'},4000);return}
+  arm=0;const L=Q.filter(q=>!has(q.id));for(const q of L){A[q.id]={c:q.r,n:$('n-'+q.id)?.value.trim()||'',l:q.r.map(k=>q.o[k])};swap(q)}for(const q of L)await put(q.id)};
+function draw(){const m=$('list');m.replaceChildren();let s='';for(const q of Q){if(q.s!==s){s=q.s;m.append(el('h2','',s))}m.append(card(q))}stat()}
+async function go(){
+  try{Q=await (await fetch('questions.json')).json()}catch{warn('تعذّر تحميل الأسئلة. أعد فتح الصفحة.');return}
+  try{A=JSON.parse(localStorage.getItem('logix-answers')||'{}')||{}}catch{A={}}
+  for(const k in A)if(!Q.some(q=>q.id===k))delete A[k];
+  draw();
+  db=await window.claude?.use?.('db')??null;
+  if(!db){warn('الحفظ عندي غير متاح في هذا العرض. إجاباتك محفوظة على جهازك فقط، فافتح الصفحة وأنت مسجّل الدخول.');return}
+  try{const s=await db.collection('answers').limit(100).get();const seen=new Set();s.docs.forEach(d=>{const v=d.data(),q=Q.find(x=>x.id===d.id);if(q&&Array.isArray(v.c)){seen.add(q.id);if(!A[q.id]){A[q.id]={c:v.c.filter(k=>k<q.o.length),n:String(v.n||''),l:v.labels||[]};swap(q)}}});
+    if(!s.metadata?.fromCache)for(const k in A)if(!seen.has(k))put(k)}catch{warn('تعذّر قراءة الإجابات المحفوظة. ما تجيب عليه الآن يُحفظ.')}
+}
+go();
+}
+</script>

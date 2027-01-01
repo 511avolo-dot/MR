@@ -1,0 +1,5 @@
+WTC-002|حمض معالجة مياه|Water Treatment Acid
+WTC-003|صودا كاوية|Caustic Soda
+WTC-004|كلور معالجة مياه|Water Treatment Chlorine
+WTC-001|مانع ترسبات أنتي سكالنت|Antiscalant
+WTC-005|ميتابيسلفيت الصوديوم SMBS|Sodium Metabisulfite (SMBS)

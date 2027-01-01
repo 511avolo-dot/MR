@@ -5,7 +5,7 @@ import { onRequestPost } from '../../functions/api/admin-users.js';
 const ENV = { SUPABASE_URL: 'https://project.supabase.co', SUPABASE_SERVICE_ROLE_KEY: 'service-test-key' };
 const baseProfiles = {
   manager: { username: 'manager', role: 'user', active: true, permissions: {}, pr_profile_key: 'requester', pr_permission_overrides: { pr_manage_users: true } },
-  module: { username: 'module', role: 'user', active: true, permissions: {}, pr_profile_key: 'module_admin', pr_permission_overrides: {} },
+  module: { username: 'module', role: 'user', active: true, permissions: { can_view_po: true }, scope_all: true, pr_profile_key: 'module_admin', pr_permission_overrides: {} },
   employee: { username: 'employee', role: 'user', active: true, permissions: {}, pr_profile_key: 'requester', pr_permission_overrides: {} },
   sysadmin: { username: 'sysadmin', role: 'admin', active: true, permissions: {}, pr_profile_key: 'module_admin', pr_permission_overrides: {} },
   inactive: { username: 'inactive', role: 'user', active: false, permissions: {}, pr_profile_key: 'requester', pr_permission_overrides: {} },
@@ -105,10 +105,45 @@ console.log('▶ purchase-request user administration boundary');
   ok('a module administrator can assign an ordinary module profile');
 }
 {
-  const result = await call({ action: 'create', username: 'newemployee', password: 'Passw0rd!', displayName: 'New Employee', role: 'user', permissions: {}, pr_profile_key: 'requester' }, 'module', { profileWriteFails: true });
+  const result = await call({ action: 'create', username: 'newemployee', password: 'Passw0rd!', displayName: 'New Employee', role: 'user', permissions: {}, pr_profile_key: 'requester', scope_sectors: ['النقليات'] }, 'module', { profileWriteFails: true });
   assert.equal(result.response.status, 400);
   assert.equal(result.calls.some((x) => x.url.includes('/auth/v1/admin/users/new-auth-id') && x.method === 'DELETE'), true);
   ok('a failed profile write compensates by deleting the newly created Auth account');
+}
+{
+  // بلاغ 2026-12-31: القطاع المختار كان يسقط صامتاً فينفتح النظام كلّه.
+  const base = { action: 'create', username: 'a.logistics', password: 'Passw0rd!', displayName: 'مدير النقليات', role: 'user', permissions: { can_view_po: true } };
+  const none = await call(base, 'module');
+  assert.equal(none.response.status, 400);
+  assert.equal(none.calls.some((x) => x.url.endsWith('/auth/v1/admin/users') && x.method === 'POST'), false);
+  const good = await call({ ...base, scope_sectors: ['النقليات'] }, 'module');
+  const row = JSON.parse(good.calls.find((x) => x.url.endsWith('/rest/v1/proc_users') && x.method === 'POST').body);
+  assert.equal(good.response.status, 200);
+  assert.deepEqual([row.scope_all, row.scope_sectors, row.permissions], [false, ['النقليات'], { can_view_po: true }]);
+  ok('creating a user stores the chosen sector, and a missing scope is refused before any account exists');
+}
+{
+  const all = await call({ action: 'setProfile', username: 'employee', permissions: {}, scope_all: true }, 'module');
+  assert.deepEqual(JSON.parse(all.calls.find((x) => x.method === 'PATCH').body), { permissions: {}, scope_all: true, scope_sectors: null });
+  const bad = await call({ action: 'setProfile', username: 'employee', scope_sectors: [] }, 'module');
+  assert.equal(bad.response.status, 400);
+  assert.equal(bad.calls.some((x) => x.method === 'PATCH'), false);
+  ok('editing a user stores an explicit scope and never clears it silently');
+}
+{
+  // لا يمنح أحدٌ ما لا يملكه، ولا يعدّل صلاحيات نفسه — الطريق الخلفيّ لترقية الذات.
+  const beyond = await call({ action: 'setProfile', username: 'employee', permissions: { can_delete_po: true } }, 'module');
+  const self = await call({ action: 'setProfile', username: 'module', permissions: { can_view_po: true } }, 'module');
+  for (const r of [beyond, self]) { assert.ok(r.response.status >= 400); assert.equal(r.calls.some((x) => x.method === 'PATCH'), false); }
+  ok('nobody grants a permission they lack or edits their own access');
+}
+{
+  const good = await call({ action: 'setProfile', username: 'employee', access_role: 'field', temp_access: { can_view_po: new Date(Date.now() + 864e5).toISOString().slice(0, 10) }, access_until: '' }, 'module');
+  const row = JSON.parse(good.calls.find((x) => x.method === 'PATCH').body);
+  assert.deepEqual([row.access_role, Object.keys(row.temp_access), row.access_until], ['field', ['can_view_po'], null]);
+  const sneak = await call({ action: 'setProfile', username: 'employee', temp_access: { can_delete_po: new Date(Date.now() + 864e5).toISOString().slice(0, 10) } }, 'module');
+  assert.equal(sneak.calls.some((x) => x.method === 'PATCH'), false);
+  ok('role and temporary access are stored, and temporary access obeys the same limit');
 }
 
 console.log(`\nPurchase-request administration: ${passed} checks passed.`);

@@ -1,0 +1,28 @@
+IT-008|آلة حاسبة كاسيو DS-1JT|Casio DS-1JT Calculator
+STA-025|قلم تظليل|Highlighter Pen
+STA-018|قلم توقيع|Signature Pen
+STA-033,STA-023,STA-009,STA-002|قلم جاف أزرق|Ballpoint Pen, Blue
+STA-016,STA-012|قلم حبر أزرق|Ink Pen, Blue
+STA-027|قلم حبر أطلس|Atlas Pen
+STA-017|قلم رصاص|Pencil
+STA-028|كرت أعمال مطبوع|Printed Business Card
+STA-011|كرت بطاقة تعريفية|ID Card
+STA-006,STA-004,STA-019|دبابيس دباسة روكو 5000 دبوس|ROCO Staples, 5000 pcs
+CON-011|دباسة روكو S-206|ROCO Stapler S-206
+STA-005|دباسة مكتبية|Office Stapler
+STA-001,STA-003|دفتر ملاحظات|Notebook
+STA-008|دفتر ملاحظات ملون|Notebook, Coloured
+STA-022|فاصل ورق|Paper Divider
+CON-012,STA-013|ملاحظات لاصقة Post-it مقاس 3×3 بوصة|Post-it Sticky Notes 3×3 inch
+CON-013|ملاحظات لاصقة ملونة فانتاستيك 42333|Fantastick Coloured Sticky Notes 42333
+STA-032|ملف بوكس فايل أحمر|Box File, Red
+STA-031|ملف بوكس فايل أصفر|Box File, Yellow
+STA-010|ملف شفاف حرف U|Clear File, U-Shape
+STA-015,STA-024|ملف شفاف حرف L|Clear File, L-Shape
+CON-001|ملف بوجه شفاف أزرق|Clear-Front File, Blue
+CON-001|ملف بوجه شفاف أسود|Clear-Front File, Black
+STA-020,STA-030,IT-006|ورق تصوير روكو A4|ROCO Copy Paper A4
+STA-026,STA-021|ورق تصوير A4|Copy Paper A4
+CON-014|ورق ملون A4|Coloured Paper A4
+STA-029|ورق رسمي مطبوع|Official Letterhead Paper
+X|STA-007|STA-015

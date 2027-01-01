@@ -86,7 +86,7 @@ await page.evaluate(({ late10, late3 }) => {
   // موظّف الصيانة المُنطَّق — صاحب الطلب ومستلِم البضاعة
   STATE.currentUser = Object.assign({}, STATE.currentUser, {
     username: 'mostafa.kishk', displayName: 'مصطفى كشك', role: 'user', scopeSectors: ['الصيانة والتشغيل'],
-    permissions: { can_receive_po: true, can_comment: true, can_create_pr: true } });
+    permissions: { can_view_po: true, can_view_pr: true, can_receive_po: true, can_comment: true, can_create_pr: true } });
   const item = (desc, qty) => ({ desc, unit: 'حبة', qty, price: 0, received_qty: 0 });
   STATE.purchaseOrders = [
     { po_number: 'P.O-DG26-3274', status: 'تسليم للإدارة المالية', sector: 'الصيانة والتشغيل', project: 'جامعة الملك سعود',

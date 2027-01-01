@@ -1,0 +1,18 @@
+ACC-007|دفاش باب|Door Closer
+SPR-008,ACC-009|صداد باب أرضي|Floor Door Stopper
+ACC-001|قفل باب لوازم|Lawazim Door Lock
+SPR-007|قفل حمام مؤشر فضي 3707|Bathroom Indicator Lock, Silver, 3707
+SPR-011|قفل درج 22 مم|Drawer Lock 22 mm
+ACC-Door001|قفل باب زجاج شفة يسار مفتاح جهتين 510|Glass Door Lock, Left Flange, 510
+ACC-Door002|قفل باب زجاج شفة يمين مفتاح جهتين 510|Glass Door Lock, Right Flange, 510
+ACC-004|قفل باب بلاند صيني 70 مم|Bland Chinese Door Lock 70 mm
+ACC-003|قلب باب خشب كمبيوتر تيكو|Tiko Computer-Key Cylinder
+ACC-005|قلب باب مع مفتاح|Door Cylinder with Key
+ACC-006|كيلون باب كامل بدون مقبض|Mortise Lock without Handle
+SPR-006|كيلون باب 55×72 مم|Mortise Lock 55×72 mm
+SPR-012|مسكة باب مفصولة 22 مم|Split Door Handle 22 mm
+SPR-005|مسكة باب ستانلس 45/85 مم|Stainless Door Handle 45/85 mm
+ACC-002,ACC-008|مقبض باب خشب مفصول فضي|Split Wooden Door Handle, Silver
+SPR-010|مفصلة باب|Door Hinge
+SPR-009|مفصلة أثاث هيدروليك|Soft-Close Furniture Hinge
+SPR-004|ميكانيزم غلق باب SPX6000|Door Locking Mechanism SPX6000

@@ -1,0 +1,40 @@
+FAB-013|تفاح سكري الشربتلي كرتون كبير|Sharbatly Sukkari Apples, Large Carton
+FAB-015|كمثرى الشربتلي كرتون كبير|Sharbatly Pears, Large Carton
+FAB-014|موز الشربتلي كرتون كبير|Sharbatly Bananas, Large Carton
+FAB-016|ليمون أخضر صغير|Small Green Lemons
+FAB-012|نعناع كبير|Mint, Large
+FAB-011|حبق|Basil
+FAB-017|تمر سكري مجروش|Sukkari Majroush Dates
+FAB-017|تمر سكري مفتل|Sukkari Mufattal Dates
+FAB-017|تمر رطب|Fresh Rutab Dates
+FAB-Q0028,CON-009|تمر خلاص القصيم 8 كجم|Khalas Qassim Dates 8 kg
+FAB-007|تمر خلاص القصيم 500 جرام|Khalas Qassim Dates 500 g
+FAB-Q0006|حليب أبو قوس|Abu Qaws Milk
+FAB-Q0024|حليب السعودية 1 لتر|Saudia Milk 1 L
+FAB-Q0023|حليب المراعي 1 لتر|Almarai Milk 1 L
+FAB-Q0022|حليب نادك كامل الدسم 1 لتر|NADEC Full Cream Milk 1 L
+FAB-Q0021|لبن المراعي طازج 1 لتر|Almarai Fresh Laban 1 L
+FAB-Q0002|زعفران سوير خيوط 1 جرام|Sowair Saffron Threads 1 g
+FAB-Q0029,CON-010,FAB-008|سكر الأسرة أبيض 10 كجم|Al Osra White Sugar 10 kg
+FAB-Q0003|سكر أبيض أصابع 500 جرام|White Sugar Sticks 500 g
+CON-008,FAB-Q0027|شاي أحمد إنجليزي 100 كيس|Ahmad English Tea, 100 Bags
+FAB-006|شاي أحمد أحمر|Ahmad Red Tea
+FAB-Q0004|شاي خدير جبلي 200 جرام|Khudair Mountain Tea 200 g
+FAB-Q0016|شاي ربيع أخضر 100 كيس|Rabea Green Tea, 100 Bags
+FAB-Q0015|شاي ربيع أصلي 100 كيس|Rabea Original Tea, 100 Bags
+FAB-Q0013|شاي كرك مصري 25 جرام|Egyptian Karak Tea 25 g
+FAB-Q0005|شاي كواليتي أسود علبة حديد 250 جرام|Quality Black Tea Tin 250 g
+FAB-Q0010|شاي ليبتون 100 كيس|Lipton Tea, 100 Bags
+FAB-Q0017|شاي ليبتون أخضر|Lipton Green Tea
+FAB-Q0001|شاي أبو جبل 75 كيس|Abu Jabal Tea, 75 Bags
+FAB-Q0019|شوفان هناء 1 كجم|Hana Oats 1 kg
+FAB-Q0026|قرنفل إندونيسي 10 كجم|Indonesian Cloves 10 kg
+FAB-Q0018|كورن فليكس 1 كجم|Corn Flakes 1 kg
+FAB-Q0020|مبيض قهوة كوفي ميت 400 جرام|Coffee-Mate Creamer 400 g
+FAB-003,FAB-010|مياه سكاي 330 مل|Sky Water 330 ml
+FAB-001|مياه نوفا 330 مل|Nova Water 330 ml
+FAB-002,FAB-004|مياه نوفا زجاج 250 مل|Nova Water, Glass, 250 ml
+FAB-005,FAB-019|مياه نوفا فوارة 250 مل|Nova Sparkling Water 250 ml
+FAB-Q0014|هيل هندي ريحانة 250 جرام|Rehana Indian Cardamom 250 g
+FAB-Q0025|هيل هندي أبو طيارة 7 مم 10 كجم|Abu Tayyara Indian Cardamom 7 mm, 10 kg
+SPR-017|هيل عربي|Arabic Cardamom

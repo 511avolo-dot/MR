@@ -1,0 +1,25 @@
+SAF-013|بطارية لوحة إنذار حريق 7 أمبير|Fire Alarm Panel Battery 7 Ah
+SAF-008|بطانية إخماد حريق 1.2×1.2 متر|Fire Blanket 1.2×1.2 m
+SAF-007|طفاية حريق CO2 مقاس 6 كجم|CO2 Fire Extinguisher 6 kg
+SAF-019|طفاية حريق بودرة 6 كجم|Powder Fire Extinguisher 6 kg
+SAF-006|كشاف إنارة طوارئ KHIND|KHIND Emergency Light
+SAF-005,SAF-027|لوحة مخرج طوارئ مضيئة KHIND|KHIND Illuminated Exit Sign
+SAF-014,SAS-Q0001|حاجز مواقف آلي كيم CAME ذراع 4 متر|CAME Parking Barrier, 4 m Arm
+SAF-001|طقم قطع غيار حاجز مواقف آلي|Automatic Parking Barrier Spare Parts Kit
+SAF-004|حاجز مواقف آلي كيم CAME ذراع 4 متر مع قارئ كروت|CAME Parking Barrier, 4 m Arm, with Card Reader
+SAF-018|حاجز متحرك بقاعدة ستانلس 304|Movable Barrier with SS-304 Base
+SAF-015|قارئ كروت حاجز مواقف CAME|CAME Parking Barrier Card Reader
+SAF-016|كرت دخول لقارئ مواقف CAME|CAME Parking Access Card
+SAF-017|ريموت حاجز مواقف CAME|CAME Parking Barrier Remote
+SAF-025|حقيبة إسعافات أولية|First Aid Kit
+SAF-020|خوذة سلامة|Safety Helmet
+SAF-022|سترة عاكسة|Reflective Vest
+SAF-023|نظارة سلامة|Safety Goggles
+@shoes|SAF-009,SAF-021
+SAF-012|سرينة إنذار خارجية مع فلاشر|Outdoor Siren with Flasher
+SAF-026|كاشف دخان|Smoke Detector
+SAF-011|كاشف دخان زيتا معنون مع القاعدة|Zeta Addressable Smoke Detector with Base
+SAF-003|قفازات حماية Safety Plus|Safety Plus Protective Gloves
+SAF-024|قفازات عمل جلد|Leather Work Gloves
+SAF-002|قفازات عمل مبطنة ملونة|Lined Work Gloves, Coloured
+X|SAF-Q0001|SAF-002

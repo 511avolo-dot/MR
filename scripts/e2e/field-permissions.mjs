@@ -30,7 +30,7 @@ page.on('console', (m) => { if (/Content Security Policy/i.test(m.text())) csp.p
 async function asUser(perms, sectors) {
   await page.evaluate(({ perms, sectors }) => {
     STATE.currentUser = { username:'saleh', display_name:'صالح', role:'user',
-      permissions: perms, scopeSectors: sectors };
+      permissions: Object.assign({ can_view_po:true, can_view_pr:true }, perms), scopeSectors: sectors, scopeAll: !sectors.length };
     try { hideLoginScreen(); } catch (e) {}
     try { hydSettle('ready'); } catch (e) {}
     CLOUD.enabled = true; CLOUD.dataLoaded = true;
@@ -108,9 +108,9 @@ ok('ويقرأ حوار الاستفهام بلا مربّع كتابة',
 
 /* ══════════ ٣) قوالب الأدوار في نافذة المستخدم ══════════ */
 await asUser({ can_manage_users:true }, []);
-const preset = await page.evaluate(() => {
-  renderUserFormPermissions();
-  const btns = [...document.querySelectorAll('#uf-perms-grid [data-uf-preset]')]
+const preset = await page.evaluate(async () => {
+  UM.roles = ROLE_PRESETS.filter(r => r.key !== 'none'); await openUserForm('add');
+  const btns = [...document.querySelectorAll('#uf-presets [data-uf-preset]')]
     .map(b => b.dataset.ufPreset);
   applyUserFormPreset('field');
   const on = [...document.querySelectorAll('#uf-perms-grid [data-perm]')]
@@ -121,20 +121,21 @@ const preset = await page.evaluate(() => {
   const hint = (document.getElementById('uf-preset-hint')||{}).textContent || '';
   return { btns, on, none, hint };
 });
-ok('ثلاثة أزرار قوالب في نافذة المستخدم',
-  preset.btns.join(',') === 'field,supervisor,viewer', preset.btns.join(','));
-ok('و«موظّف ميدانيّ» يضبط الخمسة ويُصفّر المبالغ ومفاتيح المكتب',
-  preset.on.join(',') === ['can_comment','can_create_pr','can_print_followup',
-                           'can_receive_po','can_upload_docs'].sort().join(','),
+ok('أزرار القوالب في نافذة المستخدم',
+  preset.btns.join(',') === 'field,supervisor,viewer,buyer,buyer_manager,none', preset.btns.join(','));
+ok('و«موظّف ميدانيّ» يضبط شاشتيه وأفعاله الستة ويُصفّر المبالغ ومفاتيح المكتب',
+  preset.on.join(',') === ['can_comment','can_create_pr','can_print','can_print_followup',
+                           'can_receive_po','can_upload_docs','can_view_po','can_view_pr'].sort().join(','),
   preset.on.join(','));
-ok('و«متابعة فقط» يُصفّر كل شيء', preset.none === 0, String(preset.none));
-ok('ويُفصِح للمدير بما طُبِّق', /متابعة فقط/.test(preset.hint), preset.hint.slice(0,60));
+ok('و«متابعة فقط» شاشتان بلا أي فعل', preset.none === 2, String(preset.none));
+ok('ويُفصِح للمدير بما طُبِّق', /كدوره تماماً/.test(preset.hint), preset.hint.slice(0,60));
 
 /* شبكة الصلاحيات تسِم القدرات الميدانية */
-ok('والقدرات الميدانية موسومة في الشبكة بفئتها',
+ok('والشبكة شاشةٌ شاشة، وأفعال كل شاشة بجانبها',
   await page.evaluate(() => {
     const g = document.getElementById('uf-perms-grid');
-    return !!g && g.textContent.includes('الميدان (الصيانة والتشغيل)')
+    return !!g && g.querySelectorAll('.um-g').length === PERM_GROUPS.length
+      && !!g.querySelector('.um-g[data-group="po"] [data-perm="can_receive_po"]')
       && !!g.querySelector('[data-perm="can_upload_docs"]')
       && !!g.querySelector('[data-perm="can_print_followup"]');
   }));
@@ -149,7 +150,7 @@ ok('والقدرات الميدانية موسومة في الشبكة بفئت�
   await p2.waitForFunction(() => typeof window.openDeepLink === 'function', { timeout: 15000 });
   const deep = await p2.evaluate(() => {
     STATE.currentUser = { username:'saleh', display_name:'صالح', role:'user',
-      permissions:{ can_create_pr:true, can_upload_docs:true, can_comment:true,
+      permissions:{ can_view_po:true, can_view_pr:true, can_create_pr:true, can_upload_docs:true, can_comment:true,
                     can_print_followup:true, can_receive_po:true, can_view_amounts:false },
       scopeSectors:['الصيانة والتشغيل'] };
     try { hideLoginScreen(); } catch (e) {}

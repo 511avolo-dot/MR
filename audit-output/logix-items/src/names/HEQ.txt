@@ -1,0 +1,74 @@
+%parts
+EQP-001,EQP-015|إطار شاحنة Golden Crown مقاس 12.00R24|Golden Crown Truck Tire 12.00R24
+EQP-013|إطار شاحنة أمامي Goodyear مقاس 315/22.5|Goodyear Front Truck Tire 315/22.5
+EQP-014|إطار شاحنة دفرنس Golden Crown مقاس 315/22.5|Golden Crown Drive Truck Tire 315/22.5
+EQP-016|إطار شاحنة Golden Crown مقاس 385|Golden Crown Truck Tire 385
+CE-014|زيت محرك 15W-40 CH-4|Engine Oil 15W-40 CH-4
+CON-007|زيت محرك موبيل للشاحنات|Mobil Truck Engine Oil
+CE-015|سائل تبريد محرك 4 لتر|Engine Coolant 4 L
+CE-009|فلتر زيت LF777|Oil Filter LF777
+CE-012|فلتر فاصل ماء WF2075|Water Separator Filter WF2075
+CE-013|فلتر فاصل ماء WF2076|Water Separator Filter WF2076
+CE-007|فلتر هواء AF25963|Air Filter AF25963
+CE-008|فلتر هواء AF26483|Air Filter AF26483
+CE-010|فلتر وقود FF5026|Fuel Filter FF5026
+@ff502|CE-011
+SPR-001|سن حجري لحفار R480 رقم 66NB-31310RC|R480 Bucket Tooth 66NB-31310RC
+SPR-002|خابور سن حفار R480 رقم 66NB-31340|R480 Tooth Pin 66NB-31340
+SPR-003|وردة سن حفار R480 رقم 66NB-31350|R480 Tooth Retainer 66NB-31350
+CE-006|مفتاح دركسون|Steering Column Switch
+CE-016|وصلة شفط سائل التبريد|Coolant Suction Coupling
+%veh
+EQP-Q0022|شاحنة إيسوزو NQR 75L شاص 6 طن|Isuzu NQR 75L Truck Chassis, 6 Ton
+EQP-Q0019|شاحنة إيسوزو شاص طويل 6 طن|Isuzu Long Chassis Truck, 6 Ton
+EQP-Q0020|سيارة إيسوزو دي ماكس غمارة بجوانب|Isuzu D-Max Single Cab with Side Body
+EQP-Q0018|سيارة إيسوزو دي ماكس غمارتين|Isuzu D-Max Double Cab
+EQP-Q0021|سيارة إيسوزو دي ماكس غمارتين 4×4|Isuzu D-Max Double Cab 4×4
+EQP-Q0036|باكو لودر CASE 570V 4×4|CASE 570V 4×4 Backhoe Loader
+EQP-Q0037|باكو لودر Hitachi BX100|Hitachi BX100 Backhoe Loader
+EQP-Q0043|باكو لودر XCMG XC870HK|XCMG XC870HK Backhoe Loader
+EQP-Q0002|باكو لودر Hyundai|Hyundai Backhoe Loader
+CE-003|رأس تريلا مع صندوق ضاغط نفايات 75 م³|Tractor Head with Waste Compactor Body 75 m³
+CE-005|شيول 320 حصان بدلو 3.2 م³|Wheel Loader 320 HP, 3.2 m³ Bucket
+EQP-Q0044|شيول XCMG ZL50GN|XCMG ZL50GN Wheel Loader
+CE-004|وايت غسيل وتعقيم 24 م³|Washing & Disinfection Water Tanker 24 m³
+EQP-Q0011|حفار ديزل متعدد الاستخدامات 2.5 متر|Multi-Purpose Diesel Excavator 2.5 m
+EQP-Q0024|حفار صغير Zoomlion ZE36GU مقاس 3.8 طن|Zoomlion ZE36GU Mini Excavator 3.8 Ton
+EQP-Q0029|رافعة بوم XCMG على شاحنة 10 طن|XCMG Truck-Mounted Boom Crane 10 Ton
+EQP-Q0026|رافعة بوم Zoomlion مقاس 10 طن|Zoomlion Boom Crane 10 Ton
+EQP-Q0003|رافعة تادانو على شاحنة|Tadano Truck-Mounted Crane
+EQP-Q0039|رافعة تلسكوبية LGMG H1840 مقاس 4 طن|LGMG H1840 Telehandler 4 Ton
+EQP-Q0040|رافعة تلسكوبية XCMG XT4018K مقاس 4 طن|XCMG XT4018K Telehandler 4 Ton
+EQP-Q0031|رافعة شوكية ديزل Hyundai 30DE-7 مقاس 3 طن|Hyundai 30DE-7 Diesel Forklift 3 Ton
+EQP-Q0034|رافعة شوكية ديزل HELI CPCD30 مقاس 3 طن|HELI CPCD30 Diesel Forklift 3 Ton
+EQP-Q0045|رافعة شوكية ديزل Toyota 62-8FD30 مقاس 3 طن|Toyota 62-8FD30 Diesel Forklift 3 Ton
+EQP-Q0041|رافعة شوكية ديزل XCMG FD30T مقاس 3 طن|XCMG FD30T Diesel Forklift 3 Ton
+EQP-Q0030|رافعة شوكية ديزل XCMG FD50T مقاس 5 طن|XCMG FD50T Diesel Forklift 5 Ton
+EQP-Q0023|رافعة شوكية ديزل Zoomlion مقاس 5 طن|Zoomlion Diesel Forklift 5 Ton
+EQP-Q0012|رافعة شوكية ديزل 5 طن|Diesel Forklift 5 Ton
+EQP-Q0006|رافعة شوكية ديزل Hyundai|Hyundai Diesel Forklift
+EQP-Q0005|رافعة شوكية كهربائية Hyundai|Hyundai Electric Forklift
+EQP-Q0025|رافعة شوكية كهربائية Zoomlion مقاس 2.5 طن|Zoomlion Electric Forklift 2.5 Ton
+EQP-Q0016|رافعة شوكية كهربائية 2 طن|Electric Forklift 2 Ton
+EQP-Q0042|رافعة أفراد XCMG XGS22K ارتفاع 22 متر|XCMG XGS22K Manlift 22 m
+EQP-Q0007|سلة رفع تركي ارتفاع 20 متر|Turkish Bucket Lift 20 m
+CE-017|رافعة أفراد 12 متر|Aerial Work Platform 12 m
+EQP-Q0008|سطحة مع كرين 10 طن|Flatbed Truck with Crane 10 Ton
+EQP-Q0013|سطحة ونش 10 طن|Flatbed Tow Truck 10 Ton
+EQP-Q0035|سكيد ستير HELI HL807|HELI HL807 Skid Steer Loader
+EQP-Q0038|سكيد ستير LONKING CDM307|LONKING CDM307 Skid Steer Loader
+EQP-Q0033|سكيد ستير Hyundai كوري|Hyundai Korean Skid Steer Loader
+EQP-Q0010|سيارة كنس شوارع|Road Sweeper Truck
+EQP-Q0004|سيارة كنس Elgin Crosswind|Elgin Crosswind Sweeper Truck
+EQP-Q0017|شاحنة رفع حاويات|Hook-Lift Container Truck
+EQP-Q0032|ضاغط هواء كوبوتا D185K مقاس 185 CFM|Kubota D185K Air Compressor 185 CFM
+EQP-Q0009,CE-002|مكبس نفايات 22 ياردة مكعبة|Waste Compactor 22 yd³
+EQP-Q0027|مولد كهرباء COELMO مقاس 100 KVA|COELMO Generator 100 KVA
+EQP-Q0028|مولد كهرباء COELMO مقاس 1000 KVA|COELMO Generator 1000 KVA
+EQP-Q0001|مولد كهرباء ديزل Weichai|Weichai Diesel Generator
+EQP-Q0014|مولد كهرباء متحرك 1 ميجا|Mobile Generator 1 MVA
+%vehproj
+CE-001|ميزان بسكول 150 طن مقاس 18×4 متر|Weighbridge 150 Ton, 18×4 m
+EQP-003|حافلة Hyundai 2011 بيج لوحة AKR3986|Hyundai Bus 2011, Beige, Plate AKR3986
+EQP-002|حافلة Hyundai 2012 أبيض لوحة ALA3231|Hyundai Bus 2012, White, Plate ALA3231
+%

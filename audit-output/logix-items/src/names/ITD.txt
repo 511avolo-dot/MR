@@ -1,0 +1,60 @@
+IT-042|حبر طابعة 51|Printer Ink 51
+IT-045|رام 4 جيجا|RAM 4 GB
+IT-018|رام مكتبي سامسونج DDR3 مقاس 8 جيجا|Samsung Desktop RAM DDR3 8 GB
+IT-020|رام مكتبي TwinMos DDR3 مقاس 8 جيجا|TwinMos Desktop RAM DDR3 8 GB
+IT-015,IT-059|رام مكتبي DDR3 مقاس 8 جيجا|Desktop RAM DDR3 8 GB
+IT-025|تابلت سامسونج Galaxy Tab A9|Samsung Galaxy Tab A9
+IT-Q0012,IT-004,IT-016,IT-023,IT-003|تابلت سامسونج Galaxy Tab A9+ مقاس 11 بوصة|Samsung Galaxy Tab A9+ 11 inch
+ELE-002|تلفزيون TCL QLED مقاس 85 بوصة|TCL QLED TV 85 inch
+ELE-001|تلفزيون TCL QLED مقاس 98 بوصة|TCL QLED TV 98 inch
+ELE-003|حامل تلفزيون جداري Brateck مقاس 60-100 بوصة|Brateck Wall TV Mount 60-100 inch
+ELE-004|حامل تلفزيون متحرك Brateck أسود 37-86 بوصة|Brateck Mobile TV Stand, Black, 37-86 inch
+IT-021|حبر طابعة HP 26A أسود|HP 26A Toner, Black
+IT-009|حبر طابعة HP 44A أسود|HP 44A Toner, Black
+IT-010|حبر طابعة HP 80A أسود|HP 80A Toner, Black
+IT-011|حبر طابعة HP 83A أسود|HP 83A Toner, Black
+IT-034|حبر طابعة HP LaserJet MFP 4103 أسود|HP LaserJet MFP 4103 Toner, Black
+IT-Q0007|حبر طابعة HP 117A أسود|HP 117A Toner, Black
+IT-Q0010|حبر طابعة HP 117A أصفر|HP 117A Toner, Yellow
+IT-Q0008|حبر طابعة HP 117A سيان|HP 117A Toner, Cyan
+IT-Q0009|حبر طابعة HP 117A ماجنتا|HP 117A Toner, Magenta
+IT-019|طقم حبر طابعة HP 117A أربعة ألوان|HP 117A Toner Set, 4 Colours
+IT-031|حبر طابعة HP 150A أسود|HP 150A Toner, Black
+ELE-005|حبر طابعة HP 3303|HP 3303 Toner
+IT-007|حبر طابعة HP 953XL أسود|HP 953XL Ink, Black
+IT-022|حبر طابعة HP 953XL أصفر|HP 953XL Ink, Yellow
++IT-007|حبر طابعة HP 953XL سيان|HP 953XL Ink, Cyan
++IT-007|حبر طابعة HP 953XL ماجنتا|HP 953XL Ink, Magenta
+@ink953|IT-033|حبر طابعة HP OfficeJet Pro 7720|HP OfficeJet Pro 7720 Ink
+@ink953|IT-050|حبر طابعة HP OfficeJet Pro 7740|HP OfficeJet Pro 7740 Ink
+IT-054|حبر طابعة HP LaserJet Managed E42540|HP LaserJet Managed E42540 Toner
+IT-032|حبر طابعة متوافق HP W9024MC أسود|Compatible HP W9024MC Toner, Black
+IT-048,IT-044|طقم حبر طابعة Brother DCP-L3560CDW|Brother DCP-L3560CDW Toner Set
+IT-049|حبر طابعة Canon imageRUNNER 2206F|Canon imageRUNNER 2206F Toner
+IT-047,IT-043|طقم حبر طابعة HP Color LaserJet M255dw|HP Color LaserJet M255dw Toner Set
+IT-052|طقم حبر طابعة HP LaserJet Pro M254 ألوان|HP LaserJet Pro M254 Colour Toner Set
+EQP-018|جهاز اتصال لاسلكي|Two-Way Radio
+IT-002|جهاز بصمة حضور وانصراف اقتصادي|Fingerprint Attendance Device, Economy
+SEC-Q0001|جهاز بصمة حضور وانصراف متقدم|Fingerprint Attendance Device, Advanced
+IT-037|جهاز فحص كيبل شبكة CAT6A|CAT6A Network Cable Tester
+IT-035|كيبل شبكة CAT6A UTP|CAT6A UTP Network Cable
+IT-036|رؤوس شبكة RJ45 مقاس CAT6A|RJ45 Connectors, CAT6A
+IT-026|سماعة سقفية 20 واط 6.5 بوصة|Ceiling Speaker 20 W, 6.5 inch
+IT-027|مضخم صوت قناتين 200 واط بلوتوث وواي فاي|2-Channel Amplifier 200 W, Bluetooth & Wi-Fi
+IT-038|شاشة كمبيوتر 22 بوصة|Computer Monitor 22 inch
+IT-028|طابعة HP ملونة متعددة الوظائف A3/A4|HP Colour Multifunction Printer A3/A4
+IT-001|طابعة HP ملونة|HP Colour Printer
+ELE-013|طابعة مع ماسح ضوئي|Printer with Scanner
+IT-046|ماوس كمبيوتر|Computer Mouse
+IT-Q0006,IT-005|لوحة مفاتيح وماوس لاسلكي ديل|Dell Wireless Keyboard & Mouse
+IT-030,IT-039|لوحة مفاتيح وماوس سلكي|Wired Keyboard & Mouse
+IT-017,IT-Q0005|لابتوب HP 250R G10 Core 5-120U رام 8 جيجا|HP 250R G10 Laptop, Core 5-120U, 8 GB RAM
+IT-058|لابتوب لينوفو IdeaPad Slim 3 Core i3-N3|Lenovo IdeaPad Slim 3 Laptop, Core i3-N3
+IT-013|لابتوب لينوفو LOQ 15ARP10E رام 16 جيجا RTX 3050|Lenovo LOQ 15ARP10E Laptop, 16 GB RAM, RTX 3050
+ELE-011,ELE-014|لابتوب لينوفو Core i5|Lenovo Laptop, Core i5
+ELE-006|لابتوب للمهندسين|Engineering Laptop
+ELE-007|لابتوب 15 بوصة رام 8 جيجا|Laptop 15 inch, 8 GB RAM
+IT-055|نظام باركود للمستودع|Warehouse Barcode System
+#CEQ
+EQP-017|كاوية بخار باناسونيك|Panasonic Steam Iron
+#ITD

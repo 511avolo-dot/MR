@@ -32,6 +32,11 @@ on:
       - 'db/system2-notify-email.sql'
       - 'db/system2-item-lookup-and-units.sql'
       - 'db/system2-field-catalog-view.sql'
+      - 'db/system2-lookup-views-readonly.sql'
+      - 'db/system2-permissions-effective.sql'
+      - 'db/system2-permissions-coverage.sql'
+      - 'functions/api/_staff-perm.js'
+      - 'functions/api/reg-doc.js'
       - 'db/system2-closure-on-link.sql'
       - 'db/system2-anon-execute-hardening.sql'
       - 'db/system1-resubmit-full-fields.sql'
@@ -57,6 +62,7 @@ on:
       - 'scripts/e2e/purchase-request-admin.test.mjs'
       - 'scripts/e2e/purchase-workspace-visual.test.mjs'
       - 'scripts/e2e/field-permissions.mjs'
+      - 'scripts/e2e/permissions-effective.mjs'
       - 'scripts/e2e/pr-attachments.mjs'
       - 'scripts/e2e/pr-workspace-clarity.mjs'
       - 'scripts/e2e/pr-request-flow-buckets.mjs'
@@ -118,6 +124,11 @@ on:
       - 'db/system2-notify-email.sql'
       - 'db/system2-item-lookup-and-units.sql'
       - 'db/system2-field-catalog-view.sql'
+      - 'db/system2-lookup-views-readonly.sql'
+      - 'db/system2-permissions-effective.sql'
+      - 'db/system2-permissions-coverage.sql'
+      - 'functions/api/_staff-perm.js'
+      - 'functions/api/reg-doc.js'
       - 'db/system2-closure-on-link.sql'
       - 'db/system2-anon-execute-hardening.sql'
       - 'db/system1-resubmit-full-fields.sql'
@@ -143,6 +154,7 @@ on:
       - 'scripts/e2e/purchase-request-admin.test.mjs'
       - 'scripts/e2e/purchase-workspace-visual.test.mjs'
       - 'scripts/e2e/field-permissions.mjs'
+      - 'scripts/e2e/permissions-effective.mjs'
       - 'scripts/e2e/pr-attachments.mjs'
       - 'scripts/e2e/pr-workspace-clarity.mjs'
       - 'scripts/e2e/pr-request-flow-buckets.mjs'
@@ -261,6 +273,7 @@ jobs:
             exit 1
           fi
           node scripts/e2e/field-permissions.mjs
+          node scripts/e2e/permissions-effective.mjs
           node scripts/e2e/pr-attachments.mjs
           node scripts/e2e/pr-workspace-clarity.mjs
           node scripts/e2e/pr-request-flow-buckets.mjs

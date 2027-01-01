@@ -1,0 +1,119 @@
+ELE-069|بطارية دوراسيل AA|Duracell Battery AA
+ELE-069|بطارية دوراسيل AAA|Duracell Battery AAA
+ELE-070,ELE-067,ELE-100|بطارية AA|Battery AA
+ELE-121,ELE-068|بطارية AAA|Battery AAA
+ELE-120|بطارية 9 فولت|Battery 9 V
+ELE-072|بطارية عريضة|Flat Battery
+ELE-071|بطارية ريموت بوابة العسكر|Al-Askar Gate Remote Battery
+ELE-073|بطارية جهاز الموقف|Parking Device Battery
+ELE-088|بطارية حاجز المواقف|Parking Barrier Battery
+ELE-030|باك بوكس لجراند 3 مود|Legrand Back Box 3 Module
+ELE-027|باك بوكس لجراند 4 مود|Legrand Back Box 4 Module
+ELE-032|باك فلور بوكس حديد لجراند|Legrand Steel Floor Back Box
+ELE-081|بريزة 13 أمبير 7×7 سم|13 A Socket 7×7 cm
+ELE-077|بريزة 13 أمبير 14×7 سم|13 A Socket 14×7 cm
+ELE-101|بريزة مقاومة للماء|Waterproof Socket
+ELE-037|بليت حديد لجراند موزاييك فتحة واحدة|Legrand Mosaic Steel Plate, 1 Gang
+ELE-036|بليت حديد لجراند موزاييك 2×3|Legrand Mosaic Steel Plate 2×3
+ELE-Q0003|تايمر كهربائي هاجر 230 فولت|Hager Electric Timer 230 V
+ELE-116|تايمر كهربائي|Electric Timer
+ELE-086|توصيلة بكرة ألماني كوستماخ 50 متر|Kostmach German Cable Reel 50 m
+ELE-066|توصيلة بكرة 50 متر|Cable Reel 50 m
+ELE-085|توصيلة الفنار 4 مخارج 3 متر|Al-Fanar Extension, 4 Outlets, 3 m
+ELE-109,ELE-080|توصيلة كهرباء 4 مخارج|Extension, 4 Outlets
+ELE-057,ELE-056|توصيلة كهرباء 5 مخارج 3 متر|Extension, 5 Outlets, 3 m
+ELE-082|شريط لاصق كهرباء|Electrical Insulation Tape
+CIV-002|شطرطون كهرباء أبرو|Abro Electrical Tape
+HVAC-Q0006|شطرطون كهرباء أبرو بلاين 2290|Abro Plain Electrical Tape 2290
+HVAC-Q0008|شطرطون كهرباء HS أسود 2 بوصة تايواني|HS Taiwanese Electrical Tape, Black, 2 inch
+CIV-024,ELE-099|شطرطون كهرباء M3 تايواني|M3 Taiwanese Electrical Tape
+ELE-020|ماسورة كهرباء إيجا سوداء 25 مم|EGA Black Conduit Pipe 25 mm
+ELE-051|ماسورة كهرباء إيجا سوداء 32 مم|EGA Black Conduit Pipe 32 mm
+ELE-021|جلبة ماسورة كهرباء إيجا سوداء 25 مم|EGA Black Conduit Socket 25 mm
+ELE-052|جلبة ماسورة كهرباء إيجا سوداء 32 مم|EGA Black Conduit Socket 32 mm
+ELE-022|ملبوش ماسورة كهرباء إيجا أسود 25 مم|EGA Black Conduit Adaptor 25 mm
+@a_ega|ملبوش ماسورة كهرباء إيجا أسود 32 مم|EGA Black Conduit Adaptor 32 mm
+ELE-079|ماسورة ديكور لاصقة 16 مم|Adhesive Cable Trunking 16 mm
+ELE-049|لي كهرباء أحمر 16 مم|Flexible Conduit, Red, 16 mm
+ELE-108|لي عازل لسلك الكهرباء|Flexible Conduit
+ELE-023|قفيز ماسورة حديد طرف واحد 25 مم|Steel Conduit Saddle, One Hole, 25 mm
+ELE-053|كلبس ماسورة EMT حديد فتحة واحدة 3/4 بوصة|EMT Steel Clip, One Hole, 3/4 inch
+ELE-Q0005|كليب سلك جانبي|Side Cable Clip
+ELE-119|رابط كابلات بلاستيك|Plastic Cable Tie
+ELE-010|رأس فيش ثلاثي الفنار|Al-Fanar 3-Pin Plug Top
+ELE-076|رأس فيش 13 أمبير مع فيوز وقاعدة شفافة|13 A Fused Plug with Clear Base
+ELE-074,ELE-107|رأس فيش ثلاثي 13 أمبير|13 A 3-Pin Plug
+ELE-Q0007|ريليه LG مقاس 24 فولت 6 دبابيس|LG Relay 24 V, 6-Pin
+ELE-115|ريليه حماية من زيادة الحمل|Overload Relay
+ELE-Q0004|قاطع حراري ETC-200+|Thermal Breaker ETC-200+
+ELE-114|قاطع حماية من التسرب الأرضي RCD|Residual Current Device RCD
+ELE-110,ELE-102|قاطع كهربائي 16 أمبير|Circuit Breaker 16 A
+ELE-111|قاطع كهربائي 20 أمبير|Circuit Breaker 20 A
+ELE-112|قاطع كهربائي 32 أمبير|Circuit Breaker 32 A
+ELE-113|قاطع كهربائي 63 أمبير|Circuit Breaker 63 A
+@a_breaker|قاطع كهربائي 10 أمبير|Circuit Breaker 10 A
+@a_breaker|قاطع كهربائي 25 أمبير|Circuit Breaker 25 A
+@a_breaker|قاطع كهربائي 40 أمبير|Circuit Breaker 40 A
+ELE-Q0006|كونتاكتور حماية 14-10|Protection Contactor 14-10
+ELE-117|سلك نحاس مفرد 1.5 مم²|Single-Core Copper Wire 1.5 mm²
+ELE-118|سلك نحاس مفرد 2.5 مم²|Single-Core Copper Wire 2.5 mm²
+@a_wire|سلك نحاس مفرد 6 مم²|Single-Core Copper Wire 6 mm²
+@a_wire|سلك نحاس مفرد 10 مم²|Single-Core Copper Wire 10 mm²
+ELE-075|سلك نحاس مفرد 4 مم²|Single-Core Copper Wire 4 mm²
+ELE-040|سلك كابلات الرياض THHN رقم 14|Riyadh Cables THHN Wire No. 14
+ELE-041|سلك كابلات الرياض THHN رقم 12|Riyadh Cables THHN Wire No. 12
+ELE-042|سلك كابلات الرياض THHN رقم 10|Riyadh Cables THHN Wire No. 10
+@a_wire|سلك كابلات الرياض THHN رقم 8|Riyadh Cables THHN Wire No. 8
+@a_wire|سلك كابلات الرياض THHN رقم 6|Riyadh Cables THHN Wire No. 6
+ELE-038|سلك مبروم وطني 2×2.5 مم²|Local Twisted Wire 2×2.5 mm²
+ELE-039|سلك مبروم وطني 2×4 مم²|Local Twisted Wire 2×4 mm²
+@wire|ELE-084
+ELE-048|كابل كابلات الرياض XLPE مقاس 4×240 مم²|Riyadh Cables XLPE Cable 4×240 mm²
+ELE-083|علبة كهرباء بلاستيك 1437|Plastic Electrical Box 1437
+ELE-078|علبة كهرباء بلاستيك 1047|Plastic Electrical Box 1047
+ELE-103|علبة توزيع كهرباء مقاومة للماء|Waterproof Junction Box
+ELE-050|علبة كهرباء حديد مع أرضي 7×7×9 سم|Steel Electrical Box with Earth 7×7×9 cm
+ELE-054|غطاء تسكير فلور بوكس آرتور زونين 1 مود|Arthur Zonin Floor Box Blank Cover 1 Module
+ELE-015|غطاء فلور بوكس مفرد|Single Floor Box Cover
+ELE-017|غطاء فلور بوكس مجوز|Double Floor Box Cover
+ELE-016|فلور بوكس مفرد|Single Floor Box
+ELE-018|فلور بوكس مجوز|Double Floor Box
+ELE-028|فلور بوكس لجراند 4 مود|Legrand Floor Box 4 Module
+ELE-019|فلور بوكس لجراند 6 مود|Legrand Floor Box 6 Module
+ELE-031|فيس بوكس لجراند 3 مود|Legrand Face Box 3 Module
+ELE-098|فيس بوكس لجراند 4 مود|Legrand Face Box 4 Module
+ELE-033|فيس بوكس لجراند رمادي|Legrand Face Box, Grey
+ELE-043|فيش بيلانكو أبيض مع مفتاح 13 أمبير 7×7 سم|Bilanko Switched Socket, White, 13 A, 7×7 cm
+ELE-064|فيش لجراند بني 7×14 سم|Legrand Socket, Brown, 7×14 cm
+ELE-063|فيش لجراند ذهبي 7×14 سم|Legrand Socket, Gold, 7×14 cm
+ELE-065|فيش لجراند رصاصي 7×14 سم|Legrand Socket, Grey, 7×14 cm
+ELE-034|فيش دش أرضي 1 مود|Floor Satellite Socket 1 Module
+ELE-035|فيش داتا أرضي مربع لجراند|Legrand Square Floor Data Socket
+ELE-029|فيش أرضي لجراند 572111|Legrand Floor Socket 572111
+ELE-Q0001|فيش شنايدر بيانو مفرد|Schneider Pieno Single Socket
+ELE-Q0002|فيش شنايدر مزدوج Twin Earth|Schneider Double Socket, Twin Earth
+ELE-009|فيش كهرباء الفنار 13 أمبير|Al-Fanar Socket 13 A
+ELE-089|فيش مزدوج معدني بمفتاح ولمبة 13 أمبير K897ALM|Metalclad Double Switched Socket 13 A, K897ALM
+ELE-090|كوس كهرباء أنثى معزول أسود 1-1.5 مم²|Insulated Female Terminal, Black, 1-1.5 mm²
+ELE-093|كوس كهرباء حلقي معزول أصفر وأخضر 1-1.5 مم²|Insulated Ring Terminal, Yellow/Green, 1-1.5 mm²
+ELE-091|كوس كهرباء ذكر معزول أزرق 1-1.5 مم²|Insulated Male Terminal, Blue, 1-1.5 mm²
+ELE-092|كوس كهرباء فاستون أنثى 1-1.5 مم²|Faston Female Terminal 1-1.5 mm²
+ELE-094|محول طاقة 240 إلى 24 فولت 400 واط|Power Supply 240 VAC to 24 VDC, 400 W
+ELE-008|محول كهرباء 12 فولت|Power Adapter 12 V
+ELE-055|حساس إضاءة شمسي (فوتوسل)|Solar Photocell Switch
+ELE-105|مفتاح إنارة|Light Switch
+ELE-061|مفتاح ثلاثي لجراند بني|Legrand Triple Switch, Brown
+ELE-060|مفتاح ثلاثي لجراند ذهبي|Legrand Triple Switch, Gold
+ELE-059|مفتاح ثنائي لجراند ذهبي|Legrand Double Switch, Gold
+ELE-058|مفتاح مفرد لجراند ذهبي|Legrand Single Switch, Gold
+ELE-062|مفتاح سخان لجراند ذهبي|Legrand Water Heater Switch, Gold
+SPR-015|مفتاح سخان الفنار بيانو أسود 20 أمبير|Al-Fanar Piano Water Heater Switch, Black, 20 A
+SPR-014|مفتاح ثلاثي الفنار بيانو أسود|Al-Fanar Piano Triple Switch, Black
+SPR-013|مفتاح مجوز الفنار بيانو أسود|Al-Fanar Piano Double Switch, Black
+SPR-016|مفتاح مكيف الفنار أسود 45 أمبير|Al-Fanar AC Switch, Black, 45 A
+ELE-047|مفتاح سخان بيلانكو أبيض 20 أمبير 7×7 سم|Bilanko Water Heater Switch, White, 20 A, 7×7 cm
+ELE-045|مفتاح مجوز بيلانكو أبيض 16 أمبير 7×7 سم|Bilanko Double Switch, White, 16 A, 7×7 cm
+ELE-044|مفتاح مفرد بيلانكو أبيض 16 أمبير 7×7 سم|Bilanko Single Switch, White, 16 A, 7×7 cm
+ELE-046|مفتاح مكيف بيلانكو أبيض 45 أمبير 7×14 سم|Bilanko AC Switch, White, 45 A, 7×14 cm
+X|ELE-104|ELE-081
+X|ELE-106|ELE-117

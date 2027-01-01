@@ -64,7 +64,7 @@ await page.evaluate(() => {
       eq(c, v){ if(q._upd){ window.__writes.push({ table:name, op:'update', row:q._upd, eq:[c, v] }); return Promise.resolve({ error:null }); } return q; },
       upsert(rows, opt){ window.__writes.push({ table:name, op:'upsert', rows, opt }); return Promise.resolve({ error:null }); },
       insert(rows){ window.__writes.push({ table:name, op:'insert', rows }); return Promise.resolve({ error:null }); },
-      then(res){ return Promise.resolve({ error:null, data: name === 'proc_history' ? [{ num: 1584 }] : [] }).then(res); } };
+      then(res){ return Promise.resolve({ error:null, data: name === 'proc_history' ? [{ num: 1584 }] : name === 'proc_users' ? [{ username:'Abdullah', role:'admin', active:true, permissions:{} }] : [] }).then(res); } };
     return q;
   };
   window.CLOUD = CLOUD; CLOUD.enabled = true; CLOUD.client = { from: tbl };
