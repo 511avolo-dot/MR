@@ -5,7 +5,7 @@ import { onRequestPost } from '../../functions/api/admin-users.js';
 const ENV = { SUPABASE_URL: 'https://project.supabase.co', SUPABASE_SERVICE_ROLE_KEY: 'service-test-key' };
 const baseProfiles = {
   manager: { username: 'manager', role: 'user', active: true, permissions: {}, pr_profile_key: 'requester', pr_permission_overrides: { pr_manage_users: true } },
-  module: { username: 'module', role: 'user', active: true, permissions: {}, pr_profile_key: 'module_admin', pr_permission_overrides: {} },
+  module: { username: 'module', role: 'user', active: true, permissions: { can_view_po: true }, scope_all: true, pr_profile_key: 'module_admin', pr_permission_overrides: {} },
   employee: { username: 'employee', role: 'user', active: true, permissions: {}, pr_profile_key: 'requester', pr_permission_overrides: {} },
   sysadmin: { username: 'sysadmin', role: 'admin', active: true, permissions: {}, pr_profile_key: 'module_admin', pr_permission_overrides: {} },
   inactive: { username: 'inactive', role: 'user', active: false, permissions: {}, pr_profile_key: 'requester', pr_permission_overrides: {} },
@@ -129,6 +129,21 @@ console.log('▶ purchase-request user administration boundary');
   assert.equal(bad.response.status, 400);
   assert.equal(bad.calls.some((x) => x.method === 'PATCH'), false);
   ok('editing a user stores an explicit scope and never clears it silently');
+}
+{
+  // لا يمنح أحدٌ ما لا يملكه، ولا يعدّل صلاحيات نفسه — الطريق الخلفيّ لترقية الذات.
+  const beyond = await call({ action: 'setProfile', username: 'employee', permissions: { can_delete_po: true } }, 'module');
+  const self = await call({ action: 'setProfile', username: 'module', permissions: { can_view_po: true } }, 'module');
+  for (const r of [beyond, self]) { assert.ok(r.response.status >= 400); assert.equal(r.calls.some((x) => x.method === 'PATCH'), false); }
+  ok('nobody grants a permission they lack or edits their own access');
+}
+{
+  const good = await call({ action: 'setProfile', username: 'employee', access_role: 'field', temp_access: { can_view_po: new Date(Date.now() + 864e5).toISOString().slice(0, 10) }, access_until: '' }, 'module');
+  const row = JSON.parse(good.calls.find((x) => x.method === 'PATCH').body);
+  assert.deepEqual([row.access_role, Object.keys(row.temp_access), row.access_until], ['field', ['can_view_po'], null]);
+  const sneak = await call({ action: 'setProfile', username: 'employee', temp_access: { can_delete_po: new Date(Date.now() + 864e5).toISOString().slice(0, 10) } }, 'module');
+  assert.equal(sneak.calls.some((x) => x.method === 'PATCH'), false);
+  ok('role and temporary access are stored, and temporary access obeys the same limit');
 }
 
 console.log(`\nPurchase-request administration: ${passed} checks passed.`);

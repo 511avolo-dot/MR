@@ -182,12 +182,12 @@ const usernameFrom = (email) => emailToUsername(String(email).toLowerCase());
 
 /* ⚠️ الصلاحيات والنطاق يُكتبان **صريحَين** عند القبول: كان الحساب يُنشأ بـ`permissions:{}`
    وبلا قطاع حين لا قطاع لإدارته — أي وصولاً كاملاً. تطابق `ROLE_PRESETS` في index.html. */
-const FIELD = ['can_view_po', 'can_view_pr', 'can_create_pr', 'can_upload_docs', 'can_comment', 'can_print_followup', 'can_receive_po'];
+const FIELD = ['can_view_po', 'can_view_pr', 'can_create_pr', 'can_upload_docs', 'can_comment', 'can_print', 'can_print_followup', 'can_receive_po'];
 const BUYER = ['can_view_dashboard', 'can_view_po', 'can_view_pr', 'can_view_catalog', 'can_use_pricing', 'can_view_suppliers',
-  'can_review_registrations', 'can_view_reports', 'can_view_analytics', 'can_use_ai', 'can_view_amounts', 'can_create_po', 'can_edit_po',
-  'can_receive_po', 'can_print_followup', 'can_upload_docs', 'can_comment', 'can_manage_rfq', 'can_enter_prices', 'can_manage_items',
+  'can_view_registrations', 'can_review_registrations', 'can_view_reports', 'can_view_analytics', 'can_use_ai', 'can_view_amounts', 'can_create_po', 'can_edit_po',
+  'can_receive_po', 'can_print', 'can_print_followup', 'can_upload_docs', 'can_comment', 'can_manage_rfq', 'can_enter_prices', 'can_manage_items',
   'can_import', 'can_export', 'can_manage_suppliers'];
-const BUYER_MANAGER = [...BUYER, 'can_approve_po', 'can_approve_l2', 'can_delete_po', 'can_delete', 'can_view_audit'];
+const BUYER_MANAGER = [...BUYER, 'can_approve_po', 'can_approve_l2', 'can_delete_po', 'can_delete', 'can_view_audit', 'can_manage_departments'];
 export const INVITE_PERMISSIONS = {
   requester: FIELD,
   maintenance_manager: [...FIELD, 'can_view_amounts', 'can_view_sector_pr', 'can_approve_l1'],
@@ -195,6 +195,8 @@ export const INVITE_PERMISSIONS = {
   procurement_manager: BUYER_MANAGER,
   module_admin: [...BUYER_MANAGER, 'can_create_pr', 'can_view_sector_pr', 'can_approve_l1', 'can_manage_users'],
 };
+// الوظيفة في الدعوة ← الدور في `proc_access_roles` (فيتبع صاحبُها تعديلات دوره لاحقاً).
+const PROFILE_ROLE = { requester: 'field', maintenance_manager: 'supervisor', procurement_officer: 'buyer', procurement_manager: 'buyer_manager' };
 const ALL_SECTOR_PROFILES = new Set(['procurement_officer', 'procurement_manager', 'module_admin']);
 
 export async function onRequestGet({ request, env }) {
@@ -362,6 +364,7 @@ export async function onRequestPost({ request, env }) {
         // المشتريات لكل القطاعات، وغيرها لقطاع إدارته وحده — وبلا قطاع لا يرى شيئاً حتى يُحدَّد.
         scope_all: ALL_SECTOR_PROFILES.has(profileKey),
         scope_sectors: !ALL_SECTOR_PROFILES.has(profileKey) && sector ? [sector] : null, requested_role: profileKey,
+        access_role: PROFILE_ROLE[profileKey] || null,
         created_by: 'staff_invite',
         notes: `انضمّ عبر دعوة شخصية${p.by ? ` من ${p.by}` : ''} — إدارة «${p.dn || departmentId || '—'}»`,
       }),

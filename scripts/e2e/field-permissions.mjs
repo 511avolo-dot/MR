@@ -108,8 +108,8 @@ ok('ويقرأ حوار الاستفهام بلا مربّع كتابة',
 
 /* ══════════ ٣) قوالب الأدوار في نافذة المستخدم ══════════ */
 await asUser({ can_manage_users:true }, []);
-const preset = await page.evaluate(() => {
-  renderUserFormPermissions();
+const preset = await page.evaluate(async () => {
+  UM.roles = ROLE_PRESETS.filter(r => r.key !== 'none'); await openUserForm('add');
   const btns = [...document.querySelectorAll('#uf-presets [data-uf-preset]')]
     .map(b => b.dataset.ufPreset);
   applyUserFormPreset('field');
@@ -123,18 +123,19 @@ const preset = await page.evaluate(() => {
 });
 ok('أزرار القوالب في نافذة المستخدم',
   preset.btns.join(',') === 'field,supervisor,viewer,buyer,buyer_manager,none', preset.btns.join(','));
-ok('و«موظّف ميدانيّ» يضبط شاشتيه وأفعاله الخمسة ويُصفّر المبالغ ومفاتيح المكتب',
-  preset.on.join(',') === ['can_comment','can_create_pr','can_print_followup',
+ok('و«موظّف ميدانيّ» يضبط شاشتيه وأفعاله الستة ويُصفّر المبالغ ومفاتيح المكتب',
+  preset.on.join(',') === ['can_comment','can_create_pr','can_print','can_print_followup',
                            'can_receive_po','can_upload_docs','can_view_po','can_view_pr'].sort().join(','),
   preset.on.join(','));
 ok('و«متابعة فقط» شاشتان بلا أي فعل', preset.none === 2, String(preset.none));
-ok('ويُفصِح للمدير بما طُبِّق', /متابعة فقط/.test(preset.hint), preset.hint.slice(0,60));
+ok('ويُفصِح للمدير بما طُبِّق', /كدوره تماماً/.test(preset.hint), preset.hint.slice(0,60));
 
 /* شبكة الصلاحيات تسِم القدرات الميدانية */
-ok('والشبكة تبدأ بالشاشات ثمّ الأفعال',
+ok('والشبكة شاشةٌ شاشة، وأفعال كل شاشة بجانبها',
   await page.evaluate(() => {
     const g = document.getElementById('uf-perms-grid');
-    return !!g && g.textContent.includes('الشاشات التي تظهر له')
+    return !!g && g.querySelectorAll('.um-g').length === PERM_GROUPS.length
+      && !!g.querySelector('.um-g[data-group="po"] [data-perm="can_receive_po"]')
       && !!g.querySelector('[data-perm="can_upload_docs"]')
       && !!g.querySelector('[data-perm="can_print_followup"]');
   }));

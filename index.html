@@ -2790,7 +2790,7 @@ body.dark .form-card { background:linear-gradient(145deg,var(--surface) 0%,rgba(
 /* Hide admin-only elements when user is not admin */
 body.role-user .admin-only{ display:none !important; }
 /* إخفاء العناصر التي تتطلب صلاحية لا يملكها المستخدم (data-requires-perm) */
-.perm-hidden{ display:none !important; }
+.perm-hidden,.act-hidden{ display:none !important; }
 /* إيقاف وحدة «وكلاء الذكاء الاصطناعي» — يُكتفى بتحليلات الذكاء (analytics).
    نُبقي الكود لإعادة تفعيله مستقبلاً عند الحاجة. */
 [data-page="agents"]{ display:none !important; }
@@ -2814,22 +2814,169 @@ body:not(.perm-can_use_ai) .ai-fab,
 body:not(.perm-can_use_ai) .sa-ai,
 body.role-scoped #wf-bell{ display:none !important; }
 
-/* ============ نموذج المستخدم: ماذا يرى وماذا يفعل ============ */
-#modal-user-form .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
-#modal-user-form .form-field input,#modal-user-form .form-field select{width:100%;min-height:42px;padding:8px 12px;font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:8px}
-#modal-user-form .form-field input:focus,#modal-user-form .form-field select:focus{outline:2px solid var(--accent);outline-offset:1px}
-.uf-box{margin-top:14px;padding:12px 14px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;font-size:13px;line-height:1.7;color:var(--ink-2)}
-.uf-box-t{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:8px}
-.uf-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:13px}
-.uf-grid label,.uf-radio{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:30px}
-.uf-scope-grid{padding-inline-start:26px;margin-bottom:4px}
-.uf-scope-grid.off{opacity:.45}
-.uf-screens{border-color:var(--accent)}
-.uf-preset-row{display:flex;gap:8px;flex-wrap:wrap}
-.uf-summary b{color:var(--ink)}
-.uf-summary.warn{border-color:var(--danger);color:var(--danger)}
-@media (max-width:600px){.uf-grid,#modal-user-form .form-grid{grid-template-columns:1fr}
-  #modal-user-form .form-field input,#modal-user-form .form-field select{font-size:16px}}
+/* ============ المستخدمون والصلاحيات ============ */
+/* الأزرار العائمة تقع فوق «حفظ» في هذه الشاشة */
+body.on-users .ai-fab,body.on-users #wf-bell,body:has(.pv-bar) .ai-fab,body:has(.pv-bar) #wf-bell{display:none !important}
+#page-users [hidden]{display:none !important}
+.um-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.um-head-acts{display:flex;gap:8px}
+.um-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:18px;align-items:start}
+.um-list{position:sticky;top:84px;max-height:calc(100vh - 110px);overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px}
+.um-list .input,.um-sechead .input{width:100%;min-height:38px;padding:7px 12px;font:inherit;font-size:13px;color:var(--ink);background:var(--bg);border:1px solid var(--border);border-radius:8px}
+.um-filters{display:flex;gap:4px;margin:10px 0;flex-wrap:wrap}
+.um-filters button{border:0;background:transparent;font:inherit;font-size:12px;color:var(--muted);padding:5px 9px;border-radius:7px;cursor:pointer}
+.um-filters button[aria-pressed="true"]{background:var(--surface-2);color:var(--ink);font-weight:700}
+.um-row{display:flex;align-items:center;gap:10px;width:100%;text-align:start;border:0;background:transparent;font:inherit;padding:9px 8px;border-radius:9px;cursor:pointer;color:var(--ink)}
+.um-row:hover{background:var(--surface-2)}
+.um-row[aria-current="true"]{background:var(--primary);color:#fff}
+.um-row[aria-current="true"] .um-sub{color:rgba(255,255,255,.75)}
+.um-row.off{opacity:.6}
+.um-row b{display:block;font-size:14px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.um-row>span:last-child{min-width:0;flex:1}
+.um-sub{display:block;font-size:12px;color:var(--muted);line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.um-row .um-sub.bad{color:var(--danger);font-weight:700}
+.um-row[aria-current="true"] .um-sub.bad{color:#ffd9d4}
+.um-av{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--accent-2);font-weight:700;font-size:14px;border:1px solid var(--border)}
+.um-av.adm{background:var(--accent);color:#231F20;border-color:var(--accent)}
+.um-main{min-width:0}
+.um-empty{padding:64px 24px;text-align:center;border:1px dashed var(--border-strong);border-radius:12px;color:var(--muted)}
+.um-empty h2{font-size:18px;color:var(--ink);margin-bottom:6px}
+.um-edhead{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.um-edhead .um-av{width:46px;height:46px;font-size:18px}
+.um-who{flex:1;min-width:160px}
+.um-who h2{font-size:20px;line-height:1.3;color:var(--ink)}
+.um-who div{font-size:12px;color:var(--muted)}
+.um-edacts{display:flex;gap:8px;flex-wrap:wrap}
+.um-back{display:none}
+.um-sec{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:14px}
+.um-sec h3{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:12px}
+.um-sechead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.um-sechead h3{margin:0}
+.um-sechead .input{width:200px}
+.um-hint{font-size:13px;color:var(--muted);line-height:1.7}
+.um-sec p.um-hint{margin:-6px 0 12px}
+.um-sec .rv-row p.um-hint{margin:2px 0 0}
+.um-sec .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.um-sec .form-field input:not([type=checkbox]),.um-sec .form-field select,.um-copy select{width:100%;min-height:42px;padding:8px 12px;font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--border);border-radius:8px}
+.um-sec .form-field input:disabled{opacity:.7}
+#page-users input:focus-visible,#page-users select:focus-visible,#page-users button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.um-copy{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.um-copy select{width:auto;min-height:36px;font-size:13px;padding:5px 10px}
+.um-pass{display:flex;gap:8px}.um-pass input{flex:1;min-width:0}
+.um-vh{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+/* مفتاح تشغيل */
+.um-sw{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:42px;font-size:14px;color:var(--ink);cursor:pointer}
+.um-sw input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.um-sw i{flex:none;width:38px;height:22px;border-radius:11px;background:var(--border-strong);position:relative;transition:background .15s}
+.um-sw i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:inset-inline-start .15s}
+.um-sw input:checked+i{background:var(--success)}
+.um-sw input:checked+i::after{inset-inline-start:19px}
+.um-sw input:focus-visible+i{outline:2px solid var(--accent);outline-offset:2px}
+/* رقاقة اختيار */
+.um-chip{position:relative;display:inline-flex;align-items:center;min-height:34px;padding:0 13px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);font-size:13px;color:var(--ink-2);cursor:pointer;user-select:none}
+.um-chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.um-chip:hover{border-color:var(--accent-2)}
+.um-chip:has(input:checked){background:var(--success);border-color:var(--success);color:#fff;font-weight:700}
+.um-chip:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:1px}
+.um-chip.add::after,.um-chip.rem::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);margin-inline-start:8px}
+.um-scope{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#uf-scope-grid{display:flex;gap:8px;flex-wrap:wrap}
+.um-all{margin-inline-end:10px}
+/* الأدوار */
+.um-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.um-preset{display:flex;flex-direction:column;justify-content:flex-start;text-align:start;border:1px solid var(--border);background:var(--bg);border-radius:10px;padding:11px 13px;font:inherit;cursor:pointer;color:var(--ink)}
+.um-preset:hover{border-color:var(--accent)}
+.um-preset[aria-pressed="true"]{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary);background:var(--surface)}
+.um-preset b{display:block;font-size:14px}
+.um-preset span{display:block;font-size:12px;color:var(--muted);line-height:1.6;margin-top:2px}
+#uf-preset-hint:not(:empty){margin-top:10px}
+/* المصفوفة */
+.um-g{display:grid;grid-template-columns:190px minmax(0,1fr);gap:6px 14px;padding:13px 0;border-top:1px solid var(--border);align-items:start}
+.um-g:first-child{border-top:0;padding-top:0}
+.um-gh{min-width:0}
+.um-gh .um-sw{min-height:34px;font-weight:700}
+.um-gh strong{display:block;font-size:14px;line-height:34px;color:var(--ink)}
+.um-gh small{display:block;font-size:12px;color:var(--muted);line-height:1.6}
+.um-gh .um-sw~small{padding-inline-start:48px}
+.um-ga{display:flex;gap:8px;flex-wrap:wrap}
+.um-g.closed .um-chip:not(:has(input:checked)){opacity:.6}
+.um-noact{font-size:12px;color:var(--muted);line-height:34px}
+/* ماذا سيرى */
+.um-side{display:none}
+.um-sidebox{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;font-size:13px;color:var(--ink-2);line-height:1.7}
+.um-sidebox h3{font-size:14px;color:var(--ink);margin-bottom:10px}
+.um-sidebox dl{display:grid;gap:10px;margin:0}
+.um-sidebox dt{font-size:12px;color:var(--muted)}
+.um-sidebox dd{margin:0;color:var(--ink)}
+.um-mini{background:#14201c;border-radius:9px;padding:8px;margin-bottom:12px}
+.um-mini div{color:#e8e4d8;font-size:13px;padding:5px 10px;border-radius:6px}
+.um-mini div:first-child{background:rgba(196,162,101,.18);color:#f0dcb4}
+.um-mini.none div{background:transparent;color:#f1b6ae}
+.um-warn{color:var(--danger);font-weight:700;margin-bottom:10px}
+/* التبويبات والجداول */
+.um-tabs{display:flex;gap:2px;border-bottom:1px solid var(--border);margin-bottom:20px;overflow-x:auto}
+.um-tabs button{border:0;background:none;font:inherit;font-size:14px;color:var(--muted);padding:10px 14px;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+.um-tabs button[aria-selected="true"]{color:var(--ink);font-weight:700;border-bottom-color:var(--accent-2)}
+#um-findn{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:var(--danger);color:#fff;font-size:12px;line-height:20px;text-align:center;margin-inline-start:4px}
+#um-findn[hidden]{display:none}
+#page-users [data-umpanel][hidden]{display:none}
+.um-link{border:0;background:none;padding:0;font:inherit;color:var(--accent-2);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-align:start}
+.um-hint b{color:var(--ink)}
+.um-temprow{display:grid;grid-template-columns:minmax(0,1fr) 180px auto;gap:12px;align-items:end}
+.um-temprow .btn{min-height:42px}
+.um-untilrow{margin-top:16px;max-width:320px}
+.um-tempi{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);margin-bottom:10px;font-size:14px;flex-wrap:wrap}
+.um-tempi span{color:var(--muted);font-size:13px;flex:1}
+.rl-members{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px}
+.mx-wrap{overflow-x:auto}
+.mx{width:100%;border-collapse:collapse;font-size:13px}
+.mx th{text-align:start;font-weight:700;font-size:12px;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--border-strong);background:var(--surface);vertical-align:bottom;line-height:1.5}
+.mx td{padding:10px;border-bottom:1px solid var(--border);color:var(--ink);line-height:1.5}
+.mx.grid th{min-width:60px;max-width:92px;white-space:normal}
+.mx.grid{font-size:12px}.mx.grid th:nth-child(-n+2){min-width:112px}
+.mx.grid td:first-child,.mx.grid th:first-child{position:sticky;inset-inline-start:0;background:var(--surface);z-index:1}
+.mx.grid th,.mx.grid td{padding-inline:8px}
+.mx-no{color:var(--muted);opacity:.75}.mx-v{color:var(--ink-2)}.mx-a{color:var(--success);font-weight:700;white-space:nowrap}
+.rv-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-top:1px solid var(--border)}
+.um-sec h3+.rv-row{border-top:0;padding-top:0}
+.rv-row b{font-size:14px;color:var(--ink)}
+/* شريط الحفظ */
+.um-savebar{position:sticky;bottom:12px;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:6px;margin-inline-start:258px;background:var(--surface);border:1px solid var(--border-strong);border-radius:12px;padding:10px 14px;box-shadow:var(--shadow-md)}
+.um-savebar[hidden]{display:none}
+#um-diff{font-size:13px;color:var(--ink-2);line-height:1.6;min-width:0}
+#um-diff .g{color:var(--success);font-weight:700}#um-diff .r{color:var(--danger);font-weight:700}
+.um-saveacts{display:flex;gap:8px;flex:none}
+.um-created,.um-adminnote{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:14px 18px;margin-bottom:14px;font-size:14px;line-height:1.8;color:var(--ink)}
+.um-created{border-color:var(--success)}
+.um-created[hidden],.um-adminnote[hidden]{display:none}
+.um-created code{font-family:'IBM Plex Mono',monospace;background:var(--surface-2);padding:2px 7px;border-radius:5px;direction:ltr;display:inline-block}
+.um-hist{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 14px;padding:9px 0;border-top:1px solid var(--border);font-size:13px;line-height:1.7}
+.um-hist:first-child{border-top:0}
+.um-hist span{color:var(--muted);font-size:12px}
+@media (min-width:1340px){
+  .um-layout.has-side{grid-template-columns:240px minmax(0,1fr) 210px}
+  .um-layout.has-side .um-side{display:block;position:sticky;top:84px}
+}
+@media (max-width:1339px){.um-layout.has-side .um-side{display:block;grid-column:2}}
+@media (max-width:900px){
+  .um-layout,.um-layout.has-side{grid-template-columns:minmax(0,1fr)}
+  .um-list{position:static;max-height:none}
+  #page-users.editing .um-list,#page-users.editing .um-head{display:none}
+  #page-users:not(.editing) .um-empty{display:none}
+  .um-back{display:inline-flex}
+  .um-layout.has-side .um-side{grid-column:1}
+  .um-sec{padding:16px 14px}
+  .um-sec .form-grid,.um-presets,.um-g,.um-hist,.um-temprow{grid-template-columns:minmax(0,1fr)}
+  .rv-row{flex-direction:column;align-items:stretch}
+  .um-sec .form-field input:not([type=checkbox]),.um-sec .form-field select,.um-copy select,.um-list .input,.um-sechead .input{font-size:16px}
+  .um-sechead .input{width:100%}
+  .um-chip{min-height:40px}
+  .um-savebar{margin-inline-start:0;bottom:70px;flex-wrap:wrap}
+  .um-saveacts{width:100%}.um-saveacts .btn{flex:1}
+}
+/* وضع المعاينة */
+.pv-bar{position:fixed;inset-inline:0;bottom:16px;margin-inline:auto;width:fit-content;max-width:calc(100vw - 24px);z-index:4000;display:flex;align-items:center;gap:14px;background:#14201c;color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;box-shadow:var(--shadow-lg)}
+.pv-bar b{color:#f0dcb4}
 
 /* ============ ANIMATIONS & MICRO-INTERACTIONS ============ */
 @keyframes slideInRight { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:translateX(0)} }
@@ -3728,6 +3875,11 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
         الذكاء الاصطناعي
         <span style="margin-inline-start:auto;font-size:9px;background:linear-gradient(135deg,#2d6a4f,#1b4332);color:#74c69d;padding:2px 6px;border-radius:8px;font-weight:700;border:1px solid rgba(45,106,79,0.3)">AI</span>
       </a>
+      <div class="nav-label">إدارة النظام</div>
+      <a class="nav-item" data-page="users">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        المستخدمون والصلاحيات
+      </a>
     </nav>
     <!-- كتلة الحساب: تظهر على الجوال فقط، لأن هذه الأفعال تُخفى من الشريط العلويّ
          هناك. ⚠️ لا تُخفِ زرّاً من الشريط العلويّ دون بديل هنا — بلا هذه الكتلة
@@ -3800,6 +3952,160 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
       <section class="page" id="page-noaccess">
         <div class="page-header"><h1 class="page-title">لا توجد شاشات ممنوحة لحسابك</h1>
           <p class="page-subtitle">اطلب من مدير النظام تحديد الشاشات والقطاعات التي تخصّك. يكفي بعدها تحديث الصفحة.</p></div>
+      </section>
+
+      <!-- المستخدمون والصلاحيات: القائمة والمحرّر في شاشة واحدة -->
+      <section class="page" id="page-users">
+        <div class="um-head">
+          <div>
+            <h1 class="page-title">المستخدمون والصلاحيات</h1>
+            <p class="page-subtitle" id="users-count">يحمّل…</p>
+          </div>
+          <div class="um-head-acts">
+            <button class="btn btn-ghost" id="btn-staff-invite">دعوة بالبريد</button>
+            <button class="btn btn-accent" id="btn-user-add">مستخدم جديد</button>
+          </div>
+        </div>
+        <div class="um-tabs" id="um-tabs" role="tablist">
+          <button type="button" role="tab" data-umtab="users" aria-selected="true">المستخدمون</button>
+          <button type="button" role="tab" data-umtab="roles" aria-selected="false">الأدوار</button>
+          <button type="button" role="tab" data-umtab="matrix" aria-selected="false">من يملك ماذا</button>
+          <button type="button" role="tab" data-umtab="review" aria-selected="false">مراجعة الوصول <span id="um-findn" hidden></span></button>
+          <button type="button" role="tab" data-umtab="log" aria-selected="false">سجل التغييرات</button>
+        </div>
+        <div class="um-layout" data-umpanel="users">
+          <aside class="um-list" aria-label="قائمة المستخدمين">
+            <input type="search" id="um-search" class="input" placeholder="ابحث بالاسم أو القطاع" aria-label="بحث في المستخدمين" autocomplete="off">
+            <div class="um-filters" id="um-filters" role="group" aria-label="تصفية المستخدمين"></div>
+            <div id="users-list"></div>
+          </aside>
+          <div class="um-main">
+            <div class="um-empty" id="um-empty">
+              <h2>اختر مستخدماً لعرض صلاحياته وتعديلها</h2>
+              <p>أو أضف مستخدماً جديداً. كل شاشة وكل إجراء ممنوع حتى تمنحه.</p>
+            </div>
+            <div class="um-editor" id="um-editor" hidden>
+              <div class="um-created" id="um-created" hidden></div>
+              <header class="um-edhead">
+                <button type="button" class="btn btn-ghost btn-sm um-back" id="um-back">القائمة</button>
+                <div class="um-av" id="um-av" aria-hidden="true"></div>
+                <div class="um-who"><h2 id="uf-title">مستخدم جديد</h2><div id="uf-eyebrow"></div></div>
+                <div class="um-edacts">
+                  <button type="button" class="btn btn-ghost btn-sm" id="um-preview">معاينة النظام بهذه الصلاحيات</button>
+                  <button type="button" class="btn btn-danger btn-sm" id="um-delete">حذف الحساب</button>
+                </div>
+              </header>
+              <div id="uf-error" class="login-error" role="alert" style="display:none"></div>
+
+              <section class="um-sec">
+                <h3>الحساب</h3>
+                <div class="form-grid">
+                  <label class="form-field"><span class="form-label">الاسم الكامل</span>
+                    <input type="text" id="uf-display" autocomplete="off" placeholder="مثال: أحمد محمد"></label>
+                  <label class="form-field"><span class="form-label">اسم الدخول (بالإنجليزية)</span>
+                    <input type="text" id="uf-username" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ahmed.mohammed"></label>
+                  <div class="form-field"><label class="form-label" for="uf-password" id="uf-pass-hint">كلمة المرور</label>
+                    <div class="um-pass"><input type="text" id="uf-password" dir="ltr" autocomplete="new-password" >
+                      <button type="button" class="btn btn-ghost btn-sm" id="um-genpass">توليد</button></div></div>
+                  <label class="form-field"><span class="form-label">نوع الحساب</span>
+                    <select id="uf-role"><option value="user">مستخدم بصلاحيات محدَّدة</option><option value="admin">مدير النظام (كل الصلاحيات)</option></select></label>
+                  <label class="form-field"><span class="form-label">الوظيفة في طلبات الشراء</span>
+                    <select id="uf-pr-profile">
+                      <option value="requester">موظف طلبات</option>
+                      <option value="maintenance_manager">مدير القطاع (يعتمد الحاجة)</option>
+                      <option value="procurement_officer">موظف مشتريات</option>
+                      <option value="procurement_manager">مدير المشتريات</option>
+                      <option value="module_admin">مدير الموديل</option>
+                    </select></label>
+                  <label class="form-field"><span class="form-label">القسم</span>
+                    <select id="uf-pr-department"><option value="">يُحدَّد من القطاع</option></select></label>
+                  <label class="form-field"><span class="form-label">بريد الإشعارات (إن اختلف عن بريد الدخول)</span>
+                    <input type="email" id="uf-notify-email" dir="ltr" autocomplete="off" placeholder="supply@aldeyabi.com"></label>
+                  <label class="form-field um-switchline"><span class="form-label">حالة الحساب</span>
+                    <span class="um-sw"><input type="checkbox" id="uf-active" checked><i></i><span id="um-active-t">مفعّل، يستطيع الدخول</span></span></label>
+                </div>
+              </section>
+
+              <div class="um-adminnote" id="uf-admin-note" hidden>مدير النظام يرى كل الشاشات وكل القطاعات ويملك كل الصلاحيات، ولا يمكن تقييده. لتحديد ما يراه اختر «مستخدم بصلاحيات محدَّدة».</div>
+
+              <div id="uf-access">
+                <section class="um-sec">
+                  <div class="um-sechead"><h3>الدور</h3>
+                    <label class="um-copy">أو انسخ من <select id="um-copyfrom"><option value="">اختر مستخدماً</option></select></label></div>
+                  <div id="uf-presets" class="um-presets"></div>
+                  <div id="uf-preset-hint" class="um-hint" aria-live="polite"></div>
+                </section>
+
+                <section class="um-sec">
+                  <h3>القطاعات</h3>
+                  <p class="um-hint">يرى أوامر هذه القطاعات وطلباتها وحدها.</p>
+                  <div class="um-scope">
+                    <label class="um-chip um-all"><input type="radio" name="uf-scope" id="uf-scope-all" value="all"><span>كل القطاعات</span></label>
+                    <input type="radio" name="uf-scope" id="uf-scope-sectors" value="sectors" class="um-vh" tabindex="-1" aria-hidden="true">
+                    <div id="uf-scope-grid"></div>
+                  </div>
+                </section>
+
+                <section class="um-sec">
+                  <div class="um-sechead"><h3>الشاشات وما يفعله فيها</h3>
+                    <input type="search" id="um-permfilter" class="input" placeholder="ابحث عن صلاحية" aria-label="بحث في الصلاحيات" autocomplete="off"></div>
+                  <div id="uf-perms-grid" class="um-matrix"></div>
+                </section>
+
+                <section class="um-sec">
+                  <h3>وصول مؤقت</h3>
+                  <p class="um-hint">لتغطية إجازة أو مهمة محدّدة. ينتهي وحده بنهاية اليوم الذي تختاره.</p>
+                  <div id="um-templist"></div>
+                  <div class="um-temprow">
+                    <label class="form-field"><span class="form-label">صلاحية إضافية</span><select id="um-tempkey"></select></label>
+                    <label class="form-field"><span class="form-label">حتى نهاية يوم</span><input type="date" id="um-tempdate"></label>
+                    <button type="button" class="btn btn-ghost" id="um-tempadd">إضافة</button>
+                  </div>
+                  <label class="form-field um-untilrow"><span class="form-label">آخر يوم يعمل فيه الحساب كله (اختياري)</span><input type="date" id="um-until"></label>
+                </section>
+              </div>
+
+              <section class="um-sec" id="um-historysec" hidden>
+                <h3>آخر التغييرات على هذا الحساب</h3>
+                <div id="um-history"></div>
+              </section>
+            </div>
+          </div>
+          <aside class="um-side" id="um-side" hidden>
+            <div class="um-sidebox" id="uf-summary" aria-live="polite"></div>
+          </aside>
+        </div>
+        <div class="um-layout" data-umpanel="roles" hidden>
+          <aside class="um-list" aria-label="قائمة الأدوار">
+            <div id="rl-list"></div>
+            <button type="button" class="btn btn-ghost btn-sm" id="rl-new" onclick="rlOpen(null)" style="width:100%;margin-top:8px">دور جديد</button>
+          </aside>
+          <div class="um-main" id="um-roleform">
+            <header class="um-edhead"><div class="um-who"><h2 id="rl-title">الدور</h2><div>تعديل الدور يغيّر كل أصحابه، وما خُصّ به أحدهم يبقى له.</div></div>
+              <button type="button" class="btn btn-danger btn-sm" id="rl-delete" onclick="rlDelete()">حذف الدور</button></header>
+            <p class="um-hint" id="rl-note"></p>
+            <section class="um-sec"><h3>تعريف الدور</h3><div class="form-grid">
+              <label class="form-field"><span class="form-label">الاسم</span><input type="text" id="rl-name" maxlength="40" placeholder="مثال: محاسب المشتريات"></label>
+              <label class="form-field"><span class="form-label">الوصف</span><input type="text" id="rl-hint" maxlength="160" placeholder="ماذا يرى وماذا يفعل"></label>
+              <label class="form-field"><span class="form-label">النطاق المعتاد</span><select id="rl-scope"><option value="sectors">قطاعات تُحدَّد لكل مستخدم</option><option value="all">كل القطاعات</option></select></label>
+              <label class="form-field"><span class="form-label">الوظيفة في طلبات الشراء</span><select id="rl-profile"><option value="requester">موظف طلبات</option><option value="maintenance_manager">مدير القطاع (يعتمد الحاجة)</option><option value="procurement_officer">موظف مشتريات</option><option value="procurement_manager">مدير المشتريات</option></select></label>
+            </div></section>
+            <section class="um-sec"><h3>الشاشات وما يُفعَل فيها</h3><div id="rl-perms-grid" class="um-matrix"></div></section>
+            <section class="um-sec"><h3>أصحاب الدور</h3><div id="rl-members" class="rl-members"></div></section>
+          </div>
+        </div>
+        <div data-umpanel="matrix" hidden>
+          <section class="um-sec"><div class="um-sechead"><h3>من يملك ماذا</h3><label class="um-copy">من يملك <select id="mx-perm"></select></label></div><div id="mx-body"></div></section>
+        </div>
+        <div data-umpanel="review" hidden id="rv-body"></div>
+        <div data-umpanel="log" hidden><section class="um-sec"><h3>آخر التغييرات على الحسابات والأدوار</h3><div id="lg-body"></div></section></div>
+        <div class="um-savebar" id="um-savebar" hidden>
+          <div id="um-diff" aria-live="polite"></div>
+          <div class="um-saveacts">
+            <button type="button" class="btn btn-ghost" id="um-revert">تراجع</button>
+            <button type="button" class="btn btn-accent" id="uf-save">حفظ</button>
+          </div>
+        </div>
       </section>
 
       <!-- DASHBOARD -->
@@ -5968,120 +6274,6 @@ const MARK_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWsAAAGnCAYAAABx
   </div>
 </div>
 
-<!-- ============ USER MANAGEMENT MODAL (admin only) ============ -->
-<div class="modal-overlay" id="modal-users">
-  <div class="modal lg">
-    <div class="modal-header">
-      <div class="modal-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
-      </div>
-      <div class="modal-title-block">
-        <div class="modal-eyebrow">إدارة الحسابات</div>
-        <div class="modal-title">المستخدمون والصلاحيات</div>
-        <div class="modal-subtitle" id="users-count">— يحمّل...</div>
-      </div>
-      <button class="modal-close" data-close-modal aria-label="إغلاق">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <div class="modal-body" style="padding:0">
-      <div style="padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;background:var(--surface-2)">
-        <div style="font-size:13px;color:var(--muted)">يمكن للمدير إضافة وتعديل وحذف المستخدمين، ومنح أو سحب الصلاحيات التفصيلية.</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn btn-ghost btn-sm" id="btn-staff-invite" title="رابط تسجيل ذاتيّ لموظفي قطاع">
-          رابط دعوة الموظفين
-        </button>
-        <button class="btn btn-accent btn-sm" id="btn-user-add">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg>
-          مستخدم جديد
-        </button>
-        </div>
-      </div>
-      <div class="users-list" id="users-list" style="padding:8px"></div>
-    </div>
-  </div>
-</div>
-
-<!-- ============ USER FORM MODAL (add/edit) ============ -->
-<div class="modal-overlay" id="modal-user-form">
-  <div class="modal md">
-    <div class="modal-header">
-      <div class="modal-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      </div>
-      <div class="modal-title-block">
-        <div class="modal-eyebrow" id="uf-eyebrow">إضافة مستخدم</div>
-        <div class="modal-title" id="uf-title">مستخدم جديد</div>
-      </div>
-      <button class="modal-close" data-close-modal aria-label="إغلاق">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <div class="modal-body">
-      <div id="uf-error" class="login-error" style="display:none;margin-bottom:12px"></div>
-      <div class="form-grid">
-        <label class="form-field">
-          <span class="form-label">اسم المستخدم (لاتيني، 2-30 حرف)</span>
-          <input type="text" id="uf-username" autocomplete="off" placeholder="مثال: ahmed">
-        </label>
-        <label class="form-field">
-          <span class="form-label">الاسم الظاهر (عربي)</span>
-          <input type="text" id="uf-display" autocomplete="off" placeholder="مثال: أحمد محمد">
-        </label>
-        <label class="form-field">
-          <span class="form-label">كلمة المرور <span id="uf-pass-hint" style="font-size:11px;color:var(--muted);font-weight:400"></span></span>
-          <input type="password" id="uf-password" autocomplete="new-password" placeholder="6 أحرف على الأقل">
-        </label>
-        <label class="form-field">
-          <span class="form-label">الدور</span>
-          <select id="uf-role">
-            <option value="user">مستخدم عادي</option>
-            <option value="admin">مدير (Admin)</option>
-          </select>
-        </label>
-        <label class="form-field">
-          <span class="form-label">الوظيفة في طلبات الشراء</span>
-          <select id="uf-pr-profile">
-            <option value="requester">موظف طلبات</option>
-            <option value="maintenance_manager">مدير القطاع (يعتمد الحاجة)</option>
-            <option value="procurement_officer">موظف مشتريات</option>
-            <option value="procurement_manager">مدير المشتريات</option>
-            <option value="module_admin">مدير الموديل</option>
-          </select>
-        </label>
-        <label class="form-field">
-          <span class="form-label">الإدارة داخل موديل الطلبات</span>
-          <select id="uf-pr-department"><option value="">— بلا إدارة محددة —</option></select>
-        </label>
-        <label class="form-field">
-          <span class="form-label">بريد المراسلة <span style="font-size:11px;color:var(--muted);font-weight:400">(اتركه فارغاً = بريد الدخول)</span></span>
-          <input type="email" id="uf-notify-email" dir="ltr" autocomplete="off" placeholder="مثال: supply@aldeyabi.com">
-          <span style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.6">تصل إليه إشعارات الطلبات. استعمله حين لا يملك الموظّف صندوقاً خاصّاً ويستخدم صندوق قسمه.</span>
-        </label>
-      </div>
-      <div id="uf-access">
-        <div id="uf-presets"><!-- القوالب: تُولَّد من ROLE_PRESETS --></div>
-        <div class="uf-box">
-          <div class="uf-box-t">القطاعات التي يرى أوامرها وطلباتها</div>
-          <label class="uf-radio"><input type="radio" name="uf-scope" id="uf-scope-sectors" value="sectors"> قطاعات محدَّدة فقط</label>
-          <div id="uf-scope-grid" class="uf-grid uf-scope-grid"></div>
-          <label class="uf-radio"><input type="radio" name="uf-scope" id="uf-scope-all" value="all"> كل القطاعات</label>
-        </div>
-        <div id="uf-perms-grid"><!-- تُولَّد من PERMISSION_DEFS --></div>
-        <div class="uf-box uf-summary" id="uf-summary" aria-live="polite"></div>
-      </div>
-      <div class="uf-box" id="uf-admin-note" hidden>مدير النظام يرى كل الشاشات وكل القطاعات ويملك كل الصلاحيات، ولا يمكن تقييده. اختر «مستخدم عادي» لتحديد ما يراه.</div>
-      <label style="display:flex;align-items:center;gap:8px;margin-top:14px;cursor:pointer;font-size:13px">
-        <input type="checkbox" id="uf-active" checked> الحساب مفعّل (يمكنه تسجيل الدخول)
-      </label>
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-ghost" data-close-modal>إلغاء</button>
-      <button class="btn btn-accent" id="uf-save">حفظ</button>
-    </div>
-  </div>
-</div>
-
 <div class="cmd-overlay" id="cmd-overlay">
   <div class="cmd-box">
     <div class="cmd-input-wrap">
@@ -6521,49 +6713,67 @@ const AUTH_LOCKOUT_KEY = 'proc_auth_lockout';
 // لافتراضيّ الدور فيفتح لموظّف أُضيف بشاشتين كل شاشات النظام — ونظيرتها على الخادم
 // `proc_has_perm(key,false)` في db/system2-permissions-effective.sql بالدلالة نفسها.
 // `screen:true` = مفتاح يفتح شاشة (خريطة الشاشات في `SCREEN_PERMS`).
-const PERM_CAT_SCREENS = 'الشاشات التي تظهر له';
+/* المجموعة = شاشة وما يُفعَل فيها. `view` مفتاح فتحها؛ وبلا `view` صلاحيات لا تخصّ شاشة بعينها. */
+const PERM_GROUPS = [
+  { key:'dashboard', t:'لوحة التحكم',            view:'can_view_dashboard', d:'ما ينتظره وملخّص المشتريات' },
+  { key:'po',        t:'أوامر الشراء',           view:'can_view_po',        d:'أوامر قطاعاته المحدَّدة أعلاه' },
+  { key:'pr',        t:'طلبات الشراء',           view:'can_view_pr',        d:'طلباته هو، وما تضيفه الخيارات هنا' },
+  { key:'catalog',   t:'الأصناف والسجل السعري',   view:'can_view_catalog',   d:'تصفّح الأصناف وأسعارها السابقة' },
+  { key:'pricing',   t:'التسعير الذكي',          view:'can_use_pricing',    d:'عرض تسعير من الكتالوج' },
+  { key:'suppliers', t:'دليل الموردين',          view:'can_view_suppliers', d:'بيانات الموردين ووسائل التواصل' },
+  { key:'regs',      t:'تسجيل الموردين',         view:'can_view_registrations', d:'طلبات التسجيل ووثائقها' },
+  { key:'reports',   t:'التقارير',               view:'can_view_reports',   d:'تقارير الشاشات الممنوحة له فقط' },
+  { key:'analytics', t:'التحليلات',              view:'can_view_analytics', d:'تحليل الأسعار والفئات' },
+  { key:'ai',        t:'المساعد الذكي',          view:'can_use_ai',         d:'أسئلة على البيانات التي يراها' },
+  { key:'shared',    t:'في كل الشاشات',          d:'تسري على كل ما يراه' },
+  { key:'admin',     t:'إدارة النظام',           d:'لمن يضبط النظام لا لمن يعمل عليه' },
+];
 const PERMISSION_DEFS = [
-  { key:'can_view_dashboard',       label:'لوحة التحكم',                       short:'لوحة التحكم',   cat:PERM_CAT_SCREENS, screen:true },
-  { key:'can_view_po',              label:'أوامر الشراء (ضمن قطاعاته)',         short:'أوامر الشراء',  cat:PERM_CAT_SCREENS, screen:true, field:true },
-  { key:'can_view_pr',              label:'طلبات الشراء',                      short:'طلبات الشراء',  cat:PERM_CAT_SCREENS, screen:true, field:true },
-  { key:'can_view_catalog',         label:'الأصناف والسجل السعري (تصفّح)',      short:'الأصناف والأسعار', cat:PERM_CAT_SCREENS, screen:true, field:true },
-  { key:'can_use_pricing',          label:'التسعير الذكي (عرض تسعير من الكتالوج)', short:'التسعير الذكي', cat:PERM_CAT_SCREENS, screen:true, field:true },
-  { key:'can_view_suppliers',       label:'دليل الموردين (تصفّح)',              short:'دليل الموردين', cat:PERM_CAT_SCREENS, screen:true },
-  { key:'can_review_registrations', label:'طلبات تسجيل الموردين ومراجعتها',      short:'تسجيل الموردين', cat:PERM_CAT_SCREENS, screen:true },
-  { key:'can_view_reports',         label:'مركز التقارير',                     short:'التقارير',      cat:PERM_CAT_SCREENS, screen:true },
-  { key:'can_view_analytics',       label:'التحليلات',                         short:'التحليلات',     cat:PERM_CAT_SCREENS, screen:true },
-  { key:'can_use_ai',               label:'مساعد الذكاء الاصطناعي',             short:'المساعد الذكي', cat:PERM_CAT_SCREENS, screen:true },
+  { key:'can_view_dashboard',       label:'لوحة التحكم',                    short:'لوحة التحكم',     cat:'dashboard', screen:true },
+  { key:'can_view_po',              label:'أوامر الشراء (ضمن قطاعاته)',      short:'أوامر الشراء',    cat:'po', screen:true, field:true },
+  { key:'can_view_pr',              label:'طلبات الشراء',                   short:'طلبات الشراء',    cat:'pr', screen:true, field:true },
+  { key:'can_view_catalog',         label:'الأصناف والسجل السعري',           short:'الأصناف والأسعار', cat:'catalog', screen:true, field:true },
+  { key:'can_use_pricing',          label:'التسعير الذكي',                  short:'التسعير الذكي',   cat:'pricing', screen:true, field:true },
+  { key:'can_view_suppliers',       label:'دليل الموردين',                  short:'دليل الموردين',   cat:'suppliers', screen:true },
+  { key:'can_view_registrations',   label:'طلبات تسجيل الموردين (اطّلاع)',    short:'تسجيل الموردين',  cat:'regs', screen:true },
+  { key:'can_view_reports',         label:'التقارير',                       short:'التقارير',        cat:'reports', screen:true },
+  { key:'can_view_analytics',       label:'التحليلات',                      short:'التحليلات',       cat:'analytics', screen:true },
+  { key:'can_use_ai',               label:'المساعد الذكي',                  short:'المساعد الذكي',   cat:'ai', screen:true },
 
-  { key:'can_view_amounts',         label:'رؤية المبالغ والأسعار',              short:'المبالغ',       cat:'أوامر الشراء', field:true },
-  { key:'can_create_po',            label:'إنشاء أمر شراء',                    short:'إنشاء أمر',     cat:'أوامر الشراء' },
-  { key:'can_edit_po',              label:'تعديل أمر شراء ومراحله',             short:'تعديل أمر',     cat:'أوامر الشراء' },
-  { key:'can_approve_po',           label:'اعتماد أمر شراء',                   short:'اعتماد أمر',    cat:'أوامر الشراء' },
-  { key:'can_delete_po',            label:'حذف أمر شراء',                      short:'حذف أمر',       cat:'أوامر الشراء' },
-  { key:'can_receive_po',           label:'تسجيل استلام البضاعة',               short:'استلام',        cat:'أوامر الشراء', field:true },
-  { key:'can_print_followup',       label:'طباعة تقرير المتابعة (بلا مبالغ)',    short:'تقرير متابعة',  cat:'أوامر الشراء', field:true },
+  { key:'can_create_po',            label:'إنشاء أمر',                      short:'إنشاء أمر',       cat:'po' },
+  { key:'can_edit_po',              label:'تعديل الأمر ومراحله',             short:'تعديل أمر',       cat:'po' },
+  { key:'can_approve_po',           label:'اعتماد الأمر',                   short:'اعتماد أمر',      cat:'po' },
+  { key:'can_delete_po',            label:'حذف أمر',                        short:'حذف أمر',         cat:'po' },
+  { key:'can_receive_po',           label:'تسجيل استلام البضاعة',            short:'استلام',          cat:'po', field:true },
+  { key:'can_print_followup',       label:'تقرير المتابعة (بلا مبالغ)',      short:'تقرير متابعة',    cat:'po', field:true },
 
-  { key:'can_create_pr',            label:'رفع طلبات الشراء وتعديلها وقوالبها',  short:'رفع طلبات',     cat:'طلبات الشراء', field:true },
-  { key:'can_view_sector_pr',       label:'رؤية كل طلبات قطاعه (لا طلباته فقط)', short:'طلبات قطاعه',   cat:'طلبات الشراء', field:true },
-  { key:'can_upload_docs',          label:'رفع المستندات والسندات',             short:'رفع مستند',     cat:'طلبات الشراء', field:true },
-  { key:'can_comment',              label:'التعليق والردّ داخل النظام',          short:'تعليق',         cat:'طلبات الشراء', field:true },
-  { key:'can_approve_l1',           label:'اعتماد الحاجة (مدير القطاع)',        short:'اعتماد الحاجة', cat:'طلبات الشراء' },
-  { key:'can_approve_l2',           label:'الإذن بالتسعير (مدير المشتريات)',     short:'إذن التسعير',   cat:'طلبات الشراء' },
-  { key:'can_manage_rfq',           label:'معالجة الطلبات: تسعير وربط بأوامر الشراء', short:'معالجة الطلبات', cat:'طلبات الشراء' },
-  { key:'can_verify_stock',         label:'تدقيق المستودع',                    short:'تدقيق مستودع',  cat:'طلبات الشراء' },
+  { key:'can_create_pr',            label:'رفع الطلبات وتعديلها',            short:'رفع طلبات',       cat:'pr', field:true },
+  { key:'can_view_sector_pr',       label:'رؤية كل طلبات قطاعه',             short:'طلبات قطاعه',     cat:'pr', field:true },
+  { key:'can_approve_l1',           label:'اعتماد الحاجة (مدير القطاع)',     short:'اعتماد الحاجة',   cat:'pr' },
+  { key:'can_approve_l2',           label:'الإذن بالتسعير (مدير المشتريات)',  short:'إذن التسعير',     cat:'pr' },
+  { key:'can_manage_rfq',           label:'معالجة الطلبات وربطها بالأوامر',   short:'معالجة الطلبات',  cat:'pr' },
 
-  { key:'can_enter_prices',         label:'إدخال الأسعار (ومعها شاشة الإدخال)',   short:'إدخال أسعار',   cat:'الأصناف والأسعار' },
-  { key:'can_manage_items',         label:'إضافة الأصناف وتعديلها',             short:'إدارة الأصناف', cat:'الأصناف والأسعار' },
-  { key:'can_import',               label:'الاستيراد الجماعي من ملفات',          short:'استيراد',       cat:'الأصناف والأسعار' },
-  { key:'can_export',               label:'التصدير إلى Excel / CSV',           short:'تصدير',         cat:'الأصناف والأسعار' },
-  { key:'can_delete',               label:'حذف الأصناف والأسعار والموردين',      short:'حذف',           cat:'الأصناف والأسعار' },
+  { key:'can_enter_prices',         label:'إدخال الأسعار',                  short:'إدخال أسعار',     cat:'catalog' },
+  { key:'can_manage_items',         label:'إضافة الأصناف وتعديلها',          short:'إدارة الأصناف',   cat:'catalog' },
 
-  { key:'can_manage_suppliers',     label:'إضافة الموردين وتعديلهم',            short:'إدارة الموردين', cat:'الموردون' },
+  { key:'can_manage_suppliers',     label:'إضافة الموردين وتعديلهم',         short:'إدارة الموردين',  cat:'suppliers' },
 
-  { key:'can_view_audit',           label:'عرض سجل التدقيق',                   short:'سجل التدقيق',   cat:'إدارة النظام' },
-  { key:'can_manage_company',       label:'تعديل بيانات الشركة (الترويسة)',      short:'بيانات الشركة', cat:'إدارة النظام' },
-  { key:'can_manage_ai_settings',   label:'إعدادات الذكاء الاصطناعي',           short:'إعداد الذكاء',  cat:'إدارة النظام' },
-  { key:'can_manage_cloud',         label:'إعدادات الاتصال السحابي',            short:'السحابة',       cat:'إدارة النظام' },
-  { key:'can_manage_users',         label:'إدارة المستخدمين وصلاحياتهم',         short:'المستخدمون',    cat:'إدارة النظام' },
+  { key:'can_review_registrations', label:'القبول والرفض ومراسلة الموردين',   short:'قرار التسجيلات',  cat:'regs' },
+
+  { key:'can_view_amounts',         label:'رؤية المبالغ والأسعار',           short:'المبالغ',         cat:'shared', field:true },
+  { key:'can_upload_docs',          label:'رفع المستندات',                  short:'رفع مستند',       cat:'shared', field:true },
+  { key:'can_comment',              label:'التعليق والردّ',                  short:'تعليق',           cat:'shared', field:true },
+  { key:'can_print',                label:'الطباعة وحفظ PDF وWord',          short:'طباعة',           cat:'shared', field:true },
+  { key:'can_export',               label:'التصدير إلى Excel وCSV',          short:'تصدير',           cat:'shared' },
+  { key:'can_import',               label:'الاستيراد من ملفات',              short:'استيراد',         cat:'shared' },
+  { key:'can_delete',               label:'حذف الأصناف والأسعار والموردين',   short:'حذف',             cat:'shared' },
+
+  { key:'can_manage_departments',   label:'الأقسام ومدراؤها (من يعتمد)',     short:'الأقسام',         cat:'admin' },
+  { key:'can_view_audit',           label:'سجل التدقيق',                    short:'سجل التدقيق',     cat:'admin' },
+  { key:'can_manage_company',       label:'بيانات الشركة',                  short:'بيانات الشركة',   cat:'admin' },
+  { key:'can_manage_ai_settings',   label:'إعدادات الذكاء الاصطناعي',        short:'إعداد الذكاء',    cat:'admin' },
+  { key:'can_manage_cloud',         label:'الاتصال السحابي',                short:'السحابة',         cat:'admin' },
+  { key:'can_manage_users',         label:'المستخدمون والصلاحيات',           short:'المستخدمون',      cat:'admin' },
 ];
 /* ما لا يعمل إلا مع غيره: تحديدُ الأوّل يحدّد الثاني في النموذج، وسحبُ الثاني يسحب
    الأوّل — فلا تُحفَظ صلاحية ممنوحة لا أثر لها (زرٌّ داخل شاشة لا تُفتَح). */
@@ -6573,10 +6783,11 @@ const PERM_NEEDS = {
   can_receive_po:['can_view_po'], can_print_followup:['can_view_po'],
   can_create_pr:['can_view_pr'], can_view_sector_pr:['can_view_pr'], can_upload_docs:['can_view_pr'],
   can_approve_l1:['can_view_pr','can_view_sector_pr'], can_approve_l2:['can_view_pr'],
-  can_manage_rfq:['can_view_pr','can_view_amounts'], can_verify_stock:['can_view_pr'],
+  can_manage_rfq:['can_view_pr','can_view_amounts'],
   can_view_catalog:['can_view_amounts'], can_use_pricing:['can_view_catalog','can_view_amounts'],
   can_enter_prices:['can_view_catalog','can_view_amounts'], can_manage_items:['can_view_catalog','can_view_amounts'],
-  can_manage_suppliers:['can_view_suppliers'],
+  can_manage_suppliers:['can_view_suppliers'], can_review_registrations:['can_view_registrations'],
+  can_manage_departments:['can_view_pr'],
 };
 const PERMISSION_KEYS = PERMISSION_DEFS.map(d => d.key);
 
@@ -6590,30 +6801,30 @@ const DEFAULT_PERMISSIONS = {
 // القالب يضبط **كل** المفاتيح ونوع النطاق ووظيفة الطلبات دفعةً، ثمّ تبقى قابلة للتعديل
 // قبل الحفظ — نقطة انطلاق لا قفل. والنموذج يبدأ فارغاً: لا صلاحية بلا اختيار.
 const FIELD_PERMISSION_KEYS = PERMISSION_DEFS.filter(d => d.field).map(d => d.key);
-const PRESET_FIELD = ['can_view_po','can_view_pr','can_create_pr','can_upload_docs','can_comment','can_print_followup','can_receive_po'];
+const PRESET_FIELD = ['can_view_po','can_view_pr','can_create_pr','can_upload_docs','can_comment','can_print','can_print_followup','can_receive_po'];
 const PRESET_BUYER = [
   'can_view_dashboard','can_view_po','can_view_pr','can_view_catalog','can_use_pricing','can_view_suppliers',
-  'can_review_registrations','can_view_reports','can_view_analytics','can_use_ai','can_view_amounts','can_create_po','can_edit_po',
-  'can_receive_po','can_print_followup','can_upload_docs','can_comment','can_manage_rfq','can_enter_prices','can_manage_items',
+  'can_view_registrations','can_review_registrations','can_view_reports','can_view_analytics','can_use_ai','can_view_amounts','can_create_po','can_edit_po',
+  'can_receive_po','can_print','can_print_followup','can_upload_docs','can_comment','can_manage_rfq','can_enter_prices','can_manage_items',
   'can_import','can_export','can_manage_suppliers'
 ];
 const ROLE_PRESETS = [
   { key:'field', label:'موظّف ميدانيّ', scope:'sectors', profile:'requester',
-    hint:'شاشتان فقط: أوامر قطاعه وطلباته. يرفع الطلبات والسندات، ويسجّل الاستلام، ويعلّق — بلا مبالغ.',
+    hint:'أوامر قطاعه وطلباته. يرفع الطلبات والسندات، ويسجّل الاستلام، ويعلّق، بلا مبالغ.',
     on:PRESET_FIELD },
   { key:'supervisor', label:'مدير قطاع', scope:'sectors', profile:'maintenance_manager',
-    hint:'شاشتان فقط: أوامر قطاعه بمبالغها، وكل طلبات قطاعه ويعتمد حاجتها.',
+    hint:'أوامر قطاعه بمبالغها، وكل طلبات قطاعه، ويعتمد حاجتها.',
     on:[...PRESET_FIELD,'can_view_amounts','can_view_sector_pr','can_approve_l1'] },
   { key:'viewer', label:'متابعة فقط', scope:'sectors', profile:'requester',
-    hint:'يتابع أوامر قطاعه وطلباته — بلا رفع ولا استلام ولا مبالغ.',
+    hint:'يتابع أوامر قطاعه وطلباته، بلا رفع ولا استلام ولا مبالغ.',
     on:['can_view_po','can_view_pr'] },
   { key:'buyer', label:'موظّف مشتريات', scope:'all', profile:'procurement_officer',
-    hint:'كل شاشات المشتريات لكل القطاعات — بلا اعتماد ولا حذف ولا إدارة نظام.',
+    hint:'كل شاشات المشتريات لكل القطاعات، بلا اعتماد ولا حذف ولا إدارة نظام.',
     on:PRESET_BUYER },
   { key:'buyer_manager', label:'مدير مشتريات', scope:'all', profile:'procurement_manager',
     hint:'كل ما لموظّف المشتريات، ومعه الاعتماد والإذن بالتسعير والحذف وسجل التدقيق.',
-    on:[...PRESET_BUYER,'can_approve_po','can_approve_l2','can_delete_po','can_delete','can_view_audit'] },
-  { key:'none', label:'مسح الكل', scope:'', profile:'requester', hint:'لا شيء محدَّد — اختر ما تريد منحه.', on:[] },
+    on:[...PRESET_BUYER,'can_approve_po','can_approve_l2','can_delete_po','can_delete','can_view_audit','can_manage_departments'] },
+  { key:'none', label:'ابدأ من الصفر', scope:'', profile:'requester', hint:'لا شيء محدَّد. اختر ما تريد منحه.', on:[] },
 ];
 // الوظيفة في طلبات الشراء ← مربّعاتها (القائمة والمربّعات لا تتناقضان).
 const PR_PROFILE_TICKS = {
@@ -6819,7 +7030,8 @@ async function fetchCloudUsers(force){
       can_create_pr:p.pr_create,can_upload_docs:p.pr_upload_attachments,can_comment:p.pr_comment,
       can_approve_l1:p.pr_approve_maintenance,can_approve_l2:p.pr_authorize_pricing,
       can_view_sector_pr:p.pr_view_department,
-      can_manage_rfq:p.pr_manage_pricing,can_view_amounts:p.pr_view_financials,can_manage_users:p.pr_manage_users
+      can_manage_rfq:p.pr_manage_pricing,can_view_amounts:p.pr_view_financials,can_manage_users:p.pr_manage_users,
+      can_manage_departments:p.pr_manage_workflows,can_print:p.pr_print
     }).filter(([,v])=>v!==undefined));
     const map = {};
     data.forEach(u => {
@@ -6833,7 +7045,9 @@ async function fetchCloudUsers(force){
         displayName: u.display_name,
         password_hash: u.password_hash,
         role: u.role,
-        permissions: effectivePerms,
+        permissions: {...effectivePerms, ...Object.fromEntries(Object.entries(u.temp_access||{}).filter(([,d]) => String(d) >= umToday()).map(([k]) => [k,true]))},
+        basePermissions: effectivePerms,   // بلا المؤقّت: ما يُحرَّر ويُحفَظ
+        accessRole:u.access_role||null, tempAccess:u.temp_access||{}, accessUntil:u.access_until||null,
         prProfileKey:u.pr_profile_key||null,
         prPermissionOverrides:u.pr_permission_overrides||{},
         departmentId:u.department_id||null,
@@ -7125,6 +7339,99 @@ function requirePermission(permKey, actionDescription){
   return true;
 }
 
+/* كل فعلٍ وصلاحيتُه. الدالّة تُغلَّف فترفض النداء، والزرّ الذي يناديها يُخفى — من السطر
+   نفسه، فلا زرٌّ يُعرَض وفعلُه مرفوض ولا فعلٌ متاح وزرُّه مخفيّ. مصفوفة = أيٌّ منها.
+   ⚠️ فعلٌ جديد يكتب أو يطبع أو يصدّر ⇒ سطر هنا. محروس بتأكيد يمسح المعالِجات كلّها. */
+const ACTION_PERMS = {
+  // أوامر الشراء
+  openPOModal:['can_create_po','can_edit_po'], savePO:['can_create_po','can_edit_po'], deletePO:'can_delete_po', poFromAward:'can_create_po',
+  prCreatePOFromRequest:'can_create_po', poSetProject:'can_edit_po', ppSave:'can_edit_po', openProjectsModal:'can_edit_po',
+  changePOStatus:['can_edit_po','can_approve_po'], poNextStage:['can_edit_po','can_approve_po'], poStageJump:['can_edit_po','can_approve_po'],
+  markPODelivered:'can_edit_po', poReceiveOpen:['can_receive_po','can_edit_po'], poReceiveSave:['can_receive_po','can_edit_po'],
+  poAddComment:'can_comment', poConfirmImport:'can_import',
+  // طلبات الشراء
+  prParseForm:'can_create_pr', prSaveTemplate:'can_create_pr', prUseTemplate:'can_create_pr', prDeleteTemplate:'can_create_pr',
+  prStart:'can_manage_rfq', prQuotesDone:'can_manage_rfq', prLinkPO:'can_manage_rfq', prUnlinkPO:'can_manage_rfq', prToRFQ:'can_manage_rfq',
+  prConvertManual:'can_manage_rfq', prToggleArchive:'can_manage_rfq', prAddAttachments:'can_upload_docs', prPostMessage:'can_comment',
+  prDeptAdd:'can_manage_departments', prDeptSetManager:'can_manage_departments', prDeptDelete:'can_manage_departments',
+  // الأصناف والأسعار
+  submitEntry:'can_enter_prices', openLinkEntry:'can_enter_prices', linkEntryApply:'can_enter_prices', openEditEntry:'can_enter_prices',
+  saveEditEntry:'can_enter_prices', openSmartImport:['can_enter_prices','can_import'], siCommitImport:['can_enter_prices','can_import'],
+  submitNewItem:'can_manage_items', linkEntryCreateItem:'can_manage_items', openEditItem:'can_manage_items', saveEditItem:'can_manage_items',
+  plAddSelectedToSystem:'can_manage_items', deleteEntry:'can_delete', deleteItem:'can_delete', deleteSupplier:'can_delete',
+  pkgOpenFile:'can_import', pkgRun:'can_import', importCSV:'can_import', downloadCsvTemplate:'can_import', restoreBackup:'can_import',
+  // الموردون وتسجيلاتهم
+  openAddSupplier:'can_manage_suppliers', openEditSupplier:'can_manage_suppliers', saveSupplierForm:'can_manage_suppliers',
+  supFixSupplier:'can_manage_suppliers', sdFix:'can_manage_suppliers', sdGroupFix:'can_manage_suppliers',
+  approveRegistration:'can_review_registrations', rejectRegistration:'can_review_registrations', returnForRevision:'can_review_registrations',
+  openRevisionPanel:'can_review_registrations', requestSupplierUpdate:'can_review_registrations', applySupplierUpdate:'can_review_registrations',
+  rejectSupplierUpdate:'can_review_registrations', openEditClassification:'can_review_registrations', notifyRegEmail:'can_review_registrations',
+  govVerifyRun:'can_review_registrations', copyRegLink:'can_review_registrations', openEmailTemplates:'can_review_registrations',
+  etSave:'can_review_registrations', etSendTest:'can_review_registrations', regCampSend:'can_review_registrations',
+  regCampCopy:'can_review_registrations', regCampRunNow:'can_review_registrations', regCampSetAuto:'can_review_registrations',
+  supDocRenew:'can_review_registrations', supDocRenewAll:'can_review_registrations', supDocLcCampaign:'can_review_registrations',
+  // طلبات التسعير
+  openRfqModal:'can_manage_rfq', rfqCreate:'can_manage_rfq', rfqSaveSupplierQuote:'can_manage_rfq', rfqSetStatus:'can_manage_rfq',
+  rfqSaveWeights:'can_manage_rfq', rfqAward:'can_manage_rfq', rfqAwardSplit:'can_manage_rfq', rfqCopyInvite:'can_manage_rfq',
+  // الطباعة: من يرى المستند ولا يطبع لا يجد زرّاً في المعاينة. تقرير المتابعة صلاحيته مستقلّة.
+  printPO:'can_print', printUrgentMemo:'can_print', poPrintDashboard:'can_print', prPrint:'can_print', prPrintSupplier:'can_print',
+  spPrintQuote:'can_print', plPrintReport:'can_print', rfqPrint:'can_print', printItemReport:'can_print', printSupplierReport:'can_print',
+  printSupplierComparison:'can_print', printFormalQuotation:'can_print',
+  executePrint:['can_print','can_print_followup'], executePrintAsPDF:['can_print','can_print_followup'], executeExportWord:['can_print','can_print_followup'],
+  // التصدير
+  exportCSV:'can_export', exportExcel:'can_export', exportSupabaseCSV:'can_export', exportPOExcel:'can_export', poExportTemplate:'can_export',
+  prExportItemsExcel:'can_export', poFinanceEmailExport:'can_export', plExportXlsx:'can_export', spExportCSV:'can_export',
+  exportRegistrations:'can_export', regCampExport:'can_export', exportAgentConversation:'can_export', downloadBackup:'can_export',
+  // الذكاء
+  sendAgentMessage:'can_use_ai', triggerAIInsights:'can_use_ai', poGenerateAIReport:'can_use_ai', poLoadAISummary:'can_use_ai', rfqAIImport:'can_use_ai',
+  // إدارة النظام
+  openAuditModal:'can_view_audit', openCompanyInfoModal:'can_manage_company', saveCompanyInfoForm:'can_manage_company',
+  openAISettings:'can_manage_ai_settings', saveAISettings:'can_manage_ai_settings', clearAIKey:'can_manage_ai_settings', testAIConnection:'can_manage_ai_settings',
+  openCloudSetup:'can_manage_cloud', disconnectCloud:'can_manage_cloud', finishCloudSetup:'can_manage_cloud', performMigration:'can_manage_cloud', testCloudConnection:'can_manage_cloud',
+  openUserManagement:'can_manage_users', openUserForm:'can_manage_users', saveUserForm:'can_manage_users', confirmDeleteUser:'can_manage_users',
+  staffInviteOpen:'can_manage_users', staffInviteSend:'can_manage_users', staffInviteRevoke:'can_manage_users',
+  rlSave:'can_manage_users', rlDelete:'can_manage_users', rlOpen:'can_manage_users', startAccessPreview:'can_manage_users',
+  rrSetAuto:['can_manage_users','can_manage_company','can_review_registrations','can_manage_ai_settings'],
+  rrRunNow:['can_manage_users','can_manage_company','can_review_registrations','can_manage_ai_settings'],
+};
+function actionAllowed(fn){
+  const need = ACTION_PERMS[fn];
+  return !need || [].concat(need).some(hasPermission);
+}
+function guardActions(){
+  Object.keys(ACTION_PERMS).forEach(fn => {
+    const orig = window[fn];
+    if(typeof orig !== 'function' || orig.__guards) return;
+    const g = function(...a){
+      if(actionAllowed(fn)) return orig.apply(this, a);
+      const names = [].concat(ACTION_PERMS[fn]).map(k => (PERMISSION_DEFS.find(d => d.key === k)||{}).label || k).join(' أو ');
+      toast('error', 'صلاحية مرفوضة', 'يلزم هذا الإجراء صلاحية: ' + names);
+      return undefined;
+    };
+    g.__guards = orig; window[fn] = g;
+  });
+}
+/* الزرّ الذي ينادي فعلاً غير ممنوح لا يُعرَض — في كل شاشة ونافذة، وفي ما يُرسَم لاحقاً. */
+function hideForbiddenActions(root){
+  if(!STATE.currentUser || !root || !root.querySelectorAll) return;
+  const list = [...root.querySelectorAll('[onclick],[onchange]')]; if(root.matches?.('[onclick],[onchange]')) list.push(root);
+  list.forEach(el => {
+    const code = (el.getAttribute('onclick') || '') + ';' + (el.getAttribute('onchange') || '');
+    const names = (code.match(/[A-Za-z_]\w*(?=\s*\()/g) || []).filter(n => n in ACTION_PERMS);
+    if(names.length) el.classList.toggle('act-hidden', !names.every(actionAllowed));
+  });
+}
+let __actObserver = null;
+function watchForbiddenActions(){
+  hideForbiddenActions(document.body);
+  if(__actObserver || typeof MutationObserver === 'undefined') return;
+  __actObserver = new MutationObserver(ms => {
+    if(isAdmin()) return;   // كل شيء له — لا مسح
+    ms.forEach(m => m.addedNodes.forEach(n => { if(n.nodeType === 1) hideForbiddenActions(n); }));
+  });
+  __actObserver.observe(document.body, { childList:true, subtree:true });
+}
+
 const SETTINGS_PERMS = ['can_manage_users','can_manage_company','can_manage_ai_settings','can_manage_cloud','can_view_audit','can_export','can_import'];
 function canOpenSettings(){ return SETTINGS_PERMS.some(p => hasPermission(p)); }
 function applyUserRoleToUI(){
@@ -7143,6 +7450,7 @@ function applyUserRoleToUI(){
   // والأدوات. الحدّ الحقيقيّ على الخادم؛ هذا إرشاد بصريّ يمنع طرقَ أبواب مغلقة.
   document.body.classList.toggle('role-scoped', isScopedUser());
   applyScopedNav();
+  guardActions(); watchForbiddenActions();
   // زر الإعدادات يظهر لأي مستخدم يملك صلاحية إعدادات واحدة على الأقل (لا يلزم أن يكون مديراً)
   const settingsBtn = document.getElementById('btn-settings');
   if(settingsBtn) settingsBtn.classList.toggle('perm-hidden', !canOpenSettings());
@@ -7202,8 +7510,8 @@ async function refreshCurrentUserSession(){
   if(!STATE.currentUser) return {ok:false};
   const me = STATE.currentUser.username;
   const fresh = await fetchCloudUsers(true);
-  if(fresh && !fresh[me] && Object.keys(fresh).length){
-    // الصفّ حُذف والقراءة نجحت ⇒ لا جلسة بلا حساب.
+  if(fresh && !fresh[me] && (Object.keys(fresh).length || await hasLiveSession())){
+    // القراءة نجحت ولا صفّ: حُذف الحساب أو انتهت مدّته ⇒ لا جلسة بلا حساب (الفشل يُرجِع null لا فراغاً).
     try{ logout(); }catch(e){} return {ok:true, loggedOut:true};
   }
   if(!fresh || !fresh[me]){
@@ -7237,7 +7545,7 @@ async function refreshCurrentUserSession(){
 }
 
 /* رقم نموذج الصلاحيات المخزَّن في الجلسة: جلسةٌ بدأت قبل مفاتيح الشاشات تُحدَّث قبل الفتح. */
-const PERM_MODEL_V = 2;
+const PERM_MODEL_V = 3;
 function permSignature(u){
   if(!u) return '';
   return JSON.stringify([u.role, !!u.scopeAll, [...normScopeSectors(u.scopeSectors)].sort(),
@@ -7247,8 +7555,10 @@ function permSignature(u){
    الصفحة وعند العودة إليها وكل خمس دقائق، وأي تغيّر يُعيد تحميل الصفحة بالصلاحيات
    الجديدة (فلا تبقى في الذاكرة بيانات شاشة أُغلقت). الخادم يمنع فوراً في كل الأحوال. */
 let __permSyncAt = 0;
+// قراءة فارغة بجلسة منتهية ليست «حُذف الحساب»: القاعدة تُرجِع صفراً لمن لا جلسة له بلا خطأ.
+async function hasLiveSession(){ try{ const { data } = await CLOUD.client.auth.getSession(); return !!(data && data.session); }catch(e){ return false; } }
 async function syncMyPermissions(force){
-  if(!STATE.currentUser || !(window.CLOUD && CLOUD.enabled && CLOUD.client)) return false;
+  if(ACCESS_PREVIEW || !STATE.currentUser || !(window.CLOUD && CLOUD.enabled && CLOUD.client)) return false;
   if(!force && Date.now() - __permSyncAt < 60000) return false;
   __permSyncAt = Date.now();
   const before = permSignature(STATE.currentUser);
@@ -7349,16 +7659,16 @@ async function verifySavedUser(username, want){
   if(!u) return 'حُفِظ المستخدم لكن تعذّرت قراءته للتأكّد. افتح القائمة وراجع صلاحياته.';
   if(want.role === 'admin') return '';
   const a = [...normScopeSectors(u.scopeSectors)].sort().join('|'), b = [...normScopeSectors(want.scope_sectors)].sort().join('|');
-  const keys = PERMISSION_KEYS.filter(k => ((u.permissions||{})[k] === true) !== ((want.permissions||{})[k] === true));
+  const keys = PERMISSION_KEYS.filter(k => ((u.basePermissions||u.permissions||{})[k] === true) !== ((want.permissions||{})[k] === true));
   if(a === b && !!u.scopeAll === !!want.scope_all && !keys.length) return '';
   const names = keys.map(k => (PERMISSION_DEFS.find(d => d.key === k)||{}).short || k).join('، ');
   return 'لم يُحفَظ كل ما اخترته' + (names ? ' — الصلاحيات: ' + names : '') + (a !== b || !!u.scopeAll !== !!want.scope_all ? ' — نطاق القطاعات' : '') + '. افتح المستخدم وأعد الحفظ.';
 }
 /* تجاوزات الموديل القديمة تعلو المربّعات على الخادم، فمربّعٌ سُحِب كان يبقى ممنوحاً.
-   عند حفظ المربّعات تُزال نظائرها ويبقى ما لا مربّع له (الطباعة · إعداد المسار). */
+   عند حفظ المربّعات تُزال نظائرها. */
 const PR_OVERRIDE_SHADOWED = [
   'pr_create','pr_upload_attachments','pr_comment','pr_view_department','pr_view_all','pr_approve_maintenance',
-  'pr_authorize_pricing','pr_manage_pricing','pr_link_purchase_orders','pr_view_financials','pr_manage_users'
+  'pr_authorize_pricing','pr_manage_pricing','pr_link_purchase_orders','pr_view_financials','pr_manage_users','pr_manage_workflows','pr_print'
 ];
 function prOverridesKept(o){ return Object.fromEntries(Object.entries(o||{}).filter(([k]) => !PR_OVERRIDE_SHADOWED.includes(k))); }
 
@@ -7394,7 +7704,8 @@ async function createUser(data){
       role, permissions, active: data.active !== false,
       pr_profile_key:data.prProfileKey||'requester',department_id:data.departmentId||null,
       pr_department_ids:data.departmentIds||(data.departmentId?[data.departmentId]:[]),
-      scope_all: scope.scope_all, scope_sectors: scope.scope_sectors
+      scope_all: scope.scope_all, scope_sectors: scope.scope_sectors,
+      access_role:data.accessRole||null, temp_access:data.tempAccess||{}, access_until:data.accessUntil||null
     });
     if(!res.ok) return {ok:false, error: res.error};
     const bad = await verifySavedUser(data.username, {role, permissions, ...scope});
@@ -7488,7 +7799,6 @@ async function updateUser(username, updates){
   if(updates.displayName !== undefined) payload.display_name = updates.displayName;
   if(updates.role !== undefined) payload.role = updates.role==='admin'?'admin':'user';
   if(updates.permissions !== undefined) payload.permissions = updates.permissions;
-  if(updates.active !== undefined) payload.active = !!updates.active;
   if(updates.notes !== undefined) payload.notes = updates.notes;
   let scope = null;
   if(updates.scopeSectors !== undefined || updates.scopeAll !== undefined){
@@ -7499,7 +7809,7 @@ async function updateUser(username, updates){
     // ⚠️ بريد المراسلة يمرّ بـsetProfile لا بكتابة مباشرة: توجيهُ بريد معتمِد يعني
     // استقبال رموز الاعتماد بضغطة، فيلزمه نفس بوّابة الأدمن الخادمية.
     const profilePayload={
-      username,permissions:updates.permissions||target.permissions,
+      username,permissions:updates.permissions||target.basePermissions||target.permissions,
       pr_profile_key:updates.prProfileKey||target.prProfileKey||'requester',
       department_id:updates.departmentId||null,
       pr_department_ids:updates.departmentIds||(updates.departmentId?[updates.departmentId]:[])
@@ -7507,6 +7817,7 @@ async function updateUser(username, updates){
     if(updates.permissions!==undefined) profilePayload.pr_permission_overrides=prOverridesKept(target.prPermissionOverrides);
     if(scope) Object.assign(profilePayload, {scope_all:scope.scope_all, scope_sectors:scope.scope_sectors});
     if(updates.notifyEmail!==undefined) profilePayload.notify_email=updates.notifyEmail||'';
+    if(updates.accessRole!==undefined) Object.assign(profilePayload, {access_role:updates.accessRole||null, temp_access:updates.tempAccess||{}, access_until:updates.accessUntil||null});
     const profileRes=await adminUsersCall('setProfile',profilePayload);
     if(!profileRes.ok) return {ok:false,error:profileRes.error};
     delete payload.permissions;
@@ -7527,7 +7838,11 @@ async function updateUser(username, updates){
       // لا خدمة إدارة منشورة → يتم من لوحة Supabase.
       return {ok:false, error:'تغيير كلمة مرور مستخدم آخر يتم من لوحة Supabase (Authentication → Users)، أو انشر خدمة الإدارة.'};
     }
-    payload.password_hash = await sha256Hex(updates.password); // توافق المخطط فقط
+  }
+  /* الإيقاف يمرّ بالخادم: يمنع الدخول في المصادقة نفسها ومعها الصفّ، لا الصفّ وحده. */
+  if(updates.active !== undefined && !!updates.active !== (target.active !== false)){
+    if(await adminApiAvailable()){ const r = await adminUsersCall('setActive', {username, active: !!updates.active}); if(!r.ok) return {ok:false, error:r.error}; }
+    else payload.active = !!updates.active;
   }
   const {error} = await CLOUD.client.from('proc_users').update(payload).eq('username', username);
   if(error) return {ok:false, error: error.message};
@@ -7535,12 +7850,8 @@ async function updateUser(username, updates){
     const bad = await verifySavedUser(username, {role: updates.role || target.role, permissions: updates.permissions, ...scope});
     if(bad) return {ok:false, error:bad};
   }
-  // عند تغيير حالة التفعيل: احظر/افكّ الحظر على مستوى Auth أيضاً (best-effort)
-  if(updates.active !== undefined && await adminApiAvailable()){
-    try{ await adminUsersCall('setActive', {username, active: !!updates.active}); }catch(e){}
-  }
   // Audit (don't include password_hash in old/new)
-  const oldRecord = {role:target.role, permissions:target.permissions, active:target.active, display_name:target.displayName, scope_all:target.scopeAll, scope_sectors:target.scopeSectors};
+  const oldRecord = {role:target.role, permissions:target.basePermissions||target.permissions, active:target.active, display_name:target.displayName, scope_all:target.scopeAll, scope_sectors:target.scopeSectors};
   const newRecord = {...oldRecord, ...(scope||{})};
   if(updates.role !== undefined) newRecord.role = payload.role;
   if(updates.permissions !== undefined) newRecord.permissions = updates.permissions;
@@ -7783,19 +8094,20 @@ const SCREEN_PERMS = {
   'pricing':         ['can_use_pricing'],
   'entry':           ['can_enter_prices','can_manage_items'],
   'suppliers':       ['can_view_suppliers'],
-  'registrations':   ['can_review_registrations'],
+  'registrations':   ['can_view_registrations'],
   'reports':         ['can_view_reports'],
   'analytics':       ['can_view_analytics'],
   'ai':              ['can_use_ai'],
   'agents':          ['can_use_ai'],
+  'users':           ['can_manage_users'],
 };
 // شاشات كلّها أسعار: لا معنى لها ولا بيانات لمن لا يرى المبالغ (الخادم لا يعطيه).
 const PRICE_SCREENS = ['items','history','pricing','entry'];
 const SCREEN_LABELS = { 'dashboard':'لوحة التحكم','purchase-orders':'أوامر الشراء','pr':'طلبات الشراء','items':'الأصناف',
   'history':'السجل السعري','pricing':'التسعير الذكي','entry':'إدخال الأسعار','suppliers':'الموردون','registrations':'تسجيل الموردين',
-  'reports':'التقارير','analytics':'التحليلات','ai':'المساعد الذكي'
+  'reports':'التقارير','analytics':'التحليلات','ai':'المساعد الذكي','users':'المستخدمون والصلاحيات'
 };
-const HOME_ORDER = ['dashboard','purchase-orders','pr','items','pricing','entry','history','suppliers','registrations','reports','analytics','ai'];
+const HOME_ORDER = ['dashboard','purchase-orders','pr','items','pricing','entry','history','suppliers','registrations','reports','analytics','ai','users'];
 function screenOpenFor(page, has){
   const keys = SCREEN_PERMS[page];
   if(!keys || !keys.some(has)) return false;
@@ -7841,10 +8153,12 @@ function hideEmptyNavLabels(){
 
 function navigate(page){
   // شاشة غير ممنوحة ⇒ يُعاد لمهبطه بدل شاشة فارغة أو خطأ صلاحية.
+  if(STATE.page==='users' && page!=='users' && !umLeaveOk()) return;
   if(!pageAllowed(page)) page = homePage();
   STATE.page = page;
   /* شاشة الطلبات لها بحثها الشامل — بحثٌ عامّ فوقه يُربك (حقلان متكدّسان بغرضين مختلفين). */
   document.body.classList.toggle('on-pr', page==='pr');
+  document.body.classList.toggle('on-users', page==='users');
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active', n.dataset.page===page));
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active', p.id==='page-'+page));
   navDrawer(false);
@@ -7862,6 +8176,7 @@ function navigate(page){
   if(page==='purchase-orders')renderPurchaseOrders();
   if(page==='reports')renderReportsCenter();
   if(page==='pr')renderPRPortal();
+  if(page==='users')renderUsersPage();
   a11yWire();   // الشاشات تُرسَم بـinnerHTML فتُفقد سمات الوصولية — يُعاد ربطها بعد الرسم
   mobileTableWrap();   // جداول عريضة ⇒ حاوية تمرير، وإلّا دفعت الصفحة أفقياً على الجوال
 }
@@ -7931,7 +8246,7 @@ async function tasksLoadCloud(){
   try{ supInviteTick(); }catch(e){}
   try{ receiptReminderTick(); }catch(e){}
   // طلبات الشراء التي يستطيع المستخدم البتّ فيها
-  if(typeof prLoadAll==='function' && pageAllowed('pr') && (hasPermission('can_approve_l1')||hasPermission('can_approve_l2')||hasPermission('can_manage_rfq')||hasPermission('can_verify_stock'))){
+  if(typeof prLoadAll==='function' && pageAllowed('pr') && (hasPermission('can_approve_l1')||hasPermission('can_approve_l2')||hasPermission('can_manage_rfq'))){
     TASKS.prWanted = true;
     try{ await prLoadAll(); TASKS.prLoaded = true; }catch(e){ TASKS.prLoaded = false; }
   }
@@ -14967,7 +15282,7 @@ function prStatusBadge(s){
 function prCloudReady(){ return !!(window.CLOUD && CLOUD.enabled && CLOUD.client); }
 // بوّابة واحدة للصلاحيات كلّها — تبقى الدالّة اسماً لمستدعيها.
 function prPermStrict(key){ return hasPermission(key); }
-const PR_TEAM_KEYS = ['can_approve_l1','can_approve_l2','can_manage_rfq','can_verify_stock'];
+const PR_TEAM_KEYS = ['can_approve_l1','can_approve_l2','can_manage_rfq'];
 // من يرى أكثر من طلباته: فريق الاعتماد والمشتريات، ومن مُنِح طلبات قطاعه (والخادم يحدّها بالقطاع).
 function prCanSeeAll(){ return PR_TEAM_KEYS.some(prPermStrict) || prPermStrict('can_view_sector_pr'); }
 
@@ -15056,7 +15371,7 @@ async function prLoadAll(){
       __prUsers = (users||[]).filter(u=>u && u.active!==false);
       const prs = prAssemble((allPrs||[]).filter(prIsRequestRow),
         { items, msgs, approvals, attachments, poLinks, allocations });
-      STATE.purchaseRequests = prs;
+      STATE.purchaseRequests = ACCESS_PREVIEW ? prs.filter(previewSeesRequest) : prs;
       STATE.departments = depts||[];
       STATE.prTemplates = (tpls||[]).filter(t=>t && t.active!==false);
       __prLoaded = true;
@@ -15395,7 +15710,7 @@ async function buildPRReport(opts){
   return printDocOpen({compactHeader:true, signature:false, eyebrow:'AL-DEYABI GROUP · PURCHASE REQUESTS', title:'تقرير طلبات الشراء', subtitle:'حالة الطلبات لدى المشتريات'}, body);
 }
 
-// إدارة الأقسام (داخل البوابة — لمن يملك can_manage_users)
+// إدارة الأقسام (لمن يملك can_manage_departments — نظيرها في القاعدة pr_manage_workflows)
 function prDeptsHTML(){
   const userOpts = (u)=> ['<option value="">— بلا —</option>'].concat((__prUsers||[]).map(x=>`<option value="${escapeAttr(x.username)}"${u===x.username?' selected':''}>${escapeHtml(x.display_name||x.username)}</option>`)).join('');
   const sectorOpts = (s)=> ['<option value="">—</option>'].concat((PO_ENUMS?.sector||[]).map(x=>`<option value="${escapeAttr(x)}"${s===x?' selected':''}>${escapeHtml(x)}</option>`)).join('');
@@ -15442,8 +15757,9 @@ async function prDeptSetManager(id, mgr){
   }catch(e){ toast('error','تعذّر', e.message); }
 }
 async function prDeptDelete(id){
-  if(!confirm('حذف القسم «'+id+'»؟')) return;
-  try{ const {error}=await CLOUD.client.from('proc_departments').delete().eq('id',id); if(error) throw error;
+  // القسم يُعطَّل ولا يُمحى: طلباتٌ سابقة تشير إليه، والقاعدة ترفض حذفه أصلاً (كان الزرّ يفشل دائماً).
+  if(!confirm('حذف القسم «'+id+'» من القوائم؟ الطلبات السابقة تبقى كما هي.')) return;
+  try{ const {error}=await CLOUD.client.from('proc_departments').update({active:false}).eq('id',id); if(error) throw error;
     toast('success','تم الحذف','حُذف القسم'); __prLoaded=false; await prLoadAll(); renderPRPortal();
   }catch(e){ toast('error','تعذّر', e.message); }
 }
@@ -15854,7 +16170,7 @@ function prWorkspaceHTML({view,mode,requests,selected,canCreatePR}){
         ${prWorkspaceNavButton(mode,'track','list','تتبّع الطلبات',live)}
         ${prWorkspaceNavButton(mode,'discussion','chat','المناقشات',discussed)}
         ${prWorkspaceNavButton(mode,'reports','printer','المحاضر',0)}
-        ${hasPermission('can_manage_users')?prWorkspaceNavButton(mode,'settings','gear','الإعدادات',0):''}
+        ${hasPermission('can_manage_departments')?prWorkspaceNavButton(mode,'settings','gear','الإعدادات',0):''}
       </nav>
       <aside class="pr-work-queue" aria-label="قائمة عمل الطلبات">${prWorkspaceQueueInnerHTML({mode,requests,selected,view})}</aside>
       <main class="pr-work-detail">${prWorkspaceDetailHTML(selected,view,mode)}</main>
@@ -19050,7 +19366,7 @@ function reportsCatalog(){
       fields:[], run:()=>buildRFQStatusReport() },
 
     /* ===== التسجيلات ===== */
-    { group:'التسجيلات', perm:'can_review_registrations', icon:'<path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
+    { group:'التسجيلات', perm:'can_view_registrations', icon:'<path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
       title:'تقرير طلبات تسجيل الموردين', desc:'طلبات انضمام الموردين وحالاتها وبيانات التواصل (يتطلب اتصالاً سحابياً).',
       fields:[
         {type:'select', key:'status', label:'الحالة', html:regStatusOpts},
@@ -19244,112 +19560,105 @@ async function reportRun(idx){
 /* ============================================================ */
 let __userFormMode = 'add'; // 'add' or 'edit'
 let __userFormTarget = null; // username being edited
+/* حالة شاشة المستخدمين. `role`: الدور المختار في المحرّر. `base`: ما هو محفوظ، لتُحسَب عليه التغييرات. */
+const UM = { tab:'users', users:{}, roles:[], filter:'all', q:'', role:null, temp:{}, base:null, roleKey:null, roleBase:null, audit:null };
 
 async function openUserManagement(){
   if(!requirePermission('can_manage_users', 'إدارة المستخدمين')) return;
-  if(!window.CLOUD || !CLOUD.enabled){
-    toast('error', 'غير متصل', 'يجب الاتصال بالسحابة أولاً لإدارة المستخدمين. لوحة المستخدمين تستخدم Supabase لمزامنة البيانات بين الأجهزة.');
-    return;
-  }
   closeModal('modal-settings');
-  setTimeout(async ()=>{
-    openModal('modal-users');
-    await renderUsersList();
-  }, 150);
+  navigate('users');
+}
+function umInitials(n){ return String(n||'؟').trim().split(/\s+/).slice(0,2).map(w => w.replace(/^(ال|م\.)/,'')[0] || '').join('') || '؟'; }
+function umToday(){ return new Date(Date.now() + 3*3600000).toISOString().slice(0,10); }   // الرياض
+function umDate(d){ return d ? new Date(d).toLocaleDateString('ar-SA-u-nu-latn-ca-gregory', {day:'numeric', month:'long', year:'numeric'}) : ''; }
+function umPermLabel(k, short){ const d = PERMISSION_DEFS.find(x => x.key === k); return d ? (short ? d.short : d.label) : k; }
+
+/* الأدوار من القاعدة. قاعدةٌ لم تُطبَّق عليها هجرتها ⇒ الأدوار المدمجة للقراءة والتطبيق فقط. */
+async function fetchAccessRoles(){
+  try{
+    const { data, error } = await CLOUD.client.from('proc_access_roles').select('*').order('sort');
+    if(error) throw error;
+    if(data && data.length) return data.map(r => ({ key:r.key, label:r.name, hint:r.hint||'', scope:r.scope, profile:r.profile,
+      on:Object.keys(r.permissions||{}).filter(k => r.permissions[k] === true && PERMISSION_KEYS.includes(k)), stored:true }));
+  }catch(e){ console.warn('[roles]', e?.message); }
+  return ROLE_PRESETS.filter(p => p.key !== 'none').map(p => ({...p}));
+}
+function umRole(key){ return UM.roles.find(r => r.key === key) || null; }
+/* الفرق بين ما يملكه وما يعطيه دوره — الاستثناءات التي خُصّ بها. */
+function umRoleDelta(perms, role){
+  const on = new Set(role ? role.on : []);
+  return { plus: PERMISSION_KEYS.filter(k => perms[k] === true && !on.has(k)), minus: PERMISSION_KEYS.filter(k => perms[k] !== true && on.has(k)) };
+}
+// أقرب دور لمن لا دور له: الأقلّ فرقاً، ولا يُقترَح إن كان الفرق أكبر من نصفه.
+function umNearestRole(perms){
+  const n = PERMISSION_KEYS.filter(k => perms[k] === true).length; if(!n) return null;
+  const best = UM.roles.map(r => { const d = umRoleDelta(perms, r); return { r, d, n:d.plus.length + d.minus.length }; }).sort((a,b) => a.n - b.n)[0];
+  return best && best.n <= Math.max(3, n/2) ? best : null;
 }
 
+/* ── الشاشة ── */
+async function renderUsersPage(){
+  const root = document.getElementById('page-users'); if(!root) return;
+  if(!window.CLOUD || !CLOUD.enabled){ document.getElementById('users-count').textContent = 'يلزم الاتصال بالسحابة لإدارة المستخدمين.'; return; }
+  renderUserFormPermissions();
+  const [users, roles] = await Promise.all([fetchCloudUsers(true), fetchAccessRoles()]);
+  UM.users = users || {}; UM.roles = roles;
+  const deps = await umDepartments();
+  const sel = document.getElementById('uf-pr-department');
+  if(sel){ const v = sel.value; sel.innerHTML = '<option value="">يُحدَّد من القطاع</option>' + deps.map(d => `<option value="${escapeAttr(d.id)}">${escapeHtml(d.name_ar||d.id)}</option>`).join(''); sel.value = v; }
+  umTab(UM.tab);
+}
+async function umDepartments(){
+  if(!(STATE.departments||[]).length){ try{ const r = await CLOUD.client.from('proc_departments').select('*').eq('active',true).order('name_ar'); STATE.departments = r.data||[]; }catch(_){} }
+  return STATE.departments||[];
+}
+function umTab(tab){
+  if(tab !== UM.tab && !umLeaveOk()) return;
+  UM.tab = tab;
+  document.querySelectorAll('#um-tabs [data-umtab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.umtab === tab)));
+  document.querySelectorAll('#page-users [data-umpanel]').forEach(p => { p.hidden = p.dataset.umpanel !== tab; });
+  const all = Object.values(UM.users), finds = accessFindings(UM.users, STATE.departments||[]);
+  document.getElementById('users-count').textContent = `${arCountWord(all.filter(u => u.active).length, 'حساب واحد نشط', 'حسابان نشطان', 'حسابات نشطة', 'حساباً نشطاً')} · ${arCountWord(UM.roles.length, 'دور واحد', 'دوران', 'أدوار', 'دوراً')}`;
+  const badge = document.getElementById('um-findn'); if(badge){ badge.textContent = finds.length || ''; badge.hidden = !finds.length; }
+  if(tab === 'users') renderUsersList();
+  if(tab === 'roles') renderRolesTab();
+  if(tab === 'matrix') renderAccessMatrix();
+  if(tab === 'review') renderAccessReview();
+  if(tab === 'log') renderAccessLog();
+  umSyncBar();
+}
+
+/* ── قائمة المستخدمين ── */
+function umNeedsSetup(u){ return u.role !== 'admin' && u.active && (!u.scopeAll && !u.scopeSectors.length || !userAccessSummary(u.permissions, u.scopeSectors, u.scopeAll).screens.length); }
+function umListFiltered(){
+  const q = arNorm(UM.q);
+  return Object.values(UM.users).filter(u => {
+    if(UM.filter === 'active' && !u.active) return false;
+    if(UM.filter === 'off' && u.active) return false;
+    if(UM.filter === 'fix' && !umNeedsSetup(u)) return false;
+    return !q || arNorm([u.displayName, u.username, u.scopeSectors.join(' '), umRole(u.accessRole)?.label].join(' ')).includes(q);
+  }).sort((a,b) => (b.active - a.active) || (a.role === b.role ? 0 : a.role === 'admin' ? -1 : 1) || (a.displayName||'').localeCompare(b.displayName||'', 'ar'));
+}
 async function renderUsersList(){
-  const list = document.getElementById('users-list');
-  const countEl = document.getElementById('users-count');
-  list.innerHTML = '<div class="cmd-empty" style="padding:30px">يحمّل القائمة...</div>';
-  countEl.textContent = '— يحمّل...';
-
-  const users = await fetchCloudUsers(true);
-  if(!users){
-    list.innerHTML = '<div class="cmd-empty" style="padding:30px;color:var(--danger)">تعذر جلب المستخدمين من السحابة. تحقق من الاتصال.</div>';
-    countEl.textContent = '— خطأ';
-    return;
-  }
-
-  const arr = Object.values(users).sort((a,b) => {
-    if(a.role !== b.role) return a.role==='admin'?-1:1;
-    return (a.displayName||'').localeCompare(b.displayName||'');
-  });
-  countEl.textContent = `${arr.length} مستخدم · ${arr.filter(u=>u.role==='admin').length} مدير, ${arr.filter(u=>u.role==='user').length} مستخدم`;
-
-  if(!arr.length){
-    list.innerHTML = '<div class="cmd-empty" style="padding:30px">لا يوجد مستخدمون. اضغط "مستخدم جديد".</div>';
-    return;
-  }
-
-  const me = STATE.currentUser ? STATE.currentUser.username : null;
-  list.innerHTML = arr.map(u => {
-    const isMe = u.username === me;
-    const isAdminUser = u.role === 'admin';
-    const lastLoginStr = u.last_login
-      ? 'آخر دخول: ' + new Date(u.last_login).toLocaleString('ar-SA-u-nu-latn',{dateStyle:'short',timeStyle:'short'})
-      : 'لم يسجّل دخوله بعد';
-    const perms = u.permissions || {};
-    const acc = isAdminUser ? null : userAccessSummary(perms, u.scopeSectors, u.scopeAll);
-    const accHtml = isAdminUser
-      ? 'كل الشاشات وكل القطاعات'
-      : `<div><b>يرى:</b> ${acc.screens.length ? acc.screens.map(escapeHtml).join('، ') : '<span style="color:var(--danger)">لا شاشات ممنوحة</span>'}</div>`
-        + `<div><b>القطاعات:</b> ${acc.scope ? escapeHtml(acc.scope) : '<span style="color:var(--danger)">غير محدّدة — لا يرى أي أمر</span>'}</div>`
-        + `<div><b>يفعل:</b> ${acc.acts.length ? acc.acts.map(escapeHtml).join('، ') : 'مشاهدة فقط'}</div>`;
-    const statusBadge = u.active === false
-      ? '<span style="background:rgba(155,44,44,0.12);color:var(--danger);padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700">معطّل</span>'
-      : '<span style="background:rgba(45,106,79,0.12);color:var(--success);padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700">نشط</span>';
-    const roleBadge = isAdminUser
-      ? '<span style="background:rgba(196,162,101,0.25);color:#6d5328;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700">مدير</span>'
-      : '<span style="background:rgba(43,81,115,0.15);color:#2b5173;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700">مستخدم</span>';
-    const meBadge = isMe ? '<span style="background:rgba(184,146,74,0.4);color:#6d5328;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;margin-right:4px">أنت</span>' : '';
-
-    return `<div class="user-row" style="padding:14px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;background:${u.active===false?'rgba(155,44,44,0.03)':'var(--surface)'}">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
-        <div style="flex:1;min-width:0">
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap">
-            <strong style="font-size:15px;color:var(--ink)">${escapeHtml(u.displayName||u.username)}</strong>
-            <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);background:var(--surface-2);padding:2px 8px;border-radius:6px">${escapeHtml(u.username)}</span>
-            ${roleBadge}${statusBadge}${meBadge}
-          </div>
-          <div style="font-size:12px;color:var(--muted);margin-bottom:4px">${escapeHtml(lastLoginStr)}</div>
-          <div style="font-size:12px;color:var(--ink-2);line-height:1.8">${accHtml}</div>
-        </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
-          <button class="btn btn-ghost btn-sm" data-user-edit="${escapeHtml(u.username)}" title="تعديل">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 113 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-            تعديل
-          </button>
-          <button class="btn btn-ghost btn-sm" data-user-resetpw="${escapeHtml(u.username)}" title="تغيير كلمة السر">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-            كلمة سر
-          </button>
-          ${!isMe ? `<button class="btn btn-ghost btn-sm" data-user-toggle="${escapeHtml(u.username)}" title="${u.active===false?'تفعيل':'تعطيل'}">
-            ${u.active===false?'تفعيل':'تعطيل'}
-          </button>` : ''}
-          ${!isMe ? `<button class="btn btn-danger btn-sm" data-user-delete="${escapeHtml(u.username)}" title="حذف">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>
-            حذف
-          </button>` : ''}
-        </div>
-      </div>
-    </div>`;
-  }).join('');
-
-  // Wire up action buttons
-  list.querySelectorAll('[data-user-edit]').forEach(btn => {
-    btn.addEventListener('click', () => openUserForm('edit', btn.dataset.userEdit));
-  });
-  list.querySelectorAll('[data-user-resetpw]').forEach(btn => {
-    btn.addEventListener('click', () => promptResetPassword(btn.dataset.userResetpw));
-  });
-  list.querySelectorAll('[data-user-toggle]').forEach(btn => {
-    btn.addEventListener('click', () => toggleUserActive(btn.dataset.userToggle));
-  });
-  list.querySelectorAll('[data-user-delete]').forEach(btn => {
-    btn.addEventListener('click', () => confirmDeleteUser(btn.dataset.userDelete));
-  });
+  const list = document.getElementById('users-list'); if(!list) return;
+  const all = Object.values(UM.users);
+  const F = [['all','الكل',all.length],['active','نشط',all.filter(u=>u.active).length],['off','موقوف',all.filter(u=>!u.active).length],['fix','ناقص الضبط',all.filter(umNeedsSetup).length]];
+  document.getElementById('um-filters').innerHTML = F.filter(f => f[0] === 'all' || f[2]).map(([k,t,n]) =>
+    `<button type="button" aria-pressed="${UM.filter===k}" onclick="umSetFilter('${k}')">${t} ${n}</button>`).join('');
+  const rows = umListFiltered();
+  list.innerHTML = rows.map(u => {
+    const acc = userAccessSummary(u.permissions, u.scopeSectors, u.scopeAll);
+    const role = umRole(u.accessRole)?.label;
+    const sub = !u.active ? 'موقوف' : u.role === 'admin' ? 'مدير النظام'
+      : umNeedsSetup(u) ? (acc.screens.length ? 'بلا قطاع، لا يرى أي أمر' : 'بلا شاشات')
+      : `${role || arCountWord(acc.screens.length, 'شاشة واحدة', 'شاشتان', 'شاشات', 'شاشة')} · ${acc.scope}`;
+    return `<button type="button" class="um-row${u.active?'':' off'}" data-user-edit="${escapeAttr(u.username)}" aria-current="${__userFormMode==='edit' && __userFormTarget===u.username}">
+      <span class="um-av${u.role==='admin'?' adm':''}" aria-hidden="true">${escapeHtml(umInitials(u.displayName))}</span>
+      <span><b>${escapeHtml(u.displayName||u.username)}</b><span class="um-sub${u.active && umNeedsSetup(u)?' bad':''}">${escapeHtml(sub)}</span></span></button>`;
+  }).join('') || '<div class="um-hint" style="padding:14px 8px">لا يوجد مستخدم بهذا الوصف.</div>';
+  list.querySelectorAll('[data-user-edit]').forEach(b => b.addEventListener('click', () => openUserForm('edit', b.dataset.userEdit)));
 }
+function umSetFilter(k){ UM.filter = k; renderUsersList(); }
 
 /* ══════════ دعوة شخصية لموظفي الصيانة والتشغيل والمشتريات ══════════ */
 async function staffInviteOpen(){
@@ -19448,102 +19757,122 @@ async function staffInviteRevoke(){
   }catch(e){ out.innerHTML = `<div style="color:var(--danger)">${escapeHtml(e.message||'')}</div>`; }
 }
 
+/* ══════════ محرّر المستخدم ══════════ */
 async function openUserForm(mode, username){
-  __userFormMode = mode;
-  __userFormTarget = username || null;
-  document.getElementById('uf-error').style.display = 'none';
-  const eyebrow = document.getElementById('uf-eyebrow');
-  const title = document.getElementById('uf-title');
-  const usernameInput = document.getElementById('uf-username');
-  const displayInput = document.getElementById('uf-display');
-  const passInput = document.getElementById('uf-password');
-  const passHint = document.getElementById('uf-pass-hint');
-  const roleSel = document.getElementById('uf-role');
-  const prProfileSel=document.getElementById('uf-pr-profile');
-  const prDepartmentSel=document.getElementById('uf-pr-department');
-  const notifyEmailInput=document.getElementById('uf-notify-email');
-  const activeChk = document.getElementById('uf-active');
-  let departments=STATE.departments||[];
-  if(!departments.length){ try{ const r=await CLOUD.client.from('proc_departments').select('*').eq('active',true).order('name_ar'); departments=r.data||[]; STATE.departments=departments; }catch(_){} }
-  if(prDepartmentSel) prDepartmentSel.innerHTML='<option value="">— بلا إدارة محددة —</option>'+departments.map(d=>`<option value="${escapeAttr(d.id)}">${escapeHtml(d.name_ar||d.id)}</option>`).join('');
-
-  if(mode === 'add'){
-    eyebrow.textContent = 'إضافة مستخدم';
-    title.textContent = 'مستخدم جديد';
-    usernameInput.value = '';
-    usernameInput.disabled = false;
-    displayInput.value = '';
-    passInput.value = '';
-    passHint.textContent = '(مطلوبة للحساب الجديد)';
-    roleSel.value = 'user';
-    if(prProfileSel) prProfileSel.value='requester';
-    if(prDepartmentSel) prDepartmentSel.value='';
-    if(notifyEmailInput) notifyEmailInput.value='';
-    activeChk.checked = true;
-    // يبدأ فارغاً: لا صلاحية ولا نطاق بلا اختيار صريح.
-    setUserFormPermissions({}, 'user');
-    setUserFormScope([], false);
-  } else {
-    eyebrow.textContent = 'تعديل مستخدم';
-    title.textContent = 'تعديل: ' + username;
-    const users = await fetchCloudUsers(true);
-    const u = users && users[username];
-    if(!u){ toast('error','غير موجود','المستخدم غير موجود'); return; }
-    usernameInput.value = u.username;
-    usernameInput.disabled = true;
-    displayInput.value = u.displayName || '';
-    passInput.value = '';
-    passHint.textContent = '(اتركها فارغة للإبقاء على الحالية)';
-    roleSel.value = u.role;
-    if(prProfileSel) prProfileSel.value=u.prProfileKey||'requester';
-    if(prDepartmentSel) prDepartmentSel.value=u.departmentId||'';
-    if(notifyEmailInput) notifyEmailInput.value=u.notifyEmail||'';
-    activeChk.checked = u.active !== false;
-    setUserFormPermissions(u.permissions || {}, u.role);
-    setUserFormScope(u.scopeSectors, u.scopeAll);
-  }
-  closeModal('modal-users');
-  setTimeout(()=>openModal('modal-user-form'), 150);
+  if(STATE.page !== 'users'){ navigate('users'); if(STATE.page !== 'users') return; }
+  if(!umLeaveOk()) return;
+  if(UM.tab !== 'users'){ UM.base = null; umTab('users'); }
+  renderUserFormPermissions(); renderUserFormScope();
+  if(!UM.roles.length) UM.roles = await fetchAccessRoles();
+  if(!Object.keys(UM.users).length) UM.users = (await fetchCloudUsers(true)) || {};
+  await umDepartments();
+  const u = mode === 'edit' ? UM.users[username] : null;
+  if(mode === 'edit' && !u){ toast('error','غير موجود','المستخدم غير موجود'); return; }
+  __userFormMode = mode; __userFormTarget = u ? u.username : null;
+  const $ = id => document.getElementById(id);
+  const me = STATE.currentUser?.username;
+  $('uf-error').style.display = 'none'; $('um-created').hidden = true;
+  $('uf-title').textContent = u ? (u.displayName || u.username) : 'مستخدم جديد';
+  $('uf-eyebrow').textContent = u ? `${u.username}${u.username === me ? ' · حسابك' : ''} · ${u.last_login ? 'آخر دخول ' + umDate(u.last_login) : 'لم يدخل بعد'}` : 'لا يرى شيئاً حتى تمنحه';
+  $('um-av').textContent = u ? umInitials(u.displayName) : '+';
+  $('um-av').classList.toggle('adm', !!u && u.role === 'admin');
+  $('uf-username').value = u ? u.username : ''; $('uf-username').disabled = !!u;
+  $('uf-display').value = u ? u.displayName || '' : '';
+  $('uf-password').value = '';
+  $('uf-pass-hint').textContent = u ? 'كلمة مرور جديدة (فارغة = لا تتغيّر)' : 'كلمة المرور (6 أحرف على الأقل)';
+  $('uf-role').value = u ? u.role : 'user'; $('uf-role').disabled = !!u && u.username === me || !isAdmin();
+  $('uf-pr-profile').value = (u && u.prProfileKey) || 'requester';
+  $('uf-pr-department').value = (u && u.departmentId) || '';
+  $('uf-notify-email').value = (u && u.notifyEmail) || '';
+  $('uf-active').checked = !u || u.active !== false; $('uf-active').disabled = !!u && u.username === me;
+  $('um-until').value = (u && u.accessUntil) || ''; $('um-until').min = umToday();
+  $('um-delete').hidden = !u || u.username === me;
+  $('um-copyfrom').innerHTML = '<option value="">اختر مستخدماً</option>' + Object.values(UM.users).filter(x => x.role !== 'admin' && x.username !== username)
+    .map(x => `<option value="${escapeAttr(x.username)}">${escapeHtml(x.displayName||x.username)}</option>`).join('');
+  $('um-permfilter').value = ''; umFilterPerms('');
+  UM.role = u ? u.accessRole || null : null;
+  UM.temp = {...((u && u.tempAccess) || {})};
+  setUserFormPermissions(u ? u.basePermissions : {}, u ? u.role : 'user');
+  setUserFormScope(u ? u.scopeSectors : [], u ? u.scopeAll : false);
+  UM.base = umReadForm();
+  $('um-empty').hidden = true; $('um-editor').hidden = false; $('um-side').hidden = false;
+  document.querySelector('.um-layout').classList.add('has-side');
+  document.getElementById('page-users').classList.add('editing');
+  renderUsersList(); ufSummary(); renderUserHistory(u);
+  if(mode === 'add') $('uf-display').focus();
+}
+function umCloseEditor(){
+  UM.base = null; __userFormTarget = null; __userFormMode = 'add';
+  document.getElementById('um-editor').hidden = true; document.getElementById('um-side').hidden = true;
+  document.getElementById('um-empty').hidden = false;
+  document.querySelector('.um-layout').classList.remove('has-side');
+  document.getElementById('page-users').classList.remove('editing');
+  umSyncBar(); renderUsersList();
 }
 
-/* ── نموذج «ماذا يرى وماذا يفعل» ── */
-function ufPermBoxes(){ return [...document.querySelectorAll('#uf-perms-grid input[data-perm]')]; }
-function ufPermBox(key){ return document.querySelector(`#uf-perms-grid input[data-perm="${key}"]`); }
-
-// يبني الشبكة مرّة واحدة: الشاشات أوّلاً ثمّ الأفعال مجمَّعةً بشاشتها.
+/* ── مصفوفة الصلاحيات: صفٌّ لكل شاشة، مفتاحُ فتحها ثمّ ما يُفعَل فيها ── */
+function ufPermBoxes(root){ return [...document.querySelectorAll((root||'#uf-perms-grid') + ' input[data-perm]')]; }
+function ufPermBox(key, root){ return document.querySelector(`${root||'#uf-perms-grid'} input[data-perm="${key}"]`); }
+function permMatrixHTML(){
+  return PERM_GROUPS.map(g => {
+    const acts = PERMISSION_DEFS.filter(d => d.cat === g.key && d.key !== g.view);
+    return `<div class="um-g" data-group="${g.key}">
+      <div class="um-gh">${g.view
+        ? `<label class="um-sw"><input type="checkbox" data-perm="${g.view}"><i></i><span>${escapeHtml(g.t)}</span></label>`
+        : `<strong>${escapeHtml(g.t)}</strong>`}<small>${escapeHtml(g.d)}</small></div>
+      <div class="um-ga">${acts.map(d => `<label class="um-chip" data-chip="${d.key}"><input type="checkbox" data-perm="${d.key}"><span>${escapeHtml(d.label)}</span></label>`).join('')
+        || '<span class="um-noact">مشاهدة فقط</span>'}</div></div>`;
+  }).join('');
+}
+// يبني المصفوفة مرّة واحدة ويربط مستمعاتها.
 function renderUserFormPermissions(){
   const grid = document.getElementById('uf-perms-grid');
   if(!grid || grid.dataset.built === '1') return;
-  const cats = [...new Set(PERMISSION_DEFS.map(d => d.cat))];
-  grid.innerHTML = cats.map(cat => `
-    <div class="uf-box${cat === PERM_CAT_SCREENS ? ' uf-screens' : ''}">
-      <div class="uf-box-t">${escapeHtml(cat === PERM_CAT_SCREENS ? cat : 'ما يفعله: ' + cat)}</div>
-      <div class="uf-grid">
-        ${PERMISSION_DEFS.filter(d => d.cat === cat).map(d =>
-          `<label><input type="checkbox" data-perm="${d.key}"> <span>${escapeHtml(d.label)}</span></label>`).join('')}
-      </div>
-    </div>`).join('');
+  grid.innerHTML = permMatrixHTML();
   grid.addEventListener('change', e => { const k = e.target?.dataset?.perm; if(k){ ufApplyNeeds(k, e.target.checked); ufSummary(); } });
-  const host = document.getElementById('uf-presets');
-  if(host){
-    host.innerHTML = `<div class="uf-box"><div class="uf-box-t">ابدأ من دور جاهز ثمّ عدّل ما تشاء</div>
-      <div class="uf-preset-row">${ROLE_PRESETS.map(p =>
-        `<button type="button" class="btn btn-ghost btn-sm" data-uf-preset="${escapeAttr(p.key)}">${escapeHtml(p.label)}</button>`).join('')}</div>
-      <div id="uf-preset-hint" style="margin-top:8px"></div></div>`;
-    host.querySelectorAll('[data-uf-preset]').forEach(b => b.addEventListener('click', () => applyUserFormPreset(b.dataset.ufPreset)));
-  }
-  document.getElementById('uf-pr-profile')?.addEventListener('change', e => ufApplyProfile(e.target.value));
   grid.dataset.built = '1';
+  const on = (id, ev, fn) => document.getElementById(id)?.addEventListener(ev, fn);
+  on('uf-pr-profile','change', e => ufApplyProfile(e.target.value));
+  on('uf-role','change', e => { setUserFormPermissions(e.target.value === 'admin' ? DEFAULT_PERMISSIONS.admin : (UM.base?.permissions || {}), e.target.value); });
+  ['uf-display','uf-username','uf-password','uf-notify-email','um-until'].forEach(id => on(id,'input', umSyncBar));
+  ['uf-pr-department','uf-active'].forEach(id => on(id,'change', umSyncBar));
+  on('uf-active','change', umActiveText);
+  on('um-search','input', e => { UM.q = e.target.value; renderUsersList(); });
+  on('um-permfilter','input', e => umFilterPerms(e.target.value));
+  on('um-copyfrom','change', e => { umCopyFrom(e.target.value); e.target.value = ''; });
+  on('um-genpass','click', () => { const p = umGenPassword(); document.getElementById('uf-password').value = p; umSyncBar(); });
+  on('um-revert','click', umRevert);
+  on('um-back','click', () => { if(umLeaveOk()) umCloseEditor(); });
+  on('um-preview','click', () => startAccessPreview());
+  on('um-delete','click', () => confirmDeleteUser(__userFormTarget));
+  on('um-tempadd','click', umTempAdd);
+  on('uf-presets','click', e => { const b = e.target.closest('[data-uf-preset]'); if(b) applyUserFormPreset(b.dataset.ufPreset); });
+  on('um-tabs','click', e => { const b = e.target.closest('[data-umtab]'); if(b) umTab(b.dataset.umtab); });
+}
+function umActiveText(){ const c = document.getElementById('uf-active').checked; document.getElementById('um-active-t').textContent = c ? 'مفعّل، يستطيع الدخول' : 'موقوف، لا يستطيع الدخول'; }
+function umGenPassword(){
+  const A = 'abcdefghjkmnpqrstuvwxyz', B = 'ABCDEFGHJKMNPQRSTUVWXYZ', D = '23456789', all = A+B+D;
+  const r = n => { const x = new Uint32Array(1); crypto.getRandomValues(x); return x[0] % n; };
+  return [A,B,D].map(s => s[r(s.length)]).join('') + Array.from({length:9}, () => all[r(all.length)]).join('');
+}
+function umFilterPerms(q){
+  const k = arNorm(q);
+  document.querySelectorAll('#uf-perms-grid .um-g').forEach(g => {
+    const chips = [...g.querySelectorAll('.um-chip')], head = arNorm(g.querySelector('.um-gh').textContent).includes(k);
+    let any = head;
+    chips.forEach(c => { const m = !k || head || arNorm(c.textContent).includes(k); c.hidden = !m; any = any || m; });
+    g.hidden = !!k && !any;
+  });
 }
 
 // «إنشاء أمر» يلزمه رؤية الأوامر: التحديد يجرّ ما يلزمه، والسحب يسحب ما يعتمد عليه.
-function ufApplyNeeds(key, on){
+function ufApplyNeeds(key, on, root){
   const seen = new Set();
   const walk = (k, v) => {
     if(seen.has(k)) return; seen.add(k);
-    const cb = ufPermBox(k); if(cb) cb.checked = v;
+    const cb = ufPermBox(k, root); if(cb) cb.checked = v;
     if(v) (PERM_NEEDS[k] || []).forEach(n => walk(n, true));
-    else Object.keys(PERM_NEEDS).filter(x => PERM_NEEDS[x].includes(k) && ufPermBox(x)?.checked).forEach(x => walk(x, false));
+    else Object.keys(PERM_NEEDS).filter(x => PERM_NEEDS[x].includes(k) && ufPermBox(x, root)?.checked).forEach(x => walk(x, false));
   };
   walk(key, !!on);
 }
@@ -19556,19 +19885,26 @@ function ufApplyProfile(profile){
   ufSummary();
 }
 
-/* يطبّق قالب دور: **كل** المربّعات ونوع النطاق والوظيفة — ولا يحفظ شيئاً. */
+/* يطبّق دوراً: **كل** المربّعات ونوع النطاق والوظيفة — ولا يحفظ شيئاً. */
 function applyUserFormPreset(key){
-  const p = ROLE_PRESETS.find(x => x.key === key);
+  const p = key === 'none' ? ROLE_PRESETS.find(x => x.key === 'none') : (umRole(key) || ROLE_PRESETS.find(x => x.key === key));
   if(!p) return;
   const on = new Set(p.on);
   ufPermBoxes().forEach(cb => { cb.checked = on.has(cb.dataset.perm); });
+  UM.role = key === 'none' ? null : key;
   const prof = document.getElementById('uf-pr-profile'); if(prof) prof.value = p.profile;
   const all = document.getElementById('uf-scope-all'), sec = document.getElementById('uf-scope-sectors');
   if(all) all.checked = p.scope === 'all';
   if(sec) sec.checked = p.scope === 'sectors';
-  const hint = document.getElementById('uf-preset-hint');
-  if(hint) hint.textContent = `«${p.label}»: ${p.hint}` + (p.scope === 'sectors' ? ' — حدِّد قطاعه أدناه.' : '');
   ufScopeSync(); ufSummary();
+}
+function umCopyFrom(username){
+  const u = UM.users[username]; if(!u) return;
+  ufPermBoxes().forEach(cb => { cb.checked = u.basePermissions[cb.dataset.perm] === true; });
+  UM.role = u.accessRole || null;
+  document.getElementById('uf-pr-profile').value = u.prProfileKey || 'requester';
+  setUserFormScope(u.scopeSectors, u.scopeAll);
+  toast('info','نُسخت الصلاحيات',`من ${u.displayName||u.username}. راجع القطاعات ثمّ احفظ.`);
 }
 
 // القيمة الفعّالة لمفتاح — نفس دلالة hasPermission: صريحة أو ممنوعة.
@@ -19578,19 +19914,18 @@ function effectivePerm(perms, key, role){
 function setUserFormPermissions(p, role){
   renderUserFormPermissions();
   ufPermBoxes().forEach(cb => { cb.checked = effectivePerm(p, cb.getAttribute('data-perm'), role); });
-  const hint = document.getElementById('uf-preset-hint'); if(hint) hint.textContent = '';
   const isAdm = role === 'admin';
   const acc = document.getElementById('uf-access'), note = document.getElementById('uf-admin-note');
   if(acc) acc.hidden = isAdm; if(note) note.hidden = !isAdm;
-  ufSummary();
+  umActiveText(); ufSummary();
 }
 
-// شبكة القطاعات — من PO_ENUMS.sector (مصدر واحد للقطاعات في النظام).
+// القطاعات — من PO_ENUMS.sector (مصدر واحد للقطاعات في النظام).
 function renderUserFormScope(){
   const grid = document.getElementById('uf-scope-grid');
   if(!grid || grid.dataset.built === '1') return;
   grid.innerHTML = (PO_ENUMS.sector || []).map(sec =>
-    `<label><input type="checkbox" data-scope="${escapeAttr(sec)}"> <span>${escapeHtml(sec)}</span></label>`).join('');
+    `<label class="um-chip"><input type="checkbox" data-scope="${escapeAttr(sec)}"><span>${escapeHtml(sec)}</span></label>`).join('');
   // تحديد قطاع = اختيار «قطاعات محدَّدة» (لا مربّعات محدَّدة بلا أثر).
   grid.addEventListener('change', () => { const r = document.getElementById('uf-scope-sectors'); if(r) r.checked = true; ufScopeSync(); ufSummary(); });
   document.querySelectorAll('input[name="uf-scope"]').forEach(r => r.addEventListener('change', () => { ufScopeSync(); ufSummary(); }));
@@ -19598,7 +19933,6 @@ function renderUserFormScope(){
 }
 function ufScopeSync(){
   const all = !!document.getElementById('uf-scope-all')?.checked;
-  document.getElementById('uf-scope-grid')?.classList.toggle('off', all);
   if(all) document.querySelectorAll('#uf-scope-grid input[data-scope]').forEach(cb => { cb.checked = false; });
 }
 function setUserFormScope(list, all){
@@ -19616,12 +19950,33 @@ function readUserFormScope(){
   if(readUserFormScopeAll()) return [];
   return [...document.querySelectorAll('#uf-scope-grid input[data-scope]')].filter(cb => cb.checked).map(cb => cb.getAttribute('data-scope'));
 }
-
 function readUserFormPermissions(){
   renderUserFormPermissions();
   const out = {};
   ufPermBoxes().forEach(cb => { out[cb.getAttribute('data-perm')] = cb.checked; });
   return out;
+}
+
+/* ── صلاحية مؤقتة: تعمل حتى آخر يومها ثمّ تسقط وحدها، بلا تذكّر ولا سحب يدويّ ── */
+function umTempAdd(){
+  const k = document.getElementById('um-tempkey').value, d = document.getElementById('um-tempdate').value;
+  if(!k || !d){ toast('info','ناقص','اختر الصلاحية وآخر يوم تعمل فيه.'); return; }
+  if(d < umToday()){ toast('error','تاريخ ماضٍ','اختر اليوم أو بعده.'); return; }
+  UM.temp = {...UM.temp, [k]:d}; ufSummary();
+}
+function umTempRemove(k){ const t = {...UM.temp}; delete t[k]; UM.temp = t; ufSummary(); }
+function umRenderTemp(perms){
+  const host = document.getElementById('um-templist'); if(!host) return;
+  const today = umToday();
+  host.innerHTML = Object.entries(UM.temp).map(([k,d]) => `<div class="um-tempi"><b>${escapeHtml(umPermLabel(k))}</b>
+    <span>${d < today ? 'انتهت في ' : 'حتى '}${escapeHtml(umDate(d))}</span>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="umTempRemove('${escapeAttr(k)}')">سحب</button></div>`).join('');
+  const sel = document.getElementById('um-tempkey'), v = sel.value;
+  sel.innerHTML = '<option value="">اختر صلاحية</option>' + PERM_GROUPS.filter(g => g.key !== 'admin').map(g => {
+    const o = PERMISSION_DEFS.filter(d => d.cat === g.key && !perms[d.key] && !(d.key in UM.temp)).map(d => `<option value="${d.key}">${escapeHtml(d.label)}</option>`).join('');
+    return o ? `<optgroup label="${escapeAttr(g.t)}">${o}</optgroup>` : ''; }).join('');
+  sel.value = v; if(sel.selectedIndex < 0) sel.value = '';
+  const date = document.getElementById('um-tempdate'); date.min = today;
 }
 
 /* ماذا سيرى؟ — من الدالّة نفسها التي تحكم الشاشات، لا من وصفٍ موازٍ. */
@@ -19632,143 +19987,394 @@ function userAccessSummary(perms, sectors, all){
   const scope = all ? 'كل القطاعات' : (normScopeSectors(sectors).join('، ') || '');
   return { screens, acts, scope };
 }
+function umReadForm(){
+  const v = id => (document.getElementById(id)?.value || '').trim();
+  return { username:v('uf-username'), displayName:v('uf-display'), role:document.getElementById('uf-role').value, prProfileKey:v('uf-pr-profile'),
+    departmentId:v('uf-pr-department') || null, notifyEmail:v('uf-notify-email').toLowerCase(), active:document.getElementById('uf-active').checked,
+    permissions:readUserFormPermissions(), scopeSectors:readUserFormScope(), scopeAll:readUserFormScopeAll(),
+    accessRole:UM.role, tempAccess:{...UM.temp}, accessUntil:v('um-until') || null };
+}
+/* التغييرات بين المحفوظ والمعروض، بالاسم: ما سيُمنَح وما سيُسحَب. */
+function umDiff(a, b){
+  const out = { grant:[], revoke:[], other:[] }; if(!a || !b) return out;
+  if(b.role !== 'admin'){
+    // ما يسري على كل الشاشات أوّلاً (المبالغ خاصّةً): أثره أوسع من أن يختفي خلف «وأخرى».
+    const wide = k => PERMISSION_DEFS.find(d => d.key === k).cat === 'shared' ? 0 : 1;
+    [...PERMISSION_KEYS].sort((x,y) => wide(x) - wide(y)).forEach(k => { const x = a.role === 'admin' || a.permissions[k] === true, y = b.permissions[k] === true; if(x !== y) out[y ? 'grant' : 'revoke'].push(umPermLabel(k, true)); });
+    const s1 = a.scopeAll ? 'كل القطاعات' : a.scopeSectors.join('، '), s2 = b.scopeAll ? 'كل القطاعات' : b.scopeSectors.join('، ');
+    if(s1 !== s2) out.other.push('القطاعات: ' + (s2 || 'لا شيء'));
+    if(JSON.stringify(a.tempAccess) !== JSON.stringify(b.tempAccess)) out.other.push('الصلاحيات المؤقتة');
+    if(a.accessUntil !== b.accessUntil) out.other.push(b.accessUntil ? 'آخر يوم للحساب: ' + umDate(b.accessUntil) : 'الحساب بلا تاريخ انتهاء');
+    if(a.accessRole !== b.accessRole) out.other.push('الدور: ' + (umRole(b.accessRole)?.label || 'صلاحيات خاصة'));
+  }
+  if(a.role !== b.role) out.other.push(b.role === 'admin' ? 'يصبح مدير النظام' : 'لم يعد مدير النظام');
+  if(a.active !== b.active) out.other.push(b.active ? 'تفعيل الحساب' : 'إيقاف الحساب');
+  [['displayName','الاسم'],['notifyEmail','بريد الإشعارات'],['prProfileKey','الوظيفة'],['departmentId','القسم']].forEach(([k,t]) => { if((a[k]||'') !== (b[k]||'')) out.other.push(t); });
+  return out;
+}
+function umIsDirty(){
+  if(UM.tab === 'roles') return !!UM.roleBase && JSON.stringify(rlRead()) !== JSON.stringify(UM.roleBase);
+  if(!UM.base || UM.tab !== 'users') return false;
+  return JSON.stringify(umReadForm()) !== JSON.stringify(UM.base) || !!document.getElementById('uf-password')?.value;
+}
+function umLeaveOk(){ return !umIsDirty() || confirm('لديك تغييرات لم تُحفظ. تجاهلها؟'); }
+function umRevert(){
+  if(UM.tab === 'roles'){ rlOpen(UM.roleKey, true); return; }
+  UM.base = null; if(__userFormMode === 'edit') openUserForm('edit', __userFormTarget); else umCloseEditor();
+}
+function umSyncBar(){
+  const bar = document.getElementById('um-savebar'); if(!bar) return;
+  const dirty = umIsDirty();
+  bar.hidden = !dirty;
+  if(!dirty) return;
+  const host = document.getElementById('um-diff'), few = l => l.length > 5 ? l.slice(0,5).join('، ') + ` و${arCountWord(l.length-5,'واحدة أخرى','اثنتان أخريان','أخرى','أخرى')}` : l.join('، ');
+  let d, lead = '';
+  if(UM.tab === 'roles'){
+    const now = rlRead(), on = new Set(now.on), was = new Set(UM.roleBase.on), n = umMembers(UM.roleKey).length;
+    d = { grant:now.on.filter(k => !was.has(k)).map(k => umPermLabel(k,true)), revoke:UM.roleBase.on.filter(k => !on.has(k)).map(k => umPermLabel(k,true)), other:[] };
+    lead = UM.roleKey && n && (d.grant.length || d.revoke.length) ? `<div>يسري على ${arCountWord(n,'مستخدم واحد','مستخدمَين','مستخدمين','مستخدماً')}.</div>` : '';
+  } else d = __userFormMode === 'edit' ? umDiff(UM.base, umReadForm()) : { grant:[], revoke:[], other:['حساب جديد لم يُحفظ بعد'] };
+  host.innerHTML = lead
+    + (d.grant.length ? `<div><span class="g">يُمنَح:</span> ${escapeHtml(few(d.grant))}</div>` : '')
+    + (d.revoke.length ? `<div><span class="r">يُسحَب:</span> ${escapeHtml(few(d.revoke))}</div>` : '')
+    + (d.other.length ? `<div>${escapeHtml(few(d.other))}</div>` : '')
+    || 'تغييرات لم تُحفظ';
+}
 function ufSummary(){
   const el = document.getElementById('uf-summary'); if(!el) return;
-  const a = userAccessSummary(readUserFormPermissions(), readUserFormScope(), readUserFormScopeAll());
-  const miss = !a.screens.length ? 'لم تحدِّد أي شاشة — لن يرى شيئاً بعد الدخول.' : (!a.scope ? 'حدِّد قطاعه، أو اختر «كل القطاعات».' : '');
-  el.classList.toggle('warn', !!miss);
+  const perms = readUserFormPermissions(), sectors = readUserFormScope(), all = readUserFormScopeAll();
+  const live = {...perms}; Object.entries(UM.temp).forEach(([k,d]) => { if(d >= umToday()) live[k] = true; });
+  const adm = document.getElementById('uf-role')?.value === 'admin';
+  const a = userAccessSummary(adm ? DEFAULT_PERMISSIONS.admin : live, sectors, all || adm);
+  const miss = !a.screens.length ? 'لم تحدِّد أي شاشة، فلن يرى شيئاً بعد الدخول.' : (!a.scope ? 'حدِّد قطاعه، أو اختر «كل القطاعات».' : '');
   if(!miss){ const er = document.getElementById('uf-error'); if(er) er.style.display = 'none'; }   // رسالة «حدّد…» تزول بزوال سببها
-  el.innerHTML = `<div class="uf-box-t">ماذا سيرى هذا المستخدم؟</div>`
-    + (a.screens.length ? `<div><b>الشاشات (${a.screens.length}):</b> ${a.screens.map(escapeHtml).join('، ')}</div>` : '')
-    + (a.scope ? `<div><b>القطاعات:</b> ${escapeHtml(a.scope)}</div>` : '')
-    + (a.screens.length ? `<div><b>ما يفعله:</b> ${a.acts.length ? a.acts.map(escapeHtml).join('، ') : 'مشاهدة فقط'}</div>` : '')
-    + (miss ? `<div>${escapeHtml(miss)}</div>` : '');
+  el.classList.toggle('warn', !!miss);
+  el.innerHTML = `<h3>ماذا سيرى؟</h3>`
+    + `<div class="um-mini${a.screens.length ? '' : ' none'}">${(a.screens.length ? a.screens : ['لا شاشات']).map(x => `<div>${escapeHtml(x)}</div>`).join('')}</div>`
+    + (miss ? `<div class="um-warn">${escapeHtml(miss)}</div>` : '')
+    + `<dl>${a.scope ? `<div><dt>القطاعات</dt><dd>${escapeHtml(a.scope)}</dd></div>` : ''}
+        <div><dt>المبالغ والأسعار</dt><dd>${adm || live.can_view_amounts ? 'تظهر له' : 'محجوبة عنه'}</dd></div>
+        ${a.screens.length ? `<div><dt>ما يفعله</dt><dd>${a.acts.length ? a.acts.map(escapeHtml).join('، ') : 'مشاهدة فقط'}</dd></div>` : ''}</dl>`;
+  // الدور واستثناءاته
+  const role = umRole(UM.role), d = umRoleDelta(perms, role), hint = document.getElementById('uf-preset-hint');
+  const pres = document.getElementById('uf-presets');
+  if(pres) pres.innerHTML = [...UM.roles, ROLE_PRESETS.find(p => p.key === 'none')].map(p =>
+    `<button type="button" class="um-preset" data-uf-preset="${escapeAttr(p.key)}" aria-pressed="${p.key === UM.role}"><b>${escapeHtml(p.label)}</b><span>${escapeHtml(p.hint)}</span></button>`).join('');
+  if(hint){
+    const lst = l => escapeHtml(l.map(k => umPermLabel(k,true)).join('، '));
+    if(role) hint.innerHTML = (d.plus.length || d.minus.length)
+      ? `يختلف عن دوره${d.plus.length ? `. زيادة: <b>${lst(d.plus)}</b>` : ''}${d.minus.length ? `. دون: <b>${lst(d.minus)}</b>` : ''}. <button type="button" class="um-link" onclick="applyUserFormPreset('${escapeAttr(role.key)}')">أعده كدوره</button>`
+      : 'صلاحياته كدوره تماماً، ويتبعه إن عدّلته.';
+    else { const n = umNearestRole(perms); hint.innerHTML = n ? `صلاحيات خاصة بلا دور. الأقرب «${escapeHtml(n.r.label)}»${n.n ? ` بفرق ${n.n}` : ''}. <button type="button" class="um-link" onclick="umLinkRole('${escapeAttr(n.r.key)}')">اربطه به مع إبقاء صلاحياته</button>` : ''; }
+  }
+  document.querySelectorAll('#uf-perms-grid .um-chip').forEach(c => { const k = c.dataset.chip; c.classList.toggle('add', !!role && d.plus.includes(k)); c.classList.toggle('rem', !!role && d.minus.includes(k)); });
+  document.querySelectorAll('#uf-perms-grid .um-g').forEach(g => { const v = PERM_GROUPS.find(x => x.key === g.dataset.group)?.view; g.classList.toggle('closed', !!v && !perms[v]); });
+  umRenderTemp(perms); umSyncBar();
 }
+function umLinkRole(key){ UM.role = key; ufSummary(); }
 
 async function saveUserForm(){
+  if(UM.tab === 'roles') return rlSave();
   const errEl = document.getElementById('uf-error');
+  const fail = m => { errEl.textContent = m; errEl.style.display = 'block'; errEl.scrollIntoView?.({block:'center'}); };
   errEl.style.display = 'none';
-  const username = document.getElementById('uf-username').value.trim();
-  const displayName = document.getElementById('uf-display').value.trim();
-  const password = document.getElementById('uf-password').value;
-  const role = document.getElementById('uf-role').value;
-  const prProfileKey=document.getElementById('uf-pr-profile').value;
-  let departmentId=document.getElementById('uf-pr-department').value||null;
-  const notifyEmail=(document.getElementById('uf-notify-email')?.value||'').trim().toLowerCase();
-  const active = document.getElementById('uf-active').checked;
-  const permissions = readUserFormPermissions();
-  const scopeSectors = readUserFormScope(), scopeAll = readUserFormScopeAll();
-  if(role !== 'admin'){
-    const chk = userScopePayload(role, scopeSectors, scopeAll);
-    const noScreens = !userAccessSummary(permissions, scopeSectors, scopeAll).screens.length;
-    if(chk.error || noScreens){
-      errEl.textContent = noScreens ? 'حدّد شاشة واحدة على الأقل يراها المستخدم.' : chk.error;
-      errEl.style.display = 'block';
-      errEl.scrollIntoView?.({block:'center'});
-      return;
-    }
+  const f = umReadForm(), password = document.getElementById('uf-password').value;
+  if(!f.displayName) return fail('اكتب الاسم الكامل.');
+  if(__userFormMode === 'add' && !/^[A-Za-z0-9_.]{2,30}$/.test(f.username)) return fail('اسم الدخول: حروف إنجليزية وأرقام ونقطة، من حرفين إلى 30.');
+  if((__userFormMode === 'add' || password) && password.length < 6) return fail('كلمة المرور 6 أحرف على الأقل.');
+  if(f.role !== 'admin'){
+    const chk = userScopePayload(f.role, f.scopeSectors, f.scopeAll);
+    const noScreens = !userAccessSummary(f.permissions, f.scopeSectors, f.scopeAll).screens.length;
+    if(chk.error || noScreens) return fail(noScreens ? 'حدّد شاشة واحدة على الأقل يراها المستخدم.' : chk.error);
   }
-  if(notifyEmail && !/^[a-z0-9._%+-]+@aldeyabi\.com$/.test(notifyEmail)){
-    errEl.textContent='بريد المراسلة يجب أن يكون ضمن @aldeyabi.com';
-    errEl.style.display='block';
-    return;
-  }
+  if(f.notifyEmail && !/^[a-z0-9._%+-]+@aldeyabi\.com$/.test(f.notifyEmail)) return fail('بريد الإشعارات يجب أن يكون ضمن @aldeyabi.com');
   /* إدارات الطلبات تتبع قطاعاته: من حُصِر بقطاع يرفع طلباته لإدارته ولا يبقى «بلا إدارة»
      فيرفض الخادم أوّل طلب يرفعه. */
-  const sectorDeps = (STATE.departments||[]).filter(d => d.sector && scopeSectors.includes(d.sector)).map(d => d.id);
-  if(!departmentId && sectorDeps.length) departmentId = sectorDeps[0];
-  const departmentIds = [...new Set([departmentId, ...sectorDeps].filter(Boolean))];
-  const btn = document.getElementById('uf-save');
-  btn.disabled = true;
-  btn.textContent = 'جاري الحفظ...';
+  const sectorDeps = (STATE.departments||[]).filter(d => d.sector && f.scopeSectors.includes(d.sector)).map(d => d.id);
+  if(!f.departmentId && sectorDeps.length) f.departmentId = sectorDeps[0];
+  f.departmentIds = [...new Set([f.departmentId, ...sectorDeps].filter(Boolean))];
+  const btn = document.getElementById('uf-save'); btn.disabled = true; btn.textContent = 'يحفظ…';
   try{
-    let res;
-    if(__userFormMode === 'add'){
-      res = await createUser({username, displayName, password, role, active, permissions, scopeSectors, scopeAll, prProfileKey, departmentId, departmentIds});
-    } else {
-      const updates = {displayName, role, active, permissions, scopeSectors, scopeAll, prProfileKey, departmentId, departmentIds, notifyEmail};
-      if(password) updates.password = password;
-      res = await updateUser(__userFormTarget, updates);
-    }
-    if(res.ok){
-      // If admin edited THEIR OWN account, refresh the live session immediately
-      // (otherwise the new display name / permissions would only show after re-login).
-      const editedSelf = __userFormMode === 'edit'
-        && STATE.currentUser
-        && __userFormTarget === STATE.currentUser.username;
-      if(editedSelf){
-        await refreshCurrentUserSession();
-      }
-      closeModal('modal-user-form');
-      const msg = __userFormMode === 'add'
-        ? `تم إنشاء المستخدم "${username}" — يمكنه الآن تسجيل الدخول بكلمة السر التي حددتها`
-        : (editedSelf
-            ? 'تم تحديث حسابك — التغييرات سارية الآن'
-            : `تم تحديث بيانات "${__userFormTarget}" — تسري عليه خلال دقائق بلا إعادة دخول`);
-      toast('success', 'تم الحفظ', msg);
-      // Invalidate cache to force fresh read next login attempt
-      CLOUD_USERS_CACHE = null; CLOUD_USERS_LAST_FETCH = 0;
-      setTimeout(()=>{ openModal('modal-users'); renderUsersList(); }, 200);
-    } else {
-      errEl.textContent = res.error || 'فشل الحفظ';
-      errEl.style.display = '';
-    }
-  }catch(e){
-    errEl.textContent = e.message || 'خطأ غير متوقع';
-    errEl.style.display = '';
-  }finally{
-    btn.disabled = false;
-    btn.textContent = 'حفظ';
-  }
+    const isNew = __userFormMode === 'add';
+    const res = isNew ? await createUser({...f, password}) : await updateUser(__userFormTarget, {...f, ...(password ? {password} : {})});
+    if(!res.ok) return fail(res.error || 'تعذّر الحفظ');
+    if(!isNew && STATE.currentUser && __userFormTarget === STATE.currentUser.username) await refreshCurrentUserSession();
+    UM.base = null; UM.audit = null; CLOUD_USERS_CACHE = null; CLOUD_USERS_LAST_FETCH = 0;
+    UM.users = (await fetchCloudUsers(true)) || UM.users;
+    await openUserForm('edit', f.username);
+    toast('success', 'تم الحفظ', isNew ? `أُنشئ حساب ${f.displayName}.` : `تسري على ${f.displayName} خلال دقائق بلا إعادة دخول.`);
+    if(isNew) umShowCreated(f, password);
+  }catch(e){ fail(e.message || 'خطأ غير متوقع'); }
+  finally{ btn.disabled = false; btn.textContent = 'حفظ'; }
 }
-
-async function promptResetPassword(username){
-  const newPass = prompt(`أدخل كلمة سر جديدة للمستخدم "${username}" (6 أحرف على الأقل):`);
-  if(!newPass) return;
-  if(newPass.length < 6){ toast('error','قصيرة','كلمة السر يجب 6 أحرف على الأقل'); return; }
-  const res = await updateUser(username, {password: newPass});
-  if(res.ok){
-    const isSelf = STATE.currentUser && username === STATE.currentUser.username;
-    const msg = isSelf
-      ? 'تم تغيير كلمة السر. استخدمها في تسجيل الدخول التالي.'
-      : 'تم تغيير كلمة السر. سيستخدمها المستخدم عند الدخول التالي.';
-    toast('success', 'تم', msg);
-  } else {
-    toast('error','فشل', res.error||'تعذر التغيير');
-  }
-}
-
-async function toggleUserActive(username){
-  const users = await fetchCloudUsers(true);
-  const u = users && users[username];
-  if(!u) return;
-  const newState = u.active === false; // toggle
-  const action = newState ? 'تفعيل' : 'تعطيل';
-  if(!confirm(`${action} المستخدم "${u.displayName||username}"?`)) return;
-  const res = await updateUser(username, {active: newState});
-  if(res.ok){
-    toast('success','تم', `تم ${action} المستخدم`);
-    renderUsersList();
-  } else {
-    toast('error','فشل', res.error||'تعذر التغيير');
-  }
+function umShowCreated(f, password){
+  const box = document.getElementById('um-created');
+  box.innerHTML = `<b>الحساب جاهز.</b> سلّم ${escapeHtml(f.displayName)} بيانات الدخول، فلن تظهر كلمة المرور ثانيةً:<br>
+    اسم الدخول <code>${escapeHtml(f.username)}</code> وكلمة المرور <code>${escapeHtml(password)}</code>
+    <button type="button" class="btn btn-ghost btn-sm" id="um-copycreds">نسخ البيانات</button>`;
+  box.hidden = false; box.scrollIntoView?.({block:'center'});
+  document.getElementById('um-copycreds').addEventListener('click', () => copyToClipboard(`نظام المشتريات: ${location.origin}\nاسم الدخول: ${f.username}\nكلمة المرور: ${password}`));
 }
 
 async function confirmDeleteUser(username){
-  const users = await fetchCloudUsers(true);
-  const u = users && users[username];
-  if(!u) return;
-  if(!confirm(`هل تريد حذف المستخدم "${u.displayName||username}" نهائياً؟ هذا الإجراء لا يمكن التراجع عنه.`)) return;
-  if(!confirm('تأكيد أخير: متأكد؟')) return;
+  const u = UM.users[username]; if(!u) return;
+  const typed = prompt(`حذف حساب «${u.displayName||username}» نهائيّ ولا يُستعاد. الإيقاف يكفي غالباً.\nللتأكيد اكتب اسم الدخول: ${username}`);
+  if(typed === null) return;
+  if(typed.trim() !== username){ toast('info','لم يُحذف','الاسم المكتوب غير مطابق.'); return; }
   const res = await deleteUser(username);
-  if(res.ok){
-    toast('success','تم الحذف','تم حذف المستخدم');
-    renderUsersList();
-  } else {
-    toast('error','فشل', res.error||'تعذر الحذف');
-  }
+  if(!res.ok){ toast('error','تعذّر الحذف', res.error||''); return; }
+  toast('success','تم الحذف',`حُذف حساب ${u.displayName||username}.`);
+  UM.base = null; UM.users = (await fetchCloudUsers(true)) || {}; umCloseEditor(); umTab('users');
 }
 
+/* ══════════ الأدوار ══════════
+   الدور تعريفٌ واحد يتبعه أصحابه: تعديله يغيّرهم، وما خُصّ به مستخدم بعينه يبقى له. */
+function umMembers(key){ return Object.values(UM.users).filter(u => key && u.accessRole === key && u.role !== 'admin'); }
+function renderRolesTab(){
+  const grid = document.getElementById('rl-perms-grid');
+  if(grid.dataset.built !== '1'){
+    grid.innerHTML = permMatrixHTML(); grid.dataset.built = '1';
+    grid.addEventListener('change', e => { const k = e.target?.dataset?.perm; if(k){ ufApplyNeeds(k, e.target.checked, '#rl-perms-grid'); rlSync(); } });
+    ['rl-name','rl-hint'].forEach(id => document.getElementById(id).addEventListener('input', rlSync));
+    ['rl-scope','rl-profile'].forEach(id => document.getElementById(id).addEventListener('change', rlSync));
+  }
+  const can = isAdmin() && UM.roles.some(r => r.stored);
+  document.getElementById('rl-new').hidden = !can;
+  document.getElementById('rl-list').innerHTML = UM.roles.map(r => { const n = umMembers(r.key).length;
+    return `<button type="button" class="um-row" aria-current="${r.key === UM.roleKey}" onclick="rlOpen('${escapeAttr(r.key)}')"><span><b>${escapeHtml(r.label)}</b><span class="um-sub">${n ? arCountWord(n,'مستخدم واحد','مستخدمان','مستخدمين','مستخدماً') : 'بلا مستخدمين'}</span></span></button>`; }).join('');
+  if(!UM.roleBase) rlOpen((umRole(UM.roleKey) || UM.roles[0])?.key, true);
+}
+function rlOpen(key, force){
+  if(!force && !umLeaveOk()) return;
+  const r = key ? umRole(key) : { label:'', hint:'', scope:'sectors', profile:'requester', on:[] }; if(!r) return;
+  UM.roleKey = key || null;
+  document.getElementById('rl-title').textContent = key ? r.label : 'دور جديد';
+  document.getElementById('rl-name').value = r.label; document.getElementById('rl-hint').value = r.hint;
+  document.getElementById('rl-scope').value = r.scope; document.getElementById('rl-profile').value = r.profile;
+  const on = new Set(r.on); ufPermBoxes('#rl-perms-grid').forEach(cb => { cb.checked = on.has(cb.dataset.perm); });
+  const ro = !isAdmin() || (key && !r.stored);
+  document.querySelectorAll('#um-roleform input,#um-roleform select').forEach(x => { x.disabled = ro; });
+  document.getElementById('rl-note').textContent = ro ? 'تعديل الأدوار لمدير النظام وحده.' : '';
+  document.getElementById('rl-delete').hidden = ro || !key;
+  UM.roleBase = rlRead();
+  const mem = umMembers(key);
+  document.getElementById('rl-members').innerHTML = mem.map(u => { const d = umRoleDelta(u.basePermissions, r), n = d.plus.length + d.minus.length;
+    return `<button type="button" class="um-row" onclick="openUserForm('edit','${escapeAttr(u.username)}')"><span class="um-av" aria-hidden="true">${escapeHtml(umInitials(u.displayName))}</span><span><b>${escapeHtml(u.displayName)}</b><span class="um-sub">${n ? 'له ' + arCountWord(n,'استثناء واحد','استثناءان','استثناءات','استثناءً') : 'كالدور تماماً'}</span></span></button>`; }).join('')
+    || '<p class="um-hint">لا أحد على هذا الدور. أسنده من صفحة المستخدم.</p>';
+  renderRolesTab.__l = 0; document.querySelectorAll('#rl-list .um-row').forEach((b,i) => b.setAttribute('aria-current', String(UM.roles[i]?.key === key)));
+  umSyncBar();
+}
+function rlRead(){
+  const v = id => document.getElementById(id).value.trim();
+  return { label:v('rl-name'), hint:v('rl-hint'), scope:v('rl-scope'), profile:v('rl-profile'), on:ufPermBoxes('#rl-perms-grid').filter(c => c.checked).map(c => c.dataset.perm) };
+}
+function rlSync(){ document.querySelectorAll('#rl-perms-grid .um-g').forEach(g => { const v = PERM_GROUPS.find(x => x.key === g.dataset.group)?.view; g.classList.toggle('closed', !!v && !ufPermBox(v,'#rl-perms-grid').checked); }); umSyncBar(); }
+async function rlSave(){
+  const f = rlRead(); if(!f.label){ toast('error','اسم الدور مطلوب','اكتب اسماً يعرفه فريقك.'); return; }
+  const key = UM.roleKey || 'r_' + Date.now().toString(36);
+  const btn = document.getElementById('uf-save'); btn.disabled = true;
+  try{
+    const { data, error } = await CLOUD.client.rpc('proc_role_save', { p_key:key, p_name:f.label, p_hint:f.hint, p_scope:f.scope, p_profile:f.profile,
+      p_permissions:Object.fromEntries(f.on.map(k => [k,true])) });
+    if(error) throw error;
+    const n = (data?.members||[]).length;
+    toast('success','حُفظ الدور', n ? `تغيّرت صلاحيات ${arCountWord(n,'مستخدم واحد','مستخدمَين','مستخدمين','مستخدماً')}، وتسري عليهم خلال دقائق.` : 'لم يتغيّر أي مستخدم.');
+    UM.roleBase = null; UM.audit = null;
+    const [u, r] = await Promise.all([fetchCloudUsers(true), fetchAccessRoles()]); UM.users = u || UM.users; UM.roles = r;
+    UM.roleKey = key; umTab('roles');
+  }catch(e){ toast('error','تعذّر حفظ الدور', e.message||''); }
+  finally{ btn.disabled = false; }
+}
+async function rlDelete(){
+  const r = umRole(UM.roleKey); if(!r || !confirm(`حذف الدور «${r.label}»؟`)) return;
+  const { error } = await CLOUD.client.rpc('proc_role_delete', { p_key:r.key });
+  if(error){ toast('error','تعذّر الحذف', error.message||''); return; }
+  UM.roles = await fetchAccessRoles(); UM.roleKey = null; UM.roleBase = null; umTab('roles');
+  toast('success','حُذف الدور', r.label);
+}
+
+/* ══════════ من يملك ماذا ══════════ */
+function accessHolders(users, key){
+  const today = umToday();
+  return Object.values(users).filter(u => u.active && (u.role === 'admin' || u.basePermissions[key] === true || (u.tempAccess[key] && u.tempAccess[key] >= today)));
+}
+function renderAccessMatrix(){
+  const sel = document.getElementById('mx-perm'), cur = sel.value;
+  sel.innerHTML = '<option value="">كل الصلاحيات</option>' + PERM_GROUPS.map(g => `<optgroup label="${escapeAttr(g.t)}">${PERMISSION_DEFS.filter(d => d.cat === g.key).map(d => `<option value="${d.key}">${escapeHtml(d.label)}</option>`).join('')}</optgroup>`).join('');
+  sel.value = cur; sel.onchange = renderAccessMatrix;
+  const host = document.getElementById('mx-body'), users = Object.values(UM.users).filter(u => u.active).sort((a,b) => (a.role===b.role?0:a.role==='admin'?-1:1) || (a.displayName||'').localeCompare(b.displayName||'','ar'));
+  const open = u => `<button type="button" class="um-link" onclick="openUserForm('edit','${escapeAttr(u.username)}')">${escapeHtml(u.displayName)}</button>`;
+  const scope = u => u.role === 'admin' || u.scopeAll ? 'الكل' : (u.scopeSectors.join('، ') || 'لا شيء');
+  if(sel.value){
+    const k = sel.value, h = accessHolders(UM.users, k);
+    host.innerHTML = `<p class="um-hint">${h.length ? `يملك «${escapeHtml(umPermLabel(k))}» ${arCountWord(h.length,'شخص واحد','شخصان','أشخاص','شخصاً')}` : `لا أحد يملك «${escapeHtml(umPermLabel(k))}»`}.</p>`
+      + (h.length ? `<table class="mx"><thead><tr><th>المستخدم</th><th>القطاعات</th><th>من أين</th></tr></thead><tbody>${h.map(u => { const r = umRole(u.accessRole);
+        const src = u.role === 'admin' ? 'مدير النظام' : u.basePermissions[k] !== true ? 'مؤقتة حتى ' + umDate(u.tempAccess[k]) : r && r.on.includes(k) ? 'دوره: ' + r.label : 'خاصة به';
+        return `<tr><td>${open(u)}</td><td>${escapeHtml(scope(u))}</td><td>${escapeHtml(src)}</td></tr>`; }).join('')}</tbody></table>` : '');
+    return;
+  }
+  const G = PERM_GROUPS;
+  host.innerHTML = `<div class="mx-wrap"><table class="mx grid"><thead><tr><th>المستخدم</th><th>القطاعات</th>${G.map(g => `<th>${escapeHtml(g.t)}</th>`).join('')}</tr></thead><tbody>`
+    + users.map(u => { const p = u.role === 'admin' ? DEFAULT_PERMISSIONS.admin : u.permissions;
+      return `<tr><td>${open(u)}</td><td>${escapeHtml(scope(u))}</td>${G.map(g => {
+        const acts = PERMISSION_DEFS.filter(d => d.cat === g.key && d.key !== g.view), n = acts.filter(d => p[d.key] === true);
+        const sees = !g.view || p[g.view] === true, t = n.map(d => d.label).join('، ');
+        const c = g.view && !sees ? '<span class="mx-no">لا</span>' : !acts.length ? '<span class="mx-v">يرى</span>'
+          : !n.length ? (g.view ? '<span class="mx-v">يرى فقط</span>' : '<span class="mx-no">لا</span>') : `<span class="mx-a">${n.length === acts.length ? 'كل شيء' : n.length + ' من ' + acts.length}</span>`;
+        return `<td title="${escapeAttr(t)}">${c}</td>`; }).join('')}</tr>`; }).join('') + '</tbody></table></div>';
+}
+
+/* ══════════ مراجعة الوصول ══════════
+   قواعد تقرأ الوضع القائم وتسمّي ما يستحقّ قراراً. لا درجات ولا نسب: كل سطرٍ شخصٌ وسببٌ وفعل. */
+function accessFindings(users, departments){
+  const out = [], today = umToday(), soon = new Date(Date.now() + 10*864e5).toISOString().slice(0,10);
+  const add = (level, user, title, why, dep) => out.push({ level, user:user && user.username, name:user && user.displayName, title, why, dep:!!dep });
+  const list = Object.values(users||{}).filter(u => u.active !== false);
+  const admins = list.filter(u => u.role === 'admin');
+  if(admins.length > 3) add(2, null, `${admins.length} مدراء نظام`, 'كل مدير يملك كل شيء بلا قيد. أبقِ العدد في أضيقه.');
+  if(admins.length === 1) add(3, admins[0], 'مدير نظام واحد فقط', 'إن تعذّر دخوله فلا أحد يدير الحسابات.');
+  list.filter(u => u.role !== 'admin').forEach(u => {
+    const p = u.permissions, has = k => p[k] === true;
+    if(!u.scopeAll && !u.scopeSectors.length) add(1, u, 'بلا قطاع', 'لا يرى أي أمر شراء حتى يُحدَّد قطاعه.');
+    else if(!userAccessSummary(p, u.scopeSectors, u.scopeAll).screens.length) add(1, u, 'بلا شاشات', 'يدخل النظام ولا يجد فيه شيئاً.');
+    if(has('can_create_po') && has('can_approve_po')) add(1, u, 'ينشئ أمر الشراء ويعتمده', 'الأفضل أن يعتمد الأمر شخصٌ غير من أنشأه.');
+    if(has('can_manage_suppliers') && has('can_approve_po')) add(2, u, 'يضيف المورد ويعتمد الشراء منه', 'افصل إحدى الصلاحيتين عنه إن كان لديك من يقوم بها.');
+    if(has('can_delete_po')) add(3, u, 'يحذف أوامر الشراء', 'الإلغاء يبقي الأثر، والحذف يمحوه.');
+    const dead = Object.keys(PERM_NEEDS).filter(k => has(k) && PERM_NEEDS[k].some(n => !has(n)));
+    if(dead.length) add(2, u, 'صلاحيات لا تعمل', dead.map(k => `«${umPermLabel(k,true)}» تلزمها «${PERM_NEEDS[k].filter(n => !has(n)).map(n => umPermLabel(n,true)).join('، ')}»`).join('. '));
+    const seen = Date.parse(u.last_login || u.created_at || ''), days = isNaN(seen) ? 0 : Math.floor((Date.now() - seen) / 864e5);
+    if(days >= 45) add(2, u, u.last_login ? `لم يدخل منذ ${poDays(days)}` : 'لم يدخل قطّ', 'أوقف الحساب إن لم يعد يحتاجه.');
+    Object.entries(u.tempAccess||{}).forEach(([k,d]) => { if(d >= today && d <= soon) add(3, u, `«${umPermLabel(k,true)}» تنتهي قريباً`, 'آخر يوم ' + umDate(d)); });
+    if(u.accessUntil && u.accessUntil < today) add(2, u, 'انتهت مدة حسابه', 'الحساب مغلق منذ ' + umDate(u.accessUntil) + '. أوقفه أو مدّد له.');
+    else if(u.accessUntil && u.accessUntil <= soon) add(3, u, 'حسابه ينتهي قريباً', 'آخر يوم ' + umDate(u.accessUntil));
+  });
+  (departments||[]).filter(d => d.active !== false).forEach(d => {
+    const m = users[d.manager_user];
+    if(!d.manager_user) add(1, null, `قسم «${d.name_ar}» بلا مدير`, 'طلباته لا تجد من يعتمد حاجتها.', true);
+    else if(!m || m.active === false) add(1, null, `مدير قسم «${d.name_ar}» حسابه موقوف`, 'عيّن له مديراً نشطاً.', true);
+    else if(m.role !== 'admin' && m.permissions.can_approve_l1 !== true) add(1, m, `مدير قسم «${d.name_ar}» لا يملك «اعتماد الحاجة»`, 'الطلبات تصله ولا يستطيع اعتمادها.');
+    else if(m.role === 'admin'){ const s = list.find(u => u.role !== 'admin' && !u.scopeAll && u.scopeSectors.includes(d.sector) && u.departmentId === d.id);
+      if(s && !list.some(u => u.role !== 'admin' && u.permissions.can_approve_l1 === true && u.scopeSectors.includes(d.sector))) add(3, s, `طلبات «${d.name_ar}» يعتمدها ${m.displayName}`, `إن كان ${s.displayName} مدير القسم فامنحه «اعتماد الحاجة» وعيّنه مديراً له.`); }
+  });
+  return out.sort((a,b) => a.level - b.level);
+}
+function renderAccessReview(){
+  const F = accessFindings(UM.users, STATE.departments||[]), host = document.getElementById('rv-body');
+  const T = {1:'يحتاج قراراً الآن', 2:'يستحقّ المراجعة', 3:'للعلم'};
+  host.innerHTML = F.length ? [1,2,3].filter(l => F.some(f => f.level === l)).map(l => `<section class="um-sec"><h3>${T[l]}</h3>${F.filter(f => f.level === l).map(f =>
+    `<div class="rv-row"><div><b>${f.name ? escapeHtml(f.name) + ': ' : ''}${escapeHtml(f.title)}</b><p class="um-hint">${escapeHtml(f.why)}</p></div>
+      ${f.user ? `<button type="button" class="btn btn-ghost btn-sm" onclick="openUserForm('edit','${escapeAttr(f.user)}')">افتح الحساب</button>`
+        : f.dep ? `<button type="button" class="btn btn-ghost btn-sm" onclick="navigate('pr');prSetWorkspaceMode('settings')">افتح الأقسام</button>` : ''}</div>`).join('')}</section>`).join('')
+    : '<div class="um-empty"><h2>لا شيء يحتاج قراراً</h2><p>كل حساب له قطاع وشاشات، ولا صلاحيات متعارضة.</p></div>';
+}
+
+/* ══════════ سجل التغييرات ══════════ */
+async function umLoadAudit(){
+  if(UM.audit) return UM.audit;
+  if(!hasPermission('can_view_audit')) return null;
+  try{
+    const { data, error } = await CLOUD.client.from('proc_audit_log').select('ts,username,display_name,action,entity_type,entity_id,old_value,new_value,meta')
+      .in('entity_type',['user','access_role']).order('ts',{ascending:false}).limit(200);
+    if(error) throw error; return UM.audit = data || [];
+  }catch(e){ reportError('umLoadAudit', e); return null; }
+}
+function umAuditText(a){
+  const o = a.old_value || {}, n = a.new_value || {}, role = a.entity_type === 'access_role';
+  if(a.action === 'delete') return role ? 'حذف الدور' : 'حذف الحساب';
+  const parts = [];
+  if(a.action === 'add') parts.push(role ? 'إنشاء الدور' : 'إنشاء الحساب');
+  if(n.permissions && (o.permissions || a.action !== 'add')){
+    const ks = [...new Set([...Object.keys(o.permissions||{}), ...Object.keys(n.permissions)])].filter(k => PERMISSION_KEYS.includes(k));
+    const g = ks.filter(k => n.permissions[k] === true && (o.permissions||{})[k] !== true), r = ks.filter(k => n.permissions[k] !== true && (o.permissions||{})[k] === true);
+    if(g.length) parts.push('مُنح: ' + g.map(k => umPermLabel(k,true)).join('، '));
+    if(r.length) parts.push('سُحب: ' + r.map(k => umPermLabel(k,true)).join('، '));
+  } else Object.keys(n).filter(k => PERMISSION_KEYS.includes(k)).forEach(k => parts.push((n[k] ? 'مُنح: ' : 'سُحب: ') + umPermLabel(k,true)));
+  const sc = x => x.scope_all ? 'كل القطاعات' : normScopeSectors(x.scope_sectors).join('، ');
+  if(('scope_all' in n || 'scope_sectors' in n) && sc(n) !== sc(o)) parts.push('القطاعات: ' + (sc(n) || 'لا شيء'));
+  if('active' in n && 'active' in o && n.active !== o.active) parts.push(n.active ? 'تفعيل الحساب' : 'إيقاف الحساب');
+  if('role' in n && 'role' in o && n.role !== o.role) parts.push(n.role === 'admin' ? 'صار مدير النظام' : 'لم يعد مدير النظام');
+  if(n.password_changed) parts.push('تغيير كلمة المرور');
+  if(a.meta && a.meta.by_role) parts.push('بسبب تعديل دوره');
+  return parts.join('. ') || 'تعديل بيانات الحساب';
+}
+function umAuditRows(list, withWho){
+  return list.map(a => `<div class="um-hist"><div>${escapeHtml(umDate(a.ts))}<br><span>${escapeHtml(a.display_name || a.username || '')}</span></div>
+    <div>${withWho ? `<b>${escapeHtml(a.entity_type === 'access_role' ? 'الدور «' + (umRole(a.entity_id)?.label || a.new_value?.name || a.old_value?.name || a.entity_id) + '»' : (UM.users[a.entity_id]?.displayName || a.entity_id))}</b><br>` : ''}${escapeHtml(umAuditText(a))}</div></div>`).join('');
+}
+async function renderAccessLog(){
+  const host = document.getElementById('lg-body'); host.innerHTML = '<p class="um-hint">يحمّل السجل…</p>';
+  const a = await umLoadAudit();
+  host.innerHTML = a === null ? '<p class="um-hint">يلزم صلاحية «سجل التدقيق» لعرض التغييرات.</p>' : a.length ? umAuditRows(a.slice(0,80), true) : '<p class="um-hint">لا تغييرات مسجّلة.</p>';
+}
+async function renderUserHistory(u){
+  const sec = document.getElementById('um-historysec'); sec.hidden = true; if(!u) return;
+  const a = (await umLoadAudit()) || [], mine = a.filter(x => x.entity_type === 'user' && x.entity_id === u.username).slice(0,8);
+  if(!mine.length || __userFormTarget !== u.username) return;
+  document.getElementById('um-history').innerHTML = umAuditRows(mine, false); sec.hidden = false;
+}
+
+/* ══════════ المعاينة بصلاحيات المستخدم ══════════
+   يفتح النظام كما يراه صاحب هذه الصلاحيات قبل حفظها: القائمة والشاشات والأزرار والمبالغ والقطاعات.
+   ⚠️ لا يُكتب شيء أثناءها — لا قاعدة ولا خادم ولا ذاكرة متصفّح — فالهويّة الحقيقية ما زالت للمدير.
+   والخروج بإعادة تحميل الصفحة: لا أثر يبقى، والمحرّر يعود بما كان فيه. */
+let ACCESS_PREVIEW = null;
+const PREVIEW_MSG = 'وضع المعاينة: لا يُحفظ شيء.';
+function previewSealWrites(){
+  const blocked = () => { const r = { data:null, error:{ message:PREVIEW_MSG } }; const p = new Proxy(function(){}, { get:(_,k) => k === 'then' ? (f,g) => Promise.resolve(r).then(f,g) : () => p }); return p; };
+  const c = CLOUD.client, from = c.from.bind(c);
+  const W = ['insert','update','upsert','delete'];
+  c.from = t => new Proxy(from(t), { get:(q,k) => W.includes(k) ? blocked : typeof q[k] === 'function' ? q[k].bind(q) : q[k] });
+  c.rpc = blocked;
+  const real = window.fetch.bind(window);
+  window.fetch = (u,o) => o && o.method && !/^(get|head)$/i.test(o.method) && /\/api\//.test(String(u && u.url || u))
+    ? Promise.resolve(new Response(JSON.stringify({ error:PREVIEW_MSG }), { status:403, headers:{ 'Content-Type':'application/json' } })) : real(u,o);
+  try{ Storage.prototype.setItem = function(){}; Storage.prototype.removeItem = function(){}; }catch(e){}
+}
+function previewSeesRequest(pr){
+  const u = STATE.currentUser, me = ACCESS_PREVIEW.username.toLowerCase(), inS = u.scopeAll || u.scopeSectors.includes(pr.sector), p = u.permissions;
+  if(!p.can_view_pr) return false;
+  if([pr.requester, pr.requested_by].some(x => String(x||'').toLowerCase() === me)) return true;
+  if(p.can_manage_rfq && inS) return true;
+  if((p.can_view_sector_pr || p.can_approve_l1) && (pr.department_id === u.departmentId || (!u.scopeAll && inS))) return true;
+  return (pr.approvals||[]).some(a => String(a.approver||'').toLowerCase() === me);
+}
+function startAccessPreview(){
+  const f = umReadForm();
+  if(f.role === 'admin'){ toast('info','لا حاجة للمعاينة','مدير النظام يرى ما تراه أنت.'); return; }
+  const live = {...f.permissions}; Object.entries(f.tempAccess).forEach(([k,d]) => { if(d >= umToday()) live[k] = true; });
+  try{ sessionStorage.setItem('um_draft', JSON.stringify({ mode:__userFormMode, target:__userFormTarget, form:f })); }catch(e){}
+  UM.base = null;   // المسودّة محفوظة: الخروج من الشاشة لا يسأل
+  ACCESS_PREVIEW = { username:f.username || '—', name:f.displayName || 'المستخدم الجديد' };
+  previewSealWrites();
+  STATE.currentUser = { username:ACCESS_PREVIEW.username, displayName:ACCESS_PREVIEW.name, role:'user', permissions:live, scopeSectors:f.scopeSectors, scopeAll:f.scopeAll, departmentId:f.departmentId, permV:PERM_MODEL_V };
+  dropUnpermittedState();
+  STATE.purchaseRequests = []; try{ __prLoaded = false; }catch(e){}
+  if(isScopedUser() || !canViewAmounts()) STATE.poView = 'list';
+  applyUserRoleToUI();
+  const set = (id,n) => { const e = document.getElementById(id); if(e) e.textContent = n; };
+  set('count-po', STATE.purchaseOrders.length); set('count-items', STATE.items.length); set('count-hist', STATE.history.length); set('count-sup', STATE.suppliers.length);
+  const bar = document.createElement('div'); bar.className = 'pv-bar'; bar.setAttribute('role','status');
+  bar.innerHTML = `<span>هذا ما يراه <b>${escapeHtml(ACCESS_PREVIEW.name)}</b>. لا يُحفظ أي شيء هنا.</span><button type="button" class="btn btn-accent btn-sm" id="pv-exit">إنهاء المعاينة</button>`;
+  document.body.appendChild(bar);
+  document.getElementById('pv-exit').addEventListener('click', () => location.reload());
+  navigate(homePage());
+}
+// بعد العودة من المعاينة: المحرّر كما تُرك، بتغييراته غير المحفوظة.
+async function umRestoreDraft(){
+  let d = null; try{ d = JSON.parse(sessionStorage.getItem('um_draft') || 'null'); sessionStorage.removeItem('um_draft'); }catch(e){}
+  if(!d || !d.form || !pageAllowed('users')) return;
+  navigate('users');
+  for(let i = 0; i < 40 && !(window.CLOUD && CLOUD.enabled && CLOUD.client); i++) await new Promise(r => setTimeout(r, 250));
+  await renderUsersPage();
+  await openUserForm(d.mode, d.target);
+  const f = d.form, set = (id,v) => { const e = document.getElementById(id); if(e) e.value = v ?? ''; };
+  if(d.mode === 'add') set('uf-username', f.username);
+  set('uf-display', f.displayName); set('uf-pr-profile', f.prProfileKey); set('uf-pr-department', f.departmentId); set('uf-notify-email', f.notifyEmail); set('um-until', f.accessUntil);
+  document.getElementById('uf-active').checked = f.active !== false;
+  UM.role = f.accessRole; UM.temp = f.tempAccess || {};
+  ufPermBoxes().forEach(cb => { cb.checked = f.permissions[cb.dataset.perm] === true; });
+  setUserFormScope(f.scopeSectors, f.scopeAll);
+}
 
 let __auditCurrentTab = 'local';
 
@@ -20485,6 +21091,7 @@ function rtDrain(){
     .catch(()=>updateCloudStatus('error'));
 }
 function handleRealtimeChange(table, payload){
+  if(ACCESS_PREVIEW) return;
   // H3 — كبح صدى الكتابة الذاتية: كتابة المستخدم نفسه تصله كحدث، فلا داعي
   // لإعادة تحميل كامل بسببها (يمنع تبديل الحالة تحت يده). للحذف (لا new) لا نكبح.
   const me = STATE.currentUser ? STATE.currentUser.username : null;
@@ -20496,6 +21103,7 @@ function handleRealtimeChange(table, payload){
 }
 
 async function refreshFromCloud(){
+  if(ACCESS_PREVIEW) return;   // بيانات المعاينة مُصفّاة بصلاحيات صاحبها — لا يُعاد تحميلها بهويّة المدير
   if(!CLOUD.enabled) return;
   const data = await CLOUD.loadAll();
   if(!data) return;
@@ -24845,10 +25453,6 @@ function init(){
   const btnUfSave = document.getElementById('uf-save');
   if(btnUfSave) btnUfSave.addEventListener('click', saveUserForm);
   // Auto-update permission checkboxes when role changes (admin = all checked, user = defaults)
-  const ufRole = document.getElementById('uf-role');
-  if(ufRole) ufRole.addEventListener('change', e => {
-    setUserFormPermissions(e.target.value === 'admin' ? DEFAULT_PERMISSIONS.admin : {}, e.target.value);
-  });
 
   // AI Settings buttons
   const btnAiSettings = document.getElementById('btn-ai-settings');
@@ -26047,6 +26651,7 @@ function startApp(){
   try{ mobileViewportCheck(); }catch(e){}   // بلاغ «النظام صغير جداً»: يقيس ويُخبر
   startCloudAutoReconnect();
   startPermissionSync();
+  umRestoreDraft().catch(e => reportError('umRestoreDraft', e));
   try{ initWorkflows(); }catch(e){ console.warn('workflows init failed', e); }
 }
 

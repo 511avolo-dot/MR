@@ -60,6 +60,7 @@ const LEGACY_PERMISSIONS = new Set([
   'can_create_pr', 'can_upload_docs', 'can_comment', 'can_print_followup', 'can_view_catalog', 'can_use_pricing',
   'can_view_dashboard', 'can_view_po', 'can_view_pr', 'can_view_sector_pr', 'can_view_suppliers',
   'can_view_reports', 'can_view_analytics',
+  'can_print', 'can_view_registrations', 'can_manage_departments',
 ]);
 // قطاعات النظام (تطابق `PO_ENUMS.sector` في index.html — محروس بتأكيد).
 const SECTORS = ['المقاولات العامة', 'البنية التحتية', 'الإنشاءات', 'الصيانة والتشغيل', 'النقليات', 'الإدارة العامة'];
@@ -76,6 +77,45 @@ export function parseScope(role, payload) {
   if (payload.scope_all === true) return { scope_all: true, scope_sectors: null };
   if (sectors.length) return { scope_all: false, scope_sectors: sectors };
   return { error: 'حدّد نطاق المستخدم: قطاعاً أو أكثر، أو «كل القطاعات»' };
+}
+const tempOn = (o) => Object.fromEntries(Object.keys((o && o.temp_access) || {}).map((k) => [k, true]));
+/* سقف المانح: من يدير المستخدمين وليس مدير نظام لا يمنح ما لا يملكه، ولا نطاقاً أوسع
+   من نطاقه. ما كان ممنوحاً للمستخدم أصلاً لا يُحسَب منحاً جديداً. null = مسموح. */
+export function beyondCaller(caller, target, next) {
+  const has = (p, k) => !!(p && p.permissions && p.permissions[k] === true);
+  const over = Object.keys(next.permissions || {}).filter((k) => next.permissions[k] === true && !has(target, k) && !has(caller, k));
+  if (over.length) return 'لا يمكنك منح صلاحية لا تملكها: ' + over.join('، ');
+  if (!('scope_all' in next) || (caller && caller.scope_all === true)) return null;
+  const mine = Array.isArray(caller && caller.scope_sectors) ? caller.scope_sectors : [];
+  const old = Array.isArray(target && target.scope_sectors) ? target.scope_sectors : [];
+  if (next.scope_all === true && !(target && target.scope_all === true)) return 'لا يمكنك منح «كل القطاعات» وأنت محصور بقطاعات';
+  const wide = (next.scope_sectors || []).filter((x) => !mine.includes(x) && !old.includes(x));
+  return wide.length ? 'لا يمكنك منح قطاع خارج نطاقك: ' + wide.join('، ') : null;
+}
+/* الدور والصلاحية المؤقتة وآخر يوم للحساب. المؤقت: {مفتاح: تاريخ} بحدّ سنة. */
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+export function parseAccess(role, payload) {
+  const out = {};
+  if ('access_role' in payload) {
+    const r = String(payload.access_role || '');
+    if (r && !/^[a-z][a-z0-9_]{1,39}$/.test(r)) return { error: 'الدور غير صالح' };
+    out.access_role = role === 'admin' ? null : r || null;
+  }
+  if ('access_until' in payload) {
+    const d = String(payload.access_until || '');
+    if (d && !DAY.test(d)) return { error: 'تاريخ انتهاء الحساب غير صالح' };
+    out.access_until = role === 'admin' ? null : d || null;
+  }
+  if ('temp_access' in payload) {
+    const t = payload.temp_access || {};
+    const max = new Date(Date.now() + 366 * 864e5).toISOString().slice(0, 10);
+    if (typeof t !== 'object' || Array.isArray(t)
+        || Object.entries(t).some(([k, v]) => !LEGACY_PERMISSIONS.has(k) || !DAY.test(String(v)) || String(v) > max)) {
+      return { error: 'الصلاحية المؤقتة غير صالحة (أقصى مدة سنة)' };
+    }
+    out.temp_access = role === 'admin' ? {} : t;
+  }
+  return out;
 }
 function cleanPermissionObject(value, allowed = MODULE_PERMISSIONS) {
   if (value == null) return {};
@@ -119,7 +159,7 @@ function sb(env) {
       // مطابقة غير حسّاسة لحالة الأحرف (البريد lowercase وusername قد يكون Abdullah)،
       // مع تهريب أحرف البدل في ILIKE (% _ \) لمنع مطابقة أوسع تُطابق مستخدماً آخر.
       const safe = String(username).replace(/[\\%_]/g, c => '\\' + c);
-      const r = await fetch(`${base}/rest/v1/proc_users?username=ilike.${encodeURIComponent(safe)}&select=username,role,active,email,permissions,pr_profile_key,pr_permission_overrides`, { headers });
+      const r = await fetch(`${base}/rest/v1/proc_users?username=ilike.${encodeURIComponent(safe)}&select=username,role,active,email,permissions,pr_profile_key,pr_permission_overrides,scope_all,scope_sectors`, { headers });
       if (!r.ok) return null;
       const rows = await r.json();
       // تأكيد المطابقة الدقيقة (بلا حساسية حالة) دفاعياً
@@ -233,6 +273,12 @@ export async function onRequestPost({ request, env }) {
         && !callerIsModuleAdmin) return json({ error: 'منح إدارة الموديل غير مصرّح' }, 403);
     const scope = parseScope(role === 'admin' ? 'admin' : 'user', payload);
     if (scope.error) return json({ error: scope.error }, 400);
+    const access = parseAccess(role === 'admin' ? 'admin' : 'user', payload);
+    if (access.error) return json({ error: access.error }, 400);
+    if (!callerIsSystemAdmin) {
+      const over = beyondCaller(callerProfile, null, { permissions: { ...cleanLegacy, ...tempOn(access) }, ...scope });
+      if (over) return json({ error: over }, 403);
+    }
     const r = await api.createAuthUser(realEmail, password, { username, role: role === 'admin' ? 'admin' : 'user' });
     if (!r.ok && !/already|exists|registered/i.test(JSON.stringify(r.data))) {
       return json({ error: 'تعذّر إنشاء حساب الدخول: ' + (r.data.msg || r.data.message || '') }, 400);
@@ -243,7 +289,7 @@ export async function onRequestPost({ request, env }) {
       role: role === 'admin' ? 'admin' : 'user',
       permissions: cleanLegacy, active: active !== false,
       pr_profile_key: profileKey, pr_permission_overrides: {},
-      scope_all: scope.scope_all, scope_sectors: scope.scope_sectors,
+      scope_all: scope.scope_all, scope_sectors: scope.scope_sectors, ...access,
       department_id: payload.department_id ? String(payload.department_id) : null,
       pr_department_ids: Array.isArray(payload.pr_department_ids)
         ? payload.pr_department_ids.map(String).filter(Boolean).slice(0, 50) : [],
@@ -295,6 +341,11 @@ export async function onRequestPost({ request, env }) {
     const { username } = payload;
     if (!username) return json({ error: 'اسم المستخدم مطلوب' }, 400);
     if (!(await mayMutateTarget(username))) return json({ error: 'لا يمكنك تعديل حساب أعلى من صلاحيتك' }, 403);
+    const SENSITIVE = ['permissions', 'pr_profile_key', 'pr_permission_overrides', 'scope_all', 'scope_sectors', 'department_id', 'pr_department_ids', 'access_role', 'temp_access', 'access_until'];
+    if (!callerIsSystemAdmin && String(username).toLowerCase() === String(callerUsername).toLowerCase()
+        && SENSITIVE.some((k) => k in payload)) {
+      return json({ error: 'لا يمكنك تعديل صلاحيات حسابك. اطلب من مدير النظام.' }, 403);
+    }
     const patch = {};
     if ('permissions' in payload) {
       const p = cleanPermissionObject(payload.permissions, new Set([...LEGACY_PERMISSIONS, ...MODULE_PERMISSIONS]));
@@ -325,6 +376,13 @@ export async function onRequestPost({ request, env }) {
       if (scope.error) return json({ error: scope.error }, 400);
       patch.scope_all = scope.scope_all;
       patch.scope_sectors = scope.scope_sectors;
+    }
+    if ('access_role' in payload || 'temp_access' in payload || 'access_until' in payload) {
+      const target = await api.getProfile(username);
+      const access = parseAccess(target && target.role === 'admin' ? 'admin' : 'user', payload);
+      if (access.error) return json({ error: access.error }, 400);
+      if (access.temp_access && access.temp_access.can_manage_users && !callerIsModuleAdmin) return json({ error: 'منح إدارة المستخدمين غير مصرّح' }, 403);
+      Object.assign(patch, access);
     }
     if ('department_id' in payload) patch.department_id = payload.department_id ? String(payload.department_id) : null;
     if ('pr_department_ids' in payload) {
@@ -360,6 +418,13 @@ export async function onRequestPost({ request, env }) {
       patch.notify_email = e || null;
     }
     if (!Object.keys(patch).length) return json({ error: 'لا تغييرات' }, 400);
+    if (!callerIsSystemAdmin) {
+      const over = beyondCaller(callerProfile, await api.getProfile(username), {
+        ...('scope_all' in patch ? { scope_all: patch.scope_all, scope_sectors: patch.scope_sectors } : {}),
+        permissions: { ...(patch.permissions || {}), ...(patch.pr_permission_overrides || {}), ...tempOn(patch) },
+      });
+      if (over) return json({ error: over }, 403);
+    }
     const r = await api.restWrite('PATCH', `proc_users?username=eq.${encodeURIComponent(username)}`, patch);
     if (!r.ok) return json({ error: 'تعذّر حفظ التغييرات' }, 400);
     return json({ ok: true });

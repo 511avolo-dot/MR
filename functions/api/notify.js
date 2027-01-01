@@ -143,6 +143,8 @@ export async function onRequestPost({ request, env }) {
     const TO_REQUESTER  = ['pending', 'approved', 'rejected', 'returned', 'submitted', 'proc_started', 'quotes_collected', 'po_issued', 'question'];
     const TO_PROCUREMENT = ['answer', 'not_arrived'];
     if (!prId || ![...TO_REQUESTER, ...TO_PROCUREMENT].includes(ev)) return json({ error: 'مدخلات غير صالحة' }, 400);
+    // الجلسة وحدها ليست إذناً: من لا يرى الطلب لا يُرسل بريداً باسمه.
+    if (!(await callerSeesRequest(env, request, prId))) return json({ error: 'هذا الطلب خارج نطاقك' }, 403);
     const pr = await prLoadPR(env, base, prId);
     if (!pr) return json({ error: 'الطلب غير موجود' }, 404);
     let origin = ''; try { origin = new URL(request.headers.get('origin') || request.headers.get('referer')).origin; } catch (_) {} origin = publicOrigin(env, origin);
@@ -184,6 +186,7 @@ export async function onRequestPost({ request, env }) {
     if (!jwt) return json({ error: 'رمز الجلسة مفقود' }, 401);
     const vsTest = await verifyStaff(env, tbase, jwt);
     if (!vsTest.ok) return json({ error: 'غير مصرّح', detail: vsTest.reason }, 403);
+    if (!(await callerHasPerm(env, request, 'can_review_registrations'))) return json({ error: 'يتطلّب صلاحية مراجعة تسجيلات الموردين' }, 403);
     const staffEmail = vsTest.email;
     const status = EVENTS.has(payload?.status) ? payload.status : 'received';
     const tpl = (payload && payload.tpl && typeof payload.tpl === 'object') ? payload.tpl : null;
@@ -219,6 +222,7 @@ export async function onRequestPost({ request, env }) {
     // بريد حالة التسجيل: يكفي جلسة صالحة (الشرعية مضمونة بتغيّر الحالة المحمي + إعادة فحص التطابق).
     const vsReg = await verifySession(env, base, jwt);
     if (!vsReg.ok) return json({ error: 'غير مصرّح', detail: vsReg.reason }, 403);
+    if (!(await callerHasPerm(env, request, 'can_review_registrations'))) return json({ error: 'يتطلّب صلاحية مراجعة تسجيلات الموردين' }, 403);
   }
   const headers = {
     apikey: env.SUPABASE_SERVICE_ROLE_KEY,
@@ -279,7 +283,7 @@ export async function onRequestPost({ request, env }) {
         const users = await ur.json();
         const name = row.legal_name_ar || row.legal_name_en || id;
         const recips = (Array.isArray(users) ? users : []).filter(
-          u => u.username && (u.role === 'admin' || !u.permissions || u.permissions.can_review_registrations !== false));
+          u => u.username && (u.role === 'admin' || (u.permissions && u.permissions.can_review_registrations === true)));
         const notifs = recips.map(u => ({
           id: 'ntf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7) + '_' + u.username,
           recipient: u.username, type: 'system',

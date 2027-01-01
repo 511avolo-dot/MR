@@ -69,7 +69,9 @@ const permAttr = new Set([...HTML.matchAll(/data-requires-perm="(can_[a-z0-9_]+)
 // وخريطة الشاشات إنفاذٌ كذلك: مفتاح الشاشة يُفحَص عبر `pageAllowed` لا بنداء مباشر.
 const permScreens = new Set([...(JS.match(/const SCREEN_PERMS = \{[\s\S]*?\n\};/) || [''])[0].matchAll(/'(can_[a-z0-9_]+)'/g)].map(m => m[1]));
 const permStrict  = new Set([...JS.matchAll(/prPermStrict\(\s*'(can_[a-z0-9_]+)'/g)].map(m => m[1]));
-const permAll  = new Set([...permUsed, ...permAttr, ...permScreens, ...permStrict]);
+// وسجلّ الأفعال إنفاذٌ: يرفض النداء ويخفي زرّه.
+const permActs    = new Set([...(JS.match(/const ACTION_PERMS = \{[\s\S]*?\n\};/) || [''])[0].matchAll(/'(can_[a-z0-9_]+)'/g)].map(m => m[1]));
+const permAll  = new Set([...permUsed, ...permAttr, ...permScreens, ...permStrict, ...permActs]);
 const permSet  = new Set(permCat);
 T('لا مفتاح صلاحية معرَّف بلا إنفاذ', [...permSet].every(k => permAll.has(k)),
   [...permSet].filter(k => !permAll.has(k)).join('، '));
@@ -1775,7 +1777,7 @@ await (async () => {
   T('شريط تبويبات سفليّ مربوط بالتنقّل ومُزامَن مع الشاشة',
     /class="mnav"/.test(HTML) && /function mnavSync\(/.test(CODE) &&
     /navigate\(btn\.dataset\.mpage\)/.test(CODE) &&
-    /function navigate\([\s\S]{0,400}mnavSync\(\)/.test(CODE));
+    /function navigate\([\s\S]{0,600}mnavSync\(\)/.test(CODE));
   /* ⚠️ `body.nav-open` هي ما يُجمّد التمرير خلف الدرج المفتوح؛ إسقاطها يُعيد
      تمرير المحتوى تحت الدرج (سلوك يكسر الإحساس بالتطبيق الأصيل). */
   T('الدرج المفتوح يُجمّد تمرير الصفحة خلفه',
@@ -1784,7 +1786,7 @@ await (async () => {
     /body\.nav-open\{overflow:hidden\}/.test(HTML));
   T('نقطة تحكّم واحدة للدرج (لا فتح/إغلاق مبعثر)',
     /navDrawer\(true\)/.test(CODE) && /navDrawer\(false\)/.test(CODE) &&
-    /function navigate\([\s\S]{0,400}navDrawer\(false\)/.test(CODE));
+    /function navigate\([\s\S]{0,600}navDrawer\(false\)/.test(CODE));
 
   /* ⚠️ إخفاء زرّ من الشريط العلويّ على الجوال بلا بديل في الدرج = مستخدم هاتف
      بلا طريق لتسجيل الخروج أو الإعدادات. الحارس يُلزِم البديل لكل مُخفى. */
@@ -2550,7 +2552,7 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
     && /suppliers: canReadSuppliers\(\) \? RAW_SEED\.suppliers/.test(CODE)
     && !/const SEED = \(typeof DATA/.test(CODE));
   T('ويُفرَّغ من الذاكرة ما لا يملكه عند الإقلاع وبعد كل تحميل',
-    (CODE.match(/^\s*dropUnpermittedState\(\);/gm) || []).length === 2);
+    (CODE.match(/^\s*dropUnpermittedState\(\);/gm) || []).length === 3);
 
   T('توحيد المشاريع التلقائيّ لمن يعدّل الأوامر وحده',
     /if\(hasPermission\('can_edit_po'\)\)\{[\s\S]{0,200}prjAutoUnify\(\)/.test(CODE));
@@ -2592,7 +2594,7 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
     const src = [
       `const STATE = { currentUser:null };`,
       `function toast(){}`,
-      grabConst('PERM_CAT_SCREENS'), grabConst('PERMISSION_DEFS'), grabConst('PERMISSION_KEYS'), grabConst('DEFAULT_PERMISSIONS'),
+      grabConst('PERM_GROUPS'), grabConst('PERMISSION_DEFS'), grabConst('PERMISSION_KEYS'), grabConst('DEFAULT_PERMISSIONS'),
       grab('hasPermission'), grab('isAdmin'),
       grab('normScopeSectors'), grab('myScopeSectors'), grab('isScopedUser'), grab('canViewAmounts'),
       grab('effectivePerm'),
@@ -3542,7 +3544,7 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
     const run = new Function('BOXES', `
       const document = { querySelectorAll:(s)=> s.includes('data-perm') ? BOXES : [],
                          getElementById:()=>null };
-      const ufPermBoxes = () => BOXES, ufScopeSync = () => {}, ufSummary = () => {};
+      const ufPermBoxes = () => BOXES, ufScopeSync = () => {}, ufSummary = () => {}, umRole = () => null, UM = {};
       ${grabConst('PRESET_FIELD')}
       ${grabConst('PRESET_BUYER')}
       ${grabConst('ROLE_PRESETS')}
@@ -4189,7 +4191,7 @@ G('٢٩) حملة التسجيل + إكمال بطاقة المورد');
   T('وللمدير حقل «بريد المراسلة» في نافذة المستخدم',
     /id="uf-notify-email"/.test(HTML) && /بريد المراسلة/.test(HTML));
   T('والواجهة تقرأ notify_email من الصفّ وتعرضه عند التعديل',
-    /notifyEmail:\s*u\.notify_email/.test(CODE) && /notifyEmailInput\.value=u\.notifyEmail/.test(CODE));
+    /notifyEmail:\s*u\.notify_email/.test(CODE) && /uf-notify-email'\)\.value = \(u && u\.notifyEmail\)/.test(CODE));
   T('وتحفظه عبر setProfile (بوّابة الأدمن) لا بكتابة مباشرة',
     /profilePayload\.notify_email=updates\.notifyEmail/.test(CODE)
     && !/payload\.notify_email\s*=/.test(CODE));
@@ -7882,7 +7884,7 @@ G('٨١ — أرقام بلا مصدر: التقييم وأداء الموردي
   const A = (() => {
     const src = [
       `const STATE = { currentUser:null };`, `function escapeHtml(x){return String(x)}`,
-      grabConst('PERM_CAT_SCREENS'), grabConst('PERMISSION_DEFS'), grabConst('PERMISSION_KEYS'), grabConst('PERM_NEEDS'),
+      grabConst('PERM_GROUPS'), grabConst('PERMISSION_DEFS'), grabConst('PERMISSION_KEYS'), grabConst('PERM_NEEDS'),
       grabConst('FIELD_PERMISSION_KEYS'), grabConst('PRESET_FIELD'), grabConst('PRESET_BUYER'), grabConst('ROLE_PRESETS'), grabConst('PR_PROFILE_TICKS'),
       grabConst('PO_ENUMS'), grab('hasPermission'), grab('normScopeSectors'), grab('myScopeSectors'), grab('isScopedUser'), grab('inMyScope'), grab('canViewAmounts'),
       grabConst('SCREEN_PERMS'), grabConst('PRICE_SCREENS'), grabConst('SCREEN_LABELS'), grabConst('HOME_ORDER'), grab('screenOpenFor'), grab('pageAllowed'), grab('homePage'),
@@ -7912,7 +7914,7 @@ G('٨١ — أرقام بلا مصدر: التقييم وأداء الموردي
   // ── القوالب ──
   T('قالب مدير القطاع = شاشتان ونطاق بقطاعات', screens(preset('supervisor').on) === 'pr,purchase-orders' && preset('supervisor').scope === 'sectors');
   T('وموظّف المشتريات يفتح كل الشاشات، بلا اعتماد ولا حذف ولا إدارة نظام',
-    Object.keys(A.SCREEN_LABELS).every(p => A.screenOpenFor(p, k => preset('buyer').on.includes(k)))
+    Object.keys(A.SCREEN_LABELS).filter(p => p !== 'users').every(p => A.screenOpenFor(p, k => preset('buyer').on.includes(k)))
     && !['can_approve_po','can_delete_po','can_delete','can_manage_users','can_approve_l2'].some(k => preset('buyer').on.includes(k)));
   T('ولا قالب يمنح فعلاً بلا ما يلزمه (زرّ داخل شاشة لا تُفتَح)',
     A.ROLE_PRESETS.every(p => p.on.every(k => A.PERMISSION_KEYS.includes(k) && (A.PERM_NEEDS[k]||[]).every(n => p.on.includes(n)))));
@@ -7935,7 +7937,7 @@ G('٨١ — أرقام بلا مصدر: التقييم وأداء الموردي
 
   // ── السحب يسري ──
   T('تجاوز قديم لا يُبقي ممنوحاً ما سُحِب من المربّعات',
-    JSON.stringify(A.prOverridesKept({pr_view_financials:true, pr_print:true})) === '{"pr_print":true}'
+    JSON.stringify(A.prOverridesKept({pr_view_financials:true, pr_print:true})) === '{}'
     && /pr_permission_overrides=prOverridesKept/.test(CODE));
   const sig = (p, sc, all) => A.permSignature({ role:'user', permissions:on(p), scopeSectors:sc, scopeAll:all });
   T('وتغيّر الصلاحية أو القطاع يُلتقَط في الجلسة المفتوحة',
@@ -7971,6 +7973,93 @@ G('٨١ — أرقام بلا مصدر: التقييم وأداء الموردي
   T('SQL: `scope_all` داخل حارس المستخدمين في الهجرة نفسها (وإلّا منحٌ ذاتيّ)', /NEW\.scope_all\s+IS NOT DISTINCT FROM OLD\.scope_all/.test(PSQL));
   T('SQL: لا سياسة بيانات تسأل «هل هو مُنطَّق؟» وحدها',
     !/USING \(NOT proc_is_scoped\(\)\)/.test(PSQL) && /CREATE POLICY cat_select ON proc_suppliers/.test(PSQL));
+}
+
+/* ═══════════ ٨٥) الصلاحيات تغطّي النظام كلّه + نظام الأدوار ═══════════
+   أمر المالك: «تأكد أن الصلاحيات تشمل كل النظام وشاشاته وصفحاته وتكون حقيقية تُعطى وتُشال».
+   ⚠️ الفحص يُحصي المعالِجات من الكود نفسه: زرٌّ جديد يكتب أو يطبع أو يصدّر بلا صلاحية يُفشِل البناء. */
+{
+  G('٨٥) تغطية الصلاحيات كاملةً · الأدوار · المؤقّت · المراجعة');
+  const ACT = new Function(grabConst('ACTION_PERMS') + '; return ACTION_PERMS;')();
+  const marks = [...JS.matchAll(/^(?:async )?function (\w+)\(/gm)].map(m => [m.index, m[1]]); marks.push([JS.length, '']);
+  const body = new Map(marks.slice(0,-1).map(([i,n],x) => [n, JS.slice(i, marks[x+1][0])]));
+  const defined = new Set(permCat);
+  T('كل فعل في السجلّ دالّة موجودة، وكل مفتاح فيه معرَّف',
+    Object.keys(ACT).every(f => body.has(f)) && Object.values(ACT).flat().every(k => defined.has(k)),
+    [...Object.keys(ACT).filter(f => !body.has(f)), ...Object.values(ACT).flat().filter(k => !defined.has(k))].join());
+  const handlers = new Set();
+  for(const m of HTML.matchAll(/on(?:click|change)="([^"]*)"/g)) for(const f of m[1].matchAll(/(\w+)\(/g)) if(body.has(f[1])) handlers.add(f[1]);
+  for(const m of CODE.matchAll(/addEventListener\('(?:click|change)', *(?:\(\) *=> *)?(\w+)/g)) if(body.has(m[1])) handlers.add(m[1]);
+  const EFFECT = /\.(insert|upsert|update)\(|\.from\([^)]*\)\.delete\(|\.rpc\(|method: *'(POST|PUT|PATCH|DELETE)'|XLSX\.writeFile|printDocOpen\(|\.download *=/;
+  const GATE = /requirePermission\(|requireAdmin\(|hasPermission\(|prPermStrict\(|prCan\w+\(|reportAllowed\(/;
+  // ما لا يلزمه مفتاح: إشعاراتي أنا، وما يحكمه الخادم بصاحب الصفّ (مرفقه هو · ردّه على تذكير استلامه · قرار مُسنَد إليه).
+  const OWN = new Set(['wfMarkAllRead','prRemoveAttachment','rrWaitSave','prAct','prActInline','prRemindApprover','docvDownload','downloadAllDocs','docvDownloadAll']);
+  const loose = [...handlers].filter(f => EFFECT.test(body.get(f)) && !(f in ACT) && !GATE.test(body.get(f)) && !OWN.has(f));
+  T('⚠️ لا زرّ يكتب أو يطبع أو يصدّر بلا صلاحية', handlers.size > 150 && loose.length === 0, loose.join('، '));
+
+  const R = (() => {
+    const src = [ `const STATE={currentUser:null,departments:[]}; const toasts=[]; function toast(a,b,c){toasts.push(c)} const window=globalThis.__w={};`,
+      `function escapeHtml(x){return String(x)}`, `function reportError(){}`, `const CLOUD={};`, `function poDays(n){return n+' يوماً'}`,
+      grabConst('PERM_GROUPS'), grabConst('PERMISSION_DEFS'), grabConst('PERMISSION_KEYS'), grabConst('PERM_NEEDS'), grabConst('DEFAULT_PERMISSIONS'),
+      grabConst('PRESET_FIELD'), grabConst('PRESET_BUYER'), grabConst('ROLE_PRESETS'), grabConst('ACTION_PERMS'), grabConst('PRICE_SCREENS'), grabConst('SCREEN_PERMS'), grabConst('SCREEN_LABELS'),
+      grab('hasPermission'), grab('actionAllowed'), grab('guardActions'), grab('hideForbiddenActions'), grab('screenOpenFor'), grab('normScopeSectors'),
+      grab('userAccessSummary'), grab('umToday'), grab('umDate'), grab('umPermLabel'), grab('accessFindings'), grab('accessHolders'), grab('umRoleDelta'), grab('umNearestRole'), grab('umAuditText'),
+      `const UM={roles:ROLE_PRESETS.filter(r=>r.key!=='none')};` ].join('\n\n');
+    return new Function(src + '; return {STATE,toasts,window,PERM_GROUPS,PERMISSION_DEFS,ROLE_PRESETS,ACTION_PERMS,guardActions,hideForbiddenActions,accessFindings,accessHolders,umRoleDelta,umNearestRole,umAuditText,umToday};')();
+  })();
+  T('كل صلاحية في مجموعة معروضة، وكل مجموعة بلا تكرار',
+    R.PERMISSION_DEFS.every(d => R.PERM_GROUPS.some(g => g.key === d.cat)) && R.PERM_GROUPS.filter(g => g.view).every(g => R.PERMISSION_DEFS.some(d => d.key === g.view && d.screen)));
+
+  // الدالّة تُغلَّف: ترفض بلا الصلاحية وتعمل بها، والزرّ يختفي ويعود
+  let ran = 0; R.window.deletePO = () => { ran++; return 'ok'; }; R.guardActions(); R.guardActions();
+  R.STATE.currentUser = { role:'user', permissions:{} }; R.window.deletePO();
+  const denied = ran === 0 && /حذف أمر/.test(R.toasts[0]||'');
+  const cls = new Set(), el = { getAttribute:a => a === 'onclick' ? "event.stopPropagation();deletePO('1')" : null, classList:{ toggle:(c,v) => v ? cls.add(c) : cls.delete(c) } };
+  const root = { querySelectorAll:() => [el] };
+  R.hideForbiddenActions(root); const hidden = cls.has('act-hidden');
+  R.STATE.currentUser = { role:'user', permissions:{ can_delete_po:true } }; R.hideForbiddenActions(root);
+  T('⚠️ سحب الصلاحية يرفض الفعل ويخفي زرّه، ومنحها يعيدهما', denied && hidden && !cls.has('act-hidden') && R.window.deletePO() === 'ok' && ran === 1);
+  T('والتغليف والإخفاء يعملان في كل شاشة وما يُرسَم لاحقاً', /guardActions\(\); watchForbiddenActions\(\);/.test(CODE) && /new MutationObserver[\s\S]{0,300}hideForbiddenActions\(n\)/.test(CODE) && /\.act-hidden\{ display:none !important/.test(HTML));
+
+  // الأدوار
+  const COV = fs.readFileSync(path.join(ROOT, 'db/system2-permissions-coverage.sql'), 'utf8');
+  T('أدوار القاعدة الأولى هي أدوار الواجهة حرفيّاً', R.ROLE_PRESETS.filter(r => r.key !== 'none').every(r => {
+    const m = COV.match(new RegExp(`\\('${r.key}','([^']+)','[^']+','(\\w+)','(\\w+)',\\d+,\\s*'([^']+)'\\)`));
+    return m && m[1] === r.label && m[2] === r.scope && m[3] === r.profile && m[4].split(',').sort().join() === [...r.on].sort().join(); }));
+  const sup = R.ROLE_PRESETS.find(r => r.key === 'supervisor'), on = ks => Object.fromEntries(ks.map(k => [k,true]));
+  const d = R.umRoleDelta(on([...sup.on.filter(k => k !== 'can_approve_l1'), 'can_export']), sup);
+  T('استثناءات المستخدم عن دوره تُسمّى: زيادة ونقص', d.plus.join() === 'can_export' && d.minus.join() === 'can_approve_l1');
+  T('ويُقترَح أقرب دور لمن لا دور له، ولا يُقترَح لمن بعُد', R.umNearestRole(on(sup.on.slice(1)))?.r.key === 'supervisor' && R.umNearestRole({can_manage_cloud:true, can_manage_company:true, can_view_audit:true, can_manage_users:true}) === null);
+
+  // المراجعة
+  const U = (o) => Object.assign({ active:true, role:'user', permissions:{}, basePermissions:{}, scopeSectors:['النقليات'], scopeAll:false, tempAccess:{}, last_login:new Date().toISOString(), displayName:'س', username:'s' }, o);
+  const ok = on(['can_view_po']); const adm = U({ username:'a', role:'admin', displayName:'أ' }), adm2 = U({ username:'b', role:'admin' });
+  const find = (u, deps=[]) => R.accessFindings({ a:adm, b:adm2, s:u }, deps).map(f => f.title).join('|');
+  T('⚠️ المراجعة تمسك من ينشئ الأمر ويعتمده', /ينشئ أمر الشراء ويعتمده/.test(find(U({ permissions:on(['can_view_po','can_view_amounts','can_create_po','can_approve_po']) }))));
+  T('وبلا قطاع · وصلاحية لا تعمل · ومن هجر حسابه', /بلا قطاع/.test(find(U({ permissions:ok, scopeSectors:[] })))
+    && /صلاحيات لا تعمل/.test(find(U({ permissions:on(['can_view_po','can_edit_po']) }))) && /لم يدخل منذ/.test(find(U({ permissions:ok, last_login:'2026-01-01' }))));
+  T('ومدير قسم لا يملك الاعتماد', /لا يملك «اعتماد الحاجة»/.test(find(U({ permissions:ok }), [{ id:'D', name_ar:'النقليات', sector:'النقليات', manager_user:'s', active:true }])));
+  T('ولا تنذر على حساب سليم', find(U({ permissions:ok })) === '');
+  const today = R.umToday();
+  const H = R.accessHolders({ a:adm, s:U({ basePermissions:{}, tempAccess:{ can_export:today } }), x:U({ username:'x', tempAccess:{ can_export:'2020-01-01' } }) }, 'can_export');
+  T('ومن يملك ماذا يعُدّ المؤقّت الساري ويُسقِط المنتهي', H.length === 2);
+  T('وسجلّ التغييرات يقول ما مُنِح وما سُحِب', R.umAuditText({ action:'edit', entity_type:'user', old_value:{ permissions:{ can_edit_po:true } }, new_value:{ permissions:{ can_export:true } } }) === 'مُنح: تصدير. سُحب: تعديل أمر');
+
+  // الخادم
+  const ADM = await import(path.join(ROOT, 'functions/api/admin-users.js'));
+  T('⚠️ لا يمنح أحدٌ ما لا يملكه ولا نطاقاً أوسع منه',
+    !!ADM.beyondCaller({ permissions:{} }, null, { permissions:{ can_delete_po:true } }) && !ADM.beyondCaller({ permissions:{ can_delete_po:true } }, null, { permissions:{ can_delete_po:true } })
+    && !ADM.beyondCaller({ permissions:{} }, { permissions:{ can_delete_po:true } }, { permissions:{ can_delete_po:true } })
+    && !!ADM.beyondCaller({ scope_sectors:['النقليات'] }, null, { scope_all:true }) && !!ADM.beyondCaller({ scope_sectors:['النقليات'] }, null, { scope_all:false, scope_sectors:['الإنشاءات'] }));
+  T('والمؤقّت يُرفَض بتاريخ أو مفتاح غير صالح، والمدير لا يُقيَّد',
+    !!ADM.parseAccess('user', { temp_access:{ can_x:'2027-01-01' } }).error && !!ADM.parseAccess('user', { temp_access:{ can_export:'غداً' } }).error && !!ADM.parseAccess('user', { temp_access:{ can_export:'2999-01-01' } }).error
+    && ADM.parseAccess('user', { access_until:'2027-05-01' }).access_until === '2027-05-01' && ADM.parseAccess('admin', { access_until:'2027-05-01' }).access_until === null);
+  const NTF = fs.readFileSync(path.join(ROOT, 'functions/api/notify.js'), 'utf8');
+  T('والبريد باسم النظام يلزمه صلاحيته لا جلسة فقط', (NTF.match(/callerHasPerm\(env, request, 'can_review_registrations'\)/g)||[]).length === 2 && /callerSeesRequest\(env, request, prId\)/.test(NTF));
+
+  // المعاينة
+  T('المعاينة لا تكتب شيئاً: قاعدة وخادم وذاكرة متصفّح', /function previewSealWrites\(\)[\s\S]*?\['insert','update','upsert','delete'\][\s\S]*?c\.rpc = blocked[\s\S]*?Storage\.prototype\.setItem = function\(\)\{\}/.test(CODE)
+    && /previewSealWrites\(\);\n  STATE\.currentUser = /.test(CODE));
 }
 
 /* ── النتيجة ─────────────────────────────────────────────────── */
